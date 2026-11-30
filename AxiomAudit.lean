@@ -1,5 +1,6 @@
 import FormalConjecturesProofs
 
+-- Batch 1 (17 theorems)
 #print axioms Arxiv.«2605.12342».conjecture_1.variants.rank_3_3
 #print axioms Arxiv.«2605.12342».conjecture_1.variants.rank_4_3
 #print axioms Arxiv.«2605.12342».conjecture_1.variants.rank_4_4
@@ -17,3 +18,21 @@ import FormalConjecturesProofs
 #print axioms WrittenOnTheWallII.GraphConjecture13.conjecture13
 #print axioms WrittenOnTheWallII.GraphConjecture4.conjecture4
 #print axioms OeisA241898.conjecture_2
+
+-- Batch 2 (16 theorems)
+#print axioms Green100.green_100.variants.residuallyFinite_isSofic
+#print axioms Green100.green_100.variants.sofic_isHyperlinear
+#print axioms Arxiv.«0805.3777».isMaxRank_le_two_mul_isGenericRank
+#print axioms PompeiuProblem.ball_not_hasPompeiuProperty
+#print axioms Erdos507.erdos_507.variants.upper_trivial
+#print axioms Erdos507.erdos_507.variants.lower_erdos
+#print axioms Erdos650.erdos_650.variants.erdos_suranyi
+#print axioms Erdos767.erdos_767.variants.czipszer
+#print axioms Erdos767.erdos_767.variants.posa
+#print axioms Green87.green_87.variants.exists_tendsto
+#print axioms NoetherProblem.noether_problem.variants.two
+#print axioms NoetherProblem.noether_problem.variants.three
+#print axioms CasasAlvero.casas_alvero.prime_power
+#print axioms CasasAlvero.casas_alvero.double_prime_power
+#print axioms Green24.variants.upper_HL
+#print axioms Green24.variants.lower_HL

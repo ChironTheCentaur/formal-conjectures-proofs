@@ -1,4 +1,6 @@
 import FormalConjecturesProofs.SimpleGraphDefs
+import FormalConjecturesProofs.AsymptoticsDefs
+import FormalConjecturesProofs.Geometry2dDefs
 import FormalConjecturesProofs.FernandesRankFC
 import FormalConjecturesProofs.PetersenColoringFC
 import FormalConjecturesProofs.Erdos264FC
@@ -9,3 +11,13 @@ import FormalConjecturesProofs.GraphConjecture24_25FC
 import FormalConjecturesProofs.GraphConjecture33FC
 import FormalConjecturesProofs.GraphConjecture13_4FC
 import FormalConjecturesProofs.OeisA241898FC
+import FormalConjecturesProofs.Green100FC
+import FormalConjecturesProofs.TensorRankFC
+import FormalConjecturesProofs.PompeiuProblemFC
+import FormalConjecturesProofs.Erdos507FC
+import FormalConjecturesProofs.Erdos650FC
+import FormalConjecturesProofs.Erdos767FC
+import FormalConjecturesProofs.Green87FC
+import FormalConjecturesProofs.NoetherProblemFC
+import FormalConjecturesProofs.CasasAlveroFC
+import FormalConjecturesProofs.Green24FC
