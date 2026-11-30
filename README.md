@@ -1,6 +1,6 @@
 # Formal Conjectures Proofs (Lean 4)
 
-Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 33 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 49 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 Every proof reproduces the exact `FormalConjectures` namespace, auxiliary definitions, and theorem signature verbatim, builds with zero `sorry` / `admit` / `axiom` / `native_decide`, and depends strictly on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
@@ -36,6 +36,22 @@ Every proof reproduces the exact `FormalConjectures` namespace, auxiliary defini
 | `CasasAlveroFC.lean` | `Paper/CasasAlvero.lean` | `casas_alvero.prime_power`, `double_prime_power` |
 | `Green24FC.lean` | `GreensOpenProblems/24.lean` | `variants.upper_HL`, `variants.lower_HL` |
 
+### Batch 3 (16 theorems)
+
+| Module | `formal-conjectures` File | Theorem(s) |
+|---|---|---|
+| `LeinsterGroupFC.lean` | `Wikipedia/LeinsterGroup.lean` | `abelian_is_leinster_iff_cyclic_perfect`, `exists_nonabelian_leinster_group`, `dihedral_is_leinster_iff_odd_perfect` |
+| `GrahamPollakFC.lean` | `Wikipedia/AlonSaksSeymourConjecture.lean` | `alon_saks_seymour_conjecture.variants.graham_pollak` |
+| `ButsonHadamardFC.lean` | `Wikipedia/ButsonHadamardMatrix.lean` | `butson_prime_divisibility` |
+| `TotalColoringFC.lean` | `Wikipedia/TotalColoringConjecture.lean` | `total_coloring_conjecture.variants.complete_graph` |
+| `BurningNumberFC.lean` | `Paper/BurningNumberConjecture.lean` | `burning_number_conjecture.variants.path` |
+| `GyarfasPathFC.lean` | `Wikipedia/GyarfasSumnerConjecture.lean` | `gyarfas_sumner_conjecture.variants.path` |
+| `FirstProof4FC.lean` | `Arxiv/2602.05192/FirstProof4.lean` | `four_2`, `four_3` |
+| `HallRatioFC.lean` | `Paper/HallRatioConjecture.lean` | `hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber` |
+| `VizingClarkSuenFC.lean` | `Wikipedia/VizingConjecture.lean` | `vizing_conjecture.variants.clark_suen` |
+| `GraphConjecture5_17FC.lean` | `WrittenOnTheWallII/GraphConjecture5.lean`, `17.lean` | `conjecture5`, `conjecture17` |
+| `Erdos1186FC.lean` | `ErdosProblems/1186.lean` | `erdos_1186.variants.probabilistic`, `van_der_waerden` |
+
 ## Verification
 
 ```bash
@@ -43,4 +59,4 @@ lake exe cache get
 lake build
 ```
 
-`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 33 theorems.
+`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 49 theorems.

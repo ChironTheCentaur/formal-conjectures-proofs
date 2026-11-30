@@ -36,3 +36,21 @@ import FormalConjecturesProofs
 #print axioms CasasAlvero.casas_alvero.double_prime_power
 #print axioms Green24.variants.upper_HL
 #print axioms Green24.variants.lower_HL
+
+-- Batch 3 (16 theorems)
+#print axioms LeinsterGroup.abelian_is_leinster_iff_cyclic_perfect
+#print axioms LeinsterGroup.exists_nonabelian_leinster_group
+#print axioms LeinsterGroup.dihedral_is_leinster_iff_odd_perfect
+#print axioms AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.graham_pollak
+#print axioms ButsonHadamardMatrix.butson_prime_divisibility
+#print axioms TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph
+#print axioms BurningNumberConjecture.burning_number_conjecture.variants.path
+#print axioms GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.path
+#print axioms Arxiv.«2602.05192».four_2
+#print axioms Arxiv.«2602.05192».four_3
+#print axioms HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber
+#print axioms VizingConjecture.vizing_conjecture.variants.clark_suen
+#print axioms WrittenOnTheWallII.GraphConjecture5.conjecture5
+#print axioms WrittenOnTheWallII.GraphConjecture17.conjecture17
+#print axioms Erdos1186.erdos_1186.variants.probabilistic
+#print axioms Erdos1186.erdos_1186.variants.van_der_waerden
