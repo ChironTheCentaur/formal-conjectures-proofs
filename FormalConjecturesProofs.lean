@@ -1,6 +1,7 @@
 import FormalConjecturesProofs.SimpleGraphDefs
 import FormalConjecturesProofs.AsymptoticsDefs
 import FormalConjecturesProofs.Geometry2dDefs
+import FormalConjecturesProofs.MetricDefs
 import FormalConjecturesProofs.FernandesRankFC
 import FormalConjecturesProofs.PetersenColoringFC
 import FormalConjecturesProofs.Erdos264FC
@@ -42,3 +43,13 @@ import FormalConjecturesProofs.Erdos902FC
 import FormalConjecturesProofs.Erdos669FC
 import FormalConjecturesProofs.ClaudesCyclesM2FC
 import FormalConjecturesProofs.KaplanskyDirectFinitenessFC
+import FormalConjecturesProofs.Erdos1098FC
+import FormalConjecturesProofs.Erdos1010FC
+import FormalConjecturesProofs.Erdos477FC
+import FormalConjecturesProofs.GraphConjecture18FC
+import FormalConjecturesProofs.Erdos761FC
+import FormalConjecturesProofs.Erdos185FC
+import FormalConjecturesProofs.Erdos668FC
+import FormalConjecturesProofs.Erdos1028FC
+import FormalConjecturesProofs.Erdos1022FC
+import FormalConjecturesProofs.Erdos775FC

@@ -1,4 +1,5 @@
 import Mathlib
+import FormalConjecturesProofs.MetricDefs
 
 open scoped ENNReal Finset
 
@@ -9,8 +10,6 @@ def IsSeparated' {X : Type*} [PseudoEMetricSpace X] (ε : ℝ≥0∞) (s : Set X
   s.Pairwise (ε ≤ edist · ·)
 end Metric
 
-noncomputable def unitDistNum {X : Type*} [MetricSpace X] (s : Finset X) : ℕ :=
-  #{p ∈ s.sym2 | dist p.out.1 p.out.2 = 1}
 
 open Finset Filter Metric Real
 open scoped EuclideanGeometry

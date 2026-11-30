@@ -75,3 +75,19 @@ import FormalConjecturesProofs
 #print axioms Erdos669.erdos_669.variants.limit_le
 #print axioms ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2
 #print axioms Kaplansky.direct_finiteness_conjecture.variants.char_zero
+
+-- Batch 5 (14 theorems)
+#print axioms Erdos1098.erdos_1098.variants.center_finiteIndex
+#print axioms Erdos1010.erdos_1010.variants.rademacher
+#print axioms Erdos477.erdos_477.variants.S_sq
+#print axioms Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero
+#print axioms WrittenOnTheWallII.GraphConjecture18.conjecture18
+#print axioms Erdos761.erdos_761.variants.parts_ii_imp_i
+#print axioms Erdos185.erdos_185.variants.moser
+#print axioms Erdos668.erdos_668.variants.four_points
+#print axioms Erdos668.erdos_668.parts.ii
+#print axioms Erdos1028.erdos_1028.variants.lower_bound
+#print axioms Erdos1028.erdos_1028.variants.upper_bound
+#print axioms Erdos1028.erdos_1028.variants.erdos_spencer
+#print axioms Erdos1022.erdos_1022.variants.lovasz
+#print axioms Erdos775.erdos_775.variants.moon_moser

@@ -1,6 +1,6 @@
 # Formal Conjectures Proofs (Lean 4)
 
-Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 68 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 82 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 Every proof reproduces the exact `FormalConjectures` namespace, auxiliary definitions, and theorem signature verbatim, builds with zero `sorry` / `admit` / `axiom` / `native_decide`, and depends strictly on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
@@ -68,6 +68,21 @@ Every proof reproduces the exact `FormalConjectures` namespace, auxiliary defini
 | `ClaudesCyclesM2FC.lean` | `Paper/ClaudesCycles.lean` | `cube_hamiltonian_arc_decomposition_impossible_m2` |
 | `KaplanskyDirectFinitenessFC.lean` | `Wikipedia/Kaplansky.lean` | `direct_finiteness_conjecture.variants.char_zero` |
 
+### Batch 5 (14 theorems)
+
+| Module | `formal-conjectures` File | Theorem(s) |
+|---|---|---|
+| `Erdos1098FC.lean` | `ErdosProblems/1098.lean` | `erdos_1098.variants.center_finiteIndex` |
+| `Erdos1010FC.lean` | `ErdosProblems/1010.lean` | `erdos_1010.variants.rademacher` |
+| `Erdos477FC.lean` | `ErdosProblems/477.lean` | `erdos_477.variants.S_sq`, `degree_two_dvd_condition_b_ne_zero` |
+| `GraphConjecture18FC.lean` | `WrittenOnTheWallII/GraphConjecture18.lean` | `conjecture18` |
+| `Erdos761FC.lean` | `ErdosProblems/761.lean` | `erdos_761.variants.parts_ii_imp_i` |
+| `Erdos185FC.lean` | `ErdosProblems/185.lean` | `erdos_185.variants.moser` |
+| `Erdos668FC.lean` | `ErdosProblems/668.lean` | `erdos_668.variants.four_points`, `erdos_668.parts.ii` |
+| `Erdos1028FC.lean` | `ErdosProblems/1028.lean` | `erdos_1028.variants.lower_bound`, `upper_bound`, `erdos_spencer` |
+| `Erdos1022FC.lean` | `ErdosProblems/1022.lean` | `erdos_1022.variants.lovasz` |
+| `Erdos775FC.lean` | `ErdosProblems/775.lean` | `erdos_775.variants.moon_moser` |
+
 ## Verification
 
 ```bash
@@ -75,4 +90,4 @@ lake exe cache get
 lake build
 ```
 
-`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 68 theorems.
+`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 82 theorems.
