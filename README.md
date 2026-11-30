@@ -1,6 +1,6 @@
 # Formal Conjectures Proofs (Lean 4)
 
-Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 49 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 68 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 Every proof reproduces the exact `FormalConjectures` namespace, auxiliary definitions, and theorem signature verbatim, builds with zero `sorry` / `admit` / `axiom` / `native_decide`, and depends strictly on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
@@ -52,6 +52,22 @@ Every proof reproduces the exact `FormalConjectures` namespace, auxiliary defini
 | `GraphConjecture5_17FC.lean` | `WrittenOnTheWallII/GraphConjecture5.lean`, `17.lean` | `conjecture5`, `conjecture17` |
 | `Erdos1186FC.lean` | `ErdosProblems/1186.lean` | `erdos_1186.variants.probabilistic`, `van_der_waerden` |
 
+
+### Batch 4 (19 theorems)
+
+| Module | `formal-conjectures` File | Theorem(s) |
+|---|---|---|
+| `PierceBirkhoffDimOneFC.lean` | `Wikipedia/PierceBirkhoff.lean` | `pierce_birkhoff_conjecture_dim_one` |
+| `Erdos292FC.lean` | `ErdosProblems/292.lean` | `erdos_292.variants.mul`, `prime_pow`, `two_mul` |
+| `Erdos1084FC.lean` | `ErdosProblems/1084.lean` | `erdos_1084.variants.easy_upper_d2` |
+| `BergeFulkersonPetersenFC.lean` | `Wikipedia/BergeFulkersonConjecture.lean` | `berge_fulkerson_conjecture.variants.petersen` |
+| `GerstenhaberFC.lean` | `Other/GerstenhaberThreeMatrices.lean` | `finrank_adjoin_pair_le` |
+| `RamseyNumbersFC.lean` | `Wikipedia/RamseyNumbers.lean` | `ramsey_number_three_three`, `three_four`, `three_five`, `four_four` |
+| `Erdos902FC.lean` | `ErdosProblems/902.lean` | `erdos_902.variants.f_two`, `erdos_lower`, `erdos_upper` |
+| `Erdos669FC.lean` | `ErdosProblems/669.lean` | `erdos_669.variants.k_two`, `upper_bound`, `limit_le` |
+| `ClaudesCyclesM2FC.lean` | `Paper/ClaudesCycles.lean` | `cube_hamiltonian_arc_decomposition_impossible_m2` |
+| `KaplanskyDirectFinitenessFC.lean` | `Wikipedia/Kaplansky.lean` | `direct_finiteness_conjecture.variants.char_zero` |
+
 ## Verification
 
 ```bash
@@ -59,4 +75,4 @@ lake exe cache get
 lake build
 ```
 
-`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 49 theorems.
+`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 68 theorems.

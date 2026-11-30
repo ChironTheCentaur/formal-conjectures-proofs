@@ -54,3 +54,24 @@ import FormalConjecturesProofs
 #print axioms WrittenOnTheWallII.GraphConjecture17.conjecture17
 #print axioms Erdos1186.erdos_1186.variants.probabilistic
 #print axioms Erdos1186.erdos_1186.variants.van_der_waerden
+
+-- Batch 4 (19 theorems)
+#print axioms PierceBirkhoff.pierce_birkhoff_conjecture_dim_one
+#print axioms Erdos292.erdos_292.variants.mul
+#print axioms Erdos292.erdos_292.variants.prime_pow
+#print axioms Erdos292.erdos_292.variants.two_mul
+#print axioms Erdos1084.erdos_1084.variants.easy_upper_d2
+#print axioms BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.petersen
+#print axioms Gerstenhaber.finrank_adjoin_pair_le
+#print axioms RamseyNumbers.ramsey_number_three_three
+#print axioms RamseyNumbers.ramsey_number_three_four
+#print axioms RamseyNumbers.ramsey_number_three_five
+#print axioms RamseyNumbers.ramsey_number_four_four
+#print axioms Erdos902.erdos_902.variants.f_two
+#print axioms Erdos902.erdos_902.variants.erdos_lower
+#print axioms Erdos902.erdos_902.variants.erdos_upper
+#print axioms Erdos669.erdos_669.variants.k_two
+#print axioms Erdos669.erdos_669.variants.upper_bound
+#print axioms Erdos669.erdos_669.variants.limit_le
+#print axioms ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2
+#print axioms Kaplansky.direct_finiteness_conjecture.variants.char_zero
