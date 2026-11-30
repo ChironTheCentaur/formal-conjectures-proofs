@@ -91,3 +91,11 @@ import FormalConjecturesProofs
 #print axioms Erdos1028.erdos_1028.variants.erdos_spencer
 #print axioms Erdos1022.erdos_1022.variants.lovasz
 #print axioms Erdos775.erdos_775.variants.moon_moser
+
+-- Batch 6 (6 theorems)
+#print axioms Erdos189.erdos_189.variants.square
+#print axioms Erdos120.erdos_120.variants.finite_set
+#print axioms Erdos651.nonempty_cardSet
+#print axioms Erdos651.erdos_651.variants.antitone
+#print axioms Erdos454.erdos_454.variants.two_le_limsup
+#print axioms LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic

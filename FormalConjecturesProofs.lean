@@ -53,3 +53,8 @@ import FormalConjecturesProofs.Erdos668FC
 import FormalConjecturesProofs.Erdos1028FC
 import FormalConjecturesProofs.Erdos1022FC
 import FormalConjecturesProofs.Erdos775FC
+import FormalConjecturesProofs.Erdos189FC
+import FormalConjecturesProofs.Erdos120FC
+import FormalConjecturesProofs.Erdos651FC
+import FormalConjecturesProofs.Erdos454FC
+import FormalConjecturesProofs.LinearArboricityCubicFC

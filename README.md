@@ -1,6 +1,6 @@
 # Formal Conjectures Proofs (Lean 4)
 
-Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 82 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 88 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 Every proof reproduces the exact `FormalConjectures` namespace, auxiliary definitions, and theorem signature verbatim, builds with zero `sorry` / `admit` / `axiom` / `native_decide`, and depends strictly on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
@@ -83,6 +83,16 @@ Every proof reproduces the exact `FormalConjectures` namespace, auxiliary defini
 | `Erdos1022FC.lean` | `ErdosProblems/1022.lean` | `erdos_1022.variants.lovasz` |
 | `Erdos775FC.lean` | `ErdosProblems/775.lean` | `erdos_775.variants.moon_moser` |
 
+### Batch 6 (6 theorems)
+
+| Module | `formal-conjectures` File | Theorem(s) |
+|---|---|---|
+| `Erdos189FC.lean` | `ErdosProblems/189.lean` | `erdos_189.variants.square` |
+| `Erdos120FC.lean` | `ErdosProblems/120.lean` | `erdos_120.variants.finite_set` |
+| `Erdos651FC.lean` | `ErdosProblems/651.lean` | `nonempty_cardSet`, `erdos_651.variants.antitone` |
+| `Erdos454FC.lean` | `ErdosProblems/454.lean` | `erdos_454.variants.two_le_limsup` |
+| `LinearArboricityCubicFC.lean` | `Wikipedia/LinearArboricityConjecture.lean` | `linear_arboricity_conjecture.variants.cubic` |
+
 ## Verification
 
 ```bash
@@ -90,4 +100,4 @@ lake exe cache get
 lake build
 ```
 
-`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 82 theorems.
+`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 88 theorems.
