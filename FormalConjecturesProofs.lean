@@ -78,3 +78,13 @@ import FormalConjecturesProofs.Erdos1100FC
 import FormalConjecturesProofs.Erdos384FC
 import FormalConjecturesProofs.Erdos285FC
 import FormalConjecturesProofs.Erdos97FC
+import FormalConjecturesProofs.Erdos533FC
+import FormalConjecturesProofs.Erdos887FC
+import FormalConjecturesProofs.Erdos186FC
+import FormalConjecturesProofs.Erdos762FC
+import FormalConjecturesProofs.Erdos1189FC
+import FormalConjecturesProofs.Erdos500FC
+import FormalConjecturesProofs.Erdos205FC
+import FormalConjecturesProofs.Erdos368FC
+import FormalConjecturesProofs.Erdos560FC
+import FormalConjecturesProofs.Erdos297FC

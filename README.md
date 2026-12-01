@@ -1,6 +1,6 @@
 # Formal Conjectures Proofs (Lean 4)
 
-Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 110 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 124 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 Every proof reproduces the exact `FormalConjectures` namespace, auxiliary definitions, and theorem signature verbatim, builds with zero `sorry` / `admit` / `axiom` / `native_decide`, and depends strictly on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
@@ -123,6 +123,21 @@ Every proof reproduces the exact `FormalConjectures` namespace, auxiliary defini
 | `Erdos285FC.lean` | `ErdosProblems/285.lean` | `erdos_285.variants.lb` |
 | `Erdos97FC.lean` | `ErdosProblems/97.lean` | `erdos_97.variants.three_equidistant` |
 
+### Batch 9 (14 theorems)
+
+| Module | `formal-conjectures` File | Theorem(s) |
+|---|---|---|
+| `Erdos533FC.lean` | `ErdosProblems/533.lean` | `erdos_533.variants.delta_four_eq_zero` |
+| `Erdos887FC.lean` | `ErdosProblems/887.lean` | `erdos_887.variants.rosenfeld_infinite` |
+| `Erdos186FC.lean` | `ErdosProblems/186.lean` | `erdos_186.variants.bosznay` |
+| `Erdos762FC.lean` | `ErdosProblems/762.lean` | `erdos_762.variants.bounded_clique_number` |
+| `Erdos1189FC.lean` | `ErdosProblems/1189.lean` | `erdos_1189.variants.sun`, `erdos_1189.parts.iv` |
+| `Erdos500FC.lean` | `ErdosProblems/500.lean` | `erdos_500.variants.lower_bound` |
+| `Erdos205FC.lean` | `ErdosProblems/205.lean` | `erdos_205.parts.i`, `erdos_205.parts.ii`, `erdos_205.parts.iii` |
+| `Erdos368FC.lean` | `ErdosProblems/368.lean` | `erdos_368.variants.subpower` |
+| `Erdos560FC.lean` | `ErdosProblems/560.lean` | `erdos_560.variants.lower_bound`, `erdos_560.variants.upper_bound` |
+| `Erdos297FC.lean` | `ErdosProblems/297.lean` | `erdos_297.variants.steinerberger` |
+
 ## Verification
 
 ```bash
@@ -130,4 +145,4 @@ lake exe cache get
 lake build
 ```
 
-`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 110 theorems.
+`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 124 theorems.

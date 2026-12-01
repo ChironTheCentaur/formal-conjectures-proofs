@@ -125,3 +125,19 @@ import FormalConjecturesProofs
 #print axioms Erdos384.erdos_384
 #print axioms Erdos285.erdos_285.variants.lb
 #print axioms Erdos97.erdos_97.variants.three_equidistant
+
+-- Batch 9 (14 theorems)
+#print axioms Erdos533.erdos_533.variants.delta_four_eq_zero
+#print axioms Erdos887.erdos_887.variants.rosenfeld_infinite
+#print axioms Erdos186.erdos_186.variants.bosznay
+#print axioms Erdos762.erdos_762.variants.bounded_clique_number
+#print axioms Erdos1189.erdos_1189.variants.sun
+#print axioms Erdos1189.erdos_1189.parts.iv
+#print axioms Erdos500.erdos_500.variants.lower_bound
+#print axioms Erdos205.erdos_205.parts.i
+#print axioms Erdos205.erdos_205.parts.ii
+#print axioms Erdos205.erdos_205.parts.iii
+#print axioms Erdos368.erdos_368.variants.subpower
+#print axioms Erdos560.erdos_560.variants.lower_bound
+#print axioms Erdos560.erdos_560.variants.upper_bound
+#print axioms Erdos297.erdos_297.variants.steinerberger
