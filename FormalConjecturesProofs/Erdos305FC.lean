@@ -1,10 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic
 
 /-!
 # Erdős Problem 305 — Prime Lower Bound
@@ -25,6 +27,9 @@ Proof outline:
 4. Since `p ≤ (p - 1)^2` and `p - 1 ≤ 2^(m + 1)`, we obtain
    `(1 / (2 * log 2)) * p * log p ≤ p * (m + 1) ≤ Dmax p`.
 -/
+
+@[expose] public section
+
 
 open Filter Real
 

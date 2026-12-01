@@ -1,17 +1,21 @@
-import FormalConjecturesProofs.AsymptoticsDefs
-import FormalConjecturesProofs.Geometry2dDefs
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.TwoDim
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import FormalConjecturesProofs.AsymptoticsDefs
+public import FormalConjecturesProofs.Geometry2dDefs
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.TwoDim
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

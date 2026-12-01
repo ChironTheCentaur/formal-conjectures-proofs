@@ -17,3 +17,6 @@ name = "FormalConjecturesProofs"
 
 [[lean_lib]]
 name = "AxiomAudit"
+
+[[lean_lib]]
+name = "Palomar"

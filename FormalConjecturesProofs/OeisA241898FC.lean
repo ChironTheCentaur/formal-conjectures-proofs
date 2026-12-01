@@ -1,5 +1,7 @@
-import Mathlib.NumberTheory.SumFourSquares
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.NumberTheory.SumFourSquares
+public import Mathlib.Tactic.Ring
 
 /-!
 # Proof of `OeisA241898.conjecture_2`
@@ -21,6 +23,9 @@ Every natural number `n` is a sum of four squares of natural numbers none of whi
    orthogonal integer linear maps of denominator `49` cover all `49` residue pairs
    `(B % 7, D % 7)` with all four output coordinates nonzero mod `7`.
 -/
+
+@[expose] public section
+
 
 namespace OeisA241898
 

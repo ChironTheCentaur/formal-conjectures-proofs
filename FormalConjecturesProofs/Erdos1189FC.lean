@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Filter Asymptotics
 

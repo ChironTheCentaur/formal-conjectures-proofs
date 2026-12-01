@@ -1,11 +1,15 @@
-import FormalConjecturesProofs.Erdos775FC
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic
+module
+
+public import FormalConjecturesProofs.Erdos775FC
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Order.Preorder.Finite
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace SimpleGraph
 

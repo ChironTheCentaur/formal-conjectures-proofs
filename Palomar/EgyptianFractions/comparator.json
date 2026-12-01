@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.EgyptianFractions.Challenge",
+  "solution_module": "Palomar.EgyptianFractions.Solution",
+  "theorem_names": [
+    "Erdos264.erdos_264.parts.i",
+    "Erdos264.erdos_264.variants.ko_tao_neg",
+    "Erdos285.erdos_285.variants.lb",
+    "Erdos292.erdos_292.variants.mul",
+    "Erdos292.erdos_292.variants.prime_pow",
+    "Erdos292.erdos_292.variants.two_mul",
+    "Erdos297.erdos_297.variants.steinerberger",
+    "Erdos305.erdos_305.variants.prime_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

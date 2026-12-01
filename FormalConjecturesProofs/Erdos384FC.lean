@@ -1,6 +1,8 @@
-import Mathlib.Data.Nat.Choose.Factorization
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Choose.Factorization
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Tactic
 
 /-!
 # Erdős Problem 384 (Ecklund 1969)
@@ -34,6 +36,9 @@ Then for any `a` with `2 * a ≤ n` and any `b`, `a.choose b` is coprime to `n.c
    while the four small cases `(11, 5), (15, 7), (19, 9), (31, 15)` have explicit prime divisors
    `2, 3, 2, 3`.
 -/
+
+@[expose] public section
+
 
 namespace Erdos384
 

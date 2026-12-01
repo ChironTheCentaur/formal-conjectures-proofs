@@ -1,11 +1,15 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Combinatorics.SimpleGraph.Hasse
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

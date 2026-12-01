@@ -1,11 +1,15 @@
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Int.Interval
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic
+module
+
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Erdos798
 

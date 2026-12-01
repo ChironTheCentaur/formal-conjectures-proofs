@@ -1,12 +1,17 @@
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.MaxPrimeFac
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Data.Nat.Totient
-import Mathlib.NumberTheory.SumPrimeReciprocals
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.Group.Indicator
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.MaxPrimeFac
+public import Mathlib.Data.Nat.PrimeFin
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.NumberTheory.SumPrimeReciprocals
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Erdos368
 

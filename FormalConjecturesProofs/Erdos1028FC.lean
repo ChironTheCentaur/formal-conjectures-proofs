@@ -1,5 +1,9 @@
-import Mathlib
-import FormalConjecturesProofs.AsymptoticsDefs
+module
+
+public import Mathlib
+public import FormalConjecturesProofs.AsymptoticsDefs
+
+@[expose] public section
 
 open Filter Asymptotics
 

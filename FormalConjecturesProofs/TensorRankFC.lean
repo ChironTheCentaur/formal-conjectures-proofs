@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.Normed.Group.Uniform
-import Mathlib.Data.Holor
+module
+
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Normed.Group.Uniform
+public import Mathlib.Data.Holor
+
+@[expose] public section
 
 set_option autoImplicit false
 

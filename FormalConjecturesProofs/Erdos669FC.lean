@@ -1,6 +1,10 @@
-import Mathlib
-import FormalConjecturesProofs.Geometry2dDefs
+module
 
+public import Mathlib
+public import FormalConjecturesProofs.Geometry2dDefs
+
+
+@[expose] public section
 
 open scoped EuclideanGeometry
 

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Defs.Basic
+module
+
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Defs.Basic
+
+@[expose] public section
 
 namespace Finset
 def ContainsCompleteHypergraph {V : Type*} [DecidableEq V] (H : Finset (Finset V)) (r k : ℕ) : Prop :=

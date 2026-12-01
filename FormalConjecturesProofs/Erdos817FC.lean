@@ -1,11 +1,15 @@
-import Mathlib.Algebra.Module.NatInt
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.ENat.Lattice
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Set.Card
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Module.NatInt
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Set.Card
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic
+
+@[expose] public section
 
 section APDefs
 

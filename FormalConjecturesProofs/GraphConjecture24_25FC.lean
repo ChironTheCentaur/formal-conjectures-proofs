@@ -1,11 +1,13 @@
-import FormalConjecturesProofs.SimpleGraphDefs
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Combinatorics.SimpleGraph.Bipartite
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import FormalConjecturesProofs.SimpleGraphDefs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Combinatorics.SimpleGraph.Bipartite
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Disproofs of Written on the Wall II Conjectures 24 and 25
@@ -14,6 +16,9 @@ Both conjectures are refuted by the 15-vertex lexicographic product `C₅[K₃]`
 (lifted to an arbitrary universe level via `ULift`), which is connected and
 satisfies `b(G) ≤ 4`, `distEven G v = 7` for every vertex `v`, and `λ(G) ≥ 2`.
 -/
+
+@[expose] public section
+
 
 
 namespace WrittenOnTheWallII.CounterexampleC5K3

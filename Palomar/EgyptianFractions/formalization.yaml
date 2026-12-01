@@ -1,0 +1,232 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unit Fractions, Egyptian Fractions, and Irrationality Sequences (Erdős Problems #264, #285, #292, #297, #305)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eight solved theorems on unit fractions,
+    Egyptian fraction denominators, and irrationality sequences from the Erdős problem
+    collection, matching the statements in google-deepmind/formal-conjectures verbatim:
+    (1) Erdős #264: Kovač and Tao's (2024) criterion showing that sequences with convergent
+    reciprocal sum and liminf a_n^2 ∑_{k > n} 1/a_k^2 > 0 fail to be irrationality sequences,
+    and its corollary that 2^n is not an irrationality sequence;
+    (2) Erdős #285: the lower bound f(k) ≥ (1 + o(1))(e / (e - 1))(k + 1) on the minimal
+    largest denominator of a (k + 1)-term Egyptian fraction representation of 1;
+    (3) Erdős #292: Straus's multiplicative closure, prime-power exclusion, and van Doorn's
+    doubling closure for the set A of maximal denominators of Egyptian fraction representations
+    of 1;
+    (4) Erdős #297: Steinerberger's (2024) bound showing that for sufficiently large N, at most
+    2^(0.93 N) subsets A ⊆ {1, ..., N} have reciprocal sum at most 1; and
+    (5) Erdős #305: the Bleicher–Erdős (1976) prime-denominator lower bound D(p) ≫ p log p.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11D68"
+    - "11B75"
+    - "11J72"
+
+sources:
+  - title: "On several irrationality problems for Ahmes series"
+    authors:
+      - "Vjekoslav Kovač"
+      - "Terence Tao"
+    id: "arXiv:2406.17593"
+    type: "paper"
+    location: "arXiv:2406.17593 (2024)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Supplies the general non-irrationality criterion (`Erdos264.erdos_264.variants.ko_tao_neg`)
+      and its application showing `2^n` is not an irrationality sequence (`Erdos264.erdos_264.parts.i`).
+
+  - title: "Old and new problems and results in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    type: "book"
+    location: "Monographies de L'Enseignement Mathématique, vol. 28 (1980)"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Poses Problems #264, #285, #292, #297, and #305, and records the lower bound in #285,
+      Straus's multiplicative closure and prime-power exclusion for #292, and the prime
+      lower bound in #305.
+
+  - title: "On a problem involving unit fractions"
+    authors:
+      - "Stefan Steinerberger"
+    id: "arXiv:2403.17041"
+    type: "paper"
+    location: "arXiv:2403.17041 (2024)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the `2^(0.93 N)` upper bound on subsets of `{1, ..., N}` with reciprocal
+      sum at most `1` (`Erdos297.erdos_297.variants.steinerberger`).
+
+  - title: "Denominators of unit fractions"
+    authors:
+      - "Michael N. Bleicher"
+      - "Paul Erdős"
+    type: "paper"
+    location: "Journal of Number Theory 8 (1976), 157-168"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Studies the minimal largest denominator `D(a, b)` and `D(b)` of Egyptian fractions
+      (`Erdos305.erdos_305.variants.prime_lower_bound`).
+
+  - title: "Erdős Problem #292 (comment on doubling closure)"
+    contributors:
+      - name: "Wouter van Doorn"
+        role: "problem-commenter"
+      - name: "Thomas Bloom"
+        role: "site-editor"
+    id: "https://www.erdosproblems.com/292"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/292"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Records van Doorn's doubling observation `n ∈ A → 1 < n → 2 * n ∈ A`
+      (`Erdos292.erdos_292.variants.two_mul`), alongside Straus's multiplicative closure
+      and prime-power exclusion.
+
+  - title: "Denser Egyptian fractions"
+    authors:
+      - "Greg Martin"
+    type: "paper"
+    location: "Acta Arithmetica 95 (2000), 231-260"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Context for Erdős Problems #285 and #292 (full asymptotic equality in #285 and density 1
+      in #292 are not part of the declarations compared in this entry).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/264.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos264.IsIrrationalitySequence`, `erdos_264.parts.i`, and `erdos_264.variants.ko_tao_neg` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/285.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos285.erdos_285.variants.lb` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/292.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos292.A`, `erdos_292.variants.mul`, `prime_pow`, and `two_mul` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/297.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos297.erdos_297.variants.steinerberger` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/b95b16ced8e2afdb809f0f4ce26f54d78ed680e5/FormalConjectures/ErdosProblems/305.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos305.D`, `Erdos305.Dmax`, and `erdos_305.variants.prime_lower_bound` verbatim."
+
+status:
+  scope: >-
+    Proves all eight compared declarations completely with zero `sorry` in Solution modules
+    and strictly standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Open or
+    stronger parts of the same Erdős problem files (such as `erdos_264.parts.ii`, Martin's
+    full upper bound in #285 and density theorem in #292, the Liu–Sawhney / CFHMPSV exact
+    exponent in #297, and Yokota / Liu–Sawhney upper bounds in #305) are not claimed or
+    included in this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Proofs were drafted from elementary mathematical blueprints (e.g., Chernoff bound with
+        40-block Riemann upper sum and degree-4 Taylor certificates for #297; pigeonhole on
+        modular reciprocal subset sums for #305; greedy rational perturbation for #264) and
+        iteratively verified against Lean 4.35.0.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` statements. In `Erdos285`,
+    the `FormalConjectures` statement indexes `(k + 1)`-term representations by `Fin k.succ`
+    with lower bound `(1 + o k) * (e / (e - 1)) * (k + 1)`; in `Erdos305`, `D a b` uses `sInf`
+    on `ℕ`, and our proof explicitly establishes nonemptiness of the set of Egyptian fraction
+    representations for every `0 ≤ a < b` via the Fibonacci–Sylvester greedy algorithm before
+    bounding `Dmax p`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight declarations were mechanically checked for exact verbatim match against
+    `google-deepmind/formal-conjectures` commit `b95b16ced8e2afdb809f0f4ce26f54d78ed680e5`,
+    built cleanly under Lean 4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos264, Erdos285, Erdos292, Erdos297, Erdos305"
+  statements:
+    - source: "Kovač–Tao (2024), arXiv:2406.17593, Corollary for 2^n (Erdős #264 part i)"
+      lean: "Erdos264.erdos_264.parts.i"
+      module: "FormalConjecturesProofs.Erdos264FC"
+      status: "proved"
+      note: "Follows from `Erdos264.erdos_264.variants.ko_tao_neg` applied to `a n = 2^n`."
+    - source: "Kovač–Tao (2024), arXiv:2406.17593, Theorem 1 (Erdős #264)"
+      lean: "Erdos264.erdos_264.variants.ko_tao_neg"
+      module: "FormalConjecturesProofs.Erdos264FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/264.lean`."
+    - source: "Erdős–Graham (1980), lower bound for Erdős #285"
+      lean: "Erdos285.erdos_285.variants.lb"
+      module: "FormalConjecturesProofs.Erdos285FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/285.lean`."
+    - source: "Straus observation recorded in Erdős–Graham (1980) (Erdős #292)"
+      lean: "Erdos292.erdos_292.variants.mul"
+      module: "FormalConjecturesProofs.Erdos292FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/292.lean`."
+    - source: "Prime-power exclusion recorded in Erdős–Graham (1980) (Erdős #292)"
+      lean: "Erdos292.erdos_292.variants.prime_pow"
+      module: "FormalConjecturesProofs.Erdos292FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/292.lean`."
+    - source: "Wouter van Doorn observation at erdosproblems.com/292 (Erdős #292)"
+      lean: "Erdos292.erdos_292.variants.two_mul"
+      module: "FormalConjecturesProofs.Erdos292FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/292.lean`."
+    - source: "Steinerberger (2024), arXiv:2403.17041 (Erdős #297)"
+      lean: "Erdos297.erdos_297.variants.steinerberger"
+      module: "FormalConjecturesProofs.Erdos297FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/297.lean`; proved via Chernoff bound with c = 1/8 and a 40-block Riemann upper sum."
+    - source: "Bleicher–Erdős (1976), prime lower bound (Erdős #305)"
+      lean: "Erdos305.erdos_305.variants.prime_lower_bound"
+      module: "FormalConjecturesProofs.Erdos305FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/305.lean`; proved via pigeonhole on subset sums of modular inverses mod p."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

@@ -1,7 +1,9 @@
-import FormalConjecturesProofs.Erdos761FC
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+module
+
+public import FormalConjecturesProofs.Erdos761FC
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 
 /-!
 # Erdős Problem 762 — Bounded Clique Number Variant
@@ -10,6 +12,9 @@ If $n > 2$, there exists $f(n) \in \mathbb{N}$ such that every finite $K_n$-free
 satisfies $\chi(G) \le \zeta(G) + f(n)$, where $\zeta(G)$ is the cochromatic number of $G$
 (Erdős, Gimbel, and Straight, 1990).
 -/
+
+@[expose] public section
+
 
 namespace Erdos762
 

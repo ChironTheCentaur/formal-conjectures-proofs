@@ -1,8 +1,10 @@
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Data.Fintype.Perm
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Fernandes' conjecture: non-2-generation of Γ_{3⊕3}, Γ_{4⊕3}, and Γ_{4⊕4}
@@ -10,6 +12,9 @@ import Mathlib.Tactic.FinCases
 Standalone proofs of `conjecture_1.variants.rank_3_3`, `conjecture_1.variants.rank_4_3`,
 and `conjecture_1.variants.rank_4_4` from `Arxiv.«2605.12342»`.
 -/
+
+@[expose] public section
+
 
 namespace Arxiv.«2605.12342»
 

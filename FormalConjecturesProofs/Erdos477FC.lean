@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Polynomial.Eval.SMul
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.SMul
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.Data.ENat.Lattice
-import Mathlib.Data.Nat.Nth
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Order.LiminfLimsup
-import Mathlib.NumberTheory.Primorial
+module
+
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.NumberTheory.PrimeCounting
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.NumberTheory.Primorial
+
+@[expose] public section
 
 open Filter
 

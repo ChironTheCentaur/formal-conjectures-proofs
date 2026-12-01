@@ -1,10 +1,14 @@
-import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Nat.Factors
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Nat.Digits.Lemmas
+public import Mathlib.Data.Nat.Factors
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 abbrev Nat.Composite (n : ℕ) : Prop := 1 < n ∧ ¬n.Prime
 

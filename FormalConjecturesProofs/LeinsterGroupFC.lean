@@ -1,8 +1,12 @@
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.SpecificGroups.Dihedral
-import Mathlib.GroupTheory.SpecificGroups.Alternating
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.NumberTheory.Divisors
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+public import Mathlib.GroupTheory.SpecificGroups.Alternating
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.NumberTheory.Divisors
+
+@[expose] public section
 
 set_option autoImplicit false
 

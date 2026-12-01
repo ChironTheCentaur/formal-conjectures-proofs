@@ -1,6 +1,11 @@
-import FormalConjecturesProofs
+module
+
+public import FormalConjecturesProofs
 
 -- Batch 1 (17 theorems)
+
+@[expose] public section
+
 #print axioms Arxiv.«2605.12342».conjecture_1.variants.rank_3_3
 #print axioms Arxiv.«2605.12342».conjecture_1.variants.rank_4_3
 #print axioms Arxiv.«2605.12342».conjecture_1.variants.rank_4_4
@@ -141,3 +146,20 @@ import FormalConjecturesProofs
 #print axioms Erdos560.erdos_560.variants.lower_bound
 #print axioms Erdos560.erdos_560.variants.upper_bound
 #print axioms Erdos297.erdos_297.variants.steinerberger
+
+-- Batch 10 (15 theorems)
+#print axioms Erdos1079.erdos_1079
+#print axioms Green38.green_38.variants.best_upper
+#print axioms Green31.green_31.variants.upper_li69
+#print axioms Erdos588.erdos_588.variants.sylvester
+#print axioms Erdos588.erdos_588.variants.three_lower
+#print axioms Erdos588.erdos_588.variants.three_not_isLittleO
+#print axioms Erdos211.erdos_211.variants.sharpness
+#print axioms Erdos627.erdos_627.variants.lower
+#print axioms Erdos627.erdos_627.variants.upper
+#print axioms Erdos627.erdos_627.variants.theta
+#print axioms Erdos627.erdos_627.variants.limit_bounds
+#print axioms Erdos210.erdos_210.variants.even_upper_bound
+#print axioms Erdos739.erdos_739.variants.aleph_zero
+#print axioms UnitaryOrbitAmplification.unitary_orbit_amplification.variants.selfAdjoint
+#print axioms Erdos794.erdos_794.variants.frankl_furedi

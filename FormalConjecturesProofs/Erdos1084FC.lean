@@ -1,5 +1,9 @@
-import Mathlib
-import FormalConjecturesProofs.MetricDefs
+module
+
+public import Mathlib
+public import FormalConjecturesProofs.MetricDefs
+
+@[expose] public section
 
 open scoped ENNReal Finset
 

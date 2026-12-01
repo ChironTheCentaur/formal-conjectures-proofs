@@ -1,14 +1,18 @@
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Set.Finite.Range
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Order.CompleteLattice.Finset
-import Mathlib.Order.Zorn
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Set.Finite.Range
+public import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Order.CompleteLattice.Finset
+public import Mathlib.Order.Zorn
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 namespace Erdos1098
 

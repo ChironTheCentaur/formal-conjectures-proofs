@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Filter Finset Real
 namespace Erdos887

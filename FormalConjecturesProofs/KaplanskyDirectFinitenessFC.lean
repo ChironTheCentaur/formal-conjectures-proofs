@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open scoped InnerProductSpace ComplexConjugate Polynomial nonZeroDivisors
 

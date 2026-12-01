@@ -1,12 +1,16 @@
-import Mathlib.Combinatorics.SimpleGraph.Copy
-import Mathlib.Combinatorics.SimpleGraph.Bipartite
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-import Mathlib.Data.Set.Card
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Tactic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Copy
+public import Mathlib.Combinatorics.SimpleGraph.Bipartite
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+public import Mathlib.Data.Set.Card
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Factorial.BigOperators
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace SimpleGraph
 

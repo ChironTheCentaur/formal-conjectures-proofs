@@ -1,9 +1,11 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Shared `SimpleGraph` Definitions from `FormalConjecturesForMathlib`
@@ -13,6 +15,9 @@ Verbatim copies of the graph invariants used in the Written on the Wall II state
 `GraphConjecture33`) so all modules compile together in a single Lean package without
 duplicate declarations.
 -/
+
+@[expose] public section
+
 
 namespace SimpleGraph
 

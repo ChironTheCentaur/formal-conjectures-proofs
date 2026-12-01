@@ -1,10 +1,14 @@
-import Mathlib.Data.Nat.Digits.Defs
-import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.Nat.Digits.Div
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.NumberTheory.LucasPrimality
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Data.Nat.Digits.Lemmas
+public import Mathlib.Data.Nat.Digits.Div
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.NumberTheory.LucasPrimality
+public import Mathlib.Tactic.NormNum.Prime
+
+@[expose] public section
 
 namespace MinimalPrime
 

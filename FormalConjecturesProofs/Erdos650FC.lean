@@ -1,12 +1,16 @@
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Combinatorics.Hall.Finite
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Prod
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Combinatorics.Hall.Finite
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

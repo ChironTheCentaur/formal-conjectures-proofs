@@ -1,8 +1,12 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Combinatorics.SimpleGraph.Prod
-import Mathlib.Data.Fintype.Card
-import Mathlib.Order.Lattice.Nat
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Combinatorics.SimpleGraph.Prod
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Order.Lattice.Nat
+
+@[expose] public section
 
 set_option autoImplicit false
 

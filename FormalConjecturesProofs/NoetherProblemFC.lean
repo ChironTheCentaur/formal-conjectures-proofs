@@ -1,13 +1,17 @@
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

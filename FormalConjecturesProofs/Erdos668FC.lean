@@ -1,11 +1,15 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Data.Finset.Sym
-import Mathlib.Geometry.Euclidean.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import FormalConjecturesProofs.Geometry2dDefs
-import FormalConjecturesProofs.MetricDefs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Data.Finset.Sym
+public import Mathlib.Geometry.Euclidean.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import FormalConjecturesProofs.Geometry2dDefs
+public import FormalConjecturesProofs.MetricDefs
+
+@[expose] public section
 
 open Filter Finset
 open scoped EuclideanGeometry

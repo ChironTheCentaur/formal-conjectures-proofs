@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
-import Mathlib.Geometry.Euclidean.Basic
-import FormalConjecturesProofs.Geometry2dDefs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
+public import Mathlib.Geometry.Euclidean.Basic
+public import FormalConjecturesProofs.Geometry2dDefs
+
+@[expose] public section
 
 open scoped EuclideanGeometry
 

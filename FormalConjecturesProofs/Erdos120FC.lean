@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 open Set MeasureTheory
 

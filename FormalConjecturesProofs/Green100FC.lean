@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.GroupTheory.ResiduallyFinite
-import Mathlib.InformationTheory.Hamming
-import Mathlib.LinearAlgebra.Matrix.Permutation
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.GroupTheory.ResiduallyFinite
+public import Mathlib.InformationTheory.Hamming
+public import Mathlib.LinearAlgebra.Matrix.Permutation
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

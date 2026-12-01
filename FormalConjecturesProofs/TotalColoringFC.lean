@@ -1,5 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Order.Lattice.Nat
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Order.Lattice.Nat
+
+@[expose] public section
 
 set_option autoImplicit false
 

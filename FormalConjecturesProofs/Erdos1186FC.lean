@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Basic.Real.Basic
-import Mathlib.Order.LiminfLimsup
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Interval
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

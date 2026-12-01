@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Data.Int.Interval
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Data.Int.Interval
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 namespace Erdos264
 

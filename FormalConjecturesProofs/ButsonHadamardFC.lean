@@ -1,5 +1,9 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+
+@[expose] public section
 
 set_option autoImplicit false
 

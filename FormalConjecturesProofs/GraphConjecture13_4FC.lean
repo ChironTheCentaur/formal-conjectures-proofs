@@ -1,11 +1,15 @@
-import FormalConjecturesProofs.SimpleGraphDefs
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Diam
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Tactic.Linarith
+module
 
+public import FormalConjecturesProofs.SimpleGraphDefs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Diam
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Tactic.Linarith
+
+
+@[expose] public section
 
 namespace WrittenOnTheWallII.GraphConjecture13
 

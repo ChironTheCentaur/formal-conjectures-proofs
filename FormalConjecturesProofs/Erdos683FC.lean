@@ -1,8 +1,11 @@
-import Mathlib.NumberTheory.Primorial
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Data.Nat.Choose.Factorization
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Prime.Factorial
+public import Mathlib.NumberTheory.Primorial
+public import Mathlib.NumberTheory.PrimeCounting
+public import Mathlib.Data.Nat.Choose.Factorization
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Tactic
 
 /-!
 # Erdős Problem 683: the Sylvester–Schur theorem
@@ -19,6 +22,9 @@ Proof outline (Erdős 1934). Suppose every prime factor of `C = n.choose k` is a
 * For `30 ≤ k < 3136`, `n ^ 2 < k ^ 3`, a verified chain of primes puts a prime in `(n - k, n]`.
 * For `k < 30` an explicit bound on `n` plus a kernel-checked table finish the proof.
 -/
+
+@[expose] public section
+
 
 namespace Erdos683
 

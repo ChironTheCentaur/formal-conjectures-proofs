@@ -1,11 +1,13 @@
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.SumPrimeReciprocals
-import Mathlib.NumberTheory.PrimesCongruentOne
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.SumPrimeReciprocals
+public import Mathlib.NumberTheory.PrimesCongruentOne
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Tactic
 
 /-!
 # Erdős Problem 823, totient variant
@@ -21,6 +23,9 @@ we get `φ n = D * t * φ M = (q - 1) * φ M = φ m`, and
 Since `∑ 1/p` diverges, the products `∏ p/(p-1)` over primes in `(B, N]` reach any `α`
 with overshoot at most a factor `1 + 1/B`.
 -/
+
+@[expose] public section
+
 
 open Filter Topology
 open scoped ArithmeticFunction.sigma Nat

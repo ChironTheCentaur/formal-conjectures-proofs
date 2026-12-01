@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 namespace SimpleGraph
 

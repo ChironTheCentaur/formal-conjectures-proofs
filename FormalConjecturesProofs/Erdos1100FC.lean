@@ -1,9 +1,13 @@
-import Mathlib.Data.Nat.Nth
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open scoped ArithmeticFunction.omega
 

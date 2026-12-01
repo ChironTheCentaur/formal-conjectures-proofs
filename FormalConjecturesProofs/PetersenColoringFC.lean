@@ -1,5 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Data.Fintype.Powerset
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Data.Fintype.Powerset
+
+@[expose] public section
 
 namespace SimpleGraph
 

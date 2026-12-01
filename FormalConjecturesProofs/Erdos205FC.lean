@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Nat.ChineseRemainder
-import Mathlib.Data.Nat.Totient
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Nat.ChineseRemainder
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Asymptotics Filter
 

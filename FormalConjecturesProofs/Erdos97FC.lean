@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic
+
+@[expose] public section
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 

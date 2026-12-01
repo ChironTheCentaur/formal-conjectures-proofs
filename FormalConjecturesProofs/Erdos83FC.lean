@@ -1,7 +1,11 @@
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fin.Embedding
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fin.Embedding
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Erdos83
 

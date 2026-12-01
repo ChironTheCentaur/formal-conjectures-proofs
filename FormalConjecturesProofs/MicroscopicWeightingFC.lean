@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Topology.Instances.Matrix
 
 /-!
 # The microscopic weighting on a metric space
@@ -11,6 +13,9 @@ Standalone proofs of `hasFiniteConcentration_of_hasMicroscopicWeighting` (Theore
 `hasMicroscopicWeighting_iff_of_isUnit` (Theorem 3.8) from arXiv:2607.05349
 (*The microscopic weighting on a metric space*, Emily Roff and Simon Willerton).
 -/
+
+@[expose] public section
+
 
 open Filter Matrix
 

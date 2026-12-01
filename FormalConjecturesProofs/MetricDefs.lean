@@ -1,5 +1,9 @@
-import Mathlib.Data.Finset.Sym
-import Mathlib.Topology.MetricSpace.Defs
+module
+
+public import Mathlib.Data.Finset.Sym
+public import Mathlib.Topology.MetricSpace.Defs
+
+@[expose] public section
 
 open scoped Finset
 

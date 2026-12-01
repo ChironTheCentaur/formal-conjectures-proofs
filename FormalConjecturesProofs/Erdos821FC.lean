@@ -1,9 +1,13 @@
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.EReal.Basic
-import Mathlib.Order.LiminfLimsup
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic
+module
+
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Nat Filter
 

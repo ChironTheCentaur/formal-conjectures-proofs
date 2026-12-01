@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Order.Antidiag.Nat
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Algebra.Order.Antidiag.Nat
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

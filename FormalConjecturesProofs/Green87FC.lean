@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.GroupTheory.Perm.Centralizer
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.GroupTheory.Perm.Centralizer
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 

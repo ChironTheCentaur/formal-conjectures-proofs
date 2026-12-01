@@ -1,6 +1,6 @@
 # Formal Conjectures Proofs (Lean 4)
 
-Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 124 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 139 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 Every proof reproduces the exact `FormalConjectures` namespace, auxiliary definitions, and theorem signature verbatim, builds with zero `sorry` / `admit` / `axiom` / `native_decide`, and depends strictly on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
@@ -138,6 +138,21 @@ Every proof reproduces the exact `FormalConjectures` namespace, auxiliary defini
 | `Erdos560FC.lean` | `ErdosProblems/560.lean` | `erdos_560.variants.lower_bound`, `erdos_560.variants.upper_bound` |
 | `Erdos297FC.lean` | `ErdosProblems/297.lean` | `erdos_297.variants.steinerberger` |
 
+### Batch 10 (15 theorems)
+
+| Module | `formal-conjectures` File | Theorem(s) |
+|---|---|---|
+| `Erdos1079FC.lean` | `ErdosProblems/1079.lean` | `erdos_1079` |
+| `Green38FC.lean` | `GreensOpenProblems/38.lean` | `green_38.variants.best_upper` |
+| `Green31FC.lean` | `GreensOpenProblems/31.lean` | `green_31.variants.upper_li69` |
+| `Erdos588FC.lean` | `ErdosProblems/588.lean` | `erdos_588.variants.sylvester`, `erdos_588.variants.three_lower`, `erdos_588.variants.three_not_isLittleO` |
+| `Erdos211FC.lean` | `ErdosProblems/211.lean` | `erdos_211.variants.sharpness` |
+| `Erdos627FC.lean` | `ErdosProblems/627.lean` | `erdos_627.variants.lower`, `erdos_627.variants.upper`, `erdos_627.variants.theta`, `erdos_627.variants.limit_bounds` |
+| `Erdos210FC.lean` | `ErdosProblems/210.lean` | `erdos_210.variants.even_upper_bound` |
+| `Erdos739FC.lean` | `ErdosProblems/739.lean` | `erdos_739.variants.aleph_zero` |
+| `UnitaryOrbitAmplificationFC.lean` | `Paper/UnitaryOrbitAmplification.lean` | `unitary_orbit_amplification.variants.selfAdjoint` |
+| `Erdos794FC.lean` | `ErdosProblems/794.lean` | `erdos_794.variants.frankl_furedi` |
+
 ## Verification
 
 ```bash
@@ -145,4 +160,4 @@ lake exe cache get
 lake build
 ```
 
-`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 124 theorems.
+`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 139 theorems.
