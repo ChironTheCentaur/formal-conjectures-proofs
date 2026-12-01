@@ -1,6 +1,6 @@
 # Formal Conjectures Proofs (Lean 4)
 
-Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 100 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+Standalone Lean 4 (`v4.35.0`, Mathlib only) formal proofs of 110 `category research solved` theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 Every proof reproduces the exact `FormalConjectures` namespace, auxiliary definitions, and theorem signature verbatim, builds with zero `sorry` / `admit` / `axiom` / `native_decide`, and depends strictly on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
@@ -108,6 +108,21 @@ Every proof reproduces the exact `FormalConjectures` namespace, auxiliary defini
 | `Erdos742FC.lean` | `ErdosProblems/742.lean` | `Erdos742.variants.plesnik_bound` |
 | `Erdos611FC.lean` | `ErdosProblems/611.lean` | `erdos_611.variants.bollobas_erdos`, `erdos_611.variants.bollobas_erdos_sharp` |
 
+### Batch 8 (10 theorems)
+
+| Module | `formal-conjectures` File | Theorem(s) |
+|---|---|---|
+| `Erdos133FC.lean` | `ErdosProblems/133.lean` | `erdos_133.variants.lower_bound` |
+| `Erdos305FC.lean` | `ErdosProblems/305.lean` | `erdos_305.variants.prime_lower_bound` |
+| `Erdos408FC.lean` | `ErdosProblems/408.lean` | `erdos_408.variants.pillai` |
+| `Erdos792FC.lean` | `ErdosProblems/792.lean` | `erdos_792.variants.alon_kleitman` |
+| `Erdos817FC.lean` | `ErdosProblems/817.lean` | `erdos_817.variants.bdd_power` |
+| `Erdos878FC.lean` | `ErdosProblems/878.lean` | `erdos_878.parts.iii_all` |
+| `Erdos1100FC.lean` | `ErdosProblems/1100.lean` | `erdos_1100.variants.eq_omega` |
+| `Erdos384FC.lean` | `ErdosProblems/384.lean` | `erdos_384` |
+| `Erdos285FC.lean` | `ErdosProblems/285.lean` | `erdos_285.variants.lb` |
+| `Erdos97FC.lean` | `ErdosProblems/97.lean` | `erdos_97.variants.three_equidistant` |
+
 ## Verification
 
 ```bash
@@ -115,4 +130,4 @@ lake exe cache get
 lake build
 ```
 
-`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 100 theorems.
+`AxiomAudit.lean` imports every proof module and prints `#print axioms` for all 110 theorems.

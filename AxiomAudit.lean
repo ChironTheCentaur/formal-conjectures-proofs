@@ -113,3 +113,15 @@ import FormalConjecturesProofs
 #print axioms Erdos742.variants.plesnik_bound
 #print axioms Erdos611.erdos_611.variants.bollobas_erdos
 #print axioms Erdos611.erdos_611.variants.bollobas_erdos_sharp
+
+-- Batch 8 (10 theorems)
+#print axioms Erdos133.erdos_133.variants.lower_bound
+#print axioms Erdos305.erdos_305.variants.prime_lower_bound
+#print axioms Erdos408.erdos_408.variants.pillai
+#print axioms Erdos792.erdos_792.variants.alon_kleitman
+#print axioms Erdos817.erdos_817.variants.bdd_power
+#print axioms Erdos878.erdos_878.parts.iii_all
+#print axioms Erdos1100.erdos_1100.variants.eq_omega
+#print axioms Erdos384.erdos_384
+#print axioms Erdos285.erdos_285.variants.lb
+#print axioms Erdos97.erdos_97.variants.three_equidistant
