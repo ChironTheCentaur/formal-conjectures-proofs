@@ -99,3 +99,17 @@ import FormalConjecturesProofs
 #print axioms Erdos651.erdos_651.variants.antitone
 #print axioms Erdos454.erdos_454.variants.two_le_limsup
 #print axioms LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic
+
+-- Batch 7 (12 theorems)
+#print axioms Erdos823.erdos_823.variants.totient
+#print axioms Erdos683.erdos_683.variant.sylvester_schur
+#print axioms Erdos743.erdos_743.variants.bollobas
+#print axioms Erdos798.erdos_798.variants.lower_bound
+#print axioms Erdos83.erdos_83.variants.extremal
+#print axioms Erdos556.erdos_556.variants.odd_lower_bound
+#print axioms Erdos882.erdos_882
+#print axioms Erdos882.erdos_882.variants.greedy
+#print axioms Erdos821.erdos_821.variants.pillai
+#print axioms Erdos742.variants.plesnik_bound
+#print axioms Erdos611.erdos_611.variants.bollobas_erdos
+#print axioms Erdos611.erdos_611.variants.bollobas_erdos_sharp
