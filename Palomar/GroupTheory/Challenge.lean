@@ -70,6 +70,12 @@ noncomputable def signDiffHom (m n : ℕ) : Equiv.Perm (Fin m) × Equiv.Perm (Fi
 noncomputable def gammaSubgroup (m n : ℕ) : Subgroup (Equiv.Perm (Fin m) × Equiv.Perm (Fin n)) :=
   (signDiffHom m n).ker
 
+end Arxiv.«2605.12342»
+
+namespace Arxiv2605_12342
+
+open Arxiv.«2605.12342»
+
 theorem conjecture_1.variants.rank_3_3 :
     ∀ h₁ h₂ : gammaSubgroup 3 3, Subgroup.closure {h₁, h₂} ≠ ⊤ := by
   sorry
@@ -82,7 +88,7 @@ theorem conjecture_1.variants.rank_4_4 :
     ∀ h₁ h₂ : gammaSubgroup 4 4, Subgroup.closure {h₁, h₂} ≠ ⊤ := by
   sorry
 
-end Arxiv.«2605.12342»
+end Arxiv2605_12342
 
 namespace Green100
 

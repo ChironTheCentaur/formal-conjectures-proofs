@@ -110,7 +110,7 @@ lemma c5k3_distEven.{u} (v : ULift.{u} (Fin 5 × Fin 3)) : distEven c5k3 v = 7 :
     · exact Or.inr hq
 
 lemma c5k3_minDistEven.{u} :
-    (Finset.univ.image (distEven c5k3.{u})).min' (by simp) = 7 := by
+    (Finset.univ.image (distEven c5k3.{u})).min' (Finset.univ_nonempty.image _) = 7 := by
   apply le_antisymm
   · exact Finset.min'_le _ 7 (Finset.mem_image.mpr ⟨ULift.up (0, 0), Finset.mem_univ _, c5k3_distEven _⟩)
   · refine Finset.le_min' _ _ _ ?_
@@ -184,7 +184,7 @@ lemma c5k3_b_le_four.{u} : b c5k3.{u} ≤ 4 := by
   exact_mod_cast hle
 
 lemma c5k3_two_le_maxL.{u} :
-    2 ≤ (Finset.univ.image (fun v => indepNeighborsCard c5k3.{u} v)).max' (by simp) := by
+    2 ≤ (Finset.univ.image (fun v => indepNeighborsCard c5k3.{u} v)).max' (Finset.univ_nonempty.image _) := by
   let v₀ : ULift.{u} (Fin 5 × Fin 3) := ULift.up (0, 0)
   refine le_trans ?_ (Finset.le_max' _ (indepNeighborsCard c5k3 v₀)
     (Finset.mem_image.mpr ⟨v₀, Finset.mem_univ _, rfl⟩))
@@ -229,8 +229,8 @@ open WrittenOnTheWallII.CounterexampleC5K3
 theorem conjecture24 :
     ¬ ∀ {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α],
       ∀ (G : SimpleGraph α) (_ : G.Connected),
-        let maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (by simp)
-        let minDistEven := (Finset.univ.image (distEven G)).min' (by simp)
+        let maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (Finset.univ_nonempty.image _)
+        let minDistEven := (Finset.univ.image (distEven G)).min' (Finset.univ_nonempty.image _)
         (maxL : ℝ) + ⌈(minDistEven : ℝ) / 3⌉ ≤ b G := by
   intro h
   have hG := h (α := ULift (Fin 5 × Fin 3)) c5k3 c5k3_connected
@@ -239,7 +239,7 @@ theorem conjecture24 :
   have hceil : ⌈((7 : ℕ) : ℝ) / 3⌉ = 3 := Int.ceil_eq_iff.mpr (by norm_num)
   rw [hceil] at hG
   have hL : (2 : ℝ) ≤
-      ((Finset.univ.image (fun v => indepNeighborsCard c5k3 v)).max' (by simp) : ℝ) := by
+      ((Finset.univ.image (fun v => indepNeighborsCard c5k3 v)).max' (Finset.univ_nonempty.image _) : ℝ) := by
     exact_mod_cast c5k3_two_le_maxL
   have hb : b c5k3 ≤ 4 := c5k3_b_le_four
   norm_num at hG
@@ -255,7 +255,7 @@ open WrittenOnTheWallII.CounterexampleC5K3
 theorem conjecture25 :
     ¬ ∀ {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α],
       ∀ (G : SimpleGraph α) (_ : G.Connected),
-        let minDistEven := (Finset.univ.image (distEven G)).min' (by simp)
+        let minDistEven := (Finset.univ.image (distEven G)).min' (Finset.univ_nonempty.image _)
         2 * ⌈(1 + (minDistEven : ℝ)) / 3⌉ ≤ (b G : ℝ) := by
   intro h
   have hG := h (α := ULift (Fin 5 × Fin 3)) c5k3 c5k3_connected

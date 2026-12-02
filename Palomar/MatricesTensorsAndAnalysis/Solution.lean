@@ -32,3 +32,15 @@ Re-exports the complete, sorry-free Lean 4 proofs of the 4 theorems stated in
 - `FormalConjecturesProofs.TensorRankFC` (`Arxiv.«0805.3777».isMaxRank_le_two_mul_isGenericRank`)
 - `FormalConjecturesProofs.UnitaryOrbitAmplificationFC` (`UnitaryOrbitAmplification.unitary_orbit_amplification.variants.selfAdjoint`)
 -/
+
+@[expose] public section
+
+namespace Arxiv0805_3777
+
+open Arxiv.«0805.3777»
+
+theorem isMaxRank_le_two_mul_isGenericRank {ds : List ℕ} {r R : ℕ} (hr : IsGenericRank ds r)
+    (hR : IsMaxRank ds R) : R ≤ 2 * r :=
+  Arxiv.«0805.3777».isMaxRank_le_two_mul_isGenericRank hr hR
+
+end Arxiv0805_3777

@@ -48,7 +48,7 @@ sources:
     location: "arXiv:2605.12342 (2026)"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Identifies the three exceptional cases Γ(3,3), Γ(4,3), Γ(4,4) of rank > 2 (`Arxiv.«2605.12342».conjecture_1.variants.rank_3_3`, `rank_4_3`, `rank_4_4`)."
+    note: "Identifies the three exceptional cases Γ(3,3), Γ(4,3), Γ(4,4) of rank > 2 (`Arxiv2605_12342.conjecture_1.variants.rank_3_3`, `rank_4_3`, `rank_4_4`)."
 
   - title: "Hyperlinear and sofic groups: a brief guide"
     authors:
@@ -84,7 +84,7 @@ related_formalizations:
     note: "Reproduces `Erdos1098.nonCommutingGraph` and `center_finiteIndex` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Arxiv/2605.12342/Conjecture1.lean"
     relationship: "builds-on"
-    note: "Reproduces `Arxiv.«2605.12342».gammaSubgroup`, `rank_3_3`, `rank_4_3`, and `rank_4_4` verbatim."
+    note: "Reproduces `Arxiv2605_12342.gammaSubgroup`, `rank_3_3`, `rank_4_3`, and `rank_4_4` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/GreensOpenProblems/100.lean"
     relationship: "builds-on"
     note: "Reproduces `Green100.IsSofic`, `IsHyperlinear`, `residuallyFinite_isSofic`, and `sofic_isHyperlinear` verbatim."
@@ -133,7 +133,7 @@ automation:
 
 fidelity:
   divergences: >-
-    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+    Theorem names in `comparator.json` use canonical Lean identifier `Arxiv2605_12342` in place of guillemet-quoted `Arxiv.«2605.12342»` to satisfy Comparator's identifier syntax; mathematical types and statements match `FormalConjectures` verbatim, and the original `Arxiv.«2605.12342»` declarations are also preserved in `FormalConjecturesProofs.FernandesRankFC`. No other divergences relative to `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
 
 review:
   status: "self-assessed"
@@ -144,7 +144,7 @@ review:
     compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
 
 alignment:
-  namespace: "Erdos1098, Arxiv.«2605.12342», Green100, LeinsterGroup, NoetherProblem"
+  namespace: "Erdos1098, Arxiv2605_12342, Green100, LeinsterGroup, NoetherProblem"
   statements:
     - source: "B. H. Neumann (1976), J. Austral. Math. Soc. A 21 (Erdős #1098)"
       lean: "Erdos1098.erdos_1098.variants.center_finiteIndex"
@@ -152,17 +152,17 @@ alignment:
       status: "proved"
       note: "Exact match to `FormalConjectures/ErdosProblems/1098.lean`."
     - source: "Fernandes (2026), arXiv:2605.12342, Γ(3,3) not 2-generated"
-      lean: "Arxiv.«2605.12342».conjecture_1.variants.rank_3_3"
+      lean: "Arxiv2605_12342.conjecture_1.variants.rank_3_3"
       module: "FormalConjecturesProofs.FernandesRankFC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/2605.12342/Conjecture1.lean`."
     - source: "Fernandes (2026), arXiv:2605.12342, Γ(4,3) not 2-generated"
-      lean: "Arxiv.«2605.12342».conjecture_1.variants.rank_4_3"
+      lean: "Arxiv2605_12342.conjecture_1.variants.rank_4_3"
       module: "FormalConjecturesProofs.FernandesRankFC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/2605.12342/Conjecture1.lean`."
     - source: "Fernandes (2026), arXiv:2605.12342, Γ(4,4) not 2-generated"
-      lean: "Arxiv.«2605.12342».conjecture_1.variants.rank_4_4"
+      lean: "Arxiv2605_12342.conjecture_1.variants.rank_4_4"
       module: "FormalConjecturesProofs.FernandesRankFC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/2605.12342/Conjecture1.lean`."

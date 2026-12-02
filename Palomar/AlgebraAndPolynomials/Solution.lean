@@ -36,3 +36,33 @@ Re-exports the complete, sorry-free Lean 4 proofs of the 10 theorems stated in
 - `FormalConjecturesProofs.MicroscopicWeightingFC` (`Arxiv.«2607.05349».hasFiniteConcentration_of_hasMicroscopicWeighting`, `Arxiv.«2607.05349».hasMicroscopicWeighting_iff_of_isUnit`)
 - `FormalConjecturesProofs.PierceBirkhoffDimOneFC` (`PierceBirkhoff.pierce_birkhoff_conjecture_dim_one`)
 -/
+
+@[expose] public section
+
+namespace Arxiv2602_05192
+
+open Polynomial Arxiv.«2602.05192»
+
+theorem four_2 : ∀ (p q : ℝ[X]), FourProp p q 2 :=
+  Arxiv.«2602.05192».four_2
+
+theorem four_3 : ∀ (p q : ℝ[X]), FourProp p q 3 :=
+  Arxiv.«2602.05192».four_3
+
+end Arxiv2602_05192
+
+namespace Arxiv2607_05349
+
+open Arxiv.«2607.05349»
+
+variable {X : Type*} [Fintype X] [DecidableEq X] [Nonempty X] [MetricSpace X]
+
+theorem hasFiniteConcentration_of_hasMicroscopicWeighting
+    (h : HasMicroscopicWeighting X) : HasFiniteConcentration (distanceMatrix X) :=
+  Arxiv.«2607.05349».hasFiniteConcentration_of_hasMicroscopicWeighting h
+
+theorem hasMicroscopicWeighting_iff_of_isUnit (h : IsUnit (distanceMatrix X).det) :
+    HasMicroscopicWeighting X ↔ HasFiniteConcentration (distanceMatrix X) :=
+  Arxiv.«2607.05349».hasMicroscopicWeighting_iff_of_isUnit h
+
+end Arxiv2607_05349

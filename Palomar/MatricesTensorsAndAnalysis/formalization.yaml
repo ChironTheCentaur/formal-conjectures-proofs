@@ -59,7 +59,7 @@ sources:
     location: "Mathematische Annalen 362 (2015), 1021-1031"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Proves R_max ≤ 2 R_gen for complex tensor formats (`Arxiv.«0805.3777».isMaxRank_le_two_mul_isGenericRank`)."
+    note: "Proves R_max ≤ 2 R_gen for complex tensor formats (`Arxiv0805_3777.isMaxRank_le_two_mul_isGenericRank`)."
 
   - title: "On Specht's Theorem in UHF C*-algebras"
     authors:
@@ -81,7 +81,7 @@ related_formalizations:
     note: "Reproduces `PompeiuProblem.RigidMotion`, `HasPompeiuProperty`, `IsBall`, and `ball_not_hasPompeiuProperty` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Arxiv/0805.3777/TensorRank.lean"
     relationship: "builds-on"
-    note: "Reproduces `Arxiv.«0805.3777».IsGenericRank`, `IsMaxRank`, and `isMaxRank_le_two_mul_isGenericRank` verbatim."
+    note: "Reproduces `Arxiv0805_3777.IsGenericRank`, `IsMaxRank`, and `isMaxRank_le_two_mul_isGenericRank` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Paper/UnitaryOrbitAmplification.lean"
     relationship: "builds-on"
     note: "Reproduces `UnitaryOrbitAmplification.orbitDist`, `amplify`, and `unitary_orbit_amplification.variants.selfAdjoint` verbatim."
@@ -124,7 +124,7 @@ automation:
 
 fidelity:
   divergences: >-
-    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+    Theorem name in `comparator.json` uses canonical Lean identifier `Arxiv0805_3777` in place of guillemet-quoted `Arxiv.«0805.3777»` to satisfy Comparator's identifier syntax; mathematical type and statement match `FormalConjectures` verbatim. No other divergences relative to `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
 
 review:
   status: "self-assessed"
@@ -135,7 +135,7 @@ review:
     compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
 
 alignment:
-  namespace: "ButsonHadamardMatrix, PompeiuProblem, Arxiv.«0805.3777», UnitaryOrbitAmplification"
+  namespace: "ButsonHadamardMatrix, PompeiuProblem, Arxiv0805_3777, UnitaryOrbitAmplification"
   statements:
     - source: "Butson (1962), Proc. AMS 13, 894-898"
       lean: "ButsonHadamardMatrix.butson_prime_divisibility"
@@ -148,7 +148,7 @@ alignment:
       status: "proved"
       note: "Exact match to `FormalConjectures/Wikipedia/PompeiuProblem.lean`."
     - source: "Blekherman–Teitler (2015), Math. Ann. 362, arXiv:1402.2371"
-      lean: "Arxiv.«0805.3777».isMaxRank_le_two_mul_isGenericRank"
+      lean: "Arxiv0805_3777.isMaxRank_le_two_mul_isGenericRank"
       module: "FormalConjecturesProofs.TensorRankFC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/0805.3777/TensorRank.lean`."

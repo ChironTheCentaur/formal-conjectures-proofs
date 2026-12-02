@@ -64,9 +64,9 @@ private lemma dist_getVert_eq {G : SimpleGraph α} (h : G.Connected) {u v : α}
   omega
 
 theorem conjecture13 (G : SimpleGraph α) (h : G.Connected) :
-    letI maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (by simp)
+    letI maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (Finset.univ_nonempty.image _)
     (G.diam : ℝ) + (maxL : ℝ) - 1 ≤ b G := by
-  let maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (by simp)
+  let maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (Finset.univ_nonempty.image _)
   change (G.diam : ℝ) + (maxL : ℝ) - 1 ≤ b G
   have hmaxL_mem : maxL ∈ Finset.univ.image (fun v => indepNeighborsCard G v) :=
     Finset.max'_mem _ _

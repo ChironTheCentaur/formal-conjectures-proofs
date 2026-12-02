@@ -91,13 +91,19 @@ def FourProp (p q : ℝ[X]) (n : ℕ) : Prop :=
     p.degree = n → p.roots.card = n → q.degree = n  → q.roots.card = n → p.Monic → q.Monic →
     1 / Φ p + 1 / Φ q ≤ 1 / Φ (p (⊞_n) q)
 
+end Arxiv.«2602.05192»
+
+namespace Arxiv2602_05192
+
+open Polynomial Arxiv.«2602.05192»
+
 theorem four_2 : ∀ (p q : ℝ[X]), FourProp p q 2 := by
   sorry
 
 theorem four_3 : ∀ (p q : ℝ[X]), FourProp p q 3 := by
   sorry
 
-end Arxiv.«2602.05192»
+end Arxiv2602_05192
 
 namespace Green24
 
@@ -168,6 +174,14 @@ def IsGauging (M : Matrix X X ℝ) (g : X → ℝ) (c : ℝ) : Prop :=
 def HasFiniteConcentration (M : Matrix X X ℝ) : Prop :=
   ∃ g c, IsGauging M g c
 
+end Arxiv.«2607.05349»
+
+namespace Arxiv2607_05349
+
+open Arxiv.«2607.05349»
+
+variable {X : Type*} [Fintype X] [DecidableEq X] [Nonempty X] [MetricSpace X]
+
 theorem hasFiniteConcentration_of_hasMicroscopicWeighting
     (h : HasMicroscopicWeighting X) : HasFiniteConcentration (distanceMatrix X) := by
   sorry
@@ -176,7 +190,7 @@ theorem hasMicroscopicWeighting_iff_of_isUnit (h : IsUnit (distanceMatrix X).det
     HasMicroscopicWeighting X ↔ HasFiniteConcentration (distanceMatrix X) := by
   sorry
 
-end Arxiv.«2607.05349»
+end Arxiv2607_05349
 
 namespace PierceBirkhoff
 

@@ -42,12 +42,16 @@ namespace Finset
 def ContainsCompleteHypergraph {V : Type*} [DecidableEq V] (H : Finset (Finset V)) (r k : ℕ) : Prop :=
   ∃ S : Finset V, S.card = k ∧ S.powersetCard r ⊆ H
 
+section UniformDefs
+
 variable {V : Type*} [DecidableEq V]
 
 def IsUniform (H : Finset (Finset V)) (r : ℕ) : Prop := ∀ e ∈ H, e.card = r
 
 def ContainsSubgraph (H : Finset (Finset V)) (m k : ℕ) : Prop :=
   ∃ S : Finset V, S.card = m ∧ k ≤ #{e ∈ H | e ⊆ S}
+
+end UniformDefs
 
 def HasPropertyB {α : Type*} (F : Finset (Finset α)) : Prop :=
   ∃ f : α → Fin 2, ∀ A ∈ F, ∃ x ∈ A, ∃ y ∈ A, f x ≠ f y

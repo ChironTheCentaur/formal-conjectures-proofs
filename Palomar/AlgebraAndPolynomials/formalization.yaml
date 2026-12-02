@@ -68,7 +68,7 @@ sources:
     location: "arXiv:2602.05192v2 (2026)"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Poses Problem 4 on finite free additive convolution; this entry formalizes degrees n = 2 and n = 3 (`Arxiv.«2602.05192».four_2`, `four_3`)."
+    note: "Poses Problem 4 on finite free additive convolution; this entry formalizes degrees n = 2 and n = 3 (`Arxiv2602_05192.four_2`, `four_3`)."
 
   - title: "Maximising the number of solutions to a linear equation in a set of integers"
     authors:
@@ -100,7 +100,7 @@ sources:
     location: "arXiv:2607.05349 (2026)"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Proves Theorems 3.1(3) and 3.8 on microscopic weightings and finite concentration (`Arxiv.«2607.05349».hasFiniteConcentration_of_hasMicroscopicWeighting`, `hasMicroscopicWeighting_iff_of_isUnit`)."
+    note: "Proves Theorems 3.1(3) and 3.8 on microscopic weightings and finite concentration (`Arxiv2607_05349.hasFiniteConcentration_of_hasMicroscopicWeighting`, `hasMicroscopicWeighting_iff_of_isUnit`)."
 
   - title: "Pierce–Birkhoff conjecture (one-dimensional case)"
     id: "https://en.wikipedia.org/wiki/Pierce%E2%80%93Birkhoff_conjecture"
@@ -116,7 +116,7 @@ related_formalizations:
     note: "Reproduces `CasasAlvero.HasCasasAlveroProp`, `prime_power`, and `double_prime_power` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Arxiv/2602.05192/FirstProof4.lean"
     relationship: "builds-on"
-    note: "Reproduces `Arxiv.«2602.05192».finiteAdditiveConvolution`, `Φ`, `FourProp`, `four_2`, and `four_3` verbatim."
+    note: "Reproduces `Arxiv2602_05192.finiteAdditiveConvolution`, `Φ`, `FourProp`, `four_2`, and `four_3` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/GreensOpenProblems/24.lean"
     relationship: "builds-on"
     note: "Reproduces `Green24.max013AffineTranslates`, `variants.gamma`, `upper_HL`, and `lower_HL` verbatim."
@@ -169,7 +169,7 @@ automation:
 
 fidelity:
   divergences: >-
-    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+    Theorem names in `comparator.json` use canonical Lean identifiers `Arxiv2602_05192` and `Arxiv2607_05349` in place of guillemet-quoted `Arxiv.«2602.05192»` and `Arxiv.«2607.05349»` to satisfy Comparator's identifier syntax; mathematical types and statements match `FormalConjectures` verbatim. No other divergences relative to `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
 
 review:
   status: "self-assessed"
@@ -180,7 +180,7 @@ review:
     compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
 
 alignment:
-  namespace: "CasasAlvero, Arxiv.«2602.05192», Green24, Green87, Arxiv.«2607.05349», PierceBirkhoff"
+  namespace: "CasasAlvero, Arxiv2602_05192, Green24, Green87, Arxiv2607_05349, PierceBirkhoff"
   statements:
     - source: "Graf von Bothmer et al. (2007), Casas–Alvero for degree p^k"
       lean: "CasasAlvero.casas_alvero.prime_power"
@@ -193,12 +193,12 @@ alignment:
       status: "proved"
       note: "Exact match to `FormalConjectures/Paper/CasasAlvero.lean`."
     - source: "First Proof (2026), arXiv:2602.05192, Problem 4 for n = 2"
-      lean: "Arxiv.«2602.05192».four_2"
+      lean: "Arxiv2602_05192.four_2"
       module: "FormalConjecturesProofs.FirstProof4FC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/2602.05192/FirstProof4.lean`."
     - source: "First Proof (2026), arXiv:2602.05192, Problem 4 for n = 3"
-      lean: "Arxiv.«2602.05192».four_3"
+      lean: "Arxiv2602_05192.four_3"
       module: "FormalConjecturesProofs.FirstProof4FC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/2602.05192/FirstProof4.lean`."
@@ -218,12 +218,12 @@ alignment:
       status: "proved"
       note: "Exact match to `FormalConjectures/GreensOpenProblems/87.lean`."
     - source: "Roff–Willerton (2026), arXiv:2607.05349, Theorem 3.1(3)"
-      lean: "Arxiv.«2607.05349».hasFiniteConcentration_of_hasMicroscopicWeighting"
+      lean: "Arxiv2607_05349.hasFiniteConcentration_of_hasMicroscopicWeighting"
       module: "FormalConjecturesProofs.MicroscopicWeightingFC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/2607.05349/MicroscopicWeighting.lean`."
     - source: "Roff–Willerton (2026), arXiv:2607.05349, Theorem 3.8"
-      lean: "Arxiv.«2607.05349».hasMicroscopicWeighting_iff_of_isUnit"
+      lean: "Arxiv2607_05349.hasMicroscopicWeighting_iff_of_isUnit"
       module: "FormalConjecturesProofs.MicroscopicWeightingFC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/2607.05349/MicroscopicWeighting.lean`."

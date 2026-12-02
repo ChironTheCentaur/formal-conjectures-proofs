@@ -125,7 +125,7 @@ open SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
 
 theorem conjecture13 (G : SimpleGraph α) (h : G.Connected) :
-    letI maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (by simp)
+    letI maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (Finset.univ_nonempty.image _)
     (G.diam : ℝ) + (maxL : ℝ) - 1 ≤ b G := by
   sorry
 
@@ -163,8 +163,8 @@ open SimpleGraph
 theorem conjecture24 :
     ¬ ∀ {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α],
       ∀ (G : SimpleGraph α) (_ : G.Connected),
-        let maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (by simp)
-        let minDistEven := (Finset.univ.image (distEven G)).min' (by simp)
+        let maxL := (Finset.univ.image (fun v => indepNeighborsCard G v)).max' (Finset.univ_nonempty.image _)
+        let minDistEven := (Finset.univ.image (distEven G)).min' (Finset.univ_nonempty.image _)
         (maxL : ℝ) + ⌈(minDistEven : ℝ) / 3⌉ ≤ b G := by
   sorry
 
@@ -177,7 +177,7 @@ open SimpleGraph
 theorem conjecture25 :
     ¬ ∀ {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α],
       ∀ (G : SimpleGraph α) (_ : G.Connected),
-        let minDistEven := (Finset.univ.image (distEven G)).min' (by simp)
+        let minDistEven := (Finset.univ.image (distEven G)).min' (Finset.univ_nonempty.image _)
         2 * ⌈(1 + (minDistEven : ℝ)) / 3⌉ ≤ (b G : ℝ) := by
   sorry
 

@@ -89,12 +89,18 @@ def IsGenericRank (ds : List ℕ) (r : ℕ) : Prop :=
 def IsMaxRank (ds : List ℕ) (r : ℕ) : Prop :=
   IsGreatest (Set.range fun T : Holor ℂ ds => T.cprank) r
 
+end Arxiv.«0805.3777»
+
+namespace Arxiv0805_3777
+
+open Arxiv.«0805.3777»
+
 /-- Blekherman–Teitler (2015): maximal tensor rank is at most twice generic tensor rank. -/
 theorem isMaxRank_le_two_mul_isGenericRank {ds : List ℕ} {r R : ℕ} (hr : IsGenericRank ds r)
     (hR : IsMaxRank ds R) : R ≤ 2 * r := by
   sorry
 
-end Arxiv.«0805.3777»
+end Arxiv0805_3777
 
 namespace UnitaryOrbitAmplification
 

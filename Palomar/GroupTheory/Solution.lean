@@ -34,3 +34,23 @@ Re-exports the complete, sorry-free Lean 4 proofs of the 11 theorems stated in
 - `FormalConjecturesProofs.LeinsterGroupFC` (`LeinsterGroup.abelian_is_leinster_iff_cyclic_perfect`, `LeinsterGroup.exists_nonabelian_leinster_group`, `LeinsterGroup.dihedral_is_leinster_iff_odd_perfect`)
 - `FormalConjecturesProofs.NoetherProblemFC` (`NoetherProblem.noether_problem.variants.two`, `NoetherProblem.noether_problem.variants.three`)
 -/
+
+@[expose] public section
+
+namespace Arxiv2605_12342
+
+open Arxiv.«2605.12342»
+
+theorem conjecture_1.variants.rank_3_3 :
+    ∀ h₁ h₂ : gammaSubgroup 3 3, Subgroup.closure {h₁, h₂} ≠ ⊤ :=
+  Arxiv.«2605.12342».conjecture_1.variants.rank_3_3
+
+theorem conjecture_1.variants.rank_4_3 :
+    ∀ h₁ h₂ : gammaSubgroup 4 3, Subgroup.closure {h₁, h₂} ≠ ⊤ :=
+  Arxiv.«2605.12342».conjecture_1.variants.rank_4_3
+
+theorem conjecture_1.variants.rank_4_4 :
+    ∀ h₁ h₂ : gammaSubgroup 4 4, Subgroup.closure {h₁, h₂} ≠ ⊤ :=
+  Arxiv.«2605.12342».conjecture_1.variants.rank_4_4
+
+end Arxiv2605_12342
