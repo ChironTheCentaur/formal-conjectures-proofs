@@ -100,3 +100,13 @@ public import FormalConjecturesProofs.Erdos210FC
 public import FormalConjecturesProofs.Erdos739FC
 public import FormalConjecturesProofs.UnitaryOrbitAmplificationFC
 public import FormalConjecturesProofs.Erdos794FC
+public import FormalConjecturesProofs.Erdos1008FC
+public import FormalConjecturesProofs.Erdos127FC
+public import FormalConjecturesProofs.Erdos191FC
+public import FormalConjecturesProofs.Erdos1037FC
+public import FormalConjecturesProofs.Erdos667FC
+public import FormalConjecturesProofs.Erdos1026FC
+public import FormalConjecturesProofs.Erdos1023FC
+public import FormalConjecturesProofs.Erdos21FC
+public import FormalConjecturesProofs.Erdos1051FC
+public import FormalConjecturesProofs.Erdos1213FC

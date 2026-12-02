@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.GraphExtremalAndRamseyII.Challenge",
+  "solution_module": "Palomar.GraphExtremalAndRamseyII.Solution",
+  "theorem_names": [
+    "Erdos1008.erdos_1008.variants.three_quarters",
+    "Erdos1008.erdos_1008.variants.lower_bound",
+    "Erdos127.erdos_127.variants.alon_upper",
+    "Erdos191.erdos_191.variants.three_colours",
+    "Erdos1037.erdos_1037.variants.cambie_chan_hunter",
+    "Erdos667.erdos_667.variants.ramsey_bounds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

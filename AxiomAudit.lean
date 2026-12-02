@@ -163,3 +163,20 @@ public import FormalConjecturesProofs
 #print axioms Erdos739.erdos_739.variants.aleph_zero
 #print axioms UnitaryOrbitAmplification.unitary_orbit_amplification.variants.selfAdjoint
 #print axioms Erdos794.erdos_794.variants.frankl_furedi
+
+-- Batch 11 (15 theorems)
+#print axioms Erdos1008.erdos_1008.variants.three_quarters
+#print axioms Erdos1008.erdos_1008.variants.lower_bound
+#print axioms Erdos127.erdos_127.variants.alon_upper
+#print axioms Erdos191.erdos_191.variants.three_colours
+#print axioms Erdos1037.erdos_1037.variants.cambie_chan_hunter
+#print axioms Erdos667.erdos_667.variants.ramsey_bounds
+#print axioms Erdos1026.erdos_1026
+#print axioms Erdos1026.erdos_1026.variants.upper_bound
+#print axioms Erdos1026.erdos_1026.variants.lower_bound
+#print axioms Erdos1026.erdos_1026.variants.hanani
+#print axioms Erdos1023.erdos_1023.variants.erdos_kleitman
+#print axioms Erdos1023.erdos_1023.variants.hunter
+#print axioms Erdos21.erdos_21.variants.lower
+#print axioms Erdos1051.erdos_1051.variants.rapid_growth
+#print axioms Erdos1213.erdos_1213.variants.hegyvari
