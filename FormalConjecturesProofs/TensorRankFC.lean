@@ -2,6 +2,15 @@ module
 
 public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Analysis.Normed.Group.Uniform
+public import Mathlib.Analysis.CStarAlgebra.Hom
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.Isometry
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Data.Holor
 
 @[expose] public section

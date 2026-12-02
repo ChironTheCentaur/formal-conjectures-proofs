@@ -41,6 +41,7 @@ open scoped EuclideanGeometry
 
 namespace EuclideanGeometry
 
+section OrdinaryLines
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- Ordinary lines (containing exactly 2 points of `s`) determined by pairs in `s`. -/
@@ -48,6 +49,7 @@ noncomputable def ordinaryLines (s : Finset V) : Finset (AffineSubspace ℝ V) :
   classical
   exact (((s ×ˢ s).filter fun p => p.1 ≠ p.2).image
     fun p => line[ℝ, p.1, p.2]).filter fun L => (s.filter fun p => p ∈ L).card = 2
+end OrdinaryLines
 
 /-- An affine subspace of `ℝ²` is a line if its direction has dimension `1`. -/
 def IsLine (L : AffineSubspace ℝ ℝ²) : Prop :=
