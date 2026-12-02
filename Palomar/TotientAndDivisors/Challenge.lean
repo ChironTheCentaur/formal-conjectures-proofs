@@ -116,7 +116,7 @@ open Filter Finset Real
 
 /-- Erdős–Rosenfeld (1997): infinitely many `n` have at least 4 divisors in `(√n, √n + C n^(1/4))`. -/
 theorem erdos_887.variants.rosenfeld_infinite : ∃ C > (0 : ℝ),
-    Infinite {n : ℕ | 4 ≤ #{ d ∈ Ioo ⌊√n⌋₊ ⌈√n + C * n^((1 : ℝ) / 4)⌉₊ | d ∣ n }} := by
+    Infinite {n : ℕ | 5 ≤ #{ d ∈ Ioo ⌊√n⌋₊ ⌈√n + C * n^((1 : ℝ) / 4)⌉₊ | d ∣ n }} := by
   sorry
 
 end Erdos887
