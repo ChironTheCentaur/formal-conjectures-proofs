@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.EdgeColoringAndDecompositions.Challenge",
+  "solution_module": "Palomar.EdgeColoringAndDecompositions.Solution",
+  "theorem_names": [
+    "PetersenColoringConjecture.petersen_coloring_conjecture.variants.normal_five_edge_coloring",
+    "BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.petersen",
+    "TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph",
+    "LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic",
+    "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.graham_pollak",
+    "Erdos743.erdos_743.variants.bollobas"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

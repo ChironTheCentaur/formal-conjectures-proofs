@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.PrimesAndFactorials.Challenge",
+  "solution_module": "Palomar.PrimesAndFactorials.Solution",
+  "theorem_names": [
+    "Erdos205.erdos_205.parts.i",
+    "Erdos205.erdos_205.parts.ii",
+    "Erdos205.erdos_205.parts.iii",
+    "Erdos368.erdos_368.variants.subpower",
+    "Erdos384.erdos_384",
+    "Erdos454.erdos_454.variants.two_le_limsup",
+    "Erdos650.erdos_650.variants.erdos_suranyi",
+    "Erdos683.erdos_683.variant.sylvester_schur"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

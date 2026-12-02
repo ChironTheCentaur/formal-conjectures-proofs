@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.HypergraphExtremal.Challenge",
+  "solution_module": "Palomar.HypergraphExtremal.Solution",
+  "theorem_names": [
+    "Erdos83.erdos_83.variants.extremal",
+    "Erdos500.erdos_500.variants.lower_bound",
+    "Erdos611.erdos_611.variants.bollobas_erdos",
+    "Erdos611.erdos_611.variants.bollobas_erdos_sharp",
+    "Erdos775.erdos_775.variants.moon_moser",
+    "Erdos794.erdos_794.variants.frankl_furedi",
+    "Erdos1022.erdos_1022.variants.lovasz"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Discrete and Combinatorial Geometry: Convex Polygons, Monochromatic Squares, Heilbronn Triangles, Erdős–Szekeres, and Unit Distances"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eight solved theorems in discrete and
+    combinatorial geometry from the Erdős problem collection, matching
+    google-deepmind/formal-conjectures verbatim:
+    (1) Erdős #97: Danzer's 9-point convex polygon in which every vertex has three equidistant
+    vertices;
+    (2) Erdős #189: existence of a finite coloring of ℝ² avoiding monochromatic squares of
+    arbitrary area;
+    (3) Erdős #507: the trivial upper bound α(n) ≪ 1/n and Erdős's lower bound α(n) ≫ 1/n^2
+    for the Heilbronn triangle problem;
+    (4) Erdős #651: higher-dimensional Erdős–Szekeres finiteness (`nonempty_cardSet` for k ≥ 2)
+    and monotonicity in dimension f(k + 1, n) ≤ f(k, n); and
+    (5) Erdős #668: uniqueness up to isometry of the 4-point unit-distance maximizer (two
+    glued equilateral triangles) and resulting disproof of non-uniqueness for all n > 3.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+  msc2020:
+    - "52C10"
+    - "05D10"
+    - "52A10"
+
+sources:
+  - title: "Erdős Problem #97 (Danzer's 9-point convex polygon with three equidistant vertices)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site-editor"
+    id: "https://www.erdosproblems.com/97"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/97"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Records Danzer's 9-point construction (`Erdos97.erdos_97.variants.three_equidistant`)."
+
+  - title: "Erdős Problem #189 (avoiding monochromatic squares in finite plane colorings)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site-editor"
+    id: "https://www.erdosproblems.com/189"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/189"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Records the negative answer for squares (`Erdos189.erdos_189.variants.square`)."
+
+  - title: "A lower bound for Heilbronn's problem"
+    authors:
+      - "János Komlós"
+      - "János Pintz"
+      - "Endre Szemerédi"
+    type: "paper"
+    location: "Journal of the London Mathematical Society 25 (1982), 13-24"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background on Heilbronn's triangle problem; this entry formalizes the classical upper bound 1/n and Erdős's lower bound 1/n^2 (`Erdos507.erdos_507.variants.upper_trivial`, `lower_erdos`)."
+
+  - title: "On some extremum problems in elementary geometry"
+    authors:
+      - "Paul Erdős"
+      - "George Szekeres"
+    type: "paper"
+    location: "Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös Nominatae Sectio Mathematica 3-4 (1960/61), 53-62"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Foundational Erdős–Szekeres convex-position theorem and dimension monotonicity (`Erdos651.nonempty_cardSet`, `erdos_651.variants.antitone`)."
+
+  - title: "The Erdős unit distance problem for small point sets"
+    authors:
+      - "Boris Alexeev"
+      - "Dustin Mixon"
+      - "Hans Parshall"
+    id: "arXiv:2412.11914"
+    type: "paper"
+    location: "arXiv:2412.11914 (2025)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Studies extremal unit-distance configurations for small n, including the unique 4-point maximizer (`Erdos668.erdos_668.variants.four_points`, `parts.ii`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/97.lean"
+    relationship: "builds-on"
+    note: "Reproduces `EuclideanGeometry.ConvexIndep`, `Erdos97.HasNEquidistantProperty`, and `erdos_97.variants.three_equidistant` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/189.lean"
+    relationship: "builds-on"
+    note: "Reproduces `EuclideanGeometry.IsCcwConvexPolygon`, `Erdos189.Erdos189For`, and `erdos_189.variants.square` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/507.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos507.minTriangleArea`, `Erdos507.α`, `upper_trivial`, and `lower_erdos` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/651.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos651.IsInGeneralPosition`, `HasConvexSubset`, `cardSet`, `f`, `nonempty_cardSet`, and `antitone` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/668.lean"
+    relationship: "builds-on"
+    note: "Reproduces `unitDistNum`, `Erdos90.maxUnitDistances`, `Erdos668.erdos_668.variants.four_points`, and `parts.ii` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the eight listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Stronger or open conjectures in the
+    same problem files (such as k ≥ 4 equidistant points in #97, rectangles in #189, KPS/CPZ
+    Heilbronn bounds in #507, Pohoata–Zakharov bounds in #651, or large n in #668) are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Exact algebraic coordinates and separating functionals for Danzer's 9-gon (#97); strip
+        coloring (#189); modular parabola lattice and pigeonhole (#507); planar cups-and-caps
+        plus projection (#651); Euclidean distance classification for 4 points (#668).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos97, Erdos189, Erdos507, Erdos651, Erdos668"
+  statements:
+    - source: "Danzer 9-point convex polygon (Erdős #97)"
+      lean: "Erdos97.erdos_97.variants.three_equidistant"
+      module: "FormalConjecturesProofs.Erdos97FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/97.lean`."
+    - source: "Finite plane coloring avoiding monochromatic squares (Erdős #189)"
+      lean: "Erdos189.erdos_189.variants.square"
+      module: "FormalConjecturesProofs.Erdos189FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/189.lean`."
+    - source: "Trivial 1/n upper bound for Heilbronn triangle problem (Erdős #507)"
+      lean: "Erdos507.erdos_507.variants.upper_trivial"
+      module: "FormalConjecturesProofs.Erdos507FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/507.lean`."
+    - source: "Erdős 1/n^2 lower bound for Heilbronn triangle problem (Erdős #507)"
+      lean: "Erdos507.erdos_507.variants.lower_erdos"
+      module: "FormalConjecturesProofs.Erdos507FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/507.lean`."
+    - source: "Higher-dimensional Erdős–Szekeres finiteness (Erdős #651)"
+      lean: "Erdos651.nonempty_cardSet"
+      module: "FormalConjecturesProofs.Erdos651FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/651.lean`."
+    - source: "Dimension monotonicity f(k+1, n) ≤ f(k, n) (Erdős #651)"
+      lean: "Erdos651.erdos_651.variants.antitone"
+      module: "FormalConjecturesProofs.Erdos651FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/651.lean`."
+    - source: "Uniqueness of 4-point unit-distance maximizer (Erdős #668)"
+      lean: "Erdos668.erdos_668.variants.four_points"
+      module: "FormalConjecturesProofs.Erdos668FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/668.lean`."
+    - source: "Disproof of universal non-uniqueness for n > 3 (Erdős #668 part ii)"
+      lean: "Erdos668.erdos_668.parts.ii"
+      module: "FormalConjecturesProofs.Erdos668FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/668.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

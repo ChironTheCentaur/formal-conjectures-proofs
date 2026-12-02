@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.DigitsBasesAndCovering.Challenge",
+  "solution_module": "Palomar.DigitsBasesAndCovering.Solution",
+  "theorem_names": [
+    "Erdos1189.erdos_1189.variants.sun",
+    "Erdos1189.erdos_1189.parts.iv",
+    "SmithNumber.mcdaniel_infinitely_many_smith_numbers",
+    "MinimalPrime.base_ten_minimal_primes_eq",
+    "MinimalPrime.base_ten_minimal_primes_card",
+    "OeisA241898.conjecture_2",
+    "Erdos185.erdos_185.variants.moser",
+    "Erdos120.erdos_120.variants.finite_set"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

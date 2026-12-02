@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.AdditiveCombinatorics.Challenge",
+  "solution_module": "Palomar.AdditiveCombinatorics.Solution",
+  "theorem_names": [
+    "Erdos186.erdos_186.variants.bosznay",
+    "Erdos792.erdos_792.variants.alon_kleitman",
+    "Erdos817.erdos_817.variants.bdd_power",
+    "Erdos882.erdos_882",
+    "Erdos882.erdos_882.variants.greedy",
+    "Green31.green_31.variants.upper_li69",
+    "Erdos477.erdos_477.variants.S_sq",
+    "Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

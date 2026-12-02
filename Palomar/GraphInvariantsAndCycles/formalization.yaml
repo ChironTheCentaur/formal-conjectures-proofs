@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Graph Burning, Cycle Ramsey Numbers, Chorded Cycles, Discrepancy, Shannon Capacity, and Monochromatic AP Density"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of ten solved theorems on graph invariants,
+    cycles, discrepancy, and Ramsey/Shannon bounds, matching google-deepmind/formal-conjectures
+    verbatim:
+    (1) Burning number: Bonato–Janssen–Roshanbin (2016) exact formula burningNumber(P_n) = ⌈√n⌉;
+    (2) Erdős #556: Bondy–Erdős (1973) lower bound R(C_n; 3) ≥ 4n - 3 for odd n ≥ 3;
+    (3) Erdős #767: Czipszer's bound g(k, n) ≤ (k + 1) n and Pósa's exact formula g(1, n) = 2n - 4
+    for graphs avoiding cycles with k incident chords;
+    (4) Erdős #1028: Erdős–Spencer (1971/72) sharp discrepancy order H(n) = Θ(n^(3/2)) (all three
+    variants: linear lower bound n/4, O(n^(3/2)) upper bound, and Ω(n^(3/2)) lower bound);
+    (5) Green #38: Lovász's (1979) theta upper bound Θ(C_7) ≤ 7 cos(π/7)/(1 + cos(π/7)) on the
+    Shannon capacity of the 7-cycle; and
+    (6) Erdős #1186: the probabilistic upper bound δ(k) ≤ 1/((k-1) 2^k) and van der Waerden
+    positivity δ(k) > 0 for monochromatic k-AP density in 2-colorings of {1, ..., n}.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C55"
+    - "05C38"
+    - "05D10"
+
+sources:
+  - title: "How to burn a graph"
+    authors:
+      - "Anthony Bonato"
+      - "Jeannette Janssen"
+      - "Elham Roshanbin"
+    id: "arXiv:1507.06524"
+    type: "paper"
+    location: "Internet Mathematics 12 (2016), 85-100"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves burningNumber(P_n) = ⌈√n⌉ (`BurningNumberConjecture.burning_number_conjecture.variants.path`)."
+
+  - title: "Ramsey numbers for cycles in graphs"
+    authors:
+      - "J. A. Bondy"
+      - "Paul Erdős"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series B 14 (1973), 46-54"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Gives the 4n - 3 lower bound for 3-color cycle Ramsey numbers of odd cycles (`Erdos556.erdos_556.variants.odd_lower_bound`)."
+
+  - title: "Extremal problems in graph theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Theory of Graphs and its Applications (Smolenice, 1963), Academic Press (1964), 29-36"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Records Czipszer's (k+1)n bound and Pósa's 2n - 4 theorem for cycles with incident chords (`Erdos767.erdos_767.variants.czipszer`, `posa`)."
+
+  - title: "Imbalances in k-colorations"
+    authors:
+      - "Paul Erdős"
+      - "Joel Spencer"
+    type: "paper"
+    location: "Networks 1 (1971/72), 379-385"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Establishes H(n) = Θ(n^(3/2)) for ±1 graph discrepancy (`Erdos1028.erdos_1028.variants.lower_bound`, `upper_bound`, `erdos_spencer`)."
+
+  - title: "On the Shannon capacity of a graph"
+    authors:
+      - "László Lovász"
+    type: "paper"
+    location: "IEEE Transactions on Information Theory 25 (1979), 1-7"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Establishes the theta-function upper bound on the Shannon capacity of C_7 (`Green38.green_38.variants.best_upper`)."
+
+  - title: "A survey of problems in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Annals of Discrete Mathematics 6 (1980), 89-115"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Poses Problem #1186 on minimum monochromatic k-AP density (`Erdos1186.erdos_1186.variants.probabilistic`, `van_der_waerden`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Paper/BurningNumberConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `BurningNumberConjecture.burningNumber` and `variants.path` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/556.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.multicolourRamsey` and `Erdos556.erdos_556.variants.odd_lower_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/767.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos767.HasCycleWithIncidentChords`, `Erdos767.g`, `czipszer`, and `posa` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1028.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1028.imbalance`, `H`, `lower_bound`, `upper_bound`, and `erdos_spencer` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/GreensOpenProblems/38.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Green38.LargestAdmissibleCardinality`, `C₂`, and `best_upper` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1186.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1186.δ`, `probabilistic`, and `van_der_waerden` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the ten listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures in the same files
+    (general burning number conjecture, R(C_n; 3) ≤ 4n - 3 upper bound in #556, general k in #767,
+    exact constant in #1028, exact Shannon capacity of C_7 in Green #38, and exact asymptotic
+    minimum density in #1186) are not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Explicit constructive and probabilistic proofs: fire-radius interval packing for paths,
+        4-block 3-edge-coloring for odd cycles, longest-path induction for Czipszer/Pósa,
+        probabilistic first/second moment and variance bounds for Erdős–Spencer discrepancy,
+        umbrella orthonormal representation for Lovász theta of C_7, and supersaturation from
+        van der Waerden's theorem for #1186.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All ten declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "BurningNumberConjecture, Erdos556, Erdos767, Erdos1028, Green38, Erdos1186"
+  statements:
+    - source: "Bonato–Janssen–Roshanbin (2016), burning number of P_n"
+      lean: "BurningNumberConjecture.burning_number_conjecture.variants.path"
+      module: "FormalConjecturesProofs.BurningNumberFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Paper/BurningNumberConjecture.lean`."
+    - source: "Bondy–Erdős (1973), R(C_n; 3) ≥ 4n - 3 for odd n ≥ 3 (Erdős #556)"
+      lean: "Erdos556.erdos_556.variants.odd_lower_bound"
+      module: "FormalConjecturesProofs.Erdos556FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/556.lean`."
+    - source: "Czipszer's bound g(k, n) ≤ (k+1)n (Erdős #767)"
+      lean: "Erdos767.erdos_767.variants.czipszer"
+      module: "FormalConjecturesProofs.Erdos767FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/767.lean`."
+    - source: "Pósa's exact formula g(1, n) = 2n - 4 (Erdős #767)"
+      lean: "Erdos767.erdos_767.variants.posa"
+      module: "FormalConjecturesProofs.Erdos767FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/767.lean`."
+    - source: "Linear lower bound H(n) ≥ n/4 (Erdős #1028)"
+      lean: "Erdos1028.erdos_1028.variants.lower_bound"
+      module: "FormalConjecturesProofs.Erdos1028FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1028.lean`."
+    - source: "Upper bound H(n) ≪ n^(3/2) (Erdős #1028)"
+      lean: "Erdos1028.erdos_1028.variants.upper_bound"
+      module: "FormalConjecturesProofs.Erdos1028FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1028.lean`."
+    - source: "Erdős–Spencer (1971/72), H(n) ≫ n^(3/2) (Erdős #1028)"
+      lean: "Erdos1028.erdos_1028.variants.erdos_spencer"
+      module: "FormalConjecturesProofs.Erdos1028FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1028.lean`."
+    - source: "Lovász (1979), theta upper bound on Shannon capacity of C_7 (Green #38)"
+      lean: "Green38.green_38.variants.best_upper"
+      module: "FormalConjecturesProofs.Green38FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/GreensOpenProblems/38.lean`."
+    - source: "Probabilistic upper bound δ(k) ≤ 1/((k-1)2^k) (Erdős #1186)"
+      lean: "Erdos1186.erdos_1186.variants.probabilistic"
+      module: "FormalConjecturesProofs.Erdos1186FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1186.lean`."
+    - source: "Positivity δ(k) > 0 via van der Waerden's theorem (Erdős #1186)"
+      lean: "Erdos1186.erdos_1186.variants.van_der_waerden"
+      module: "FormalConjecturesProofs.Erdos1186FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1186.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

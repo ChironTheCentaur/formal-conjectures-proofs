@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Euler's Totient Function and Divisor Structure (Erdős Problems #408, #821, #823, #878, #887, #1100)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of six solved theorems on Euler's totient function
+    and divisor structure from the Erdős problem collection, matching google-deepmind/formal-conjectures
+    verbatim:
+    (1) Erdős #408: Pillai's (1929) logarithmic bounds ⌊log_3(n/2)⌋ + 1 ≤ f(n) ≤ ⌊log_2 n⌋ + 1 for
+    iterated totients (proved via Shapiro's completely additive class function);
+    (2) Erdős #821: Pillai's (1929) theorem that totient fibers #{m : φ(m) = n} are unbounded;
+    (3) Erdős #823: Erdős (1974) / Pollack (2015) density of ratios n/m with φ(n) = φ(m) in [1, ∞);
+    (4) Erdős #878: disproof of ∀ x, max_{n ≤ x} f(n) = max_{n ≤ x} F(n) (witnessed at x = 210);
+    (5) Erdős #887: Erdős–Rosenfeld's (1997) infinite family of integers with at least 4 divisors in
+    (√n, √n + C n^(1/4)); and
+    (6) Erdős #1100: existence of squarefree integers n with ω(n) = τ_⊥(n) = k for every k.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A25"
+    - "11N37"
+    - "11N56"
+
+sources:
+  - title: "On a function connected with φ(n)"
+    authors:
+      - "S. Sivasankaranarayana Pillai"
+    id: "doi:10.1090/S0002-9904-1929-04800-6"
+    type: "paper"
+    location: "Bulletin of the American Mathematical Society 35 (1929), 837-841"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Establishes the iterated-totient bounds (`Erdos408.erdos_408.variants.pillai`) and unboundedness of totient fibers (`Erdos821.erdos_821.variants.pillai`)."
+
+  - title: "On the iterates of arithmetic functions"
+    authors:
+      - "Harold N. Shapiro"
+    type: "paper"
+    location: "American Mathematical Monthly 50 (1943), 18-30"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "Supplies the completely additive class-function decomposition used in the proof of `Erdos408.erdos_408.variants.pillai`."
+
+  - title: "Remarks on some problems in number theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Mathematica Balkanica 4 (1974), 197-202"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Poses Problems #821 and #823 and discusses density of equal-totient ratios (`Erdos823.erdos_823.variants.totient`)."
+
+  - title: "Remarks on fibers of the sum-of-divisors function"
+    authors:
+      - "Paul Pollack"
+    type: "paper"
+    location: "Analytic Number Theory, Springer, Cham (2015), 305-320"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Discusses equal-totient and equal-sigma ratio density (context for Erdős #823)."
+
+  - title: "On two unconventional number theoretic functions and on some related problems"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Mathematics of Computation / Festschrift (1984), 113-121"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Introduces f(n) and F(n) in Erdős #878 (`Erdos878.erdos_878.parts.iii_all`)."
+
+  - title: "The factor-difference set of integers"
+    authors:
+      - "Paul Erdős"
+      - "Moshe Rosenfeld"
+    type: "paper"
+    location: "Acta Arithmetica 79 (1997), 353-359"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Gives the infinite family with 4 divisors in (√n, √n + C n^(1/4)) (`Erdos887.erdos_887.variants.rosenfeld_infinite`)."
+
+  - title: "On some unconventional problems on the divisors of integers"
+    authors:
+      - "Paul Erdős"
+      - "Richard R. Hall"
+    type: "paper"
+    location: "Journal of the Australian Mathematical Society Series A 25 (1978), 479-485"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Introduces the coprime consecutive divisor count τ_⊥(n) in Erdős #1100 (`Erdos1100.erdos_1100.variants.eq_omega`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/408.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos408.f` and `erdos_408.variants.pillai` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/821.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos821.g` and `erdos_821.variants.pillai` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/823.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos823.erdos_823.variants.totient` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/878.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos878.f`, `F`, `maxUpTo`, and `erdos_878.parts.iii_all` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/887.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos887.erdos_887.variants.rosenfeld_infinite` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1100.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1100.tauPerp` and `erdos_1100.variants.eq_omega` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the six listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures in the same files
+    (such as normal order of iterated totients in #408, power-type totient multiplicity bounds
+    in #821, equal-sigma ratios in #823, uniform divisor bounds in #887, and maximum growth of
+    τ_⊥ in #1100) are not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Elementary number-theoretic proofs using Shapiro's class function, Dirichlet primes in
+        arithmetic progressions, divergent prime reciprocal products, an explicit witness at
+        x = 210, the polynomial family (x^2-1)(x^2-4)(x^2-9)(x^2-16), and large prime multiplication.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All six declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos408, Erdos821, Erdos823, Erdos878, Erdos887, Erdos1100"
+  statements:
+    - source: "Pillai (1929), Bull. AMS 35, 837-841 (Erdős #408)"
+      lean: "Erdos408.erdos_408.variants.pillai"
+      module: "FormalConjecturesProofs.Erdos408FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/408.lean`."
+    - source: "Pillai (1929), Bull. AMS 35, 837-841 (Erdős #821)"
+      lean: "Erdos821.erdos_821.variants.pillai"
+      module: "FormalConjecturesProofs.Erdos821FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/821.lean`."
+    - source: "Erdős (1974) / Pollack (2015) equal-totient ratio density (Erdős #823)"
+      lean: "Erdos823.erdos_823.variants.totient"
+      module: "FormalConjecturesProofs.Erdos823FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/823.lean`."
+    - source: "Disproof of universal equality max f = max F at x = 210 (Erdős #878)"
+      lean: "Erdos878.erdos_878.parts.iii_all"
+      module: "FormalConjecturesProofs.Erdos878FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/878.lean`."
+    - source: "Erdős–Rosenfeld (1997), Acta Arith. 79, 353-359 (Erdős #887)"
+      lean: "Erdos887.erdos_887.variants.rosenfeld_infinite"
+      module: "FormalConjecturesProofs.Erdos887FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/887.lean`."
+    - source: "Erdős–Hall (1978), squarefree integers with τ_⊥(n) = ω(n) = k (Erdős #1100)"
+      lean: "Erdos1100.erdos_1100.variants.eq_omega"
+      module: "FormalConjecturesProofs.Erdos1100FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1100.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

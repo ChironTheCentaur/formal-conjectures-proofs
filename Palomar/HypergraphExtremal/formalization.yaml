@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Extremal Set Systems, Hypergraphs, and Clique Transversals (Erdős #83, #500, #611, #775, #794, #1022)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of seven solved theorems in extremal set theory,
+    hypergraph Turán theory, and clique transversals from the Erdős problem collection, matching
+    google-deepmind/formal-conjectures verbatim:
+    (1) Erdős #83: the extremal 2-intersecting family of 2n-subsets of [4n] attaining
+    (C(4n, 2n) - C(2n, n)^2) / 2;
+    (2) Erdős #500: Turán's lower bound ex_3(n, K_4^3) ≥ (5/9 - ε) C(n, 3);
+    (3) Erdős #611: Bollobás–Erdős sharp threshold n + 3 - 2√n on minimal maximal clique size
+    forcing clique transversal number τ(G) = 1, together with the m^2-vertex sharpness construction;
+    (4) Erdős #775: Moon and Moser's (1965) upper bound n - log_2 n + C on distinct maximal clique sizes;
+    (5) Erdős #794: Frankl and Füredi's (1984) 2/7 density lower bound for K_4^--free 3-graphs; and
+    (6) Erdős #1022: Lovász's (1968) exact sparsity threshold c = 1 for Property B when t = 2.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D05"
+    - "05C65"
+    - "05C35"
+
+sources:
+  - title: "Some unsolved problems in graph theory and combinatorial analysis"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Combinatorial Mathematics and its Applications (Oxford, 1969), Academic Press (1971), 97-109"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Poses Problems #83 and #1022 and describes the extremal 2-intersecting family (`Erdos83.erdos_83.variants.extremal`)."
+
+  - title: "On 3-hypergraphs with forbidden 4-vertex configurations"
+    authors:
+      - "Alexander A. Razborov"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics 24 (2010), 946-963"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background on the Turán tetrahedron problem #500; this entry formalizes Turán's classical 5/9 lower bound (`Erdos500.erdos_500.variants.lower_bound`)."
+
+  - title: "Covering the cliques of a graph with vertices"
+    authors:
+      - "Paul Erdős"
+      - "Tibor Gallai"
+      - "Zsolt Tuza"
+    type: "paper"
+    location: "Discrete Mathematics 108 (1992), 279-289"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Records the Bollobás–Erdős sharp threshold for clique transversal number 1 (`Erdos611.erdos_611.variants.bollobas_erdos`, `bollobas_erdos_sharp`)."
+
+  - title: "On cliques in graphs"
+    authors:
+      - "John W. Moon"
+      - "Leo Moser"
+    type: "paper"
+    location: "Israel Journal of Mathematics 3 (1965), 23-28"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Establishes the n - log_2 n + O(1) upper bound on distinct maximal clique sizes (`Erdos775.erdos_775.variants.moon_moser`)."
+
+  - title: "An exact result for 3-graphs"
+    authors:
+      - "Peter Frankl"
+      - "Zoltán Füredi"
+    type: "paper"
+    location: "Discrete Mathematics 50 (1984), 323-328"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Constructs the 2/7-density K_4^--free 3-graph via iterated blow-ups of the 6-vertex 10-edge 3-graph (`Erdos794.erdos_794.variants.frankl_furedi`)."
+
+  - title: "On covering of graphs"
+    authors:
+      - "László Lovász"
+    type: "paper"
+    location: "Theory of Graphs (Proc. Colloq., Tihany, 1966), Academic Press (1968), 231-236"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Establishes the sharp threshold c = 1 for Property B of sparse 2-uniform-or-larger hypergraphs (`Erdos1022.erdos_1022.variants.lovasz`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/83.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos83.erdos_83.variants.extremal` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/500.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Finset.ContainsCompleteHypergraph`, `Hypergraph.cliqueExtremalNumber`, and `Erdos500.erdos_500.variants.lower_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/611.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.cliqueTransversalNumber`, `Erdos611.AllMaximalCliquesAtLeast`, `bollobas_erdos`, and `bollobas_erdos_sharp` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/775.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.cliqueSizes` and `Erdos775.erdos_775.variants.moon_moser` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/794.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Finset.IsUniform`, `Finset.ContainsSubgraph`, and `Erdos794.erdos_794.variants.frankl_furedi` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1022.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Finset.HasPropertyB`, `Finset.hypergraphInduce`, `Erdos1022.SparseImpliesPropertyB`, and `erdos_1022.variants.lovasz` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the seven listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open or stronger conjectures in the
+    same problem files (such as the Ahlswede–Khachatrian upper bound in #83, the Turán 5/9
+    upper bound in #500, sublinear clique transversal bounds in #611, Spencer/Gao bounds in
+    #775, the full #794 conjecture, and general t in #1022) are not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Constructive extremal proofs via complement pairing (#83), cyclic 3-partite 3-graphs
+        (#500), dominating-set inequalities (#611), binary-encoding / maximal-clique counting
+        (#775), iterated 6-part blow-up of F_6 (#794), and forest/degeneracy 2-coloring (#1022).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All seven declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos83, Erdos500, Erdos611, Erdos775, Erdos794, Erdos1022"
+  statements:
+    - source: "Extremal 2-intersecting family of 2n-subsets of [4n] (Erdős #83)"
+      lean: "Erdos83.erdos_83.variants.extremal"
+      module: "FormalConjecturesProofs.Erdos83FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/83.lean`."
+    - source: "Turán 5/9 lower bound for K_4^3 (Erdős #500)"
+      lean: "Erdos500.erdos_500.variants.lower_bound"
+      module: "FormalConjecturesProofs.Erdos500FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/500.lean`."
+    - source: "Bollobás–Erdős clique-transversal threshold (Erdős #611)"
+      lean: "Erdos611.erdos_611.variants.bollobas_erdos"
+      module: "FormalConjecturesProofs.Erdos611FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/611.lean`."
+    - source: "Sharpness of Bollobás–Erdős clique-transversal threshold (Erdős #611)"
+      lean: "Erdos611.erdos_611.variants.bollobas_erdos_sharp"
+      module: "FormalConjecturesProofs.Erdos611FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/611.lean`."
+    - source: "Moon–Moser (1965), Israel J. Math. 3, 23-28 (Erdős #775)"
+      lean: "Erdos775.erdos_775.variants.moon_moser"
+      module: "FormalConjecturesProofs.Erdos775FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/775.lean`."
+    - source: "Frankl–Füredi (1984), Discrete Math. 50, 323-328 (Erdős #794)"
+      lean: "Erdos794.erdos_794.variants.frankl_furedi"
+      module: "FormalConjecturesProofs.Erdos794FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/794.lean`."
+    - source: "Lovász (1968), sharp Property B sparsity threshold c = 1 (Erdős #1022)"
+      lean: "Erdos1022.erdos_1022.variants.lovasz"
+      module: "FormalConjecturesProofs.Erdos1022FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1022.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

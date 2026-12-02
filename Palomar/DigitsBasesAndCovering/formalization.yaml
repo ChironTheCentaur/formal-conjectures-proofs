@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Covering Systems, Base-10 Digit Classifications, Four-Square Avoidances, and Affine-Copy Theorems"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eight solved theorems on covering systems,
+    radix-digit classifications, sums of four squares, Moser's cube problem, and Steinhaus's
+    theorem, matching google-deepmind/formal-conjectures verbatim:
+    (1) Erdős #1189: Sun's (2007) theorem that for every odd prime p, the divisors > 1 of
+    2^(p-1) p form an irreducible covering system, yielding infinitely many such integers;
+    (2) Smith numbers: McDaniel's (1987) theorem that there are infinitely many base-10 Smith numbers;
+    (3) Minimal primes: Shallit's (2000) complete classification of all 26 base-10 minimal primes;
+    (4) OEIS A241898: every natural number is a sum of four squares none of which equals 7^2;
+    (5) Erdős #185: Moser's lower bound f_3(n) ≫ 3^n / √n for line-free subsets of {0, 1, 2}^n; and
+    (6) Erdős #120: Steinhaus's (1920) theorem that every positive-measure measurable subset of ℝ
+    contains an affine copy of every finite set.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11A63"
+    - "11B25"
+    - "11E25"
+    - "28A05"
+
+sources:
+  - title: "On covering numbers"
+    authors:
+      - "Zhi-Wei Sun"
+    id: "arXiv:math/0601017"
+    type: "paper"
+    location: "Combinatorial Number Theory, de Gruyter (2007), 443-453"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves the divisors > 1 of 2^(p-1) p form an irreducible covering set (`Erdos1189.erdos_1189.variants.sun`, `parts.iv`)."
+
+  - title: "The existence of infinitely many k-Smith numbers"
+    authors:
+      - "Wayne L. McDaniel"
+    type: "paper"
+    location: "Fibonacci Quarterly 25 (1987), 76-80"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Establishes infinitude of base-10 Smith numbers (`SmithNumber.mcdaniel_infinitely_many_smith_numbers`)."
+
+  - title: "Minimal primes"
+    authors:
+      - "Jeffrey Shallit"
+    type: "paper"
+    location: "Journal of Recreational Mathematics 30 (2000), 113-117"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Classifies all 26 base-10 minimal primes (`MinimalPrime.base_ten_minimal_primes_eq`, `base_ten_minimal_primes_card`)."
+
+  - title: "OEIS A241898 (sum of four squares avoiding 7^2)"
+    id: "https://oeis.org/A241898"
+    type: "other"
+    location: "https://oeis.org/A241898"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Records Conjecture 2 (`OeisA241898.conjecture_2`): every natural number is a sum of four squares none equal to 49."
+
+  - title: "Problems and results on combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "A Survey of Combinatorial Theory (1973), 117-138"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Records Moser's lower bound for line-free subsets of {0, 1, 2}^n (`Erdos185.erdos_185.variants.moser`)."
+
+  - title: "Sur les distances des points dans les ensembles de mesure positive"
+    authors:
+      - "Hugo Steinhaus"
+    type: "paper"
+    location: "Fundamenta Mathematicae 1 (1920), 93-104"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Establishes that positive-measure measurable sets in ℝ contain affine copies of all finite sets (`Erdos120.erdos_120.variants.finite_set`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1189.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1189.IsCoveringSet`, `IsIrreducibleCoveringSet`, `variants.sun`, and `parts.iv` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/SmithNumber.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SmithNumber.IsSmithNumber` and `mcdaniel_infinitely_many_smith_numbers` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/MinimalPrime.lean"
+    relationship: "builds-on"
+    note: "Reproduces `MinimalPrime.IsMinimalPrimeInBase`, `base_ten_minimal_primes_eq`, and `base_ten_minimal_primes_card` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/OEIS/241898.lean"
+    relationship: "builds-on"
+    note: "Reproduces `OeisA241898.conjecture_2` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/185.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos185.f3` and `erdos_185.variants.moser` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/120.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos120.Erdos120For` and `erdos_120.variants.finite_set` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the eight listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures in the same files
+    (such as odd covering systems in #1189, Smith brothers, larger bases for minimal primes,
+    density Hales–Jewett upper bounds in #185, or infinite sets in #120) are not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Constructive proofs via explicit CRT residue systems (#1189), repunit/power-of-10
+        factorizations (Smith numbers), finite regular-language/sublist case elimination with
+        Lucas primality certificates (Minimal primes), Lagrange's four-square theorem + modular
+        case analysis (OEIS A241898), middle-layer slices in {0,1,2}^n (#185), and Lebesgue
+        density/Haar translation continuity (#120).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos1189, SmithNumber, MinimalPrime, OeisA241898, Erdos185, Erdos120"
+  statements:
+    - source: "Sun (2007), arXiv:math/0601017 (Erdős #1189)"
+      lean: "Erdos1189.erdos_1189.variants.sun"
+      module: "FormalConjecturesProofs.Erdos1189FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1189.lean`."
+    - source: "Infinitude of irreducible divisor covering sets (Erdős #1189 part iv)"
+      lean: "Erdos1189.erdos_1189.parts.iv"
+      module: "FormalConjecturesProofs.Erdos1189FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1189.lean`."
+    - source: "McDaniel (1987), Fibonacci Quart. 25, 76-80 (Smith numbers)"
+      lean: "SmithNumber.mcdaniel_infinitely_many_smith_numbers"
+      module: "FormalConjecturesProofs.SmithNumberFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/SmithNumber.lean`."
+    - source: "Shallit (2000), classification of all 26 base-10 minimal primes"
+      lean: "MinimalPrime.base_ten_minimal_primes_eq"
+      module: "FormalConjecturesProofs.MinimalPrimeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/MinimalPrime.lean`."
+    - source: "Shallit (2000), cardinality of base-10 minimal primes"
+      lean: "MinimalPrime.base_ten_minimal_primes_card"
+      module: "FormalConjecturesProofs.MinimalPrimeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/MinimalPrime.lean`."
+    - source: "OEIS A241898 Conjecture 2 (four squares avoiding 7^2)"
+      lean: "OeisA241898.conjecture_2"
+      module: "FormalConjecturesProofs.OeisA241898FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OEIS/241898.lean`."
+    - source: "Moser lower bound for line-free subsets of {0, 1, 2}^n (Erdős #185)"
+      lean: "Erdos185.erdos_185.variants.moser"
+      module: "FormalConjecturesProofs.Erdos185FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/185.lean`."
+    - source: "Steinhaus (1920), Fund. Math. 1, 93-104 (Erdős #120)"
+      lean: "Erdos120.erdos_120.variants.finite_set"
+      module: "FormalConjecturesProofs.Erdos120FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/120.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

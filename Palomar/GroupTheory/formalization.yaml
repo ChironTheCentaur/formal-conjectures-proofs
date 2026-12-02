@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Group Theory and Field Rationality: Neumann's Theorem, Fernandes Rank Exceptions, Sofic/Hyperlinear Groups, Leinster Groups, and Noether's Problem (n = 2, 3)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eleven solved theorems in group theory and
+    rationality of invariant fields, matching google-deepmind/formal-conjectures verbatim:
+    (1) Erdős #1098: B. H. Neumann's (1976) theorem that a group has no infinite pairwise
+    non-commuting subset iff its center has finite index;
+    (2) Fernandes (arXiv:2605.12342): the three non-2-generated exceptional even-direct-product
+    permutation subgroups Γ(3,3), Γ(4,3), and Γ(4,4);
+    (3) Green #100: every residually finite group is sofic, and every sofic group is hyperlinear;
+    (4) Leinster groups (Leinster 2001): characterization of abelian Leinster groups (cyclic of
+    perfect order), existence of a nonabelian Leinster group, and characterization of dihedral
+    Leinster groups D_n (iff n is an odd perfect number); and
+    (5) Noether's problem: rationality of fixed fields under permutation actions for n = 2 and n = 3.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.AC"
+  msc2020:
+    - "20F24"
+    - "20B30"
+    - "12F20"
+
+sources:
+  - title: "A problem of Paul Erdős on groups"
+    authors:
+      - "Bernhard H. Neumann"
+    type: "paper"
+    location: "Journal of the Australian Mathematical Society Series A 21 (1976), 467-472"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves absence of infinite non-commuting cliques iff [G : Z(G)] < ∞ (`Erdos1098.erdos_1098.variants.center_finiteIndex`)."
+
+  - title: "Groups of permutations that are even on maximal proper subsets, and related monoids"
+    authors:
+      - "Vítor H. Fernandes"
+    id: "arXiv:2605.12342"
+    type: "paper"
+    location: "arXiv:2605.12342 (2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Identifies the three exceptional cases Γ(3,3), Γ(4,3), Γ(4,4) of rank > 2 (`Arxiv.«2605.12342».conjecture_1.variants.rank_3_3`, `rank_4_3`, `rank_4_4`)."
+
+  - title: "Hyperlinear and sofic groups: a brief guide"
+    authors:
+      - "Vladimir G. Pestov"
+    id: "arXiv:0804.3968"
+    type: "paper"
+    location: "Bulletin of Symbolic Logic 14 (2008), 449-480"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Presents the implications residually finite ⇒ sofic ⇒ hyperlinear (`Green100.green_100.variants.residuallyFinite_isSofic`, `sofic_isHyperlinear`)."
+
+  - title: "Perfect numbers and groups"
+    authors:
+      - "Tom Leinster"
+    id: "arXiv:math/0104012"
+    type: "paper"
+    location: "arXiv:math/0104012 (2001)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Introduces Leinster groups and proves the abelian, nonabelian-existence, and dihedral characterizations (`LeinsterGroup.abelian_is_leinster_iff_cyclic_perfect`, `exists_nonabelian_leinster_group`, `dihedral_is_leinster_iff_odd_perfect`)."
+
+  - title: "Rational variety (Noether's problem for small n)"
+    id: "https://en.wikipedia.org/wiki/Rational_variety"
+    type: "other"
+    location: "Wikipedia / classical Galois and invariant theory"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Classical rationality of fixed fields under subgroups of S_2 and S_3 (`NoetherProblem.noether_problem.variants.two`, `three`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1098.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1098.nonCommutingGraph` and `center_finiteIndex` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Arxiv/2605.12342/Conjecture1.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Arxiv.«2605.12342».gammaSubgroup`, `rank_3_3`, `rank_4_3`, and `rank_4_4` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/GreensOpenProblems/100.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Green100.IsSofic`, `IsHyperlinear`, `residuallyFinite_isSofic`, and `sofic_isHyperlinear` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/LeinsterGroup.lean"
+    relationship: "builds-on"
+    note: "Reproduces `LeinsterGroup.IsLeinster` and all three theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/NoetherProblem.lean"
+    relationship: "builds-on"
+    note: "Reproduces `NoetherProblem.IsRationalExtension`, `HasNoetherProperty`, `variants.two`, and `variants.three` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the eleven listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open or separate results in the same
+    files (such as the full Fernandes conjecture for larger m, n, existence of non-sofic groups
+    in Green #100, existence of odd-order Leinster groups, and Swan's counterexample to Noether's
+    problem) are not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Algebraic proofs via maximal abelian subgroups and Zorn's lemma (#1098), quotient maps
+        to elementary abelian 2- and 3-groups (Fernandes), regular permutation representations
+        and permutation matrices (Green #100), normal-subgroup lattice counting (Leinster), and
+        explicit Galois-invariant transcendence bases (Noether n = 2, 3).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eleven declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos1098, Arxiv.«2605.12342», Green100, LeinsterGroup, NoetherProblem"
+  statements:
+    - source: "B. H. Neumann (1976), J. Austral. Math. Soc. A 21 (Erdős #1098)"
+      lean: "Erdos1098.erdos_1098.variants.center_finiteIndex"
+      module: "FormalConjecturesProofs.Erdos1098FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1098.lean`."
+    - source: "Fernandes (2026), arXiv:2605.12342, Γ(3,3) not 2-generated"
+      lean: "Arxiv.«2605.12342».conjecture_1.variants.rank_3_3"
+      module: "FormalConjecturesProofs.FernandesRankFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/2605.12342/Conjecture1.lean`."
+    - source: "Fernandes (2026), arXiv:2605.12342, Γ(4,3) not 2-generated"
+      lean: "Arxiv.«2605.12342».conjecture_1.variants.rank_4_3"
+      module: "FormalConjecturesProofs.FernandesRankFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/2605.12342/Conjecture1.lean`."
+    - source: "Fernandes (2026), arXiv:2605.12342, Γ(4,4) not 2-generated"
+      lean: "Arxiv.«2605.12342».conjecture_1.variants.rank_4_4"
+      module: "FormalConjecturesProofs.FernandesRankFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/2605.12342/Conjecture1.lean`."
+    - source: "Pestov (2008), residually finite ⇒ sofic (Green #100)"
+      lean: "Green100.green_100.variants.residuallyFinite_isSofic"
+      module: "FormalConjecturesProofs.Green100FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/GreensOpenProblems/100.lean`."
+    - source: "Pestov (2008), sofic ⇒ hyperlinear (Green #100)"
+      lean: "Green100.green_100.variants.sofic_isHyperlinear"
+      module: "FormalConjecturesProofs.Green100FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/GreensOpenProblems/100.lean`."
+    - source: "Leinster (2001), abelian Leinster groups iff cyclic of perfect order"
+      lean: "LeinsterGroup.abelian_is_leinster_iff_cyclic_perfect"
+      module: "FormalConjecturesProofs.LeinsterGroupFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/LeinsterGroup.lean`."
+    - source: "Leinster (2001), existence of a nonabelian Leinster group"
+      lean: "LeinsterGroup.exists_nonabelian_leinster_group"
+      module: "FormalConjecturesProofs.LeinsterGroupFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/LeinsterGroup.lean`."
+    - source: "Leinster (2001), dihedral Leinster groups iff odd perfect"
+      lean: "LeinsterGroup.dihedral_is_leinster_iff_odd_perfect"
+      module: "FormalConjecturesProofs.LeinsterGroupFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/LeinsterGroup.lean`."
+    - source: "Noether's problem for n = 2"
+      lean: "NoetherProblem.noether_problem.variants.two"
+      module: "FormalConjecturesProofs.NoetherProblemFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/NoetherProblem.lean`."
+    - source: "Noether's problem for n = 3"
+      lean: "NoetherProblem.noether_problem.variants.three"
+      module: "FormalConjecturesProofs.NoetherProblemFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/NoetherProblem.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures.

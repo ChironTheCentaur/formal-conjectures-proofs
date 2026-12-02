@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Palomar.GraphInvariantsAndCycles.Challenge",
+  "solution_module": "Palomar.GraphInvariantsAndCycles.Solution",
+  "theorem_names": [
+    "BurningNumberConjecture.burning_number_conjecture.variants.path",
+    "Erdos556.erdos_556.variants.odd_lower_bound",
+    "Erdos767.erdos_767.variants.czipszer",
+    "Erdos767.erdos_767.variants.posa",
+    "Erdos1028.erdos_1028.variants.lower_bound",
+    "Erdos1028.erdos_1028.variants.upper_bound",
+    "Erdos1028.erdos_1028.variants.erdos_spencer",
+    "Green38.green_38.variants.best_upper",
+    "Erdos1186.erdos_1186.variants.probabilistic",
+    "Erdos1186.erdos_1186.variants.van_der_waerden"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Palomar.GroupTheory.Challenge",
+  "solution_module": "Palomar.GroupTheory.Solution",
+  "theorem_names": [
+    "Erdos1098.erdos_1098.variants.center_finiteIndex",
+    "Arxiv.\u00ab2605.12342\u00bb.conjecture_1.variants.rank_3_3",
+    "Arxiv.\u00ab2605.12342\u00bb.conjecture_1.variants.rank_4_3",
+    "Arxiv.\u00ab2605.12342\u00bb.conjecture_1.variants.rank_4_4",
+    "Green100.green_100.variants.residuallyFinite_isSofic",
+    "Green100.green_100.variants.sofic_isHyperlinear",
+    "LeinsterGroup.abelian_is_leinster_iff_cyclic_perfect",
+    "LeinsterGroup.exists_nonabelian_leinster_group",
+    "LeinsterGroup.dihedral_is_leinster_iff_odd_perfect",
+    "NoetherProblem.noether_problem.variants.two",
+    "NoetherProblem.noether_problem.variants.three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Additive Combinatorics: Non-Averaging Sets, Sum-Free Subsets, Subset-Sum Antichains, Sidon Sets, and Additive Complements"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eight solved theorems in additive combinatorics
+    matching the statements in google-deepmind/formal-conjectures verbatim:
+    (1) Erdős #186: Bosznay's (1989) lower bound F(N) ≥ c N^(1/4) for non-averaging subsets of
+    {1, ..., N};
+    (2) Erdős #792: Alon and Kleitman's (1990) theorem that every set of n ≥ 3 positive integers
+    contains a sum-free subset of size at least (n + 1)/3;
+    (3) Erdős #817: the polynomial-factor lower bound g_3(n) ≫ 3^n / n^O for sets whose subset
+    sums avoid 3-term arithmetic progressions;
+    (4) Erdős #882: the asymptotic maxAntichainCard(n) / log_2(n) → 1 for subset-sum antichains
+    in {1, ..., n} (via Sándor's construction) together with the greedy lower bound log_3(n) - 1;
+    (5) Green #31: Lindström's (1969) upper bound F(N) ≤ N^(1/2) + N^(1/4) + C for Sidon subsets
+    of {1, ..., N}; and
+    (6) Erdős #477: non-existence of exact additive complements in ℤ for the squares and for
+    quadratic polynomials a x^2 + b x + c with a ∣ b and a, b ≠ 0.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B75"
+    - "11B13"
+    - "11B30"
+
+sources:
+  - title: "On the lower estimation of nonaveraging sets"
+    authors:
+      - "Á. P. Bosznay"
+    type: "paper"
+    location: "Acta Mathematica Hungarica 53 (1989), 155-157"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Establishes the N^(1/4) lower bound for non-averaging subsets (`Erdos186.erdos_186.variants.bosznay`)."
+
+  - title: "Sum-free subsets"
+    authors:
+      - "Noga Alon"
+      - "Daniel J. Kleitman"
+    type: "paper"
+    location: "A Tribute to Paul Erdős, Cambridge University Press (1990), 13-26"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves every set of n ≥ 3 positive integers contains a sum-free subset of size ≥ (n+1)/3 (`Erdos792.erdos_792.variants.alon_kleitman`)."
+
+  - title: "Erdős Problem #817 (polynomial-factor lower bound for 3-AP-free subset sums)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site-editor"
+    id: "https://www.erdosproblems.com/817"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/817"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Records the elementary counting bound g_3(n) ≫ 3^n / n (`Erdos817.erdos_817.variants.bdd_power`)."
+
+  - title: "Greedy algorithm, arithmetic progressions, subset sums and divisibility"
+    authors:
+      - "Paul Erdős"
+      - "Vsevolod Lev"
+      - "Gérard Rauzy"
+      - "Csaba Sándor"
+      - "András Sárközy"
+    type: "paper"
+    location: "Discrete Mathematics 200 (1999), 119-135"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Establishes the asymptotic cardinality log_2(n) of maximal subset-sum antichains in {1, ..., n} (`Erdos882.erdos_882`, `Erdos882.erdos_882.variants.greedy`)."
+
+  - title: "An inequality for B_2-sequences"
+    authors:
+      - "Bernt Lindström"
+    type: "paper"
+    location: "Journal of Combinatorial Theory 6 (1969), 211-212"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves F(N) ≤ N^(1/2) + N^(1/4) + 1 for Sidon subsets of {1, ..., N} (`Green31.green_31.variants.upper_li69`)."
+
+  - title: "Erdős Problem #477 (additive complements of quadratic polynomial images)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site-editor"
+    id: "https://www.erdosproblems.com/477"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/477"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Records the resolution showing squares and quadratics with a ∣ b lack exact additive complements in ℤ (`Erdos477.erdos_477.variants.S_sq`, `degree_two_dvd_condition_b_ne_zero`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/186.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos186.NonAveraging`, `Erdos186.F`, and `erdos_186.variants.bosznay` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/792.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsProductFree`/`IsSumFree` and `Erdos792.erdos_792.variants.alon_kleitman` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/817.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Set.IsAPOfLengthFree`, `Erdos817.g`, and `erdos_817.variants.bdd_power` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/882.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos882.IsSubsetSumAntichain`, `maxAntichainCard`, `erdos_882`, and `erdos_882.variants.greedy` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/GreensOpenProblems/31.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsSidon`, `Finset.maxSidonSubsetCard`, `Green31.F`, and `green_31.variants.upper_li69` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/477.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos477.erdos_477.variants.S_sq` and `degree_two_dvd_condition_b_ne_zero` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the eight listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open or stronger conjectures in the
+    same problem files (such as Pham–Zakharov's sharp bound in #186, Bedert's constant in #792,
+    improving the constant in Green #31, or general polynomials in #477) are not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Elementary proofs drafted from standard combinatorial constructions (Bosznay's quadratic
+        set, modular sum-free intervals, 3-ary subset-sum encoding, Sándor's binary antichain,
+        Lindström's ordered-difference counting, and parity/divisibility obstructions).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit
+    `c6192bc255fb052e82491bcd884b5a4018d0002a`. All `sInf`/`sSup` definitions match upstream verbatim and nonemptiness/boundedness
+    obligations are discharged directly inside each proof.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight declarations were checked for exact verbatim match against
+    `google-deepmind/formal-conjectures`, compiled cleanly under Lean 4.35.0 with module headers,
+    and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos186, Erdos792, Erdos817, Erdos882, Green31, Erdos477"
+  statements:
+    - source: "Bosznay (1989), Acta Math. Hungar. 53, 155-157 (Erdős #186)"
+      lean: "Erdos186.erdos_186.variants.bosznay"
+      module: "FormalConjecturesProofs.Erdos186FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/186.lean`."
+    - source: "Alon–Kleitman (1990), A Tribute to Paul Erdős, 13-26 (Erdős #792)"
+      lean: "Erdos792.erdos_792.variants.alon_kleitman"
+      module: "FormalConjecturesProofs.Erdos792FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/792.lean`."
+    - source: "Counting lower bound for 3-AP-free subset sums (Erdős #817)"
+      lean: "Erdos817.erdos_817.variants.bdd_power"
+      module: "FormalConjecturesProofs.Erdos817FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/817.lean`."
+    - source: "Erdős–Lev–Rauzy–Sándor–Sárközy (1999), Discrete Math. 200 (Erdős #882)"
+      lean: "Erdos882.erdos_882"
+      module: "FormalConjecturesProofs.Erdos882FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/882.lean`."
+    - source: "Greedy lower bound for subset-sum antichains (Erdős #882)"
+      lean: "Erdos882.erdos_882.variants.greedy"
+      module: "FormalConjecturesProofs.Erdos882FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/882.lean`."
+    - source: "Lindström (1969), J. Combin. Theory 6, 211-212 (Green #31)"
+      lean: "Green31.green_31.variants.upper_li69"
+      module: "FormalConjecturesProofs.Green31FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/GreensOpenProblems/31.lean`."
+    - source: "Non-existence of additive complement for squares (Erdős #477)"
+      lean: "Erdos477.erdos_477.variants.S_sq"
+      module: "FormalConjecturesProofs.Erdos477FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/477.lean`."
+    - source: "Non-existence of additive complement for quadratics with a ∣ b (Erdős #477)"
+      lean: "Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero"
+      module: "FormalConjecturesProofs.Erdos477FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/477.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

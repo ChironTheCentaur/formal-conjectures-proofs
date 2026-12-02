@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Edge Colorings, Matchings, and Graph Decompositions: Petersen, Jaeger, Behzad, Linear Arboricity, Graham–Pollak, and Tree Packing"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of six classical solved theorems in structural
+    graph theory, matching google-deepmind/formal-conjectures verbatim:
+    (1) Jaeger (1988): equivalence between Petersen coloring and normal 5-edge-coloring for
+    cubic graphs;
+    (2) Petersen's theorem (1891): every finite cubic bridgeless graph admits a perfect matching;
+    (3) Behzad (1965): the total coloring conjecture holds for all complete graphs K_n;
+    (4) Akiyama–Exoo–Harary (1981): every nonempty finite cubic graph has linear arboricity 2;
+    (5) Graham–Pollak (1971): K_n cannot be edge-partitioned into fewer than n - 1 complete
+    bipartite subgraphs (so bicliquePartitionNumber(K_n) = n - 1); and
+    (6) Erdős #743: Bollobás's (1983) theorem that any family of trees of orders 2, ..., ⌊n/√2⌋
+    packs edge-disjointly into K_n.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C70"
+    - "05C05"
+
+sources:
+  - title: "Nowhere-zero flow problems"
+    authors:
+      - "François Jaeger"
+    type: "paper"
+    location: "Selected Topics in Graph Theory 3, Academic Press (1988), 71-95"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Establishes the equivalence between Petersen colorings and normal 5-edge-colorings of cubic graphs (`PetersenColoringConjecture.petersen_coloring_conjecture.variants.normal_five_edge_coloring`)."
+
+  - title: "Die Theorie der regulären graphs"
+    authors:
+      - "Julius Petersen"
+    type: "paper"
+    location: "Acta Mathematica 15 (1891), 193-220"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves every finite cubic bridgeless graph has a perfect matching (`BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.petersen`)."
+
+  - title: "Graphs and their chromatic numbers"
+    authors:
+      - "Mehdi Behzad"
+    type: "other"
+    location: "Ph.D. thesis, Michigan State University (1965)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Establishes the total coloring bound Δ + 2 for complete graphs (`TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph`)."
+
+  - title: "Covering and packing in graphs. IV. Linear arboricity"
+    authors:
+      - "Jin Akiyama"
+      - "Geoffrey Exoo"
+      - "Frank Harary"
+    type: "paper"
+    location: "Networks 11 (1981), 69-72"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves every nonempty finite cubic graph has linear arboricity 2 (`LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic`)."
+
+  - title: "On the addressing problem for loop switching"
+    authors:
+      - "Ronald L. Graham"
+      - "Henry O. Pollak"
+    type: "paper"
+    location: "Bell System Technical Journal 50 (1971), 2495-2519"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves bicliquePartitionNumber(K_n) = n - 1 via linear algebra (`AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.graham_pollak`)."
+
+  - title: "Some remarks on packing trees"
+    authors:
+      - "Béla Bollobás"
+    type: "paper"
+    location: "Discrete Mathematics 46 (1983), 203-204"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves trees of orders 2, ..., ⌊n/√2⌋ pack into K_n (`Erdos743.erdos_743.variants.bollobas`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/PetersenColoringConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.petersenGraph`, `IsPetersenColoring`, and `normal_five_edge_coloring` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/BergeFulkersonConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.IsBridgeless`, `IsCubic`, and `variants.petersen` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/TotalColoringConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.totalChromaticNumber` and `variants.complete_graph` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/LinearArboricityConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `LinearArboricityConjecture.linearArboricity` and `variants.cubic` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `AlonSaksSeymourConjecture.bicliquePartitionNumber` and `variants.graham_pollak` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/743.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos743.IsPacking` and `erdos_743.variants.bollobas` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the six listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). The open full conjectures in the same
+    files (Petersen coloring, Berge–Fulkerson, general Total Coloring, general Linear Arboricity,
+    Alon–Saks–Seymour counterexample, and Gyárfás's full tree-packing conjecture) are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Explicit combinatorial/algebraic proofs: missing-color encoding for Jaeger, Tutte's
+        1-factor theorem for Petersen, modular cyclic coloring for K_n, potential-function
+        edge-swap reduction for cubic linear arboricity, linear-rank argument for Graham–Pollak,
+        and greedy minimum-degree embedding for Bollobás tree packing.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All six declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "PetersenColoringConjecture, BergeFulkersonConjecture, TotalColoringConjecture, LinearArboricityConjecture, AlonSaksSeymourConjecture, Erdos743"
+  statements:
+    - source: "Jaeger (1988), Petersen coloring ↔ normal 5-edge-coloring"
+      lean: "PetersenColoringConjecture.petersen_coloring_conjecture.variants.normal_five_edge_coloring"
+      module: "FormalConjecturesProofs.PetersenColoringFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/PetersenColoringConjecture.lean`."
+    - source: "Petersen (1891), cubic bridgeless graphs have a perfect matching"
+      lean: "BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.petersen"
+      module: "FormalConjecturesProofs.BergeFulkersonPetersenFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/BergeFulkersonConjecture.lean`."
+    - source: "Behzad (1965), total coloring of K_n"
+      lean: "TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph"
+      module: "FormalConjecturesProofs.TotalColoringFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/TotalColoringConjecture.lean`."
+    - source: "Akiyama–Exoo–Harary (1981), linear arboricity of cubic graphs"
+      lean: "LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic"
+      module: "FormalConjecturesProofs.LinearArboricityCubicFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/LinearArboricityConjecture.lean`."
+    - source: "Graham–Pollak (1971), biclique partition number of K_n"
+      lean: "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.graham_pollak"
+      module: "FormalConjecturesProofs.GrahamPollakFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean`."
+    - source: "Bollobás (1983), packing trees up to ⌊n/√2⌋ into K_n (Erdős #743)"
+      lean: "Erdos743.erdos_743.variants.bollobas"
+      module: "FormalConjecturesProofs.Erdos743FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/743.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

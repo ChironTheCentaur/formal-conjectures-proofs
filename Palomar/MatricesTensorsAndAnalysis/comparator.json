@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.MatricesTensorsAndAnalysis.Challenge",
+  "solution_module": "Palomar.MatricesTensorsAndAnalysis.Solution",
+  "theorem_names": [
+    "ButsonHadamardMatrix.butson_prime_divisibility",
+    "PompeiuProblem.ball_not_hasPompeiuProperty",
+    "Arxiv.\u00ab0805.3777\u00bb.isMaxRank_le_two_mul_isGenericRank",
+    "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.selfAdjoint"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

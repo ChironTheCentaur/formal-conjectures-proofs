@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.DiscreteGeometry.Challenge",
+  "solution_module": "Palomar.DiscreteGeometry.Solution",
+  "theorem_names": [
+    "Erdos97.erdos_97.variants.three_equidistant",
+    "Erdos189.erdos_189.variants.square",
+    "Erdos507.erdos_507.variants.upper_trivial",
+    "Erdos507.erdos_507.variants.lower_erdos",
+    "Erdos651.nonempty_cardSet",
+    "Erdos651.erdos_651.variants.antitone",
+    "Erdos668.erdos_668.variants.four_points",
+    "Erdos668.erdos_668.parts.ii"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

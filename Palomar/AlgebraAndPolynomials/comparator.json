@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Palomar.AlgebraAndPolynomials.Challenge",
+  "solution_module": "Palomar.AlgebraAndPolynomials.Solution",
+  "theorem_names": [
+    "CasasAlvero.casas_alvero.prime_power",
+    "CasasAlvero.casas_alvero.double_prime_power",
+    "Arxiv.\u00ab2602.05192\u00bb.four_2",
+    "Arxiv.\u00ab2602.05192\u00bb.four_3",
+    "Green24.variants.upper_HL",
+    "Green24.variants.lower_HL",
+    "Green87.green_87.variants.exists_tendsto",
+    "Arxiv.\u00ab2607.05349\u00bb.hasFiniteConcentration_of_hasMicroscopicWeighting",
+    "Arxiv.\u00ab2607.05349\u00bb.hasMicroscopicWeighting_iff_of_isUnit",
+    "PierceBirkhoff.pierce_birkhoff_conjecture_dim_one"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

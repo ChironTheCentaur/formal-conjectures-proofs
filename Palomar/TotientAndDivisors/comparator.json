@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.TotientAndDivisors.Challenge",
+  "solution_module": "Palomar.TotientAndDivisors.Solution",
+  "theorem_names": [
+    "Erdos408.erdos_408.variants.pillai",
+    "Erdos821.erdos_821.variants.pillai",
+    "Erdos823.erdos_823.variants.totient",
+    "Erdos878.erdos_878.parts.iii_all",
+    "Erdos887.erdos_887.variants.rosenfeld_infinite",
+    "Erdos1100.erdos_1100.variants.eq_omega"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

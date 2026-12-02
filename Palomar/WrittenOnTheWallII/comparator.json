@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.WrittenOnTheWallII.Challenge",
+  "solution_module": "Palomar.WrittenOnTheWallII.Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture13.conjecture13",
+    "WrittenOnTheWallII.GraphConjecture4.conjecture4",
+    "WrittenOnTheWallII.GraphConjecture24.conjecture24",
+    "WrittenOnTheWallII.GraphConjecture25.conjecture25",
+    "WrittenOnTheWallII.GraphConjecture33.conjecture33",
+    "WrittenOnTheWallII.GraphConjecture5.conjecture5",
+    "WrittenOnTheWallII.GraphConjecture17.conjecture17",
+    "WrittenOnTheWallII.GraphConjecture18.conjecture18"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

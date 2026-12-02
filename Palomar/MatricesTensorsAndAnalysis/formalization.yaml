@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Matrices, Tensor Rank, Operator Orbits, and Harmonic Analysis: Butson Hadamard, Pompeiu Problem for Balls, Blekherman–Teitler Tensor Rank, and Unitary Orbit Amplification"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of four solved theorems spanning matrix theory,
+    tensor rank, operator algebras, and integral geometry, matching
+    google-deepmind/formal-conjectures verbatim:
+    (1) Butson (1962): if a prime-order Butson Hadamard matrix H(p, n) exists with n ≥ 2, then p ∣ n;
+    (2) Pompeiu problem: Euclidean balls in ℝ^(N+1) do not possess the Pompeiu property (proved via
+    explicit plane-wave eigenfunctions vanishing on ball integrals);
+    (3) Blekherman–Teitler (2015, arXiv:1402.2371): the maximal rank of complex tensors is at most
+    twice the generic rank; and
+    (4) Marcoux–Zhang (2021): unitary-orbit distance between self-adjoint matrices is invariant
+    under finite block-diagonal amplification.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.FA"
+    - "math.RA"
+    - "math.CA"
+  msc2020:
+    - "15A69"
+    - "15B34"
+    - "47A58"
+    - "44A12"
+
+sources:
+  - title: "Generalized Hadamard matrices"
+    authors:
+      - "Alton T. Butson"
+    type: "paper"
+    location: "Proceedings of the American Mathematical Society 13 (1962), 894-898"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves p ∣ n for prime-order Butson Hadamard matrices H(p, n) with n ≥ 2 (`ButsonHadamardMatrix.butson_prime_divisibility`)."
+
+  - title: "Sur certains systèmes d'équations linéaires et sur une propriété intégrale des fonctions de plusieurs variables"
+    authors:
+      - "Dimitrie Pompeiu"
+    type: "paper"
+    location: "Comptes Rendus de l'Académie des Sciences 188 (1929), 1138-1139"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Introduces the Pompeiu problem; Euclidean balls fail the Pompeiu property via Bessel/Fourier zeros (`PompeiuProblem.ball_not_hasPompeiuProperty`)."
+
+  - title: "On maximum, typical and generic ranks"
+    authors:
+      - "Grigoriy Blekherman"
+      - "Zach Teitler"
+    id: "arXiv:1402.2371"
+    type: "paper"
+    location: "Mathematische Annalen 362 (2015), 1021-1031"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves R_max ≤ 2 R_gen for complex tensor formats (`Arxiv.«0805.3777».isMaxRank_le_two_mul_isGenericRank`)."
+
+  - title: "On Specht's Theorem in UHF C*-algebras"
+    authors:
+      - "Laurent W. Marcoux"
+      - "Yuanhang Zhang"
+    id: "doi:10.1016/j.jfa.2020.108778"
+    type: "paper"
+    location: "Journal of Functional Analysis 280 (2021), Section 5, Theorem 5.1"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves invariance of unitary-orbit distance under finite amplification for self-adjoint matrices (`UnitaryOrbitAmplification.unitary_orbit_amplification.variants.selfAdjoint`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/ButsonHadamardMatrix.lean"
+    relationship: "builds-on"
+    note: "Reproduces `ButsonHadamardMatrix.IsButsonHadamard` and `butson_prime_divisibility` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/PompeiuProblem.lean"
+    relationship: "builds-on"
+    note: "Reproduces `PompeiuProblem.RigidMotion`, `HasPompeiuProperty`, `IsBall`, and `ball_not_hasPompeiuProperty` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Arxiv/0805.3777/TensorRank.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Arxiv.«0805.3777».IsGenericRank`, `IsMaxRank`, and `isMaxRank_le_two_mul_isGenericRank` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Paper/UnitaryOrbitAmplification.lean"
+    relationship: "builds-on"
+    note: "Reproduces `UnitaryOrbitAmplification.orbitDist`, `amplify`, and `unitary_orbit_amplification.variants.selfAdjoint` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the four listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open or separate results in the same
+    files (such as H(3, 15) non-existence, the general Pompeiu conjecture for arbitrary domains,
+    specific 3-tensor generic-rank tables, and non-self-adjoint matrices in unitary orbit
+    amplification) are not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Cyclotomic irreducibility of Φ_p (Butson); intermediate-value zero of the radial ball
+        Fourier transform of cos(ξ x_0) (Pompeiu); open-dense shift intersection U ∩ (T - U)
+        (Blekherman–Teitler); spectral theorem and Lidskii/Weyl sorted-eigenvalue matching
+        (Marcoux–Zhang).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All four declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "ButsonHadamardMatrix, PompeiuProblem, Arxiv.«0805.3777», UnitaryOrbitAmplification"
+  statements:
+    - source: "Butson (1962), Proc. AMS 13, 894-898"
+      lean: "ButsonHadamardMatrix.butson_prime_divisibility"
+      module: "FormalConjecturesProofs.ButsonHadamardFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/ButsonHadamardMatrix.lean`."
+    - source: "Pompeiu (1929), Euclidean balls fail the Pompeiu property"
+      lean: "PompeiuProblem.ball_not_hasPompeiuProperty"
+      module: "FormalConjecturesProofs.PompeiuProblemFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/PompeiuProblem.lean`."
+    - source: "Blekherman–Teitler (2015), Math. Ann. 362, arXiv:1402.2371"
+      lean: "Arxiv.«0805.3777».isMaxRank_le_two_mul_isGenericRank"
+      module: "FormalConjecturesProofs.TensorRankFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/0805.3777/TensorRank.lean`."
+    - source: "Marcoux–Zhang (2021), J. Funct. Anal. 280, Theorem 5.1"
+      lean: "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.selfAdjoint"
+      module: "FormalConjecturesProofs.UnitaryOrbitAmplificationFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Paper/UnitaryOrbitAmplification.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures.

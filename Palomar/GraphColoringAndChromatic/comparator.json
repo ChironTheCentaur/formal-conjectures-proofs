@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Palomar.GraphColoringAndChromatic.Challenge",
+  "solution_module": "Palomar.GraphColoringAndChromatic.Solution",
+  "theorem_names": [
+    "Erdos627.erdos_627.variants.lower",
+    "Erdos627.erdos_627.variants.upper",
+    "Erdos627.erdos_627.variants.theta",
+    "Erdos627.erdos_627.variants.limit_bounds",
+    "Erdos739.erdos_739.variants.aleph_zero",
+    "Erdos761.erdos_761.variants.parts_ii_imp_i",
+    "Erdos762.erdos_762.variants.bounded_clique_number",
+    "GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.path",
+    "HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

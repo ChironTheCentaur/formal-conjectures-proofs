@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Prime Factors, Binomial Coefficients, Prime Sums, and Divisibility Matchings (Erdős #205, #368, #384, #454, #650, #683)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eight solved theorems on prime divisors,
+    binomial coefficients, prime-sum gaps, and Hall divisibility matchings from the Erdős
+    problem collection, matching google-deepmind/formal-conjectures verbatim:
+    (1) Erdős #205: disproof of all three parts asserting eventual representability as 2^k + m
+    with Ω(m) < log log m (or slower-growing bounds);
+    (2) Erdős #368: for every δ > 0, infinitely many n satisfy P^+(n(n+1)) ≤ n^δ;
+    (3) Erdős #384: Ecklund's (1969) theorem that C(n, k) has a prime factor p ≤ n/2 whenever
+    1 < k < n - 1 and (n, k) ∉ {(7, 3), (7, 4)};
+    (4) Erdős #454: limsup (f(n) - 2 p_n) ≥ 2 where f(n) = min_{i < n} (p_{n+i} + p_{n-i});
+    (5) Erdős #650: Erdős–Surányi's (1959) lower bound f(m) ≥ √m for distinct-multiple matchings
+    into intervals of length 2N; and
+    (6) Erdős #683: the Sylvester–Schur theorem (Erdős 1934) that P^+(C(n, k)) > k for 0 < k ≤ n/2.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11A41"
+    - "11B65"
+    - "11N05"
+
+sources:
+  - title: "A survey of problems in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Annals of Discrete Mathematics 6 (1980), 89-115"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Poses Problem #205 (`Erdos205.erdos_205.parts.i`, `parts.ii`, `parts.iii`)."
+
+  - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Proceedings of the Fifth Manitoba Conference on Numerical Mathematics (1976), 25-44"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Poses Problem #368 (`Erdos368.erdos_368.variants.subpower`, proved via cyclotomic factorization of x^M - 1)."
+
+  - title: "On prime divisors of the binomial coefficient"
+    authors:
+      - "E. F. Ecklund, Jr."
+    type: "paper"
+    location: "Pacific Journal of Mathematics 29 (1969), 267-270"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves every C(n, k) with 1 < k < n - 1 and (n, k) ∉ {(7, 3), (7, 4)} has a prime factor ≤ n/2 (`Erdos384.erdos_384`)."
+
+  - title: "The prime number graph"
+    authors:
+      - "Carl Pomerance"
+    type: "paper"
+    location: "Mathematics of Computation 33 (1979), 399-408"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Studies f(n) = min_{i<n} (p_{n+i} + p_{n-i}) (`Erdos454.erdos_454.variants.two_le_limsup`)."
+
+  - title: "Bemerkungen zu einer Aufgabe eines mathematischen Wettbewerbs"
+    authors:
+      - "Pál Erdős"
+      - "János Surányi"
+    type: "paper"
+    location: "Matematikai Lapok 10 (1959), 39-48"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves the √m lower bound for distinct-multiple matchings in Problem #650 (`Erdos650.erdos_650.variants.erdos_suranyi`)."
+
+  - title: "A Theorem of Sylvester and Schur"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Journal of the London Mathematical Society 9 (1934), 282-288"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Elementary proof of the Sylvester–Schur theorem (`Erdos683.erdos_683.variant.sylvester_schur`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/205.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos205.IsRepresentable` and `erdos_205.parts.i`, `.ii`, `.iii` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/368.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos368.F` and `erdos_368.variants.subpower` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/384.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos384.erdos_384` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/454.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos454.f` and `erdos_454.variants.two_le_limsup` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/650.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos650.f` and `erdos_650.variants.erdos_suranyi` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/683.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos683.P` and `erdos_683.variant.sylvester_schur` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the eight listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open or stronger conjectures in the
+    same problem files (such as the full lower bound in #368, unboundedness of limsup in #454,
+    the exact order of f(m) in #650, or c k log k growth in #683) are not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Elementary proofs using Chinese Remainder Theorem prime-power constructions (#205),
+        cyclotomic factorization (#368), Legendre p-adic valuations (#384, #683), prime-gap
+        bounds (#454), and Hall's marriage theorem (#650).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos205, Erdos368, Erdos384, Erdos454, Erdos650, Erdos683"
+  statements:
+    - source: "Disproof of Erdős #205 part i"
+      lean: "Erdos205.erdos_205.parts.i"
+      module: "FormalConjecturesProofs.Erdos205FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/205.lean`."
+    - source: "Disproof of Erdős #205 part ii"
+      lean: "Erdos205.erdos_205.parts.ii"
+      module: "FormalConjecturesProofs.Erdos205FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/205.lean`."
+    - source: "Disproof of Erdős #205 part iii"
+      lean: "Erdos205.erdos_205.parts.iii"
+      module: "FormalConjecturesProofs.Erdos205FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/205.lean`."
+    - source: "Subpower largest prime factor of n(n+1) (Erdős #368)"
+      lean: "Erdos368.erdos_368.variants.subpower"
+      module: "FormalConjecturesProofs.Erdos368FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/368.lean`."
+    - source: "Ecklund (1969), Pacific J. Math. 29, 267-270 (Erdős #384)"
+      lean: "Erdos384.erdos_384"
+      module: "FormalConjecturesProofs.Erdos384FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/384.lean`."
+    - source: "Lower bound limsup(f(n) - 2 p_n) ≥ 2 (Erdős #454)"
+      lean: "Erdos454.erdos_454.variants.two_le_limsup"
+      module: "FormalConjecturesProofs.Erdos454FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/454.lean`."
+    - source: "Erdős–Surányi (1959), Mat. Lapok 10, 39-48 (Erdős #650)"
+      lean: "Erdos650.erdos_650.variants.erdos_suranyi"
+      module: "FormalConjecturesProofs.Erdos650FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/650.lean`."
+    - source: "Sylvester–Schur theorem, Erdős (1934), J. London Math. Soc. 9 (Erdős #683)"
+      lean: "Erdos683.erdos_683.variant.sylvester_schur"
+      module: "FormalConjecturesProofs.Erdos683FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/683.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

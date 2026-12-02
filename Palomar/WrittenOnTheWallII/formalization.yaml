@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II: Proofs and Refutations of Eight Graffiti.pc Graph Conjectures (#4, #5, #13, #17, #18, #24, #25, #33)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations resolving eight solved conjectures from Ermelinda
+    DeLaViña's Written on the Wall II (Graffiti.pc) collection, matching
+    google-deepmind/formal-conjectures verbatim:
+    (1) Conjecture #4 (proved): NG(G) - 1 ≤ Ls(G) for finite connected graphs;
+    (2) Conjecture #5 (proved): max sphere size at radius r from center vertices ≤ Ls(G);
+    (3) Conjecture #13 (proved): diam(G) + max_v α(N(v)) - 1 ≤ b(G);
+    (4) Conjecture #17 (proved): α(G) + ⌈diam(G) / 3⌉ ≤ b(G);
+    (5) Conjecture #18 (proved): α(G) + ⌈√(diam(M))⌉ ≤ b(G) where M is the set of maximum-degree vertices;
+    (6) Conjectures #24 and #25 (disproved): refutation of both even-distance lower bounds on b(G)
+    via the 15-vertex blow-up C_5 ⊠ K_3; and
+    (7) Conjecture #33 (disproved): refutation of ⌈2 distAvg(M)⌉ ≤ path(G) via an explicit finite
+    connected counterexample.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C12"
+    - "05C05"
+    - "05C69"
+
+sources:
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/"
+    type: "other"
+    location: "University of Houston-Downtown, Written on the Wall II catalog"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Graffiti.pc Graph Conjectures #4, #5, #13, #17, #18 (true) and #24, #25, #33
+      (false). Proofs and counterexamples in this entry are self-contained Lean formalizations.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/WrittenOnTheWallII/GraphConjecture4.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture4.conjecture4` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/WrittenOnTheWallII/GraphConjecture5.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture5.conjecture5` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/WrittenOnTheWallII/GraphConjecture13.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture13.conjecture13` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/WrittenOnTheWallII/GraphConjecture17.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture17.conjecture17` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/WrittenOnTheWallII/GraphConjecture18.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture18.conjecture18` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/WrittenOnTheWallII/GraphConjecture24.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture24.conjecture24` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/WrittenOnTheWallII/GraphConjecture25.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture25.conjecture25` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/WrittenOnTheWallII/GraphConjecture33.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture33.conjecture33` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of the eight listed Written on the Wall II
+    declarations (five positive theorems and three refutations) using only standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, automated
+        statement-matching audits against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Spanning-tree leaf constructions via BFS trees (#4, #5); shortest-path + independent-set
+        induced bipartite subgraph constructions (#13, #17, #18); explicit finite counterexample
+        verification (#24, #25 via C_5 ⊠ K_3; #33 via explicit connected graph).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to the corresponding `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+    All shared `SimpleGraph` invariants (`b`, `Ls`, `NG`, `path`, `distEven`, `indepNeighborsCard`,
+    `distMaxSet`) reproduce `FormalConjecturesForMathlib` verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+
+alignment:
+  namespace: "WrittenOnTheWallII"
+  statements:
+    - source: "Written on the Wall II, Graph Conjecture #4"
+      lean: "WrittenOnTheWallII.GraphConjecture4.conjecture4"
+      module: "FormalConjecturesProofs.GraphConjecture13_4FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/WrittenOnTheWallII/GraphConjecture4.lean`."
+    - source: "Written on the Wall II, Graph Conjecture #5"
+      lean: "WrittenOnTheWallII.GraphConjecture5.conjecture5"
+      module: "FormalConjecturesProofs.GraphConjecture5_17FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/WrittenOnTheWallII/GraphConjecture5.lean`."
+    - source: "Written on the Wall II, Graph Conjecture #13"
+      lean: "WrittenOnTheWallII.GraphConjecture13.conjecture13"
+      module: "FormalConjecturesProofs.GraphConjecture13_4FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/WrittenOnTheWallII/GraphConjecture13.lean`."
+    - source: "Written on the Wall II, Graph Conjecture #17"
+      lean: "WrittenOnTheWallII.GraphConjecture17.conjecture17"
+      module: "FormalConjecturesProofs.GraphConjecture5_17FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/WrittenOnTheWallII/GraphConjecture17.lean`."
+    - source: "Written on the Wall II, Graph Conjecture #18"
+      lean: "WrittenOnTheWallII.GraphConjecture18.conjecture18"
+      module: "FormalConjecturesProofs.GraphConjecture18FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/WrittenOnTheWallII/GraphConjecture18.lean`."
+    - source: "Written on the Wall II, Graph Conjecture #24 (disproved)"
+      lean: "WrittenOnTheWallII.GraphConjecture24.conjecture24"
+      module: "FormalConjecturesProofs.GraphConjecture24_25FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/WrittenOnTheWallII/GraphConjecture24.lean`."
+    - source: "Written on the Wall II, Graph Conjecture #25 (disproved)"
+      lean: "WrittenOnTheWallII.GraphConjecture25.conjecture25"
+      module: "FormalConjecturesProofs.GraphConjecture24_25FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/WrittenOnTheWallII/GraphConjecture25.lean`."
+    - source: "Written on the Wall II, Graph Conjecture #33 (disproved)"
+      lean: "WrittenOnTheWallII.GraphConjecture33.conjecture33"
+      module: "FormalConjecturesProofs.GraphConjecture33FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/WrittenOnTheWallII/GraphConjecture33.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Ermelinda DeLaViña's Written on the Wall II.
