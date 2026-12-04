@@ -43,11 +43,8 @@ section AdditiveDefs
 
 open scoped Pointwise
 
-/-- A set `S` is product-free if `S * S` is disjoint from `S`. -/
-@[to_additive IsSumFree /--
-A set `A` is sum-free if `A + A` is disjoint from `A`.
--/]
-def IsProductFree {M : Type*} [Mul M] (S : Set M) : Prop := Disjoint (S * S) S
+/-- A set `A` is sum-free if `A + A` is disjoint from `A`. -/
+def IsSumFree {M : Type*} [Add M] (A : Set M) : Prop := Disjoint (A + A) A
 
 end AdditiveDefs
 
