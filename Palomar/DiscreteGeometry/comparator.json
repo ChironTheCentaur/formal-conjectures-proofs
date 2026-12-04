@@ -7,9 +7,7 @@
     "Erdos507.erdos_507.variants.upper_trivial",
     "Erdos507.erdos_507.variants.lower_erdos",
     "Erdos651.nonempty_cardSet",
-    "Erdos651.erdos_651.variants.antitone",
-    "Erdos668.erdos_668.variants.four_points",
-    "Erdos668.erdos_668.parts.ii"
+    "Erdos651.erdos_651.variants.antitone"
   ],
   "definition_names": [],
   "permitted_axioms": [

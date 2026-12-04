@@ -7,12 +7,16 @@ project:
     Standalone Lean 4 / Mathlib formalizations of eight solved theorems on prime divisors,
     binomial coefficients, prime-sum gaps, and Hall divisibility matchings from the Erdős
     problem collection, matching google-deepmind/formal-conjectures verbatim:
-    (1) Erdős #205: disproof of all three parts asserting eventual representability as 2^k + m
-    with Ω(m) < log log m (or slower-growing bounds);
+    (1) Erdős #205: negative resolution of all three formalized parts — disproof of eventual
+    representability as 2^k + m with Ω(m) < log log m (`parts.i`), negation of the universal
+    claim that eventual representability with Ω(m) < ε log log m holds for every ε > 0
+    (`parts.ii`, establishing that at least one positive ε fails, witnessed by ε = 1), and
+    disproof of eventual representability with Ω(m) < o(log log m) (`parts.iii`);
     (2) Erdős #368: for every δ > 0, infinitely many n satisfy P^+(n(n+1)) ≤ n^δ;
     (3) Erdős #384: Ecklund's (1969) theorem that C(n, k) has a prime factor p ≤ n/2 whenever
     1 < k < n - 1 and (n, k) ∉ {(7, 3), (7, 4)};
-    (4) Erdős #454: limsup (f(n) - 2 p_n) ≥ 2 where f(n) = min_{i < n} (p_{n+i} + p_{n-i});
+    (4) Erdős #454: limsup (f(n) - 2 p_n) ≥ 2 where f(n) = min_{0 < i < n} (p_{n+i} + p_{n-i})
+    (taking the minimum strictly over positive indices 0 < i < n);
     (5) Erdős #650: Erdős–Surányi's (1959) lower bound f(m) ≥ √m for distinct-multiple matchings
     into intervals of length 2N; and
     (6) Erdős #683: the Sylvester–Schur theorem (Erdős 1934) that P^+(C(n, k)) > k for 0 < k ≤ n/2.
@@ -37,18 +41,46 @@ sources:
       - "Paul Erdős"
     type: "paper"
     location: "Annals of Discrete Mathematics 6 (1980), 89-115"
-    relationship: "formalizes"
+    relationship: "background"
     author_endorsement: "n/a"
-    note: "Poses Problem #205 (`Erdos205.erdos_205.parts.i`, `parts.ii`, `parts.iii`)."
+    note: "Poses Erdős Problem #205 on representing n as 2^k + m with few prime factors."
+
+  - title: "Erdős Problem #205 (disproof of eventual representability via CRT constructions)"
+    contributors:
+      - name: "Barreto"
+        role: "solver"
+      - name: "Leeham"
+        role: "solver"
+      - name: "Terence Tao"
+        role: "quantifier"
+      - name: "Boris Alexeev"
+        role: "quantifier"
+      - name: "Thomas Bloom"
+        role: "site-editor"
+    id: "https://www.erdosproblems.com/205"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/205"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Records the disproof of Erdős Problem #205 by Barreto and Leeham (quantified by Tao and Alexeev); this entry formalizes `Erdos205.erdos_205.parts.i`, `parts.ii` (negation of the universal ∀ ε > 0 claim), and `parts.iii`."
 
   - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
     authors:
       - "Paul Erdős"
     type: "paper"
     location: "Proceedings of the Fifth Manitoba Conference on Numerical Mathematics (1976), 25-44"
-    relationship: "formalizes"
+    relationship: "background"
     author_endorsement: "n/a"
-    note: "Poses Problem #368 (`Erdos368.erdos_368.variants.subpower`, proved via cyclotomic factorization of x^M - 1)."
+    note: "Poses Erdős Problem #368 on the largest prime factor of n(n+1)."
+
+  - title: "On two theorems of Gelfond and some of their applications"
+    authors:
+      - "Andrzej Schinzel"
+    type: "paper"
+    location: "Acta Arithmetica 13 (1967/68), 177-236 (Theorem 14, p. 231)"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: "Establishes subpower upper bounds on the largest prime factor of n(n+1) infinitely often (Theorem 14); this formalization proves `Erdos368.erdos_368.variants.subpower` via elementary cyclotomic factorization of x^M - 1."
 
   - title: "On prime divisors of the binomial coefficient"
     authors:
@@ -66,7 +98,7 @@ sources:
     location: "Mathematics of Computation 33 (1979), 399-408"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Studies f(n) = min_{i<n} (p_{n+i} + p_{n-i}) (`Erdos454.erdos_454.variants.two_le_limsup`)."
+    note: "Proves limsup (f(n) - 2 p_n) ≥ 2 where f(n) = min_{0 < i < n} (p_{n+i} + p_{n-i}) over positive indices 0 < i < n (`Erdos454.erdos_454.variants.two_le_limsup`)."
 
   - title: "Bemerkungen zu einer Aufgabe eines mathematischen Wettbewerbs"
     authors:
@@ -99,7 +131,7 @@ related_formalizations:
     note: "Reproduces `Erdos384.erdos_384` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/454.lean"
     relationship: "builds-on"
-    note: "Reproduces `Erdos454.f` and `erdos_454.variants.two_le_limsup` verbatim."
+    note: "Reproduces `Erdos454.f` (with positive-index restriction 0 < i < n) and `erdos_454.variants.two_le_limsup` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/650.lean"
     relationship: "builds-on"
     note: "Reproduces `Erdos650.f` and `erdos_650.variants.erdos_suranyi` verbatim."
@@ -109,7 +141,7 @@ related_formalizations:
 
 formalization:
   scope: >-
-    Complete, sorry-free Lean 4.35.0 proofs of the eight listed declarations using only standard
+    Complete, unconditional Lean 4.35.0 proofs of the eight listed declarations using only standard
     axioms (`propext`, `Classical.choice`, `Quot.sound`). Open or stronger conjectures in the
     same problem files (such as the full lower bound in #368, unboundedness of limsup in #454,
     the exact order of f(m) in #650, or c k log k growth in #683) are not claimed here.
@@ -156,22 +188,22 @@ review:
 alignment:
   namespace: "Erdos205, Erdos368, Erdos384, Erdos454, Erdos650, Erdos683"
   statements:
-    - source: "Disproof of Erdős #205 part i"
+    - source: "Disproof of Erdős #205 part i (Barreto–Leeham)"
       lean: "Erdos205.erdos_205.parts.i"
       module: "FormalConjecturesProofs.Erdos205FC"
       status: "proved"
       note: "Exact match to `FormalConjectures/ErdosProblems/205.lean`."
-    - source: "Disproof of Erdős #205 part ii"
+    - source: "Negation of universal ∀ ε > 0 representability in Erdős #205 part ii (Barreto–Leeham)"
       lean: "Erdos205.erdos_205.parts.ii"
       module: "FormalConjecturesProofs.Erdos205FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/205.lean`."
-    - source: "Disproof of Erdős #205 part iii"
+      note: "Exact match to `FormalConjectures/ErdosProblems/205.lean`; negates the universal claim across ε > 0 (witnessed by ε = 1)."
+    - source: "Disproof of Erdős #205 part iii (Barreto–Leeham)"
       lean: "Erdos205.erdos_205.parts.iii"
       module: "FormalConjecturesProofs.Erdos205FC"
       status: "proved"
       note: "Exact match to `FormalConjectures/ErdosProblems/205.lean`."
-    - source: "Subpower largest prime factor of n(n+1) (Erdős #368)"
+    - source: "Subpower largest prime factor of n(n+1) (Erdős #368; cf. Schinzel 1967, Theorem 14)"
       lean: "Erdos368.erdos_368.variants.subpower"
       module: "FormalConjecturesProofs.Erdos368FC"
       status: "proved"
@@ -181,11 +213,11 @@ alignment:
       module: "FormalConjecturesProofs.Erdos384FC"
       status: "proved"
       note: "Exact match to `FormalConjectures/ErdosProblems/384.lean`."
-    - source: "Lower bound limsup(f(n) - 2 p_n) ≥ 2 (Erdős #454)"
+    - source: "Pomerance (1979), lower bound limsup(f(n) - 2 p_n) ≥ 2 with 0 < i < n (Erdős #454)"
       lean: "Erdos454.erdos_454.variants.two_le_limsup"
       module: "FormalConjecturesProofs.Erdos454FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/454.lean`."
+      note: "Exact match to `FormalConjectures/ErdosProblems/454.lean` (f(n) = min_{0 < i < n} (p_{n+i} + p_{n-i}))."
     - source: "Erdős–Surányi (1959), Mat. Lapok 10, 39-48 (Erdős #650)"
       lean: "Erdos650.erdos_650.variants.erdos_suranyi"
       module: "FormalConjecturesProofs.Erdos650FC"

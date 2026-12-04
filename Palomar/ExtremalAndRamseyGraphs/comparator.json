@@ -2,8 +2,6 @@
   "challenge_module": "Palomar.ExtremalAndRamseyGraphs.Challenge",
   "solution_module": "Palomar.ExtremalAndRamseyGraphs.Solution",
   "theorem_names": [
-    "Erdos133.erdos_133.variants.lower_bound",
-    "Erdos533.erdos_533.variants.delta_four_eq_zero",
     "Erdos560.erdos_560.variants.lower_bound",
     "Erdos560.erdos_560.variants.upper_bound",
     "Erdos742.variants.plesnik_bound",

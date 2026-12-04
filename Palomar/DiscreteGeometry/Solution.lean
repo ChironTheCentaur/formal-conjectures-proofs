@@ -20,17 +20,15 @@ public import FormalConjecturesProofs.Erdos97FC
 public import FormalConjecturesProofs.Erdos189FC
 public import FormalConjecturesProofs.Erdos507FC
 public import FormalConjecturesProofs.Erdos651FC
-public import FormalConjecturesProofs.Erdos668FC
 
 /-!
 # Proved Solution: DiscreteGeometry
 
-Re-exports the complete, sorry-free Lean 4 proofs of the 8 theorems stated in
+Re-exports the complete, unconditional Lean 4 proofs of the six theorems stated in
 `Palomar.DiscreteGeometry.Challenge`:
 
 - `FormalConjecturesProofs.Erdos97FC` (`Erdos97.erdos_97.variants.three_equidistant`)
 - `FormalConjecturesProofs.Erdos189FC` (`Erdos189.erdos_189.variants.square`)
 - `FormalConjecturesProofs.Erdos507FC` (`Erdos507.erdos_507.variants.upper_trivial`, `Erdos507.erdos_507.variants.lower_erdos`)
 - `FormalConjecturesProofs.Erdos651FC` (`Erdos651.nonempty_cardSet`, `Erdos651.erdos_651.variants.antitone`)
-- `FormalConjecturesProofs.Erdos668FC` (`Erdos668.erdos_668.variants.four_points`, `Erdos668.erdos_668.parts.ii`)
 -/

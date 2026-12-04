@@ -2,21 +2,17 @@
 version: "v0.4"
 
 project:
-  name: "Extremal Graph Theory, Diameter-Critical Graphs, and Size Ramsey Numbers (Erdős #133, #533, #560, #742, #1010, #1079)"
+  name: "Extremal Graph Theory, Diameter-Critical Graphs, and Size Ramsey Numbers (Erdős #560, #742, #1010, #1079)"
   description: >-
-    Standalone Lean 4 / Mathlib formalizations of seven solved theorems in extremal graph theory
+    Standalone Lean 4 / Mathlib formalizations of five solved theorems in extremal graph theory
     and size Ramsey numbers from the Erdős problem collection, matching
     google-deepmind/formal-conjectures verbatim:
-    (1) Erdős #133: the Moore-type lower bound f(n) ≥ (1 - ε) √n for the minimum maximum degree
-    of triangle-free diameter-2 graphs;
-    (2) Erdős #533: every K_4-free graph with ≥ δ n^2 edges contains a triangle-free vertex
-    subset of linear size ≥ c n;
-    (3) Erdős #560: the Erdős–Rousseau (1993) lower bound (1/60) n^2 2^n < r̂(K_{n,n}) and
-    EFRS upper bound r̂(K_{n,n}) < (3/2) n^3 2^n on the size Ramsey number of K_{n,n};
-    (4) Erdős #742: Plesník's (1975) upper bound e(G) < 3n(n-1)/8 for diameter-2-critical graphs;
-    (5) Erdős #1010: Rademacher's theorem that every n-vertex graph with ⌊n^2/4⌋ + 1 edges
+    (1) Erdős #560: the Erdős–Rousseau (1993) lower bound (1/60) n^2 2^n < r̂(K_{n,n}) and
+    EFRS (1978) upper bound r̂(K_{n,n}) < (3/2) n^3 2^n on the size Ramsey number of K_{n,n};
+    (2) Erdős #742: Plesník's (1975) upper bound e(G) < 3n(n-1)/8 for diameter-2-critical graphs;
+    (3) Erdős #1010: Rademacher's theorem that every n-vertex graph with ⌊n^2/4⌋ + 1 edges
     contains at least ⌊n/2⌋ triangles; and
-    (6) Erdős #1079: Bollobás and Thomason's (1981) dense-neighborhood Turán theorem.
+    (4) Erdős #1079: Bollobás and Thomason's (1981) dense-neighborhood Turán theorem.
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -32,28 +28,6 @@ classification:
     - "05C12"
 
 sources:
-  - title: "Some old and new problems in various branches of combinatorics"
-    authors:
-      - "Paul Erdős"
-    type: "paper"
-    location: "Discrete Mathematics 165-166 (1997), 227-231"
-    relationship: "formalizes"
-    author_endorsement: "n/a"
-    note: "Poses Problem #133 with the Moore-type √n lower bound (`Erdos133.erdos_133.variants.lower_bound`)."
-
-  - title: "Turán–Ramsey theorems and K_p-independence numbers"
-    authors:
-      - "Paul Erdős"
-      - "András Hajnal"
-      - "Miklós Simonovits"
-      - "Vera T. Sós"
-      - "Endre Szemerédi"
-    type: "paper"
-    location: "Combinatorics, Probability and Computing 3 (1994), 297-325"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Records the K_4-free dense graph triangle-free subset bound (`Erdos533.erdos_533.variants.delta_four_eq_zero`)."
-
   - title: "The size Ramsey number of a complete bipartite graph"
     authors:
       - "Paul Erdős"
@@ -105,15 +79,9 @@ sources:
     note: "Solves Erdős #1079 (`Erdos1079.erdos_1079`)."
 
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/133.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Erdos133.f` and `erdos_133.variants.lower_bound` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/533.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Erdos533.erdos_533.variants.delta_four_eq_zero` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/560.lean"
     relationship: "builds-on"
-    note: "Reproduces `SimpleGraph.sizeRamsey`, `erdos_560.variants.lower_bound`, and `upper_bound` verbatim."
+    note: "Reproduces `SimpleGraph.sizeRamsey`, `Erdos560.erdos_560.variants.lower_bound`, and `upper_bound` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/742.lean"
     relationship: "builds-on"
     note: "Reproduces `Erdos742.IsDiameter2Critical` and `Erdos742.variants.plesnik_bound` verbatim."
@@ -126,11 +94,10 @@ related_formalizations:
 
 formalization:
   scope: >-
-    Complete, sorry-free Lean 4.35.0 proofs of the seven listed declarations using only standard
+    Complete, unconditional Lean 4.35.0 proofs of the five listed declarations using only standard
     axioms (`propext`, `Classical.choice`, `Quot.sound`). Open or stronger conjectures in the
-    same files (such as Hanson–Seyffarth/Füredi–Seress in #133, K_5-free in #533, exact order
-    of r̂(K_{n,n}) in #560, the Murty–Simonovits n^2/4 bound in #742, and multi-edge
-    supersaturation in #1010) are not claimed here.
+    same files (such as exact order of r̂(K_{n,n}) in #560, the Murty–Simonovits n^2/4 bound
+    in #742, and multi-edge supersaturation in #1010) are not claimed here.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -151,10 +118,9 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local machine"
       prompting_notes: >-
-        Combinatorial proofs via Moore 2-step neighborhoods (#133), max-degree handshaking (#533),
-        first-moment 2-coloring and discrete Jensen double counting (#560), degree-split edge
-        mapping (#742), induction on n with Turán's theorem (#1010), and Bondy/Bollobás–Thomason
-        neighborhood averaging (#1079).
+        Combinatorial proofs via first-moment 2-coloring and discrete Jensen double counting (#560),
+        degree-split edge mapping (#742), induction on n with Turán's theorem (#1010), and
+        Bondy/Bollobás–Thomason neighborhood averaging (#1079).
   spend_usd: "subscription-based"
   notes: >-
     Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
@@ -169,22 +135,12 @@ review:
   reviewers:
     - "Skyler Niedzielski"
   notes: >-
-    All seven declarations were verified for exact match against `google-deepmind/formal-conjectures`,
+    All five declarations were verified for exact match against `google-deepmind/formal-conjectures`,
     compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
 
 alignment:
-  namespace: "Erdos133, Erdos533, Erdos560, Erdos742, Erdos1010, Erdos1079"
+  namespace: "Erdos560, Erdos742, Erdos1010, Erdos1079"
   statements:
-    - source: "Moore-type √n lower bound for diameter-2 triangle-free graphs (Erdős #133)"
-      lean: "Erdos133.erdos_133.variants.lower_bound"
-      module: "FormalConjecturesProofs.Erdos133FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/133.lean`."
-    - source: "Linear-size triangle-free set in dense K_4-free graphs (Erdős #533)"
-      lean: "Erdos533.erdos_533.variants.delta_four_eq_zero"
-      module: "FormalConjecturesProofs.Erdos533FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/533.lean`."
     - source: "Erdős–Rousseau (1993), size Ramsey lower bound for K_{n,n} (Erdős #560)"
       lean: "Erdos560.erdos_560.variants.lower_bound"
       module: "FormalConjecturesProofs.Erdos560FC"

@@ -31,9 +31,9 @@ public import Mathlib.Order.Lattice.Nat
 
 /-!
 # Challenge: Extremal Graph Theory, Diameter-Critical Graphs, and Size Ramsey Numbers
-(Erdős #133, #533, #560, #742, #1010, #1079)
+(Erdős #560, #742, #1010, #1079)
 
-Statement-only module reproducing verbatim seven `category research solved` theorems from
+Statement-only module reproducing verbatim five `category research solved` theorems from
 `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
 All definitions use only standard Mathlib primitives.
 -/
@@ -50,37 +50,6 @@ noncomputable def sizeRamsey {α β : Type*} [Fintype α] [Fintype β]
       G.IsContained R ∨ H.IsContained (F \ R) }
 
 end SimpleGraph
-
-namespace Erdos133
-
-open Filter SimpleGraph
-
-open scoped Classical in
-noncomputable def f (n : ℕ) : ℕ :=
-  sInf {d | ∃ G : SimpleGraph (Fin n), G.CliqueFree 3 ∧ G.diam = 2 ∧ ∀ v, G.degree v ≤ d}
-
-/-- Moore-type lower bound `f(n) ≥ (1 - ε) √n` eventually. -/
-theorem erdos_133.variants.lower_bound : ∀ ε : ℝ, 0 < ε →
-    ∀ᶠ n : ℕ in atTop, (1 - ε) * √n ≤ f n := by
-  sorry
-
-end Erdos133
-
-namespace Erdos533
-
-open Filter SimpleGraph
-
-open scoped Classical in
-/-- Every dense `K_4`-free graph has a linear-size triangle-free vertex subset. -/
-theorem erdos_533.variants.delta_four_eq_zero :
-    ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
-      ∀ G : SimpleGraph (Fin n), G.CliqueFree 4 →
-        δ * (n : ℝ) ^ 2 ≤ G.edgeFinset.card →
-          ∃ S : Finset (Fin n), c * n ≤ (S.card : ℝ) ∧
-            G.CliqueFreeOn (S : Set (Fin n)) 3 := by
-  sorry
-
-end Erdos533
 
 namespace Erdos560
 

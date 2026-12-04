@@ -21,7 +21,6 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Analysis.Convex.Independent
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.TwoDim
-public import Mathlib.Data.Finset.Sym
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 public import Mathlib.Geometry.Euclidean.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
@@ -29,9 +28,9 @@ public import Mathlib.LinearAlgebra.AffineSpace.Independent
 public import Mathlib.LinearAlgebra.Orientation
 
 /-!
-# Challenge: Discrete and Combinatorial Geometry (Erdős #97, #189, #507, #651, #668)
+# Challenge: Discrete and Combinatorial Geometry (Erdős #97, #189, #507, #651)
 
-Statement-only module reproducing verbatim eight `category research solved` theorems from
+Statement-only module reproducing verbatim six `category research solved` theorems from
 `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
 All definitions use only standard Mathlib primitives.
 -/
@@ -51,10 +50,6 @@ noncomputable instance Module.orientedEuclideanSpaceFinTwo : Module.Oriented ℝ
 
 instance fact_finrank_euclideanSpace_fin_two : Fact (Module.finrank ℝ ℝ² = 2) :=
   ⟨finrank_euclideanSpace_fin⟩
-
-/-- Number of pairs of points in `s` at unit distance. -/
-noncomputable def unitDistNum {X : Type*} [MetricSpace X] (s : Finset X) : ℕ :=
-  #{p ∈ s.sym2 | dist p.out.1 p.out.2 = 1}
 
 namespace EuclideanGeometry
 
@@ -93,7 +88,8 @@ def HasNEquidistantPointsOn (n : ℕ) (A : Finset ℝ²) (B : Finset ℝ²) : Pr
 def HasNEquidistantProperty (n : ℕ) (A : Finset ℝ²) : Prop :=
   HasNEquidistantPointsOn n A A
 
-/-- Danzer's 9-point convex polygon in which every vertex has 3 equidistant vertices. -/
+/-- Existence of a nonempty finite convex-independent set in `ℝ²` in which every point has at
+least 3 equidistant points (no cardinality bound is stated in the theorem; witnessed by Danzer's 9-gon). -/
 theorem erdos_97.variants.three_equidistant :
     ∃ A : Finset ℝ², A.Nonempty ∧ ConvexIndep A ∧ HasNEquidistantProperty 3 A := by
   sorry
@@ -111,7 +107,8 @@ def Erdos189For (P : ℝ² → ℝ² → ℝ² → ℝ² → Prop) (A : ℝ² �
       A a b c d = area ∧
       P a b c d
 
-/-- Finite colourings of `ℝ²` can avoid monochromatic squares of arbitrary area. -/
+/-- Negation of `Erdos189For` for squares: there exists a finite colouring of `ℝ²` such that
+each colour class lacks a monochromatic square of at least one positive area. -/
 theorem erdos_189.variants.square :
     ¬ Erdos189For
       (fun a b c d ↦
@@ -168,36 +165,5 @@ theorem erdos_651.variants.antitone {k : ℕ} (hk : 2 ≤ k) (n : ℕ) : f (k + 
   sorry
 
 end Erdos651
-
-namespace Erdos90
-
-noncomputable def unitDistanceCounts (n : ℕ) : Set ℕ :=
-  {unitDistNum points | (points : Finset ℝ²) (_ : points.card = n)}
-
-noncomputable def maxUnitDistances (n : ℕ) : ℕ :=
-  sSup (unitDistanceCounts n)
-
-end Erdos90
-
-namespace Erdos668
-
-open Erdos90
-
-/-- Uniqueness up to isometry of the 4-point unit-distance maximizer (two equilateral triangles). -/
-theorem erdos_668.variants.four_points :
-    ∃ a b c d : ℝ², dist a b = 1 ∧ dist a c = 1 ∧ dist b c = 1 ∧ dist b d = 1 ∧ dist c d = 1 ∧
-      ({a, b, c, d} : Finset ℝ²).card = 4 ∧
-      ∀ B : Finset ℝ², B.card = 4 →
-        (unitDistNum B = maxUnitDistances 4 ↔ ∃ f : ℝ² ≃ᵢ ℝ², f '' {a, b, c, d} = B) := by
-  sorry
-
-/-- Disproof of non-uniqueness for all `n > 3` (fails at `n = 4`). -/
-theorem erdos_668.parts.ii :
-    ¬ ∀ n : ℕ, 3 < n → ∃ A B : Finset ℝ², A.card = n ∧ B.card = n ∧
-      unitDistNum A = maxUnitDistances n ∧ unitDistNum B = maxUnitDistances n ∧
-      ¬ ∃ f : ℝ² ≃ᵢ ℝ², f '' A = B := by
-  sorry
-
-end Erdos668
 
 end

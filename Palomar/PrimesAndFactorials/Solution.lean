@@ -26,7 +26,7 @@ public import FormalConjecturesProofs.Erdos683FC
 /-!
 # Proved Solution: PrimesAndFactorials
 
-Re-exports the complete, sorry-free Lean 4 proofs of the 8 theorems stated in
+Re-exports the complete, unconditional Lean 4 proofs of the 8 theorems stated in
 `Palomar.PrimesAndFactorials.Challenge`:
 
 - `FormalConjecturesProofs.Erdos205FC` (`Erdos205.erdos_205.parts.i`, `Erdos205.erdos_205.parts.ii`, `Erdos205.erdos_205.parts.iii`)

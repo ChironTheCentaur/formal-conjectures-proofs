@@ -55,7 +55,8 @@ theorem erdos_205.parts.i :
     ¬ ∀ᶠ n : ℕ in atTop, IsRepresentable (fun m => Real.log (Real.log m)) n := by
   sorry
 
-/-- Disproof of representability with `Ω(m) < ε log log m` for every `ε > 0`. -/
+/-- Negation of the universal claim that for every `ε > 0`, all sufficiently large `n` are
+representable as `2^k + m` with `Ω(m) < ε log log m` (establishes that at least one `ε > 0` fails). -/
 theorem erdos_205.parts.ii :
     ¬ ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       IsRepresentable (fun m => ε * Real.log (Real.log m)) n := by

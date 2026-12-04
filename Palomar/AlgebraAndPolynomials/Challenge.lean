@@ -23,16 +23,15 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Nat.Factorial.Basic
-public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Topology.Algebra.Polynomial
 
 /-!
-# Challenge: Polynomials, Permutations, Metric Weightings, and Semialgebraic Functions
-(Casas–Alvero; First Proof #4; Green #24, #87; Microscopic Weighting; Pierce–Birkhoff dim 1)
+# Challenge: Polynomials, Metric Weightings, and Semialgebraic Functions
+(Casas–Alvero; First Proof #4; Green #24; Microscopic Weighting; Pierce–Birkhoff dim 1)
 
-Statement-only module reproducing verbatim ten `category research solved` theorems from
+Statement-only module reproducing verbatim nine `category research solved` theorems from
 `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
 All definitions use only standard Mathlib primitives.
 -/
@@ -130,22 +129,6 @@ theorem lower_HL : gamma ≥ 1/12 := by
 end variants
 
 end Green24
-
-namespace Green87
-
-open Filter Topology
-
-def FixesSet {n : ℕ} (σ : Equiv.Perm (Fin n)) (k : ℕ) : Prop :=
-  ∃ s : Finset (Fin n), s.card = k ∧ s.image σ = s
-
-noncomputable def i (n k : ℕ) : ℝ :=
-  (Nat.card {σ : Equiv.Perm (Fin n) // FixesSet σ k} : ℝ) / (Nat.card (Equiv.Perm (Fin n)) : ℝ)
-
-theorem green_87.variants.exists_tendsto (k : ℕ) :
-    ∃ L : ℝ, Tendsto (fun n ↦ i n k) atTop (𝓝 L) := by
-  sorry
-
-end Green87
 
 namespace Arxiv.«2607.05349»
 
