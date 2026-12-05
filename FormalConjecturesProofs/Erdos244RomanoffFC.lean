@@ -2544,6 +2544,13 @@ open Filter
 
 namespace Set
 
+/--
+Given a set `S` and an element `b` in an order `β`, where all intervals bounded above are finite,
+we define the partial density of `S` (relative to a set `A`) to be the proportion of elements in
+`{x ∈ A | x < b}` that lie in `S ∩ A`.
+
+This definition was inspired from https://github.com/b-mehta/unit-fractions
+-/
 @[inline]
 noncomputable abbrev partialDensity {β : Type*} [Preorder β] [LocallyFiniteOrderBot β]
     (S : Set β) (A : Set β := Set.univ) (b : β) : ℝ :=
@@ -2554,6 +2561,11 @@ theorem partialDensity_le_one {β : Type*} [Preorder β] [LocallyFiniteOrderBot 
   apply div_le_one_of_le₀ _ (Nat.cast_nonneg _)
   exact mod_cast Set.ncard_le_ncard <| Set.inter_subset_inter_left _ inter_subset_right
 
+/--
+Given a set `S` in an order `β`, where all intervals bounded above are finite, we define the lower
+density of `S` (relative to a set `A`) to be the liminf of the partial densities of `S`
+(relative to `A`) for `b → ∞`.
+-/
 noncomputable def lowerDensity {β : Type*} [Preorder β] [LocallyFiniteOrderBot β]
     (S : Set β) (A : Set β := Set.univ) : ℝ :=
   atTop.liminf fun (b : β) ↦ S.partialDensity A b
@@ -2615,6 +2627,10 @@ end Erdos244RomanoffFC
 
 namespace Erdos244
 
+/-- Romanoff [Ro34] proved that the answer is yes if $C$ is an integer.
+
+[Ro34] Romanoff, N. P., _Über einige Sätze der additiven Zahlentheorie_.
+Math. Ann. (1934), 668-678. -/
 theorem erdos_244.variants.Romanoff {C : ℕ} (hC : 1 < C) :
     0 < { p + ⌊C ^ k⌋₊ | (p) (k) (_ : p.Prime) }.lowerDensity := by
   exact Erdos244RomanoffFC.romanoff hC
