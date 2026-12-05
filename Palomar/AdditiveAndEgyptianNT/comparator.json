@@ -13,6 +13,5 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "enable_nanoda": false,
-  "allow_sorry": false
+  "enable_nanoda": false
 }
