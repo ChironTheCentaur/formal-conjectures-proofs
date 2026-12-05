@@ -3,18 +3,21 @@ module
 public import Mathlib
 
 /-!
-# Asymptotic existence of weighing matrices: reduction to odd symmetric pieces
+# Asymptotic existence of weighing matrices
 
 Upstream: `google-deepmind/formal-conjectures`, `FormalConjectures/Wikipedia/WeighingMatrix.lean`
 @ `5df6107b116f`, theorem `WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic`.
 The definition `IsWeighingMatrix` is copied verbatim from upstream.
 
-*Status: PARTIAL.* This file proves the upstream statement for every weight `w`, assuming one
-named input, `OddSymmetricSquareWeight p` for every prime `p ≥ 5`: a symmetric weighing matrix of
-odd order and weight `p²` exists. The cases `p = 2, 3` are proved here from explicit circulant
-weighing matrices `CW(7, 4)` and `CW(13, 9)`, so the statement is proved unconditionally for every
-`w` that is a sum of four squares of `{2,3}`-smooth numbers (`asymptotic_of_smooth`), in
-particular for every `w ≤ 50` (`asymptotic_le_fifty`).
+*Status: DONE, 0 named Props.* `weighing_matrix_conjecture.variants.asymptotic` is proved for
+every weight `w`. The reduction `asymptotic_of_oddSymmetricSquareWeight` needs a symmetric weighing
+matrix of odd order and weight `p²` for each prime `p`; `p = 2` comes from the circulant `CW(7, 4)`
+and every odd `p` from a matrix developed over `GF(p³)ˣ / GF(p)ˣ` (section `SW`, order
+`p² + p + 1`). The circulant `CW(13, 9)` also gives `p = 3` directly, which the unconditional
+corollaries `asymptotic_of_smooth` and `asymptotic_le_fifty` use. This existence result is due to
+Geramita–Seberry and Craigen; the odd-order pieces `W(q² + q + 1, q²)` are classical
+(Seberry–Whiteman 1975). The proof here is our own: the `SW` matrix is built from the
+character `x ↦ η(Tr x) λ(x)` rather than from a near difference set.
 
 *Route (own).*
 1. Symmetric, pairwise commuting `{0,±1}` pieces `A₁, …, A_r` with `∑ Aᵢ² = w·1`, plugged into a
@@ -26,6 +29,8 @@ particular for every `w ≤ 50` (`asymptotic_le_fifty`).
 4. Direct sums make the set of orders additive; `gcd(N, 2^(w-1)) = 1` and a Frobenius step give
    `W(4m, w)` for all `m ≥ N·2^(w-1)`.
 5. Kronecker products reduce `OddSymmetricSquareWeight k` to primes `k = p`.
+6. For odd `p`: `h x = η(Tr x)·λ(x)` on `GF(p³)` is constant on `GF(p)ˣ`-cosets and has
+   autocorrelation `p²(p-1)·[b ∈ GF(p)ˣ]`; `M s t = h̄(s t)` on the quotient is the piece.
 -/
 
 @[expose] public section
@@ -561,5 +566,375 @@ theorem asymptotic_le_fifty (w : ℕ) (hw : w ≤ 50) :
   · exact asymptotic_of_decomp' oddSym_zero (oddSym_two_three 2 0) (oddSym_two_three 2 0) (oddSym_two_three 2 0) (by norm_num)
   · exact asymptotic_of_decomp' oddSym_zero (oddSym_two_three 1 0) (oddSym_two_three 0 1) (oddSym_two_three 1 1) (by norm_num)
   · exact asymptotic_of_decomp' (oddSym_two_three 0 0) (oddSym_two_three 1 0) (oddSym_two_three 0 1) (oddSym_two_three 1 1) (by norm_num)
+
+/-! ## The odd symmetric pieces: `OddSymmetricSquareWeight p` for every odd prime `p`
+
+Own construction. Let `𝔽 = GF(p³)`, `η` the quadratic character of `ZMod p`, `λ` that of `𝔽`, and
+`h x = η (Tr x) · λ x`. Since `[𝔽 : 𝔽_p] = 3` is odd, `λ` restricts to `η` on `𝔽_p`, so `h` is
+constant on cosets of `𝔽_pˣ`. Its multiplicative autocorrelation `∑ₓ h x · h (b x)` is
+`p²(p - 1)` for `b ∈ 𝔽_pˣ` and `0` otherwise (for `b ∉ 𝔽_p` the map `x ↦ (Tr x, Tr (b x))` is
+onto `𝔽_p²` and `∑ η = 0`). Hence `M s t = h̄ (s t)` on `H = 𝔽ˣ / 𝔽_pˣ`, of odd order
+`p² + p + 1`, is a symmetric weighing matrix of weight `p²`. -/
+
+namespace SW
+
+/-- Sum of `φ ∘ f` when every fibre of `f` has `k` elements. -/
+lemma sum_comp_of_fibers {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β] (f : α → β)
+    (k : ℕ) (hk : ∀ b, (Finset.univ.filter (fun a => f a = b)).card = k) (φ : β → ℤ) :
+    ∑ a, φ (f a) = k * ∑ b, φ b := by
+  rw [← Finset.sum_fiberwise Finset.univ f (fun a => φ (f a)), Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [Finset.sum_congr rfl (g := fun _ => φ b) (fun a ha => by
+    rw [(Finset.mem_filter.mp ha).2]), Finset.sum_const, hk b, nsmul_eq_mul]
+
+lemma card_eq_of_fibers {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β] (f : α → β)
+    (k : ℕ) (hk : ∀ b, (Finset.univ.filter (fun a => f a = b)).card = k) :
+    Fintype.card α = Fintype.card β * k := by
+  have := sum_comp_of_fibers f k hk (fun _ => 1)
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one] at this
+  exact_mod_cast this.trans (mul_comm _ _)
+
+/-- Fibres of a surjective additive hom of finite groups all have the size of the kernel. -/
+lemma addHom_fibers {G A : Type*} [AddGroup G] [Fintype G] [AddMonoid A] [DecidableEq A]
+    (f : G →+ A) (hf : Function.Surjective f) (b : A) :
+    (Finset.univ.filter (fun a => f a = b)).card =
+      (Finset.univ.filter (fun a => f a = 0)).card :=
+  AddMonoidHom.card_fiber_eq_of_mem_range f (hf b) (hf 0)
+
+lemma monoidHom_fibers {G M : Type*} [Group G] [Fintype G] [Monoid M] [DecidableEq M]
+    (f : G →* M) (hf : Function.Surjective f) (b : M) :
+    (Finset.univ.filter (fun a => f a = b)).card =
+      (Finset.univ.filter (fun a => f a = 1)).card :=
+  MonoidHom.card_fiber_eq_of_mem_range f (hf b) (hf 1)
+
+variable (p : ℕ) [hp : Fact p.Prime]
+
+local notation "𝔽" => GaloisField p 3
+
+noncomputable local instance instFintypeGF : Fintype 𝔽 := Fintype.ofFinite _
+noncomputable local instance instDecEqGF : DecidableEq 𝔽 := Classical.decEq _
+
+lemma card_F : Fintype.card 𝔽 = p ^ 3 := by
+  rw [← Nat.card_eq_fintype_card, GaloisField.card p 3 (by norm_num)]
+
+/-- The absolute trace `GF(p³) → 𝔽_p`. -/
+noncomputable def tr : 𝔽 →ₗ[ZMod p] ZMod p := Algebra.trace (ZMod p) 𝔽
+
+lemma tr_nondeg {a : 𝔽} (h : ∀ x, tr p (a * x) = 0) : a = 0 :=
+  (traceForm_nondegenerate (ZMod p) 𝔽).1 a (fun x => by simpa [tr] using h x)
+
+
+
+lemma ringChar_F : ringChar 𝔽 = p := ringChar.eq 𝔽 p
+
+lemma tr_surj : Function.Surjective (tr p) := by
+  obtain ⟨x₀, hx₀⟩ : ∃ x, tr p x ≠ 0 := by
+    by_contra h
+    push Not at h
+    exact one_ne_zero (tr_nondeg p (a := 1) (fun x => by rw [one_mul]; exact h x))
+  intro c
+  refine ⟨(c / tr p x₀) • x₀, ?_⟩
+  rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hx₀]
+
+/-- Kernel size of the trace: `p²`. -/
+lemma tr_fiber (b : ZMod p) :
+    (Finset.univ.filter (fun a => tr p a = b)).card = p ^ 2 := by
+  have hf := addHom_fibers (tr p).toAddMonoidHom (tr_surj p)
+  have hk := card_eq_of_fibers (tr p) _ (fun b => hf b)
+  rw [card_F, ZMod.card] at hk
+  have : (Finset.univ.filter (fun a => tr p a = 0)).card = p ^ 2 := by
+    have hp0 : 0 < p := hp.out.pos
+    have : p ^ 3 = p * p ^ 2 := by ring
+    rw [this] at hk
+    exact (Nat.eq_of_mul_eq_mul_left hp0 hk).symm
+  rw [← this]; exact hf b
+
+/-- `η`: the quadratic character of `𝔽_p`; `λ`: that of `GF(p³)`. -/
+noncomputable abbrev η : MulChar (ZMod p) ℤ := quadraticChar (ZMod p)
+noncomputable abbrev lam : MulChar 𝔽 ℤ := quadraticChar 𝔽
+
+lemma sum_eta_sq : ∑ t : ZMod p, η p t * η p t = p - 1 := by
+  have : ∀ t : ZMod p, η p t * η p t = if t = 0 then 0 else 1 := by
+    intro t
+    split_ifs with ht
+    · simp [ht]
+    · rw [← sq]; exact quadraticChar_sq_one ht
+  simp_rw [this]
+  rw [Finset.sum_ite, Finset.sum_const_zero, zero_add, Finset.sum_const, nsmul_eq_mul, mul_one]
+  have : (Finset.univ.filter (fun t : ZMod p => ¬ t = 0)).card = p - 1 := by
+    rw [Finset.filter_ne' Finset.univ (0 : ZMod p), Finset.card_erase_of_mem (Finset.mem_univ _),
+      Finset.card_univ, ZMod.card]
+  rw [this, Nat.cast_sub hp.out.one_lt.le, Nat.cast_one]
+
+lemma sum_eta (hp2 : p ≠ 2) : ∑ t : ZMod p, η p t = 0 :=
+  quadraticChar_sum_zero (by rw [ZMod.ringChar_zmod_n]; exact hp2)
+
+/-- The sequence: `h x = η(tr x) · λ(x)`. -/
+noncomputable def h (x : 𝔽) : ℤ := η p (tr p x) * lam p x
+
+lemma tern_qc {K : Type*} [Field K] [Fintype K] [DecidableEq K] (a : K) :
+    Tern (quadraticChar K a) := by
+  by_cases ha : a = 0
+  · simp [ha, Tern]
+  · rcases quadraticChar_dichotomy ha with h | h <;> simp [h, Tern]
+
+lemma tern_h (x : 𝔽) : Tern (h p x) := tern_mul (tern_qc _) (tern_qc _)
+
+lemma lam_sq {x : 𝔽} (hx : x ≠ 0) : lam p x * lam p x = 1 := by
+  rw [← sq]; exact quadraticChar_sq_one hx
+
+/-- Factor `λ(b)` out of the autocorrelation. -/
+lemma autocorr_eq (b : 𝔽) :
+    ∑ x, h p x * h p (b * x) = lam p b * ∑ x, η p (tr p x) * η p (tr p (b * x)) := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  by_cases hx : x = 0
+  · simp [hx, h]
+  · simp only [h, map_mul]
+    have := lam_sq p hx
+    linear_combination (η p (tr p x) * η p (tr p (b * x)) * lam p b) * this
+
+/-- On the base field the two characters agree (odd degree). -/
+lemma lam_algebraMap (hp2 : p ≠ 2) (c : ZMod p) : lam p (algebraMap (ZMod p) 𝔽 c) = η p c := by
+  by_cases hc : c = 0
+  · simp [hc]
+  have hc' : algebraMap (ZMod p) 𝔽 c ≠ 0 := by
+    rwa [ne_eq, map_eq_zero_iff _ (algebraMap (ZMod p) 𝔽).injective]
+  have hF : ringChar 𝔽 ≠ 2 := by rw [ringChar_F]; exact hp2
+  have hZ : ringChar (ZMod p) ≠ 2 := by rw [ZMod.ringChar_zmod_n]; exact hp2
+  rw [quadraticChar_eq_pow_of_char_ne_two hF hc', quadraticChar_eq_pow_of_char_ne_two hZ hc]
+  have hpow : algebraMap (ZMod p) 𝔽 c ^ (Fintype.card 𝔽 / 2) =
+      algebraMap (ZMod p) 𝔽 (c ^ (Fintype.card (ZMod p) / 2)) := by
+    rw [← map_pow]
+    congr 1
+    rw [card_F, ZMod.card]
+    have hodd : Odd p := hp.out.odd_of_ne_two hp2
+    obtain ⟨m, rfl⟩ := hodd
+    have h1 : c ^ (2 * m) = 1 := by
+      have := ZMod.pow_card_sub_one_eq_one hc
+      simpa using this
+    have e1 : (2 * m + 1) ^ 3 / 2 = m + 2 * m * (2 * m ^ 2 + 3 * m + 1) := by
+      have : (2 * m + 1) ^ 3 = 2 * (m + 2 * m * (2 * m ^ 2 + 3 * m + 1)) + 1 := by ring
+      omega
+    have e2 : (2 * m + 1) / 2 = m := by omega
+    rw [e1, e2, pow_add, pow_mul, h1, one_pow, mul_one]
+  have hone : ∀ y : ZMod p, algebraMap (ZMod p) 𝔽 y = 1 ↔ y = 1 := fun y => by
+    rw [← map_one (algebraMap (ZMod p) 𝔽)]; exact (algebraMap (ZMod p) 𝔽).injective.eq_iff
+  rw [hpow]
+  simp only [hone]
+
+
+lemma tr_algebraMap_mul (c : ZMod p) (x : 𝔽) :
+    tr p (algebraMap (ZMod p) 𝔽 c * x) = c * tr p x := by
+  rw [← Algebra.smul_def, map_smul, smul_eq_mul]
+
+/-- Autocorrelation at a base-field shift. -/
+lemma autocorr_base (hp2 : p ≠ 2) {c : ZMod p} (hc : c ≠ 0) :
+    ∑ x, h p x * h p (algebraMap (ZMod p) 𝔽 c * x) = (p : ℤ) ^ 2 * (p - 1) := by
+  rw [autocorr_eq, lam_algebraMap p hp2]
+  simp_rw [tr_algebraMap_mul, map_mul]
+  have e : ∀ x : 𝔽, η p (tr p x) * (η p c * η p (tr p x)) =
+      η p c * (η p (tr p x) * η p (tr p x)) := fun x => by ring
+  simp_rw [e, ← Finset.mul_sum]
+  rw [sum_comp_of_fibers (tr p) (p ^ 2) (tr_fiber p) (fun t => η p t * η p t), sum_eta_sq,
+    ← mul_assoc, ← map_mul, ← sq, quadraticChar_sq_one' hc]
+  push_cast; ring
+
+/-- The pair map `x ↦ (tr x, tr (b x))`. -/
+noncomputable def L (b : 𝔽) : 𝔽 →ₗ[ZMod p] ZMod p × ZMod p :=
+  LinearMap.prod (tr p) ((tr p).comp (LinearMap.mulLeft (ZMod p) b))
+
+lemma L_surj {b : 𝔽} (hb : b ∉ Set.range (algebraMap (ZMod p) 𝔽)) :
+    Function.Surjective (L p b) := by
+  rw [← LinearMap.range_eq_top]
+  by_contra hne
+  obtain ⟨f, hf0, hfle⟩ :=
+    Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hne)
+  set c₁ := f (1, 0)
+  set c₂ := f (0, 1)
+  have hf : ∀ a c : ZMod p, f (a, c) = a * c₁ + c * c₂ := by
+    intro a c
+    have : ((a, c) : ZMod p × ZMod p) = a • (1, 0) + c • (0, 1) := by simp
+    rw [this, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
+  have hzero : ∀ x : 𝔽, tr p ((algebraMap (ZMod p) 𝔽 c₁ + algebraMap (ZMod p) 𝔽 c₂ * b) * x)
+      = 0 := by
+    intro x
+    have hx : f (tr p x, tr p (b * x)) = 0 := hfle ⟨x, rfl⟩
+    rw [hf] at hx
+    rw [add_mul, map_add, mul_assoc, tr_algebraMap_mul, tr_algebraMap_mul]
+    linear_combination hx
+  have hcomb := tr_nondeg p hzero
+  have hc₂ : c₂ = 0 := by
+    by_contra h2
+    apply hb
+    refine ⟨-c₁ / c₂, ?_⟩
+    have : algebraMap (ZMod p) 𝔽 c₂ ≠ 0 := by
+      rwa [ne_eq, map_eq_zero_iff _ (algebraMap (ZMod p) 𝔽).injective]
+    rw [map_div₀, map_neg]
+    field_simp
+    linear_combination -hcomb
+  have hc₁ : c₁ = 0 := by
+    rw [hc₂, map_zero, zero_mul, add_zero, map_eq_zero_iff _ (algebraMap (ZMod p) 𝔽).injective]
+      at hcomb
+    exact hcomb
+  apply hf0
+  ext <;> simp [c₁, c₂] at hc₁ hc₂ ⊢ <;> assumption
+
+/-- Autocorrelation off the base field vanishes. -/
+lemma autocorr_off (hp2 : p ≠ 2) {b : 𝔽} (hb : b ∉ Set.range (algebraMap (ZMod p) 𝔽)) :
+    ∑ x, h p x * h p (b * x) = 0 := by
+  rw [autocorr_eq]
+  have hfib := addHom_fibers (L p b).toAddMonoidHom (L_surj p hb)
+  have := sum_comp_of_fibers (L p b) _ (fun y => hfib y) (fun y => η p y.1 * η p y.2)
+  have hL : ∀ x, L p b x = (tr p x, tr p (b * x)) := fun x => rfl
+  simp only [hL] at this
+  rw [this, Fintype.sum_prod_type]
+  simp_rw [← Finset.mul_sum, ← Finset.sum_mul, sum_eta p hp2]
+  simp
+
+
+lemma h_zero : h p 0 = 0 := by simp [h]
+
+/-- Sum over `𝔽ˣ` equals sum over `𝔽` for a function vanishing at `0`. -/
+lemma sum_units_eq (g : 𝔽 → ℤ) (hg : g 0 = 0) : ∑ u : 𝔽ˣ, g u = ∑ x, g x := by
+  rw [Fintype.sum_eq_add_sum_subtype_ne g 0, hg, zero_add]
+  exact Fintype.sum_equiv (unitsEquivNeZero) _ _ (fun u => rfl)
+
+/-- The base-field units inside `GF(p³)ˣ`. -/
+noncomputable def K : Subgroup 𝔽ˣ := (Units.map (algebraMap (ZMod p) 𝔽).toMonoidHom).range
+
+lemma map_units_injective :
+    Function.Injective (Units.map (algebraMap (ZMod p) 𝔽).toMonoidHom) := by
+  intro a b hab
+  ext
+  have := congrArg (fun u : 𝔽ˣ => (u : 𝔽)) hab
+  simpa using (algebraMap (ZMod p) 𝔽).injective this
+
+lemma mem_K {u : 𝔽ˣ} : u ∈ K p ↔ (u : 𝔽) ∈ Set.range (algebraMap (ZMod p) 𝔽) := by
+  constructor
+  · rintro ⟨c, rfl⟩; exact ⟨c, rfl⟩
+  · rintro ⟨c, hc⟩
+    have hc0 : c ≠ 0 := by
+      rintro rfl; simp at hc; exact u.ne_zero hc.symm
+    refine ⟨Units.mk0 c hc0, ?_⟩
+    ext; simpa using hc
+
+lemma h_mul_K (hp2 : p ≠ 2) (u k : 𝔽ˣ) (hk : k ∈ K p) : h p ((u * k : 𝔽ˣ) : 𝔽) = h p u := by
+  obtain ⟨c, hc⟩ := (mem_K p).1 hk
+  have hc0 : c ≠ 0 := by rintro rfl; simp at hc; exact k.ne_zero hc.symm
+  rw [Units.val_mul, ← hc, mul_comm, h, h, tr_algebraMap_mul, map_mul, map_mul,
+    lam_algebraMap p hp2]
+  have : η p c * η p c = 1 := by rw [← sq]; exact quadraticChar_sq_one hc0
+  linear_combination (η p (tr p u) * lam p u) * this
+
+local notation "H" => 𝔽ˣ ⧸ K p
+
+noncomputable local instance instFintypeH : Fintype H := Fintype.ofFinite _
+noncomputable local instance instDecEqH : DecidableEq H := Classical.decEq _
+
+/-- `h` descends to the quotient `GF(p³)ˣ / GF(p)ˣ`. -/
+noncomputable def hbar (hp2 : p ≠ 2) (t : H) : ℤ :=
+  Quotient.liftOn' t (fun u : 𝔽ˣ => h p u) (fun a b hab => by
+    have hab' : a⁻¹ * b ∈ K p := QuotientGroup.leftRel_apply.mp hab
+    have : b = a * (a⁻¹ * b) := by group
+    rw [this, h_mul_K p hp2 a _ hab'])
+
+lemma hbar_mk (hp2 : p ≠ 2) (u : 𝔽ˣ) : hbar p hp2 (u : H) = h p u := rfl
+
+lemma K_fiber (b : H) :
+    (Finset.univ.filter (fun u : 𝔽ˣ => (QuotientGroup.mk' (K p)) u = b)).card = p - 1 := by
+  classical
+  rw [monoidHom_fibers _ (QuotientGroup.mk'_surjective _) b]
+  have : (Finset.univ.filter (fun u : 𝔽ˣ => (QuotientGroup.mk' (K p)) u = 1)) =
+      Finset.univ.filter (fun u : 𝔽ˣ => u ∈ K p) := by
+    ext u; simp [QuotientGroup.eq_one_iff]
+  rw [this, ← Fintype.card_subtype]
+  have := Fintype.card_coeSort_range (map_units_injective p)
+  rw [ZMod.card_units] at this
+  rw [← this]
+  exact Fintype.card_congr (Equiv.refl _)
+
+lemma card_H : Fintype.card H = p ^ 2 + p + 1 := by
+  have h1 := card_eq_of_fibers (QuotientGroup.mk' (K p)) (p - 1) (K_fiber p)
+  rw [Fintype.card_units, card_F] at h1
+  have hp1 : 1 ≤ p := hp.out.one_lt.le
+  have : p ^ 3 - 1 = (p ^ 2 + p + 1) * (p - 1) := by
+    zify [hp1, Nat.one_le_pow 3 p hp1]; ring
+  rw [this] at h1
+  exact (Nat.eq_of_mul_eq_mul_right (by have := hp.out.one_lt; omega) h1).symm
+
+/-- The group-developed matrix on the quotient. -/
+noncomputable def Mbar (hp2 : p ≠ 2) : Matrix H H ℤ := Matrix.of fun s t => hbar p hp2 (s * t)
+
+lemma Mbar_autocorr (hp2 : p ≠ 2) (c : H) :
+    ∑ r : H, hbar p hp2 r * hbar p hp2 (c * r) = if c = 1 then (p : ℤ) ^ 2 else 0 := by
+  obtain ⟨b, rfl⟩ := QuotientGroup.mk_surjective c
+  have key : ((p - 1 : ℕ) : ℤ) * ∑ r : H, hbar p hp2 r * hbar p hp2 ((b : H) * r) =
+      ∑ x : 𝔽, h p x * h p ((b : 𝔽) * x) := by
+    rw [← sum_comp_of_fibers (QuotientGroup.mk' (K p)) (p - 1) (K_fiber p)
+      (fun r => hbar p hp2 r * hbar p hp2 ((b : H) * r))]
+    rw [← sum_units_eq p (fun x => h p x * h p ((b : 𝔽) * x)) (by simp [h_zero])]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    simp only [QuotientGroup.mk'_apply]
+    rw [← QuotientGroup.mk_mul, hbar_mk, hbar_mk, Units.val_mul]
+  have hp1 : (0 : ℤ) < ((p - 1 : ℕ) : ℤ) := by
+    have := hp.out.one_lt; exact_mod_cast (by omega : 0 < p - 1)
+  split_ifs with hc
+  · have hbK : b ∈ K p := (QuotientGroup.eq_one_iff b).mp hc
+    obtain ⟨c₀, hc₀⟩ := (mem_K p).1 hbK
+    have hc₀0 : c₀ ≠ 0 := by rintro rfl; simp at hc₀; exact b.ne_zero hc₀.symm
+    rw [← hc₀, autocorr_base p hp2 hc₀0] at key
+    have : ((p - 1 : ℕ) : ℤ) = (p : ℤ) - 1 := by
+      have := hp.out.one_lt; push_cast [Nat.cast_sub this.le]; ring
+    rw [this] at key hp1
+    have := mul_left_cancel₀ hp1.ne' (key.trans (by ring : (p : ℤ) ^ 2 * (p - 1) = (p - 1) * p ^ 2))
+    exact this
+  · have hbK : b ∉ K p := fun hb => hc ((QuotientGroup.eq_one_iff b).mpr hb)
+    rw [autocorr_off p hp2 (fun hr => hbK ((mem_K p).2 hr))] at key
+    exact (mul_eq_zero.mp key).resolve_left hp1.ne'
+
+lemma symWM_Mbar (hp2 : p ≠ 2) : SymWM (p ^ 2) (Mbar p hp2) := by
+  refine ⟨?_, fun s t => ?_, ?_⟩
+  · ext s t; simp only [Mbar, Matrix.transpose_apply, Matrix.of_apply]; exact congrArg _ (mul_comm t s)
+  · obtain ⟨u, hu⟩ := QuotientGroup.mk_surjective (s * t)
+    simp only [Mbar, Matrix.of_apply, ← hu, hbar_mk]
+    exact tern_h p _
+  · ext s t
+    rw [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply]
+    simp only [Mbar, Matrix.transpose_apply, Matrix.of_apply]
+    have e : ∑ r : H, hbar p hp2 (s * r) * hbar p hp2 (t * r) =
+        ∑ r : H, hbar p hp2 r * hbar p hp2 ((t * s⁻¹) * r) := by
+      refine Fintype.sum_equiv (Equiv.mulLeft s) _ _ (fun r => ?_)
+      simp only [Equiv.coe_mulLeft]
+      congr 2
+      group
+    rw [e, Mbar_autocorr]
+    have : t * s⁻¹ = 1 ↔ s = t := by rw [mul_inv_eq_one, eq_comm]
+    by_cases hst : s = t <;> simp [hst, this]
+
+/-- **The named input, proved.** For every odd prime `p` there is a symmetric weighing matrix of
+odd order `p² + p + 1` and weight `p²`. -/
+theorem oddSymmetricSquareWeight_prime (hp2 : p ≠ 2) : OddSymmetricSquareWeight p := by
+  have hR := (symWM_Mbar p hp2).reindex ((Fintype.equivFin H).trans (finCongr (card_H p)))
+  refine ⟨p ^ 2 + p + 1, ?_, _, hR.1, hR.2⟩
+  have : Even (p ^ 2 + p) := by
+    have : p ^ 2 + p = p * (p + 1) := by ring
+    rw [this]; exact Nat.even_mul_succ_self p
+  exact this.add_one
+
+end SW
+
+/-- `OddSymmetricSquareWeight p` holds for every prime `p` (`p = 2` from `CW(7,4)`, odd `p`
+from the group-developed matrix on `GF(p³)ˣ / GF(p)ˣ`). -/
+theorem oddSymmetricSquareWeight_of_prime (p : ℕ) (hp : p.Prime) : OddSymmetricSquareWeight p := by
+  rcases eq_or_ne p 2 with rfl | hp2
+  · exact oddSym_two
+  · have := Fact.mk hp
+    exact SW.oddSymmetricSquareWeight_prime p hp2
+
+theorem weighing_matrix_conjecture.variants.asymptotic (w : ℕ) :
+    ∀ᶠ m in Filter.atTop, ∃ W, IsWeighingMatrix (n := 4 * m) w W :=
+  weighing_matrix_conjecture.variants.asymptotic_of_oddSymmetricSquareWeight
+    (fun p hp _ => oddSymmetricSquareWeight_of_prime p hp) w
 
 end WeighingMatrix
