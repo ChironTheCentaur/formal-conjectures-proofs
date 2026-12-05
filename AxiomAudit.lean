@@ -215,3 +215,17 @@ public import FormalConjecturesProofs
 #print axioms Erdos1047.erdos_1047.variants.goodman_simple_roots
 #print axioms Erdos1047.erdos_1047.variants.referee
 #print axioms Erdos1047.erdos_1047.variants.pommerenke
+#print axioms Erdos126.erdos_126.variants.IsBigO
+#print axioms Erdos168.erdos_168.variants.limit_exists
+#print axioms Erdos294.erdos_294.variants.erdos_graham_upper
+#print axioms Erdos295.erdos_295.variants.erdos_straus
+#print axioms Erdos345.kthPowers_isAddComplete
+#print axioms Erdos184.erdos_184.variants.n_log_n
+#print axioms Erdos193.erdos_193_z2
+#print axioms Erdos195.erdos_195.variants.leq_5_bound
+#print axioms Erdos195.erdos_195.variants.leq_4_bound
+#print axioms Erdos198.baumgartner_strong
+#print axioms Erdos198.baumgartner_headline
+#print axioms Erdos232.erdos_232.variants.hexagonal_lower_bound
+#print axioms Erdos232.erdos_232.variants.croft_lower_bound
+#print axioms Erdos1121.erdos_1121.variants.higher_dimension

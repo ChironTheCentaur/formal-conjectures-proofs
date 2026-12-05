@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.AdditiveAndEgyptianNT.Challenge",
+  "solution_module": "Palomar.AdditiveAndEgyptianNT.Solution",
+  "theorem_names": [
+    "Erdos126.erdos_126.variants.IsBigO",
+    "Erdos168.erdos_168.variants.limit_exists",
+    "Erdos294.erdos_294.variants.erdos_graham_upper",
+    "Erdos295.erdos_295.variants.erdos_straus",
+    "Erdos345.kthPowers_isAddComplete"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "allow_sorry": false
+}

@@ -30,10 +30,12 @@ project:
     statement permits a_0 = 0, in which case Lean's real-division convention 1/0 = 0 counts the
     n = 0 summand as 0); and
     (5) Erdős #1213: Hegyvári's (1986) theorem bounding the threshold f(a, K) (the smallest
-    upper bound on the last term a_s of a strictly increasing finite integer prefix
-    a = a_1 < ... < a_s with successive gaps a_{i+1} - a_i ≤ K above which two distinct
-    nonempty index intervals must have equal sums), formalized by the existence of a universal
-    constant C > 0 such that A(s - 1) > C a exp(C K) forces equal interval sums.
+    upper bound on the last term a_s of a nonempty, strictly increasing finite prefix of positive
+    integers 1 ≤ a = a_1 < ... < a_s with an integer gap bound K ≥ 1 and successive gaps
+    a_{i+1} - a_i ≤ K above which two distinct nonempty index intervals must have equal sums),
+    formalized by the existence of a universal constant C > 0 such that for all integers a ≥ 1,
+    K ≥ 1, and s ≥ 1, any strictly increasing prefix A(0) = a < ... < A(s - 1) of natural numbers
+    with gaps ≤ K and A(s - 1) > C a exp(C K) has equal interval sums.
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -115,8 +117,10 @@ sources:
     relationship: "formalizes"
     author_endorsement: "n/a"
     note: >-
-      Proves that any pairwise union-free family of subsets of {1, ..., n} has size
-      (1 + o(1)) C(n, ⌊n/2⌋) (solving Erdős #447), supplying the sharp upper bound for
+      Proves the asymptotic upper bound |F| ≤ (1 + o(1)) C(n, ⌊n/2⌋) on the cardinality of any
+      pairwise union-free family F of subsets of {1, ..., n} (solving Erdős #447); combining this
+      upper bound with the middle-layer lower bound |{A ⊆ {1,...,n} : |A| = ⌊n/2⌋}| = C(n, ⌊n/2⌋)
+      yields the ratio-one asymptotic F(n) ~ C(n, ⌊n/2⌋) for the extremal function F(n) in
       `Erdos1023.erdos_1023.variants.hunter`.
 
   - title: "Erdős Problem #1023 (comment deducing F(n) ~ C(n, ⌊n/2⌋) from Kleitman's theorem)"
@@ -167,9 +171,11 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Proves the exponential upper bound f(a, K) ≪ a exp(O(K)) on the threshold forcing two
-      distinct nonempty index intervals with equal sums in a strictly increasing finite prefix
-      starting at a with gaps ≤ K (`Erdos1213.erdos_1213.variants.hegyvari`, asserting a
-      universal C > 0 such that A(s - 1) > C a exp(C K) implies equal interval sums).
+      distinct nonempty index intervals with equal sums in any nonempty, strictly increasing
+      finite prefix of positive integers 1 ≤ a = A(0) < ... < A(s - 1) with an integer gap bound
+      K ≥ 1 (`Erdos1213.erdos_1213.variants.hegyvari`, asserting a universal C > 0 such that
+      for all integers a ≥ 1, K ≥ 1, and s > 0, A(s - 1) > C a exp(C K) implies equal interval
+      sums).
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1026.lean"
@@ -217,8 +223,14 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local machine"
       prompting_notes: >-
-        Elementary blueprints formalized directly in Lean 4 / Mathlib: Chan's 2D box-packing
-        proof of weighted Erdős–Szekeres plus triangular induction for Hanani (#1026),
+        Elementary blueprints formalized directly in Lean 4 / Mathlib: a weighted Seidenberg
+        (1959) 2D square-packing proof (assigning pairwise disjoint axis-aligned squares
+        [a_i - x_i, a_i) × [b_i - x_i, b_i) inside [0, A) × [0, B) via Lebesgue product measure
+        and Cauchy–Schwarz) directly proving the Tidor–Wang–Yang (2016, arXiv:1608.04153)
+        weighted Erdős–Szekeres lower bound c ≥ 1 — distinct from Koishi Chan's alternate blow-up
+        derivation from unweighted Erdős–Szekeres discussed on https://www.erdosproblems.com/1026
+        (an earlier draft mislabeled the private helper lemma with Chan's surname) — plus
+        triangular induction for Hanani (#1026),
         Katona-circle cyclic-shift counting with exact 4th-moment binomial tail (#1023),
         two-phase greedy degree-4/3 deletion LP (#21), telescoping product ratio decay (#1051),
         and harmonic-sum interval window counting + pigeonhole (#1213).

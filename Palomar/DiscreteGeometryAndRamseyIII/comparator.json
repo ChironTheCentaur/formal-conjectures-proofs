@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Palomar.DiscreteGeometryAndRamseyIII.Challenge",
+  "solution_module": "Palomar.DiscreteGeometryAndRamseyIII.Solution",
+  "theorem_names": [
+    "Erdos184.erdos_184.variants.n_log_n",
+    "Erdos193.erdos_193_z2",
+    "Erdos195.erdos_195.variants.leq_5_bound",
+    "Erdos195.erdos_195.variants.leq_4_bound",
+    "Erdos198.baumgartner_strong",
+    "Erdos198.baumgartner_headline",
+    "Erdos232.erdos_232.variants.hexagonal_lower_bound",
+    "Erdos232.erdos_232.variants.croft_lower_bound",
+    "Erdos1121.erdos_1121.variants.higher_dimension"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "allow_sorry": false
+}

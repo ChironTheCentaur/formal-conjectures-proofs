@@ -26,7 +26,7 @@ def admissibleConstants : Set ℝ :=
     ∃ S ∈ monotonicSubsequenceSums x, (c - ε) / Real.sqrt (n : ℝ) * (∑ i, x i) ≤ S}
 
 open scoped Classical in
-private lemma chan_weighted_erdos_szekeres {n : ℕ} (hn : 1 ≤ n)
+private lemma seidenberg_square_packing_weighted_erdos_szekeres {n : ℕ} (hn : 1 ≤ n)
     (x : Fin n → ℝ) (hx_inj : Function.Injective x) (hx_pos : ∀ i, 0 < x i) :
     ∃ S ∈ monotonicSubsequenceSums x,
       (1 : ℝ) / Real.sqrt (n : ℝ) * (∑ i, x i) ≤ S := by
@@ -209,7 +209,7 @@ private lemma chan_weighted_erdos_szekeres {n : ℕ} (hn : 1 ≤ n)
 private lemma one_mem_admissibleConstants : (1 : ℝ) ∈ admissibleConstants := by
   intro ε hε
   refine Filter.eventually_atTop.2 ⟨1, fun n hn x hx_inj hx_pos => ?_⟩
-  obtain ⟨S, hS_mem, hS_le⟩ := chan_weighted_erdos_szekeres hn x hx_inj hx_pos
+  obtain ⟨S, hS_mem, hS_le⟩ := seidenberg_square_packing_weighted_erdos_szekeres hn x hx_inj hx_pos
   refine ⟨S, hS_mem, le_trans ?_ hS_le⟩
   have hsum_nonneg : 0 ≤ ∑ i : Fin n, x i :=
     Finset.sum_nonneg (fun i _ => (hx_pos i).le)

@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Additive Number Theory and Egyptian Fractions (Erdős Problems #126, #168, #294, #295, #345)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of five solved theorems in additive number theory
+    and Egyptian fractions from the Erdős problem collection, matching the statements in
+    google-deepmind/formal-conjectures (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim:
+    (1) Erdős #126: Erdős and Turán's (1934) two-sided order-of-magnitude bounds
+    log n ≪ f(n) ≪ n / log n (`Erdos126.erdos_126.variants.IsBigO`) on the greatest integer f(n)
+    such that every n-element set A ⊆ ℕ satisfies ω(∏_{a ≠ b ∈ A} (a + b)) ≥ f(n);
+    (2) Erdős #168: Graham, Spencer, and Witsenhausen's (1977) theorem that the asymptotic density
+    limit lim_{N → ∞} F(N) / N exists (`Erdos168.erdos_168.variants.limit_exists`), where F(N) is
+    the largest cardinality of a subset of {1, ..., N} containing no triple {n, 2n, 3n};
+    (3) Erdős #294: Erdős and Graham's (1980) upper bound t(N) ≪ N / log N
+    (`Erdos294.erdos_294.variants.erdos_graham_upper`) on the least positive integer t(N) such that
+    1 has no representation as a sum of distinct unit fractions with least denominator t(N) and
+    largest denominator at most N;
+    (4) Erdős #295: the Erdős–Straus bounds showing there exist constants C > 0 and O > 0 such that
+    eventually -C < k(N) - (e - 1) N ≤ O · N / log N (`Erdos295.erdos_295.variants.erdos_straus`),
+    where k(N) is the fewest distinct integers N ≤ n_1 < ... < n_k whose reciprocals sum to 1; and
+    (5) Erdős #345: additive completeness of the positive k-th powers (`Erdos345.kthPowers_isAddComplete`),
+    proving that for every positive integer k ≥ 1, every sufficiently large natural number is a sum
+    of distinct positive k-th powers (Sprague 1948; cited via Kim 2017 in upstream).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B75"
+    - "11D68"
+    - "11N37"
+
+sources:
+  - title: "On a Problem in the Elementary Theory of Numbers"
+    authors:
+      - "Paul Erdős"
+      - "Paul Turán"
+    type: "paper"
+    location: "American Mathematical Monthly 41 (1934), 608-611"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Establishes the lower and upper bounds log n ≪ f(n) ≪ n / log n on the guaranteed number
+      of distinct prime factors of ∏_{a ≠ b ∈ A} (a + b) (`Erdos126.erdos_126.variants.IsBigO`).
+  - title: "On extremal density theorems for linear forms"
+    authors:
+      - "Ronald L. Graham"
+      - "Joel H. Spencer"
+      - "Hans S. Witsenhausen"
+    type: "paper"
+    location: "Number Theory and Algebra, Academic Press (1977), 103-109"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that the density limit lim_{N → ∞} F(N) / N exists for subsets of {1, ..., N} avoiding
+      {n, 2n, 3n} (`Erdos168.erdos_168.variants.limit_exists`).
+  - title: "Old and new problems and results in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    type: "book"
+    location: "Monographies de L'Enseignement Mathématique 28 (1980), pp. 35, 55"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Records Erdős–Graham's upper bound t(N) ≪ N / log N (`Erdos294.erdos_294.variants.erdos_graham_upper`),
+      the Erdős–Straus bounds on k(N) (`Erdos295.erdos_295.variants.erdos_straus`), and completeness
+      of k-th powers (Erdős #345).
+  - title: "On further questions regarding unit fractions"
+    authors:
+      - "Yuqiu Liu"
+      - "Mehtaab Sawhney"
+    id: "arXiv:2404.07113"
+    type: "paper"
+    location: "arXiv:2404.07113 (2024), Section 4"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Contains a published proof of the Erdős–Graham upper bound t(N) ≪ N / log N formalized in
+      `Erdos294.erdos_294.variants.erdos_graham_upper`.
+  - title: "Über Zerlegungen in n-te Potenzen mit lauter verschiedenen Grundzahlen"
+    authors:
+      - "Roland Sprague"
+    type: "paper"
+    location: "Mathematische Zeitschrift 51 (1948), 466-468"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Original proof that for every integer k ≥ 1, every sufficiently large natural number is a sum
+      of distinct positive k-th powers (`Erdos345.kthPowers_isAddComplete`; upstream also cites
+      D. Kim, J. Integer Sequences 20 (2017), arXiv:1610.02439).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/126.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos126.IsMaximalAddFactorsCard` and `erdos_126.variants.IsBigO` verbatim."
+  - id: "https://github.com/tadamcz/erdos126/blob/2516785fe6bbc43e979cf6029c976d9f998a7fba/Erdos126/Resolutions/Erdos126_104usd_15h.lean"
+    relationship: "adapts"
+    note: >-
+      The prime-code injection block in `Erdos126ErdosTuranFC.PrimeCode` (giving |A| ≤ 2^ω + 1)
+      is adapted under Apache-2.0 from Tomasz Adamczewski / Epoch AI's `tadamcz/erdos126`
+      resolution and ported from Lean v4.28 to v4.35.0; the Chebyshev upper bound and combination
+      for `IsBigO` are our own.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/168.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos168.NonTernary`, `IntervalNonTernarySets`, `F`, and `erdos_168.variants.limit_exists` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/294.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos294.HasUnitFractionSolution`, `t`, and `erdos_294.variants.erdos_graham_upper` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/295.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos295.k` and `erdos_295.variants.erdos_straus` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/345.lean"
+    relationship: "builds-on"
+    note: "Reproduces `subsetSums`, `IsAddComplete`, `Erdos345.kthPowers`, and `Erdos345.kthPowers_isAddComplete` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all five listed theorems using only standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures and separately linked theorems
+    in these files are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity & Claude Code multi-agent Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted
+        upstream statement-diff verification, kernel Expr comparison, and axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local and cloud workstations"
+      prompting_notes: >-
+        Self-contained Mathlib proofs: prime-code injection + Chebyshev π(2n) bound (#126),
+        3-smooth coprime decomposition + Abel summation + dominated convergence (#168),
+        p-adic valuation with Bertrand's postulate and Chebyshev ψ(K) (#294), harmonic-log lower
+        bound + factorial-base expansion of the remainder after a greedy harmonic prefix (#295),
+        and Thue–Morse iterated finite-difference gadgets with Brown completeness extension (#345).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature, kernel Expr, and axiom audits.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit
+    `5df6107b116f0228108cccd7ef0a8158c8aa7234`. Helper definitions `subsetSums`, `IsAddComplete`,
+    and the `≪` asymptotics notation are reproduced verbatim from `FormalConjecturesForMathlib`
+    at the same commit.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All five theorem signatures and supporting definitions were checked for exact kernel Expr
+    equality against `Palomar.AdditiveAndEgyptianNT.Challenge`, compiled cleanly under Lean 4.35.0
+    with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos126, Erdos168, Erdos294, Erdos295, Erdos345"
+  statements:
+    - source: "Erdős–Turán (1934): log n ≪ f(n) ≪ n / log n (Erdős #126)"
+      lean: "Erdos126.erdos_126.variants.IsBigO"
+      module: "FormalConjecturesProofs.Erdos126ErdosTuranFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/126.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Graham–Spencer–Witsenhausen (1977): existence of lim F(N)/N (Erdős #168)"
+      lean: "Erdos168.erdos_168.variants.limit_exists"
+      module: "FormalConjecturesProofs.Erdos168LimitFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/168.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős–Graham (1980) / Liu–Sawhney (2024): t(N) ≪ N / log N (Erdős #294)"
+      lean: "Erdos294.erdos_294.variants.erdos_graham_upper"
+      module: "FormalConjecturesProofs.Erdos294UpperFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/294.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős–Straus: -C < k(N) - (e - 1) N ≤ O·N/log N (Erdős #295)"
+      lean: "Erdos295.erdos_295.variants.erdos_straus"
+      module: "FormalConjecturesProofs.Erdos295ErdosStrausFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/295.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Sprague (1948) / Kim (2017): positive k-th powers are additively complete (Erdős #345)"
+      lean: "Erdos345.kthPowers_isAddComplete"
+      module: "FormalConjecturesProofs.Erdos345KthPowersFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/345.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com, and (for the Erdős #126 prime-code injection block) the Apache-2.0
+  tadamcz/erdos126 formalization.
