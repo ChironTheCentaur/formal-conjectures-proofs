@@ -393,10 +393,387 @@ end Upper
 
 section Lower
 
-/-- not yet done -/
+open Finset
+
+/-- The integer point `z` in the plane. -/
+noncomputable def pt (z : ℤ × ℤ) : ℝ² := !₂[(z.1 : ℝ), (z.2 : ℝ)]
+
+lemma pt_injective : Function.Injective pt := by
+  intro z w h
+  have h0 := congrArg (fun v : ℝ² => v 0) h
+  have h1 := congrArg (fun v : ℝ² => v 1) h
+  simp [pt] at h0 h1
+  exact Prod.ext h0 h1
+
+lemma dist_pt (z w : ℤ × ℤ) :
+    dist (pt z) (pt w) = Real.sqrt (((z.1 - w.1) ^ 2 + (z.2 - w.2) ^ 2 : ℤ) : ℝ) := by
+  rw [EuclideanSpace.dist_eq]
+  simp [pt, Fin.sum_univ_two, Real.dist_eq, sq_abs]
+
+/-- `∑_{m=2}^{N} 1/m² ≤ 3/4 - 1/N` for `N ≥ 2`. -/
+lemma sum_inv_sq_le (N : ℕ) (hN : 2 ≤ N) :
+    ∑ m ∈ Icc 2 N, (1 : ℝ) / (m : ℝ) ^ 2 ≤ 3 / 4 - 1 / N := by
+  induction N, hN using Nat.le_induction with
+  | base => norm_num
+  | succ N hN ih =>
+    rw [Finset.sum_Icc_succ_top (by omega)]
+    have hN' : (2 : ℝ) ≤ N := by exact_mod_cast hN
+    have key : (1 : ℝ) / ((N + 1 : ℕ) : ℝ) ^ 2 ≤ 1 / N - 1 / ((N + 1 : ℕ) : ℝ) := by
+      push_cast
+      rw [div_sub_div _ _ (by positivity) (by positivity),
+        div_le_div_iff₀ (by positivity) (by positivity)]
+      nlinarith
+    linarith
+
+lemma sum_inv_sq_le' (N : ℕ) : ∑ m ∈ Icc 2 N, (1 : ℝ) / (m : ℝ) ^ 2 ≤ 3 / 4 := by
+  rcases Nat.lt_or_ge N 2 with h | h
+  · rw [Finset.Icc_eq_empty (by omega)]; norm_num
+  · have := sum_inv_sq_le N h
+    have : (0:ℝ) ≤ 1 / N := by positivity
+    linarith
+
+/-- The coprime pairs in `[1, R]²`. -/
+def Cop (R : ℕ) : Finset (ℕ × ℕ) :=
+  (Icc 1 R ×ˢ Icc 1 R).filter (fun ab => Nat.Coprime ab.1 ab.2)
+
+/-- Coprime pairs have density at least `1/4`. -/
+lemma card_Cop (R : ℕ) : (R : ℝ) ^ 2 ≤ 4 * (Cop R).card := by
+  set S := Icc 1 R ×ˢ Icc 1 R with hS
+  have hScard : S.card = R ^ 2 := by simp [hS, sq]
+  let NC := (Icc 2 R).biUnion (fun m => S.filter (fun ab => m ∣ ab.1 ∧ m ∣ ab.2))
+  have hsub : S ⊆ Cop R ∪ NC := by
+    intro ab hab
+    by_cases hc : Nat.Coprime ab.1 ab.2
+    · exact mem_union_left _ (mem_filter.2 ⟨hab, hc⟩)
+    · refine mem_union_right _ ?_
+      have hab' := hab
+      simp only [hS, mem_product, mem_Icc] at hab'
+      simp only [NC, mem_biUnion, mem_filter, mem_Icc]
+      refine ⟨Nat.gcd ab.1 ab.2, ⟨?_, ?_⟩, hab, Nat.gcd_dvd_left _ _, Nat.gcd_dvd_right _ _⟩
+      · by_contra hlt
+        have h0 : Nat.gcd ab.1 ab.2 ≠ 0 := by
+          intro h0; rw [Nat.gcd_eq_zero_iff] at h0; omega
+        exact hc (by unfold Nat.Coprime; omega)
+      · exact (Nat.gcd_le_left _ (by omega)).trans hab'.1.2
+  have hNC : 4 * (NC.card : ℝ) ≤ 3 * (R : ℝ) ^ 2 := by
+    have h1 : NC.card ≤ ∑ m ∈ Icc 2 R, (S.filter (fun ab => m ∣ ab.1 ∧ m ∣ ab.2)).card :=
+      card_biUnion_le
+    have h2 : ∀ m ∈ Icc 2 R, ((S.filter (fun ab => m ∣ ab.1 ∧ m ∣ ab.2)).card : ℝ)
+        ≤ (R : ℝ) ^ 2 * (1 / (m : ℝ) ^ 2) := by
+      intro m hm
+      have hm2 : 2 ≤ m := (mem_Icc.1 hm).1
+      have hsub : S.filter (fun ab => m ∣ ab.1 ∧ m ∣ ab.2) ⊆
+          ((Icc 1 (R / m)) ×ˢ (Icc 1 (R / m))).image (fun xy => (m * xy.1, m * xy.2)) := by
+        intro ab hab
+        simp only [hS, mem_filter, mem_product, mem_Icc] at hab
+        obtain ⟨⟨⟨ha1, ha2⟩, hb1, hb2⟩, ⟨x, hx⟩, ⟨y, hy⟩⟩ := hab
+        simp only [mem_image, mem_product, mem_Icc, Prod.exists]
+        refine ⟨x, y, ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
+        · rcases Nat.eq_zero_or_pos x with h | h
+          · subst h; simp at hx; omega
+          · exact h
+        · apply (Nat.le_div_iff_mul_le (by omega)).2; rw [mul_comm]; omega
+        · rcases Nat.eq_zero_or_pos y with h | h
+          · subst h; simp at hy; omega
+          · exact h
+        · apply (Nat.le_div_iff_mul_le (by omega)).2; rw [mul_comm]; omega
+        · ext <;> simp [hx, hy]
+      have hc := (card_le_card hsub).trans card_image_le
+      simp only [card_product, Nat.card_Icc, Nat.add_sub_cancel] at hc
+      have hq : ((R / m : ℕ) : ℝ) ≤ (R : ℝ) / m := Nat.cast_div_le
+      have hc' : ((S.filter (fun ab => m ∣ ab.1 ∧ m ∣ ab.2)).card : ℝ) ≤
+          ((R / m : ℕ) : ℝ) * ((R / m : ℕ) : ℝ) := by exact_mod_cast hc
+      have h0 : (0:ℝ) ≤ ((R / m : ℕ) : ℝ) := by positivity
+      calc _ ≤ ((R / m : ℕ) : ℝ) * ((R / m : ℕ) : ℝ) := hc'
+        _ ≤ ((R : ℝ) / m) * ((R : ℝ) / m) := mul_le_mul hq hq h0 (by positivity)
+        _ = _ := by ring
+    have h3 : (NC.card : ℝ) ≤ (R : ℝ) ^ 2 * ∑ m ∈ Icc 2 R, (1 : ℝ) / (m : ℝ) ^ 2 := by
+      rw [mul_sum]
+      calc (NC.card : ℝ) ≤ ((∑ m ∈ Icc 2 R,
+            (S.filter (fun ab => m ∣ ab.1 ∧ m ∣ ab.2)).card : ℕ) : ℝ) := by exact_mod_cast h1
+        _ = ∑ m ∈ Icc 2 R, ((S.filter (fun ab => m ∣ ab.1 ∧ m ∣ ab.2)).card : ℝ) := by
+            push_cast; rfl
+        _ ≤ _ := sum_le_sum h2
+    have := sum_inv_sq_le' R
+    nlinarith [sq_nonneg (R : ℝ)]
+  have hcard := (card_le_card hsub).trans (card_union_le _ _)
+  have : (R ^ 2 : ℕ) ≤ (Cop R).card + NC.card := hScard ▸ hcard
+  have : (R : ℝ) ^ 2 ≤ (Cop R).card + NC.card := by exact_mod_cast this
+  linarith
+
+/-- The parameters `(d, (x, y), k)`: `1 ≤ d ≤ X`, `(x, y) ∈ [1, X/d]²` coprime, `1 ≤ k ≤ d`. -/
+def Trip (X : ℕ) : Finset (Σ _ : ℕ, (ℕ × ℕ) × ℕ) :=
+  (Icc 1 X).sigma fun d => Cop (X / d) ×ˢ Icc 1 d
+
+/-- `X² H_X ≤ 16 #Trip X`. -/
+lemma card_Trip (X : ℕ) : (X : ℝ) ^ 2 * (harmonic X : ℝ) ≤ 16 * (Trip X).card := by
+  have hc : (Trip X).card = ∑ d ∈ Icc 1 X, (Cop (X / d)).card * d := by
+    simp [Trip, card_sigma, card_product]
+  rw [hc, harmonic_eq_sum_Icc]
+  push_cast
+  rw [mul_sum, mul_sum]
+  apply sum_le_sum
+  intro d hd
+  rw [mem_Icc] at hd
+  have hd0 : (0 : ℝ) < d := by exact_mod_cast hd.1
+  have hq1 : 1 ≤ X / d := (Nat.one_le_div_iff (by omega)).2 hd.2
+  have hlt := Nat.lt_mul_div_succ X (show 0 < d by omega)
+  have h2 : X ≤ 2 * (d * (X / d)) := by nlinarith
+  have h2' : (X : ℝ) ≤ 2 * (d * ((X / d : ℕ) : ℝ)) := by exact_mod_cast h2
+  have hC := card_Cop (X / d)
+  have hX0 : (0 : ℝ) ≤ X := by positivity
+  have hsq : (X : ℝ) ^ 2 ≤ 4 * (d : ℝ) ^ 2 * ((X / d : ℕ) : ℝ) ^ 2 := by nlinarith
+  rw [← div_eq_mul_inv, div_le_iff₀ hd0]
+  nlinarith
+
+/-- The apexes `[2X, 4X)²`. -/
+def Apex (X : ℕ) : Finset (ℤ × ℤ) := Ico (2 * (X : ℤ)) (4 * X) ×ˢ Ico (2 * (X : ℤ)) (4 * X)
+
+/-- The free fourth points `[6X, 7X) × [0, 6X)`. -/
+def Es (X : ℕ) : Finset (ℤ × ℤ) := Ico (6 * (X : ℤ)) (7 * X) ×ˢ Ico 0 (6 * (X : ℤ))
+
+/-- The grid `[0, 7X) × [0, 6X)`. -/
+noncomputable def Grid (X : ℕ) : Finset ℝ² := (Ico 0 (7 * (X : ℤ)) ×ˢ Ico 0 (6 * (X : ℤ))).image pt
+
+lemma card_Grid (X : ℕ) : (Grid X).card = 42 * X ^ 2 := by
+  rw [Grid, card_image_of_injective _ pt_injective, card_product, Int.card_Ico, Int.card_Ico]
+  simp only [sub_zero]
+  have h7 : (7 * (X : ℤ)).toNat = 7 * X := by omega
+  have h6 : (6 * (X : ℤ)).toNat = 6 * X := by omega
+  rw [h7, h6]; ring
+
+/-- The apex `a`, the two base points `b = a + P + Q`, `c = a + P - Q`. -/
+def bpt (a : ℤ × ℤ) (t : Σ _ : ℕ, (ℕ × ℕ) × ℕ) : ℤ × ℤ :=
+  (a.1 + t.1 * t.2.1.1 - t.2.2 * t.2.1.2, a.2 + t.1 * t.2.1.2 + t.2.2 * t.2.1.1)
+
+def cpt (a : ℤ × ℤ) (t : Σ _ : ℕ, (ℕ × ℕ) × ℕ) : ℤ × ℤ :=
+  (a.1 + t.1 * t.2.1.1 + t.2.2 * t.2.1.2, a.2 + t.1 * t.2.1.2 - t.2.2 * t.2.1.1)
+
+/-- The quadruple of points attached to the parameters. -/
+noncomputable def Φ (p : (ℤ × ℤ) × (Σ _ : ℕ, (ℕ × ℕ) × ℕ) × (ℤ × ℤ)) : ℝ² × ℝ² × ℝ² × ℝ² :=
+  (pt p.1, pt (bpt p.1 p.2.1), pt (cpt p.1 p.2.1), pt p.2.2)
+
+/-- The parameter set. -/
+def Prm (X : ℕ) : Finset ((ℤ × ℤ) × (Σ _ : ℕ, (ℕ × ℕ) × ℕ) × (ℤ × ℤ)) :=
+  Apex X ×ˢ Trip X ×ˢ Es X
+
+lemma card_Prm (X : ℕ) : (Prm X).card = 4 * X ^ 2 * ((Trip X).card * (6 * X ^ 2)) := by
+  rw [Prm, card_product, card_product, Apex, Es, card_product, card_product]
+  simp only [Int.card_Ico, sub_zero]
+  have h2 : (4 * (X : ℤ) - 2 * X).toNat = 2 * X := by omega
+  have h7 : (7 * (X : ℤ) - 6 * X).toNat = X := by omega
+  have h6 : (6 * (X : ℤ)).toNat = 6 * X := by omega
+  rw [h2, h7, h6]; ring
+
+/-- Bounds on a parameter. -/
+lemma mem_Trip {X : ℕ} {t : Σ _ : ℕ, (ℕ × ℕ) × ℕ} (ht : t ∈ Trip X) :
+    1 ≤ t.1 ∧ 1 ≤ t.2.1.1 ∧ 1 ≤ t.2.1.2 ∧ 1 ≤ t.2.2 ∧ Nat.Coprime t.2.1.1 t.2.1.2 ∧
+      t.1 * t.2.1.1 ≤ X ∧ t.1 * t.2.1.2 ≤ X ∧ t.2.2 * t.2.1.1 ≤ X ∧ t.2.2 * t.2.1.2 ≤ X := by
+  obtain ⟨d, ⟨x, y⟩, k⟩ := t
+  simp only [Trip, Cop, mem_sigma, mem_Icc, mem_product, mem_filter] at ht
+  obtain ⟨⟨hd1, hdX⟩, ⟨⟨⟨hx1, hx⟩, hy1, hy⟩, hcop⟩, hk1, hk⟩ := ht
+  have hdx : d * x ≤ X := by
+    have := (Nat.le_div_iff_mul_le (by omega)).1 hx; linarith
+  have hdy : d * y ≤ X := by
+    have := (Nat.le_div_iff_mul_le (by omega)).1 hy; linarith
+  refine ⟨hd1, hx1, hy1, hk1, hcop, hdx, hdy, ?_, ?_⟩
+  · exact (Nat.mul_le_mul_right x hk).trans hdx
+  · exact (Nat.mul_le_mul_right y hk).trans hdy
+
+lemma Φ_injOn (X : ℕ) : Set.InjOn Φ (Prm X) := by
+  rintro ⟨a, ⟨d, ⟨x, y⟩, k⟩, e⟩ hp ⟨a', ⟨d', ⟨x', y'⟩, k'⟩, e'⟩ hp' h
+  simp only [Prm, coe_product, Set.mem_prod, mem_coe] at hp hp'
+  obtain ⟨hd1, hx1, hy1, hk1, hcop, -⟩ := mem_Trip hp.2.1
+  obtain ⟨hd1', hx1', hy1', hk1', hcop', -⟩ := mem_Trip hp'.2.1
+  simp only at hd1 hx1 hy1 hk1 hcop hd1' hx1' hy1' hk1' hcop'
+  simp only [Φ, Prod.mk.injEq] at h
+  obtain ⟨ha, hb, hc, he⟩ := h
+  have ha := pt_injective ha
+  have hb := pt_injective hb
+  have hc := pt_injective hc
+  have he := pt_injective he
+  subst ha he
+  simp only [bpt, cpt, Prod.mk.injEq] at hb hc
+  obtain ⟨hb1, hb2⟩ := hb
+  obtain ⟨hc1, hc2⟩ := hc
+  have e1 : ((d * x : ℕ) : ℤ) = ((d' * x' : ℕ) : ℤ) := by push_cast; linarith
+  have e2 : ((d * y : ℕ) : ℤ) = ((d' * y' : ℕ) : ℤ) := by push_cast; linarith
+  have e3 : ((k * x : ℕ) : ℤ) = ((k' * x' : ℕ) : ℤ) := by push_cast; linarith
+  have e1 : d * x = d' * x' := by exact_mod_cast e1
+  have e2 : d * y = d' * y' := by exact_mod_cast e2
+  have e3 : k * x = k' * x' := by exact_mod_cast e3
+  have hdd : d = d' := by
+    have g1 : Nat.gcd (d * x) (d * y) = d := by rw [Nat.gcd_mul_left, hcop, mul_one]
+    have g2 : Nat.gcd (d' * x') (d' * y') = d' := by rw [Nat.gcd_mul_left, hcop', mul_one]
+    rw [← g1, ← g2, e1, e2]
+  subst hdd
+  have hxx : x = x' := Nat.eq_of_mul_eq_mul_left (by omega) e1
+  have hyy : y = y' := Nat.eq_of_mul_eq_mul_left (by omega) e2
+  subst hxx hyy
+  have hkk : k = k' := Nat.eq_of_mul_eq_mul_right (by omega) e3
+  subst hkk
+  rfl
+
+/-- At most `4` points in a listing of four. -/
+lemma card_four_le {α : Type*} [DecidableEq α] (a b c d : α) : #({a, b, c, d} : Finset α) ≤ 4 := by
+  refine (card_insert_le _ _).trans (Nat.succ_le_succ ?_)
+  refine (card_insert_le _ _).trans (Nat.succ_le_succ ?_)
+  refine (card_insert_le _ _).trans (Nat.succ_le_succ ?_)
+  simp
+
+/-- An isosceles triple plus a fourth point has a repeated distance. -/
+lemma hasRepeatedDistance_of_iso {a b c e : ℝ²} (hd : dist a b = dist a c)
+    (h4 : #({a, b, c, e} : Finset ℝ²) = 4) : HasRepeatedDistance {a, b, c, e} := by
+  rw [HasRepeatedDistance, h4]
+  have h42 : Nat.choose 4 2 = 6 := by decide
+  rw [h42]
+  have hsub := distanceSet_four_subset a b c e
+  rw [hd, Finset.insert_idem] at hsub
+  have := (card_le_card hsub).trans (card_five_le _ _ _ _ _)
+  rw [distinctDistances]
+  omega
+
+open scoped Classical in
+/-- Each parameter gives a degenerate `4`-subset of the grid. -/
+lemma image_subset (X : ℕ) :
+    ((Prm X).image Φ).image (fun w => ({w.1, w.2.1, w.2.2.1, w.2.2.2} : Finset ℝ²)) ⊆
+      ((Grid X).powersetCard 4).filter HasRepeatedDistance := by
+  intro S hS
+  simp only [mem_image] at hS
+  obtain ⟨w, ⟨⟨a, t, e⟩, hp, rfl⟩, rfl⟩ := hS
+  simp only [Prm, mem_product] at hp
+  obtain ⟨ha, ht, he⟩ := hp
+  obtain ⟨hd1, hx1, hy1, hk1, -, hdx, hdy, hkx, hky⟩ := mem_Trip ht
+  obtain ⟨d, ⟨x, y⟩, k⟩ := t
+  simp only at hd1 hx1 hy1 hk1 hdx hdy hkx hky
+  simp only [Apex, Es, mem_product, mem_Ico] at ha he
+  have hdx' : ((d : ℤ) * x) ≤ X := by exact_mod_cast hdx
+  have hdy' : ((d : ℤ) * y) ≤ X := by exact_mod_cast hdy
+  have hkx' : ((k : ℤ) * x) ≤ X := by exact_mod_cast hkx
+  have hky' : ((k : ℤ) * y) ≤ X := by exact_mod_cast hky
+  have hdx1 : (1 : ℤ) ≤ (d : ℤ) * x := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (by positivity)
+  have hdy1 : (1 : ℤ) ≤ (d : ℤ) * y := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (by positivity)
+  have hkx1 : (1 : ℤ) ≤ (k : ℤ) * x := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (by positivity)
+  have hky1 : (1 : ℤ) ≤ (k : ℤ) * y := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (by positivity)
+  have hab : a ≠ bpt a ⟨d, (x, y), k⟩ := by
+    intro h; have := congrArg Prod.snd h; simp [bpt] at this; linarith
+  have hac : a ≠ cpt a ⟨d, (x, y), k⟩ := by
+    intro h; have := congrArg Prod.fst h; simp [cpt] at this; linarith
+  have hbc : bpt a ⟨d, (x, y), k⟩ ≠ cpt a ⟨d, (x, y), k⟩ := by
+    intro h; have := congrArg Prod.fst h; simp [bpt, cpt] at this; linarith
+  have hea : e ≠ a := by intro h; rw [h] at he; linarith
+  have heb : e ≠ bpt a ⟨d, (x, y), k⟩ := by
+    intro h; have := congrArg Prod.fst h; simp [bpt] at this; linarith
+  have hec : e ≠ cpt a ⟨d, (x, y), k⟩ := by
+    intro h; have := congrArg Prod.fst h; simp [cpt] at this; linarith
+  simp only [Φ, mem_filter, mem_powersetCard]
+  have h4 : #({pt a, pt (bpt a ⟨d, (x, y), k⟩), pt (cpt a ⟨d, (x, y), k⟩), pt e} : Finset ℝ²)
+      = 4 := by
+    rw [card_insert_of_notMem, card_insert_of_notMem, card_insert_of_notMem, card_singleton]
+    all_goals simp [pt_injective.ne hab, pt_injective.ne hac, pt_injective.ne hea.symm,
+      pt_injective.ne hbc, pt_injective.ne heb.symm, pt_injective.ne hec.symm]
+  refine ⟨⟨?_, h4⟩, hasRepeatedDistance_of_iso ?_ h4⟩
+  · intro z hz
+    simp only [mem_insert, mem_singleton] at hz
+    simp only [Grid, mem_image, mem_product, mem_Ico]
+    rcases hz with rfl | rfl | rfl | rfl
+    · exact ⟨a, ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩, rfl⟩
+    · refine ⟨_, ⟨⟨?_, ?_⟩, ?_, ?_⟩, rfl⟩ <;> simp only [bpt] <;> linarith
+    · refine ⟨_, ⟨⟨?_, ?_⟩, ?_, ?_⟩, rfl⟩ <;> simp only [cpt] <;> linarith
+    · exact ⟨e, ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩, rfl⟩
+  · rw [dist_pt, dist_pt]
+    congr 2
+    simp only [bpt, cpt]
+    ring
+
+open scoped Classical in
+lemma degenerateCount_Grid (X : ℕ) :
+    24 * X ^ 4 * (Trip X).card ≤ 256 * degenerateCount (Grid X) := by
+  set W := (Prm X).image Φ
+  have hW : W.card = (Prm X).card := card_image_of_injOn (Φ_injOn X)
+  have hfib := card_le_mul_card_image (f := fun w : ℝ² × ℝ² × ℝ² × ℝ² =>
+      ({w.1, w.2.1, w.2.2.1, w.2.2.2} : Finset ℝ²)) W 256 (by
+    intro S hS
+    obtain ⟨w0, -, rfl⟩ := mem_image.1 hS
+    set S0 := ({w0.1, w0.2.1, w0.2.2.1, w0.2.2.2} : Finset ℝ²)
+    have hsub : W.filter (fun w => ({w.1, w.2.1, w.2.2.1, w.2.2.2} : Finset ℝ²) = S0) ⊆
+        S0 ×ˢ S0 ×ˢ S0 ×ˢ S0 := by
+      intro w hw
+      rw [mem_filter] at hw
+      rw [← hw.2]
+      simp
+    have h4 : S0.card ≤ 4 := card_four_le _ _ _ _
+    calc _ ≤ (S0 ×ˢ S0 ×ˢ S0 ×ˢ S0).card := card_le_card hsub
+      _ = S0.card * (S0.card * (S0.card * S0.card)) := by simp [card_product]
+      _ ≤ 4 * (4 * (4 * 4)) := by gcongr
+      _ = 256 := by norm_num)
+  have hdeg := card_le_card (image_subset X)
+  unfold degenerateCount
+  rw [hW, card_Prm] at hfib
+  calc 24 * X ^ 4 * (Trip X).card = 4 * X ^ 2 * ((Trip X).card * (6 * X ^ 2)) := by ring
+    _ ≤ 256 * _ := hfib
+    _ ≤ 256 * _ := by gcongr
+
 theorem lower_main (n : ℕ) (hn : 49 * 49 ≤ n) :
     (n : ℝ) ^ 3 * Real.log n ≤ 10 ^ 10 * (f n : ℝ) := by
-  sorry
+  set X := Nat.sqrt n / 7 with hXdef
+  have hs49 : 49 ≤ Nat.sqrt n := Nat.le_sqrt.2 hn
+  have hX7 : 7 ≤ X := by omega
+  have h1 : 42 * X ^ 2 ≤ n := by
+    have := Nat.sqrt_le' n
+    have : 7 * X ≤ Nat.sqrt n := by omega
+    nlinarith
+  have h2 : n ≤ 49 * (X + 1) ^ 2 := by
+    have h3 : n < (Nat.sqrt n + 1) ^ 2 := Nat.lt_succ_sqrt' n
+    have h4 : Nat.sqrt n + 1 ≤ 7 * (X + 1) := by omega
+    calc n ≤ (Nat.sqrt n + 1) ^ 2 := h3.le
+      _ ≤ (7 * (X + 1)) ^ 2 := Nat.pow_le_pow_left h4 2
+      _ = 49 * (X + 1) ^ 2 := by ring
+  -- a set of `n` points containing the grid
+  obtain ⟨P, hGP, hPn⟩ := Infinite.exists_superset_card_eq (Grid X) n (by rw [card_Grid]; exact h1)
+  have hfP : degenerateCount (Grid X) ≤ f n := by
+    refine le_trans ?_ (hPn ▸ degenerateCount_le_f P)
+    classical
+    unfold degenerateCount
+    exact card_le_card (filter_subset_filter _ (powersetCard_mono hGP))
+  have hcnt := degenerateCount_Grid X
+  have hT := card_Trip X
+  have hH := log_add_one_le_harmonic X
+  -- real arithmetic
+  set L := Real.log ((X + 1 : ℕ) : ℝ) with hL
+  have hL0 : 0 ≤ L := Real.log_nonneg (by exact_mod_cast (show 1 ≤ X + 1 by omega))
+  have hXr : (7 : ℝ) ≤ X := by exact_mod_cast hX7
+  have hTr : (24 : ℝ) * X ^ 4 * (Trip X).card ≤ 256 * f n := by
+    have : ((24 * X ^ 4 * (Trip X).card : ℕ) : ℝ) ≤ ((256 * f n : ℕ) : ℝ) := by
+      exact_mod_cast hcnt.trans (Nat.mul_le_mul_left _ hfP)
+    push_cast at this; exact this
+  have hXL : (X : ℝ) ^ 6 * L ≤ 4096 / 24 * f n := by
+    have h16 : (X : ℝ) ^ 2 * L ≤ 16 * (Trip X).card :=
+      le_trans (mul_le_mul_of_nonneg_left hH (by positivity)) hT
+    have hX4 : (0 : ℝ) ≤ X ^ 4 := by positivity
+    have := mul_le_mul_of_nonneg_left h16 hX4
+    nlinarith
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have hnr : (n : ℝ) ≤ 49 * ((X : ℝ) + 1) ^ 2 := by exact_mod_cast h2
+  have hlog : Real.log n ≤ 4 * L := by
+    have hX1 : (49 : ℝ) ≤ ((X : ℝ) + 1) ^ 2 := by nlinarith
+    have : (n : ℝ) ≤ (((X + 1 : ℕ) : ℝ)) ^ 4 := by
+      push_cast; nlinarith
+    calc Real.log n ≤ Real.log ((((X + 1 : ℕ) : ℝ)) ^ 4) := Real.log_le_log hn0 this
+      _ = 4 * L := by rw [Real.log_pow, hL]; push_cast; ring
+  have hn3 : (n : ℝ) ^ 3 ≤ 49 ^ 3 * 64 * (X : ℝ) ^ 6 := by
+    have hX2 : (X : ℝ) + 1 ≤ 2 * X := by linarith
+    calc (n : ℝ) ^ 3 ≤ (49 * ((X : ℝ) + 1) ^ 2) ^ 3 := by gcongr
+      _ ≤ (49 * (2 * (X : ℝ)) ^ 2) ^ 3 := by gcongr
+      _ = 49 ^ 3 * 64 * (X : ℝ) ^ 6 := by ring
+  have hlog0 : 0 ≤ Real.log n := Real.log_nonneg (by exact_mod_cast (show 1 ≤ n by omega))
+  calc (n : ℝ) ^ 3 * Real.log n ≤ (49 ^ 3 * 64 * (X : ℝ) ^ 6) * (4 * L) :=
+        mul_le_mul hn3 hlog hlog0 (by positivity)
+    _ = 49 ^ 3 * 256 * ((X : ℝ) ^ 6 * L) := by ring
+    _ ≤ 49 ^ 3 * 256 * (4096 / 24 * f n) := by gcongr
+    _ ≤ 10 ^ 10 * (f n : ℝ) := by
+        have : (0 : ℝ) ≤ f n := by positivity
+        nlinarith
 
 end Lower
 
