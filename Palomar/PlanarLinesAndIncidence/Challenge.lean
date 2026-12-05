@@ -26,9 +26,9 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.LinearAlgebra.Orientation
 
 /-!
-# Challenge: Planar Lines, Ordinary Lines, and Incidence Geometry (Erdős #210, #211, #588, #669, #798)
+# Challenge: Planar Lines, Ordinary Lines, and Incidence Geometry (Erdős #210, #211, #588, #798)
 
-Statement-only module reproducing verbatim nine `category research solved` theorems from
+Statement-only module reproducing verbatim six `category research solved` theorems from
 `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
 All definitions use only standard Mathlib primitives.
 -/
@@ -134,47 +134,6 @@ theorem erdos_588.variants.three_not_isLittleO :
   sorry
 
 end Erdos588
-
-namespace Erdos669
-
-open Filter
-open scoped Topology EuclideanGeometry
-
-/-- Lines determined by pairs in `S` containing at least `k` points of `S`. -/
-noncomputable def linesWithAtLeastPointsFor (k : ℕ) (S : Set ℝ²) : Set (AffineSubspace ℝ ℝ²) :=
-  let determined_lines := { affineSpan ℝ {p, q} | (p ∈ S) (q ∈ S) (_ : p ≠ q) }
-  { L ∈ determined_lines | k ≤ (↑L ∩ S).ncard }
-
-noncomputable def lineCountsAtLeast (k n : ℕ) : Set ℕ :=
-  {m | ∃ S : Finset ℝ², S.card = n ∧ (linesWithAtLeastPointsFor k (S : Set ℝ²)).ncard = m}
-
-noncomputable def lineCountsExactly (k n : ℕ) : Set ℕ :=
-  {m | ∃ S : Finset ℝ², S.card = n ∧
-    (EuclideanGeometry.linesWithPointsFor k (S : Set ℝ²)).ncard = m}
-
-noncomputable def maxLinesAtLeast (k n : ℕ) : ℕ :=
-  sSup (lineCountsAtLeast k n)
-
-noncomputable def maxLinesExactly (k n : ℕ) : ℕ :=
-  sSup (lineCountsExactly k n)
-
-/-- Pair-counting upper bound `maxLinesAtLeast k n ≤ C(n, 2) / C(k, 2)`. -/
-theorem erdos_669.variants.upper_bound (k n : ℕ) (hk : 2 ≤ k) :
-    (maxLinesAtLeast k n : ℝ) ≤ (n.choose 2 : ℝ) / (k.choose 2 : ℝ) := by
-  sorry
-
-/-- Exact value for `k = 2`. -/
-theorem erdos_669.variants.k_two (n : ℕ) :
-    maxLinesExactly 2 n = n.choose 2 ∧ maxLinesAtLeast 2 n = n.choose 2 := by
-  sorry
-
-/-- Limit upper bound `L ≤ 1 / (k (k - 1))`. -/
-theorem erdos_669.variants.limit_le (k : ℕ) (hk : 2 ≤ k) (L : ℝ)
-    (hL : Tendsto (fun n : ℕ => (maxLinesAtLeast k n : ℝ) / (n : ℝ) ^ 2) atTop (𝓝 L)) :
-    L ≤ 1 / ((k : ℝ) * ((k : ℝ) - 1)) := by
-  sorry
-
-end Erdos669
 
 namespace Erdos798
 

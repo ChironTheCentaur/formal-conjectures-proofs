@@ -6,18 +6,34 @@ project:
   description: >-
     Standalone Lean 4 / Mathlib formalizations of nine solved theorems across extremal
     combinatorics and combinatorial number theory from the Erdős problem collection,
-    matching the statements in google-deepmind/formal-conjectures verbatim:
-    (1) Erdős #1026: exact determination c = 1 of the optimal constant for maximal
-    monotonic subsequence sums (main theorem `erdos_1026`), Cambie's upper bound, and
-    Hanani's (1957) partition into (√2 + o(1))√n monotone subsequences with its 1/√2 corollary;
-    (2) Erdős #1023: the Kleitman–Hunter asymptotics F(n) ~ C(n, ⌊n/2⌋) and F(n) ≍ 2^n / √n
-    for maximal subfamily-union-free families;
+    matching the statements in google-deepmind/formal-conjectures (commit `c6192bc255fb052e82491bcd884b5a4018d0002a`) verbatim:
+    (1) Erdős #1026: exact determination c = 1 of the greatest admissible constant c such that,
+    for every ε > 0 and all sufficiently large n, every sequence x_1, ..., x_n of n distinct
+    positive real numbers contains a monotonic subsequence whose sum is at least
+    ((c - ε) / √n) ∑ x_i (`erdos_1026`, combining Tidor–Wang–Yang 2016 for c ≥ 1 with Stijn
+    Cambie's erdosproblems.com/1026 construction for c ≤ 1, `upper_bound`), together with
+    Hanani's (1957) partition theorem (`hanani`, applying to arbitrary sequences of n distinct
+    real numbers, not restricted to positive reals, partitioning them into at most
+    (√2 + ε)√n disjoint monotonic subsequences for all sufficiently large n) and its
+    c ≥ 1/√2 corollary (`lower_bound`);
+    (2) Erdős #1023: letting F(n) denote the maximum cardinality of a subfamily-union-free
+    family of subsets of {1, ..., n}, the Erdős–Kleitman order-of-magnitude bound
+    F(n) ≍ 2^n / √n (`erdos_kleitman`) and the sharp ratio-one asymptotic
+    F(n) ~ C(n, ⌊n/2⌋) (`hunter`, deduced by Zach Hunter on erdosproblems.com/1023 from
+    Daniel J. Kleitman's 1976 theorem on pairwise union-free families together with the
+    middle-layer lower bound);
     (3) Erdős #21: the Erdős–Lovász (1975) lower bound (8/3)n - 3 ≤ f(n) for intersecting
     n-uniform families of covering number n;
-    (4) Erdős #1051: Erdős's (1988) irrationality criterion for ∑ 1/(a_n a_{n+1}) under
-    quadratic rapid growth a_{n+1} ≥ C a_n^2; and
-    (5) Erdős #1213: Hegyvári's (1986) explicit bound f(a, K) ≪ a exp(O(K)) forcing two
-    distinct intervals with equal sums in bounded-gap increasing integer sequences.
+    (4) Erdős #1051: Erdős's (1988) irrationality criterion showing that for any strictly
+    increasing integer sequence a : ℕ → ℤ satisfying a_{n+1} ≥ C a_n^2 for some C > 0, the
+    reciprocal-product series ∑_{n=0}^∞ 1/(a_n a_{n+1}) is irrational (note that the Lean
+    statement permits a_0 = 0, in which case Lean's real-division convention 1/0 = 0 counts the
+    n = 0 summand as 0); and
+    (5) Erdős #1213: Hegyvári's (1986) theorem bounding the threshold f(a, K) (the smallest
+    upper bound on the last term a_s of a strictly increasing finite integer prefix
+    a = a_1 < ... < a_s with successive gaps a_{i+1} - a_i ≤ K above which two distinct
+    nonempty index intervals must have equal sums), formalized by the existence of a universal
+    constant C > 0 such that A(s - 1) > C a exp(C K) forces equal interval sums.
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -41,7 +57,10 @@ sources:
     location: "Bull. Res. Council Israel Sect. F 7 (1957/58), 11-13"
     relationship: "formalizes"
     author_endorsement: "n/a"
-    note: "Proves the partition into (√2 + o(1))√n monotone subsequences (Erdős #1026)."
+    note: >-
+      Proves that every sequence of n distinct real numbers partitions into at most
+      (√2 + o(1))√n monotonic subsequences (`Erdos1026.erdos_1026.variants.hanani`),
+      yielding the weighted lower bound c ≥ 1/√2 (`lower_bound`).
 
   - title: "1-color avoiding paths, special tournaments, and incidence geometry"
     authors:
@@ -53,7 +72,28 @@ sources:
     location: "arXiv:1608.04153 (2016)"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Establishes the weighted Erdős–Szekeres bound giving c = 1 (Erdős #1026)."
+    note: >-
+      Establishes the weighted Erdős–Szekeres bound showing c ≥ 1 for admissible constants
+      in Erdős #1026 (combined with Cambie's upper bound to prove `Erdos1026.erdos_1026`).
+
+  - title: "Erdős Problem #1026 (comments on optimal constant c = 1 and sharpness construction)"
+    contributors:
+      - name: "Stijn Cambie"
+        role: "problem-commenter"
+      - name: "Wouter van Doorn"
+        role: "problem-commenter"
+      - name: "Thomas Bloom"
+        role: "site-editor"
+    id: "https://www.erdosproblems.com/1026"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/1026"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Forum discussion where Wouter van Doorn formulated the normalized admissible-constant
+      question and Stijn Cambie provided the sharpness block construction proving c ≤ 1
+      (`Erdos1026.erdos_1026.variants.upper_bound`), which combines with Tidor–Wang–Yang (2016)
+      to determine IsGreatest admissibleConstants 1 (`Erdos1026.erdos_1026`).
 
   - title: "Some unsolved problems in graph theory and combinatorial analysis"
     authors:
@@ -62,7 +102,39 @@ sources:
     location: "Combinatorial Mathematics and its Applications (Oxford, 1969), Academic Press (1971), 97-109"
     relationship: "formalizes"
     author_endorsement: "n/a"
-    note: "Poses Erdős #1023 and #1026 and records the Erdős–Kleitman bound F(n) ≍ 2^n / √n."
+    note: >-
+      Poses Erdős #1023 and #1026 and records the Erdős–Kleitman order-of-magnitude bound
+      F(n) ≍ 2^n / √n for the maximum cardinality F(n) of a subfamily-union-free family of
+      subsets of {1, ..., n} (`Erdos1023.erdos_1023.variants.erdos_kleitman`).
+
+  - title: "Extremal properties of collections of subsets containing no two sets and their union"
+    authors:
+      - "Daniel J. Kleitman"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 20 (1976), 390-392"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that any pairwise union-free family of subsets of {1, ..., n} has size
+      (1 + o(1)) C(n, ⌊n/2⌋) (solving Erdős #447), supplying the sharp upper bound for
+      `Erdos1023.erdos_1023.variants.hunter`.
+
+  - title: "Erdős Problem #1023 (comment deducing F(n) ~ C(n, ⌊n/2⌋) from Kleitman's theorem)"
+    contributors:
+      - name: "Zach Hunter"
+        role: "problem-commenter"
+      - name: "Thomas Bloom"
+        role: "site-editor"
+    id: "https://www.erdosproblems.com/1023"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/1023"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Zach Hunter observed in the erdosproblems.com/1023 comments that because every
+      subfamily-union-free family is pairwise union-free while the middle layer of size
+      C(n, ⌊n/2⌋) is subfamily-union-free, Kleitman (1976) implies the ratio-one asymptotic
+      F(n) ~ C(n, ⌊n/2⌋) (`Erdos1023.erdos_1023.variants.hunter`).
 
   - title: "Problems and results on 3-chromatic hypergraphs and some related questions"
     authors:
@@ -81,7 +153,10 @@ sources:
     location: "New Advances in Transcendence Theory (Durham, 1986), Cambridge Univ. Press (1988), 102-109"
     relationship: "formalizes"
     author_endorsement: "n/a"
-    note: "Records the rapid-growth irrationality criterion a_{n+1} ≥ C a_n^2 (Erdős #1051)."
+    note: >-
+      Records the rapid-growth irrationality criterion (`Erdos1051.erdos_1051.variants.rapid_growth`):
+      for any strictly increasing integer sequence a : ℕ → ℤ with a_{n+1} ≥ C a_n^2 (C > 0),
+      the series ∑ 1/(a_n a_{n+1}) is irrational (with the n = 0 term evaluated as 0 if a_0 = 0).
 
   - title: "On consecutive sums in sequences"
     authors:
@@ -90,14 +165,38 @@ sources:
     location: "Acta Math. Hungar. 48 (1986), 193-200"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Proves f(a, K) ≪ a exp(O(K)) for equal consecutive interval sums (Erdős #1213)."
+    note: >-
+      Proves the exponential upper bound f(a, K) ≪ a exp(O(K)) on the threshold forcing two
+      distinct nonempty index intervals with equal sums in a strictly increasing finite prefix
+      starting at a with gaps ≤ K (`Erdos1213.erdos_1213.variants.hegyvari`, asserting a
+      universal C > 0 such that A(s - 1) > C a exp(C K) implies equal interval sums).
 
-completeness:
-  scope: "partial"
-  note: >-
-    All nine listed target theorems are proved completely without sorry or non-standard
-    axioms (including the main theorem `Erdos1026.erdos_1026`). Other open or already-formalized
-    parts of the five Erdős problem files are not claimed in this entry.
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1026.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1026.monotonicSubsequenceSums`, `admissibleConstants`, `erdos_1026`, `upper_bound`, `lower_bound`, and `hanani` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1023.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1023.F`, `erdos_1023.variants.erdos_kleitman`, and `erdos_1023.variants.hunter` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/21.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos21.IsErdosLovaszFamily`, `f`, and `erdos_21.variants.lower` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1051.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1051.ErdosSeries` and `erdos_1051.variants.rapid_growth` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1213.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1213.HasEqualIntervalSums` and `erdos_1213.variants.hegyvari` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjecturesForMathlib/Combinatorics/SetFamily/UnionFree.lean"
+    relationship: "builds-on"
+    note: "Reproduces the copied helper definition `Finset.SubfamilyUnionFree` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all nine listed target theorems using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`), including the main theorem
+    `Erdos1026.erdos_1026`. Other open or already-formalized parts of the five Erdős problem
+    files are not claimed in this entry.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -130,66 +229,70 @@ automation:
 
 fidelity:
   divergences: >-
-    None known relative to the corresponding FormalConjectures statements. Finset.SubfamilyUnionFree
-    is reproduced verbatim from FormalConjecturesForMathlib/Combinatorics/SetFamily/UnionFree.lean.
+    None known relative to the corresponding `FormalConjectures` declarations at commit
+    `c6192bc255fb052e82491bcd884b5a4018d0002a`. The copied definition `Finset.SubfamilyUnionFree` is reproduced verbatim from
+    `FormalConjecturesForMathlib/Combinatorics/SetFamily/UnionFree.lean` at the same commit.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Skyler Niedzielski"
   notes: >-
-    All nine declarations were mechanically checked for exact verbatim match against
-    google-deepmind/formal-conjectures, built cleanly under Lean 4.35.0 with autoImplicit = false,
-    and audited via #print axioms.
+    All nine theorem signatures and their supporting problem definitions (`Finset.SubfamilyUnionFree`,
+    `Erdos1026.monotonicSubsequenceSums`, `admissibleConstants`, `Erdos1023.F`,
+    `Erdos21.IsErdosLovaszFamily`, `Erdos21.f`, `Erdos1051.ErdosSeries`,
+    `Erdos1213.HasEqualIntervalSums`) were checked for exact syntactic and definitional match
+    against `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
 
 alignment:
   namespace: "Erdos1026, Erdos1023, Erdos21, Erdos1051, Erdos1213"
   statements:
-    - source: "Tidor–Wang–Yang (2016) & Chan / Cambie: exact optimal constant c = 1 (Erdős #1026)"
+    - source: "Tidor–Wang–Yang (2016) & Cambie (erdosproblems.com/1026): exact optimal constant c = 1 (Erdős #1026)"
       lean: "Erdos1026.erdos_1026"
       module: "FormalConjecturesProofs.Erdos1026FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1026.lean."
-    - source: "Cambie block construction upper bound c ≤ 1 (Erdős #1026)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1026.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Cambie (erdosproblems.com/1026) block construction upper bound c ≤ 1 (Erdős #1026)"
       lean: "Erdos1026.erdos_1026.variants.upper_bound"
       module: "FormalConjecturesProofs.Erdos1026FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1026.lean."
-    - source: "Hanani (1957) 1/√2 lower bound (Erdős #1026)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1026.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Hanani (1957) 1/√2 lower bound for positive real sequences (Erdős #1026)"
       lean: "Erdos1026.erdos_1026.variants.lower_bound"
       module: "FormalConjecturesProofs.Erdos1026FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1026.lean."
-    - source: "Hanani (1957) monotone subsequence partition (Erdős #1026)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1026.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Hanani (1957) monotone subsequence partition for arbitrary distinct real sequences (Erdős #1026)"
       lean: "Erdos1026.erdos_1026.variants.hanani"
       module: "FormalConjecturesProofs.Erdos1026FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1026.lean."
-    - source: "Erdős–Kleitman asymptotic order F(n) ≍ 2^n / √n (Erdős #1023)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1026.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Erdős (1971) / Erdős–Kleitman order-of-magnitude bound F(n) ≍ 2^n / √n (Erdős #1023)"
       lean: "Erdos1023.erdos_1023.variants.erdos_kleitman"
       module: "FormalConjecturesProofs.Erdos1023FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1023.lean."
-    - source: "Kleitman / Hunter sharp asymptotic F(n) ~ C(n, ⌊n/2⌋) (Erdős #1023)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1023.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Kleitman (1976) & Hunter (erdosproblems.com/1023) ratio-one asymptotic F(n) ~ C(n, ⌊n/2⌋) (Erdős #1023)"
       lean: "Erdos1023.erdos_1023.variants.hunter"
       module: "FormalConjecturesProofs.Erdos1023FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1023.lean."
+      note: "Exact match to `FormalConjectures/ErdosProblems/1023.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Erdős–Lovász (1975) lower bound (8/3)n - 3 ≤ f(n) (Erdős #21)"
       lean: "Erdos21.erdos_21.variants.lower"
       module: "FormalConjecturesProofs.Erdos21FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/21.lean."
-    - source: "Erdős (1988) rapid-growth irrationality criterion (Erdős #1051)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/21.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Erdős (1988) rapid-growth irrationality criterion for strictly increasing integer sequences (Erdős #1051)"
       lean: "Erdos1051.erdos_1051.variants.rapid_growth"
       module: "FormalConjecturesProofs.Erdos1051FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1051.lean."
-    - source: "Hegyvári (1986) bound f(a, K) ≪ a exp(O(K)) (Erdős #1213)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1051.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Hegyvári (1986) exponential threshold bound A(s-1) > C a exp(C K) (Erdős #1213)"
       lean: "Erdos1213.erdos_1213.variants.hegyvari"
       module: "FormalConjecturesProofs.Erdos1213FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1213.lean."
+      note: "Exact match to `FormalConjectures/ErdosProblems/1213.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, and the problem statements curated in

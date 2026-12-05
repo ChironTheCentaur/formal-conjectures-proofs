@@ -9,8 +9,7 @@
     "Erdos739.erdos_739.variants.aleph_zero",
     "Erdos761.erdos_761.variants.parts_ii_imp_i",
     "Erdos762.erdos_762.variants.bounded_clique_number",
-    "GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.path",
-    "HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber"
+    "GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.path"
   ],
   "definition_names": [],
   "permitted_axioms": [

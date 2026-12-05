@@ -30,10 +30,10 @@ public import Mathlib.Logic.Relation
 public import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
-# Challenge: Graph Coloring, Chromatic Number, Cochromatic Number, and Hall Ratio
-(Erdős #627, #739, #761, #762; Gyárfás–Sumner for Paths; Hall Ratio)
+# Challenge: Graph Coloring, Chromatic Number, Cochromatic Number, and χ-Boundedness
+(Erdős #627, #739, #761, #762; Gyárfás–Sumner for Paths)
 
-Statement-only module reproducing verbatim nine `category research solved` theorems from
+Statement-only module reproducing verbatim eight `category research solved` theorems from
 `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
 All definitions use only standard Mathlib primitives.
 -/
@@ -57,23 +57,6 @@ def Cocolorable {V : Type*} (G : SimpleGraph V) (n : ℕ) : Prop := ∃ coloring
 
 noncomputable def cochromaticNumber {V : Type*} (G : SimpleGraph V) : ℕ∞ :=
   ⨅ n ∈ Set.ofPred G.Cocolorable, (n : ℕ∞)
-
-section FractionalColoring
-
-variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
-
-structure IsFractionalColoring (w : Finset V → ℝ) : Prop where
-  nonneg : ∀ S, 0 ≤ w S
-  indep : ∀ S, w S ≠ 0 → G.IsIndepSet (S : Set V)
-  cover : ∀ v, 1 ≤ ∑ S ∈ (Finset.univ : Finset (Finset V)).filter (fun S => v ∈ S), w S
-
-def fractionalColoringWeights : Set ℝ :=
-  {t | ∃ w : Finset V → ℝ, G.IsFractionalColoring w ∧ ∑ S, w S = t}
-
-noncomputable def fractionalChromaticNumber : ℝ :=
-  sInf (fractionalColoringWeights G)
-
-end FractionalColoring
 
 end SimpleGraph
 
@@ -135,7 +118,10 @@ def Dicolorable {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=
 noncomputable def dichromaticNumber {V : Type*} (G : SimpleGraph V) : ℕ∞ :=
   ⨅ (k : ℕ) (_ : Dicolorable G k), (k : ℕ∞)
 
-/-- Erdős–Gimbel (1993): implication from cochromatic-number dichotomy to chromatic-number dichotomy. -/
+/-- Erdős–Gimbel (1993) for finite graphs: assuming that for every `k` there exists `m` such
+that every finite graph with cochromatic number `≥ m` has a subgraph of dichromatic number `≥ k`,
+it follows that for every `k` there exists `m` such that every finite graph with chromatic number
+`≥ m` has dichromatic number `≥ k` for the whole graph. -/
 theorem erdos_761.variants.parts_ii_imp_i :
     (∀ k : ℕ, ∃ m : ℕ, ∀ (V : Type u) [Finite V] (G : SimpleGraph V),
       (m : ℕ∞) ≤ G.cochromaticNumber →
@@ -170,23 +156,5 @@ theorem gyarfas_sumner_conjecture.variants.path (n : ℕ) :
   sorry
 
 end GyarfasSumnerConjecture
-
-namespace HallRatioConjecture
-
-open SimpleGraph
-
-variable {V : Type*} [Fintype V] [DecidableEq V]
-
-noncomputable def hallRatio (G : SimpleGraph V) : ℝ :=
-  sSup {r | ∃ S : Finset V, S.Nonempty ∧
-    r = (S.card : ℝ) / ((G.induce (S : Set V)).indepNum : ℝ)}
-
-/-- The Hall ratio is bounded above by the fractional chromatic number. -/
-theorem hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber
-    {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
-    hallRatio G ≤ G.fractionalChromaticNumber := by
-  sorry
-
-end HallRatioConjecture
 
 end

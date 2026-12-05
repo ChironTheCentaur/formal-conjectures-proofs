@@ -304,7 +304,7 @@ private lemma reindexStarAlgEquiv_diagonal {κ : Type*} [Fintype κ] [DecidableE
   simp [reindexStarAlgEquiv, Matrix.reindexAlgEquiv, Matrix.reindex_apply, Matrix.submatrix_apply,
     Matrix.diagonal_apply, e.symm.injective.eq_iff]
 
-/-- Marcoux, Sarkowicz and Zhang, Corollary 3.5. Finite repetition preserves the orbit
+/-- Marcoux, Sarkowicz, and Zhang (2025, arXiv:2508.13834), Corollary 3.5. Finite repetition preserves the orbit
 distance of self-adjoint matrices of every positive order. -/
 theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :

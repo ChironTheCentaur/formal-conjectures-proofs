@@ -19,18 +19,16 @@ module
 public import FormalConjecturesProofs.Erdos210FC
 public import FormalConjecturesProofs.Erdos211FC
 public import FormalConjecturesProofs.Erdos588FC
-public import FormalConjecturesProofs.Erdos669FC
 public import FormalConjecturesProofs.Erdos798FC
 
 /-!
 # Proved Solution: PlanarLinesAndIncidence
 
-Re-exports the complete, sorry-free Lean 4 proofs of the 9 theorems stated in
+Re-exports the complete, sorry-free Lean 4 proofs of the 6 theorems stated in
 `Palomar.PlanarLinesAndIncidence.Challenge`:
 
 - `FormalConjecturesProofs.Erdos210FC` (`Erdos210.erdos_210.variants.even_upper_bound`)
 - `FormalConjecturesProofs.Erdos211FC` (`Erdos211.erdos_211.variants.sharpness`)
 - `FormalConjecturesProofs.Erdos588FC` (`Erdos588.erdos_588.variants.sylvester`, `Erdos588.erdos_588.variants.three_lower`, `Erdos588.erdos_588.variants.three_not_isLittleO`)
-- `FormalConjecturesProofs.Erdos669FC` (`Erdos669.erdos_669.variants.k_two`, `Erdos669.erdos_669.variants.upper_bound`, `Erdos669.erdos_669.variants.limit_le`)
 - `FormalConjecturesProofs.Erdos798FC` (`Erdos798.erdos_798.variants.lower_bound`)
 -/

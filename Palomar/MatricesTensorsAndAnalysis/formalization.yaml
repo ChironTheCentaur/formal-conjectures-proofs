@@ -6,14 +6,17 @@ project:
   description: >-
     Standalone Lean 4 / Mathlib formalizations of four solved theorems spanning matrix theory,
     tensor rank, operator algebras, and integral geometry, matching
-    google-deepmind/formal-conjectures verbatim:
+    google-deepmind/formal-conjectures (commit `c6192bc255fb052e82491bcd884b5a4018d0002a`) verbatim:
     (1) Butson (1962): if a prime-order Butson Hadamard matrix H(p, n) exists with n ≥ 2, then p ∣ n;
-    (2) Pompeiu problem: Euclidean balls in ℝ^(N+1) do not possess the Pompeiu property (proved via
-    explicit plane-wave eigenfunctions vanishing on ball integrals);
+    (2) Pompeiu problem for Euclidean balls (Brown–Schreiber–Taylor 1973, answering the classical
+    ball case of Pompeiu 1929): Euclidean balls in ℝ^(N+1) do not possess the Pompeiu property for
+    every N ≥ 0 (proved via explicit plane-wave eigenfunctions x ↦ cos(a x_0) at a positive zero of
+    the radial ball Fourier transform φ_N(α) = ∫_{-1}^1 cos(α t) (1 - t^2)^(N/2) dt);
     (3) Blekherman–Teitler (2015, arXiv:1402.2371): the maximal rank of complex tensors is at most
     twice the generic rank; and
-    (4) Marcoux–Zhang (2021): unitary-orbit distance between self-adjoint matrices is invariant
-    under finite block-diagonal amplification.
+    (4) Marcoux–Sarkowicz–Zhang (2025, arXiv:2508.13834, Corollary 3.5; addressing the self-adjoint
+    case of Marcoux–Zhang 2021, Question 5.4): unitary-orbit distance between self-adjoint matrices
+    of every positive order is invariant under finite block-diagonal amplification.
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -46,9 +49,26 @@ sources:
       - "Dimitrie Pompeiu"
     type: "paper"
     location: "Comptes Rendus de l'Académie des Sciences 188 (1929), 1138-1139"
-    relationship: "formalizes"
+    relationship: "background"
     author_endorsement: "n/a"
-    note: "Introduces the Pompeiu problem; Euclidean balls fail the Pompeiu property via Bessel/Fourier zeros (`PompeiuProblem.ball_not_hasPompeiuProperty`)."
+    note: "Introduces the Pompeiu problem (historical origin and problem definition for `PompeiuProblem.HasPompeiuProperty`)."
+
+  - title: "Spectral synthesis and the Pompeiu problem"
+    authors:
+      - "Leon Brown"
+      - "Bertram M. Schreiber"
+      - "B. Alan Taylor"
+    type: "paper"
+    location: "Annales de l'Institut Fourier 23, no. 3 (1973), 125-154"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the spectral-synthesis characterization of the Pompeiu property and the
+      classical all-dimensional result that Euclidean balls in ℝ^(N+1) fail the Pompeiu property
+      via plane-wave eigenfunctions at zeros of the radial Fourier transform / Bessel function
+      (`PompeiuProblem.ball_not_hasPompeiuProperty`). Our Lean proof constructs a positive zero of
+      the radial integral φ_N(α) = ∫_{-1}^1 cos(α t) (1 - t^2)^(N/2) dt directly via integration
+      by parts and the intermediate value theorem rather than via Bessel-function API.
 
   - title: "On maximum, typical and generic ranks"
     authors:
@@ -67,10 +87,28 @@ sources:
       - "Yuanhang Zhang"
     id: "doi:10.1016/j.jfa.2020.108778"
     type: "paper"
-    location: "Journal of Functional Analysis 280 (2021), Section 5, Theorem 5.1"
+    location: "Journal of Functional Analysis 280 (2021), Section 5, Question 5.4 and Theorems 5.1 and 5.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses Question 5.4 on invariance of unitary-orbit distance under finite amplification for
+      normal matrices, proves strict decrease can occur for general non-normal complex matrices
+      (Theorem 5.1), and proves invariance for 2×2 normal matrices (Theorem 5.3).
+
+  - title: "Kaplansky's problem and unitary orbits in matrix amplifications"
+    authors:
+      - "Laurent W. Marcoux"
+      - "Pawel Sarkowicz"
+      - "Yuanhang Zhang"
+    id: "arXiv:2508.13834"
+    type: "paper"
+    location: "arXiv:2508.13834 (2025), Section 3, Corollary 3.5"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Proves invariance of unitary-orbit distance under finite amplification for self-adjoint matrices (`UnitaryOrbitAmplification.unitary_orbit_amplification.variants.selfAdjoint`)."
+    note: >-
+      Proves that finite block-diagonal amplification preserves the operator-norm unitary-orbit
+      distance between self-adjoint matrices of every positive order
+      (`UnitaryOrbitAmplification.unitary_orbit_amplification.variants.selfAdjoint`).
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/ButsonHadamardMatrix.lean"
@@ -113,10 +151,10 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local machine"
       prompting_notes: >-
-        Cyclotomic irreducibility of Φ_p (Butson); intermediate-value zero of the radial ball
-        Fourier transform of cos(ξ x_0) (Pompeiu); open-dense shift intersection U ∩ (T - U)
-        (Blekherman–Teitler); spectral theorem and Lidskii/Weyl sorted-eigenvalue matching
-        (Marcoux–Zhang).
+        Cyclotomic irreducibility of Φ_p (Butson); integration by parts and intermediate-value zero
+        of the radial ball Fourier transform of cos(ξ x_0) (Brown–Schreiber–Taylor / Pompeiu);
+        open-dense shift intersection U ∩ (T - U) (Blekherman–Teitler); spectral theorem and
+        Lidskii/Weyl sorted-eigenvalue matching (Marcoux–Sarkowicz–Zhang).
   spend_usd: "subscription-based"
   notes: >-
     Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
@@ -124,15 +162,19 @@ automation:
 
 fidelity:
   divergences: >-
-    Theorem name in `comparator.json` uses canonical Lean identifier `Arxiv0805_3777` in place of guillemet-quoted `Arxiv.«0805.3777»` to satisfy Comparator's identifier syntax; mathematical type and statement match `FormalConjectures` verbatim. No other divergences relative to `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
+    Theorem name in `comparator.json` uses canonical Lean identifier `Arxiv0805_3777` in place of
+    guillemet-quoted `Arxiv.«0805.3777»` to satisfy Comparator's identifier syntax; mathematical
+    type and statement match `FormalConjectures` verbatim. No other divergences relative to
+    `FormalConjectures` declarations at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Skyler Niedzielski"
   notes: >-
-    All four declarations were verified for exact match against `google-deepmind/formal-conjectures`,
-    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+    All four declarations were verified for exact signature and definition match against
+    `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`, compiled cleanly under
+    Lean 4.35.0 with module headers, and audited via `#print axioms`.
 
 alignment:
   namespace: "ButsonHadamardMatrix, PompeiuProblem, Arxiv0805_3777, UnitaryOrbitAmplification"
@@ -141,22 +183,22 @@ alignment:
       lean: "ButsonHadamardMatrix.butson_prime_divisibility"
       module: "FormalConjecturesProofs.ButsonHadamardFC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/Wikipedia/ButsonHadamardMatrix.lean`."
-    - source: "Pompeiu (1929), Euclidean balls fail the Pompeiu property"
+      note: "Exact match to `FormalConjectures/Wikipedia/ButsonHadamardMatrix.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Brown–Schreiber–Taylor (1973), Ann. Inst. Fourier 23(3), 125-154 (classical ball case of Pompeiu 1929)"
       lean: "PompeiuProblem.ball_not_hasPompeiuProperty"
       module: "FormalConjecturesProofs.PompeiuProblemFC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/Wikipedia/PompeiuProblem.lean`."
+      note: "Exact match to `FormalConjectures/Wikipedia/PompeiuProblem.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Blekherman–Teitler (2015), Math. Ann. 362, arXiv:1402.2371"
       lean: "Arxiv0805_3777.isMaxRank_le_two_mul_isGenericRank"
       module: "FormalConjecturesProofs.TensorRankFC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/Arxiv/0805.3777/TensorRank.lean`."
-    - source: "Marcoux–Zhang (2021), J. Funct. Anal. 280, Theorem 5.1"
+      note: "Exact match to `FormalConjectures/Arxiv/0805.3777/TensorRank.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Marcoux–Sarkowicz–Zhang (2025), arXiv:2508.13834, Corollary 3.5"
       lean: "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.selfAdjoint"
       module: "FormalConjecturesProofs.UnitaryOrbitAmplificationFC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/Paper/UnitaryOrbitAmplification.lean`."
+      note: "Exact match to `FormalConjectures/Paper/UnitaryOrbitAmplification.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, and the problem statements curated in

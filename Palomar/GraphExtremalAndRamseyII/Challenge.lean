@@ -21,7 +21,7 @@ public import Mathlib
 /-!
 # Challenge: Extremal Graph Theory and Ramsey Bounds II (Erdős Problems #127, #191, #667, #1008, #1037)
 
-Self-contained problem statements matching `google-deepmind/formal-conjectures` verbatim.
+Self-contained problem statements matching `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a` verbatim.
 -/
 
 @[expose] public section
@@ -54,6 +54,8 @@ end Erdos1008
 namespace Erdos127
 open Filter Asymptotics SimpleGraph
 
+/-- Largest integer excess over the Edwards bound `m / 2 + (√(8m + 1) - 1) / 8` guaranteed
+for every finite graph with `m` edges. -/
 noncomputable def f (m : ℕ) : ℕ :=
   sSup {k : ℕ | ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.edgeSet.ncard = m →
     ∃ H : SimpleGraph V, H ≤ G ∧ H.IsBipartite ∧
@@ -96,10 +98,14 @@ def LocallyDense (p q : ℕ) {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=
   ∀ s : Finset (Fin n), s.card = p → q ≤ (G.induce s).edgeSet.ncard
 
 open Classical in
+/-- Largest clique size `m` guaranteed in every `n`-vertex graph whose every `p`-vertex
+subset spans at least `q` edges (for `q = 1`, every `n`-vertex graph with no independent set of
+size `p`). -/
 noncomputable def H (p q n : ℕ) : ℕ :=
   Nat.findGreatest
     (fun m => ∀ G : SimpleGraph (Fin n), LocallyDense p q G → ¬ G.CliqueFree m) n
 
+/-- Ramsey exponent `c(p, q) = liminf_{n → ∞} log H(p, q, n) / log n`. -/
 noncomputable def c (p q : ℕ) : ℝ :=
   liminf (fun n : ℕ => Real.log (H p q n) / Real.log n) atTop
 

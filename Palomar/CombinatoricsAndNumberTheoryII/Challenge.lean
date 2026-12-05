@@ -21,7 +21,7 @@ public import Mathlib
 /-!
 # Challenge: Extremal Set Families, Monotone Subsequences, and Sequences (Erdős Problems #21, #1023, #1026, #1051, #1213)
 
-Self-contained problem statements matching `google-deepmind/formal-conjectures` verbatim.
+Self-contained problem statements matching `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a` verbatim.
 -/
 
 @[expose] public section
@@ -68,6 +68,7 @@ namespace Erdos1023
 open Filter
 open scoped Asymptotics
 
+/-- Maximum cardinality of a subfamily-union-free family of subsets of `{1, ..., n}`. -/
 noncomputable def F (n : ℕ) : ℕ :=
   sSup {m | ∃ S ⊆ (Finset.Icc 1 n).powerset, S.SubfamilyUnionFree ∧ S.card = m}
 
@@ -101,6 +102,9 @@ namespace Erdos1051
 noncomputable def ErdosSeries (a : ℕ → ℤ) : ℝ :=
   ∑' n : ℕ, 1 / ((a n : ℝ) * (a (n + 1) : ℝ))
 
+/-- Erdős (1988): for any strictly increasing integer sequence `a : ℕ → ℤ` with
+`a (n + 1) ≥ C * (a n)^2` (`C > 0`), the reciprocal-product series is irrational (when `a 0 = 0`,
+Lean evaluates `1 / 0 = 0` so the `n = 0` summand contributes `0`). -/
 theorem erdos_1051.variants.rapid_growth (a : ℕ → ℤ) (h_mono : StrictMono a)
     (h_rapid : ∃ C > 0, ∀ n, (a (n + 1) : ℝ) ≥ C * (a n : ℝ) ^ 2) :
     Irrational (ErdosSeries a) := by
@@ -114,6 +118,9 @@ def HasEqualIntervalSums (A : ℕ → ℕ) (s : ℕ) : Prop :=
   ∃ u v x y : ℕ, u < v ∧ v ≤ s ∧ x < y ∧ y ≤ s ∧ (u, v) ≠ (x, y) ∧
     ∑ i ∈ Finset.Ico u v, A i = ∑ i ∈ Finset.Ico x y, A i
 
+/-- Hegyvári (1986): there is a universal `C > 0` such that any strictly increasing finite prefix
+`a = A 0 < ... < A (s - 1)` with gaps `≤ K` and final term `A (s - 1) > C a exp(C K)` has two
+distinct nonempty index intervals with equal sums. -/
 theorem erdos_1213.variants.hegyvari : ∃ C : ℝ, 0 < C ∧ ∀ a K : ℕ, 1 ≤ a → 1 ≤ K →
     ∀ (s : ℕ) (A : ℕ → ℕ), 0 < s → A 0 = a → StrictMonoOn A (Set.Iio s) →
       (∀ i, i + 1 < s → A (i + 1) - A i ≤ K) → C * a * Real.exp (C * K) < A (s - 1) →

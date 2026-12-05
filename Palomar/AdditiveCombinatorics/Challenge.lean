@@ -142,11 +142,11 @@ def IsSubsetSumAntichain (A : Finset ℕ) : Prop :=
   ∀ S₁ ⊆ A, ∀ S₂ ⊆ A, S₁.Nonempty → S₂.Nonempty → S₁ ≠ S₂ →
     ¬ (∑ a ∈ S₁, a) ∣ (∑ a ∈ S₂, a)
 
-/-- Maximal cardinality of a subset-sum antichain in `{1, ..., n}`. -/
+/-- Maximum cardinality among all subset-sum antichains in `{1, ..., n}`. -/
 noncomputable def maxAntichainCard (n : ℕ) : ℕ :=
   sSup {k | ∃ A ⊆ Finset.Icc 1 n, IsSubsetSumAntichain A ∧ A.card = k}
 
-/-- Asymptotic cardinality of maximal subset-sum antichains in `{1, ..., n}`. -/
+/-- Asymptotic `maxAntichainCard n / log_2 n → 1` for the maximum cardinality among all subset-sum antichains in `{1, ..., n}`. -/
 theorem erdos_882 :
     Filter.Tendsto (fun n : ℕ => (maxAntichainCard n : ℝ) / Real.logb 2 n)
       Filter.atTop (nhds 1) := by
@@ -177,13 +177,13 @@ namespace Erdos477
 
 open Polynomial Set
 
-/-- The squares have no exact additive complement in `ℤ`. -/
+/-- The squares have no exact additive complement in `ℤ` (exactness requires each integer to have a unique representation `a + b` with `a ∈ A` and `b` a square). -/
 theorem erdos_477.variants.S_sq :
     letI f := X ^ 2
     ∀ A : Set ℤ, ∃ z, ¬ ∃! a ∈ A ×ˢ (Set.range f.eval), z = a.1 + a.2 := by
   sorry
 
-/-- Quadratic polynomials `a x^2 + b x + c` with `a ∣ b` and `a, b ≠ 0` have no additive complement in `ℤ`. -/
+/-- Quadratic polynomials `a x^2 + b x + c` with `a ∣ b` and `a, b ≠ 0` have no exact additive complement in `ℤ` (exactness requires each integer to have a unique representation `a + f(x)`). -/
 theorem erdos_477.variants.degree_two_dvd_condition_b_ne_zero {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0)
     (hab : a ∣ b) :
     let f := a • X ^ 2 + b • X + C c

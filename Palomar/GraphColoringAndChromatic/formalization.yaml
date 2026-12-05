@@ -2,19 +2,22 @@
 version: "v0.4"
 
 project:
-  name: "Graph Coloring: Chromatic/Clique Ratio, Infinite Chromatic Cardinals, Cochromatic Number, χ-Boundedness, and Hall Ratio"
+  name: "Graph Coloring: Chromatic/Clique Ratio, Infinite Chromatic Cardinals, Cochromatic Number, and χ-Boundedness"
   description: >-
-    Standalone Lean 4 / Mathlib formalizations of nine solved theorems in graph coloring theory,
-    matching google-deepmind/formal-conjectures verbatim:
+    Standalone Lean 4 / Mathlib formalizations of eight solved theorems in graph coloring theory,
+    matching google-deepmind/formal-conjectures (commit `c6192bc255fb052e82491bcd884b5a4018d0002a`) verbatim:
     (1) Erdős #627: Erdős's asymptotic order Θ(n / (log_2 n)^2) for max χ(G)/ω(G) over n-vertex
     graphs (explicit 1/4 - ε lower bound, 4 + ε upper bound, Θ-equivalence, and limit bounds [1/4, 4]);
     (2) Erdős #739: de Bruijn–Erdős (1951) compactness corollary that every graph with chromatic
     cardinal > ℵ₀ contains a subgraph with chromatic cardinal ℵ₀;
-    (3) Erdős #761: Erdős–Gimbel (1993) implication from the cochromatic-number dichotomy to
-    the chromatic-number dichotomy for dichromatic number;
-    (4) Erdős #762: Erdős–Gimbel–Straight (1990) bound χ(G) ≤ ζ(G) + f(n) for K_n-free graphs;
-    (5) Gyárfás–Sumner conjecture for paths: Gyárfás (1975) χ-boundedness of P_n-free graphs; and
-    (6) Hall ratio: the fundamental inequality hallRatio(G) ≤ fractionalChromaticNumber(G).
+    (3) Erdős #761: Erdős–Gimbel (1993) threshold implication for finite graphs: assuming that for
+    every target k there exists a threshold m such that every finite graph with cochromatic number
+    at least m contains a subgraph of dichromatic number at least k, it follows that for every
+    target k there exists a threshold m such that every finite graph with chromatic number at least
+    m has dichromatic number at least k for the whole graph;
+    (4) Erdős #762: Erdős–Gimbel–Straight (1990) bound χ(G) ≤ ζ(G) + f(n) for K_n-free finite
+    graphs; and
+    (5) Gyárfás–Sumner conjecture for paths: Gyárfás (1975) χ-boundedness of P_n-free finite graphs.
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -57,7 +60,11 @@ sources:
     location: "Quo Vadis, Graph Theory?, Annals of Discrete Mathematics 55 (1993), 261-264"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Establishes the implication from cochromatic to chromatic dichromatic-number dichotomy (`Erdos761.erdos_761.variants.parts_ii_imp_i`)."
+    note: >-
+      Establishes the finite-graph threshold implication (`Erdos761.erdos_761.variants.parts_ii_imp_i`):
+      if for each k sufficiently large cochromatic number forces a subgraph of dichromatic number
+      at least k, then for each k sufficiently large chromatic number forces dichromatic number
+      at least k for the whole finite graph.
 
   - title: "Chromatic number versus cochromatic number in graphs with bounded clique number"
     authors:
@@ -68,7 +75,7 @@ sources:
     location: "European Journal of Combinatorics 11 (1990), 235-240"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Proves χ(G) ≤ ζ(G) + f(n) for K_n-free graphs (`Erdos762.erdos_762.variants.bounded_clique_number`)."
+    note: "Proves χ(G) ≤ ζ(G) + f(n) for K_n-free finite graphs (`Erdos762.erdos_762.variants.bounded_clique_number`)."
 
   - title: "On Ramsey covering-numbers"
     authors:
@@ -77,16 +84,7 @@ sources:
     location: "Infinite and Finite Sets, Colloq. Math. Soc. János Bolyai 10 (1975), 801-816"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Proves P_n-free graphs are χ-bounded (`GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.path`)."
-
-  - title: "Some results on chromatic number as a function of triangle count"
-    authors:
-      - "David G. Harris"
-    type: "paper"
-    location: "SIAM Journal on Discrete Mathematics 33 (2019), 546-563"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Discusses the Hall ratio and its upper bound by the fractional chromatic number (`HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber`)."
+    note: "Proves P_n-free finite graphs are χ-bounded (`GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.path`)."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/627.lean"
@@ -104,17 +102,13 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Wikipedia/GyarfasSumnerConjecture.lean"
     relationship: "builds-on"
     note: "Reproduces `GyarfasSumnerConjecture.IsChiBoundedBy` and `variants.path` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/Paper/HallRatioConjecture.lean"
-    relationship: "builds-on"
-    note: "Reproduces `SimpleGraph.fractionalChromaticNumber`, `HallRatioConjecture.hallRatio`, and `hallRatio_le_fractionalChromaticNumber` verbatim."
 
 formalization:
   scope: >-
-    Complete, sorry-free Lean 4.35.0 proofs of the nine listed declarations using only standard
-    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures in the same files
-    (such as existence of the exact limit in #627, uncountable cardinals in #739, the open
-    cochromatic dichotomy in #761, general trees in Gyárfás–Sumner, and the disproved Harris
-    conjecture in HallRatioConjecture) are not claimed here.
+    Complete, sorry-free Lean 4.35.0 proofs of the eight listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures in the same problem
+    files (such as existence of the limit in #627, uncountable cardinals in #739, the two open
+    dichromatic conjectures in #761, and general trees in Gyárfás–Sumner) are not claimed here.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -135,9 +129,10 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local machine"
       prompting_notes: >-
-        First-moment probabilistic counting + Ramsey bounds (#627), Tychonoff compactness (#739),
-        transitive-tournament / Ramsey reductions (#761, #762), BFS-layer induction (#Gyárfás),
-        and weighted double counting over independent sets (Hall ratio).
+        Random-graph probabilistic existence via G(n, 1/2) counting and Erdős–Szekeres (#627);
+        Tychonoff/compactness + countable finite-coloring extraction (#739); Ramsey clique-size
+        bootstrap and subgraph dichromatic monotonicity (#761, #762); DFS spanning-tree layer
+        induction for P_n-free χ-boundedness (Gyárfás–Sumner).
   spend_usd: "subscription-based"
   notes: >-
     Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
@@ -152,57 +147,53 @@ review:
   reviewers:
     - "Skyler Niedzielski"
   notes: >-
-    All nine declarations were verified for exact match against `google-deepmind/formal-conjectures`,
-    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+    All eight declarations were verified for exact signature and definition match against
+    `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`, compiled cleanly under
+    Lean 4.35.0 with module headers, and audited via `#print axioms`.
 
 alignment:
-  namespace: "Erdos627, Erdos739, Erdos761, Erdos762, GyarfasSumnerConjecture, HallRatioConjecture"
+  namespace: "Erdos627, Erdos739, Erdos761, Erdos762, GyarfasSumnerConjecture"
   statements:
-    - source: "Erdős (1967), lower bound (1/4 - ε) n / (log_2 n)^2 (Erdős #627)"
+    - source: "Erdős (1967), lower bound (1/4 - ε) n / (log_2 n)^2"
       lean: "Erdos627.erdos_627.variants.lower"
       module: "FormalConjecturesProofs.Erdos627FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/627.lean`."
-    - source: "Erdős (1967), upper bound (4 + ε) n / (log_2 n)^2 (Erdős #627)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/627.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Erdős (1967), upper bound (4 + ε) n / (log_2 n)^2"
       lean: "Erdos627.erdos_627.variants.upper"
       module: "FormalConjecturesProofs.Erdos627FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/627.lean`."
-    - source: "Erdős (1967), Θ(n / (log_2 n)^2) order (Erdős #627)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/627.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Erdős (1967), asymptotic order Θ(n / (log_2 n)^2)"
       lean: "Erdos627.erdos_627.variants.theta"
       module: "FormalConjecturesProofs.Erdos627FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/627.lean`."
-    - source: "Erdős (1967), limit bounds [1/4, 4] (Erdős #627)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/627.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Erdős (1967), limit bounds L ∈ [1/4, 4]"
       lean: "Erdos627.erdos_627.variants.limit_bounds"
       module: "FormalConjecturesProofs.Erdos627FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/627.lean`."
-    - source: "de Bruijn–Erdős (1951), countable-chromatic subgraph (Erdős #739)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/627.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "de Bruijn–Erdős (1951), chromatic cardinal ℵ₀ subgraph (Erdős #739)"
       lean: "Erdos739.erdos_739.variants.aleph_zero"
       module: "FormalConjecturesProofs.Erdos739FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/739.lean`."
-    - source: "Erdős–Gimbel (1993), cochromatic-to-chromatic implication (Erdős #761)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/739.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Erdős–Gimbel (1993), threshold implication from cochromatic subgraph dichromatic bound to whole-graph chromatic dichromatic bound (Erdős #761)"
       lean: "Erdos761.erdos_761.variants.parts_ii_imp_i"
       module: "FormalConjecturesProofs.Erdos761FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/761.lean`."
-    - source: "Erdős–Gimbel–Straight (1990), χ(G) ≤ ζ(G) + f(n) (Erdős #762)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/761.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Erdős–Gimbel–Straight (1990), χ(G) ≤ ζ(G) + f(n) for K_n-free graphs (Erdős #762)"
       lean: "Erdos762.erdos_762.variants.bounded_clique_number"
       module: "FormalConjecturesProofs.Erdos762FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/762.lean`."
-    - source: "Gyárfás (1975), χ-boundedness for paths (Gyárfás–Sumner)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/762.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Gyárfás (1975), χ-boundedness of P_n-free graphs"
       lean: "GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.path"
       module: "FormalConjecturesProofs.GyarfasPathFC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/Wikipedia/GyarfasSumnerConjecture.lean`."
-    - source: "Hall ratio bounded by fractional chromatic number"
-      lean: "HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber"
-      module: "FormalConjecturesProofs.HallRatioFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/Paper/HallRatioConjecture.lean`."
+      note: "Exact match to `FormalConjectures/Wikipedia/GyarfasSumnerConjecture.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, and the problem statements curated in

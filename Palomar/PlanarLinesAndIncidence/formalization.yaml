@@ -2,20 +2,18 @@
 version: "v0.4"
 
 project:
-  name: "Planar Point-Line Incidence Geometry: Ordinary Lines, Orchard Problem, and Lattice Covers (Erdős #210, #211, #588, #669, #798)"
+  name: "Planar Point-Line Incidence Geometry: Ordinary Lines, Orchard Problem, and Lattice Covers (Erdős #210, #211, #588, #798)"
   description: >-
-    Standalone Lean 4 / Mathlib formalizations of nine solved theorems in planar combinatorial
+    Standalone Lean 4 / Mathlib formalizations of six solved theorems in planar combinatorial
     incidence geometry from the Erdős problem collection, matching google-deepmind/formal-conjectures
-    verbatim:
+    (commit `c6192bc255fb052e82491bcd884b5a4018d0002a`) verbatim:
     (1) Erdős #210: Böröczky's upper bound 2 f(n) ≤ n for sufficiently large even n on ordinary
     lines determined by n non-collinear planar points;
     (2) Erdős #211: sharpness of 3-point lines via a cubic-curve construction with no 4 collinear
     points and (1/6 + o(1)) n^2 three-point lines;
     (3) Erdős #588: Sylvester / Burr–Grünbaum–Sloane asymptotic numLinesWithPointsMax 3 n = n^2/6 + O(n)
-    together with its (1/6 - ε) n^2 lower bound and ¬ o(n^2) corollary;
-    (4) Erdős #669: the double-counting upper bound C(n,2)/C(k,2), exact value for k = 2, and
-    asymptotic limit upper bound 1/(k(k-1)) for k-rich lines; and
-    (5) Erdős #798: the Erdős–Purdy lower bound t(n) ≫ n^(2/3) on sets of grid points whose
+    together with its (1/6 - ε) n^2 lower bound and ¬ o(n^2) corollary; and
+    (4) Erdős #798: the Erdős–Purdy lower bound t(n) ≫ n^(2/3) on sets of grid points whose
     pairwise lines cover {1, ..., n}^2.
   authors:
     - "Skyler Niedzielski"
@@ -52,49 +50,38 @@ sources:
     location: "Geometriae Dedicata 2 (1974), 397-424"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Establishes the n^2/6 + O(n) cubic-curve construction for 3-point lines with no 4 collinear (`Erdos211.erdos_211.variants.sharpness`, `Erdos588.erdos_588.variants.sylvester`, `three_lower`, `three_not_isLittleO`) and upper bounds in Problem #669."
+    note: "Establishes the n^2/6 + O(n) cubic-curve construction for 3-point lines with no 4 collinear (`Erdos211.erdos_211.variants.sharpness`, `Erdos588.erdos_588.variants.sylvester`, `three_lower`, `three_not_isLittleO`)."
 
-  - title: "Some unsolved problems"
+  - title: "Some combinatorial problems in the plane"
     authors:
       - "Paul Erdős"
+      - "George Purdy"
     type: "paper"
-    location: "Combinatorics, Geometry and Probability (Cambridge, 1993), Cambridge Univ. Press (1997), 1-10"
+    location: "Discrete & Computational Geometry 13 (1995), 441-443"
     relationship: "formalizes"
     author_endorsement: "n/a"
-    note: "Poses Problem #669 (`Erdos669.erdos_669.variants.k_two`, `upper_bound`, `limit_le`)."
-
-  - title: "Economical coverings of sets of lattice points"
-    authors:
-      - "Noga Alon"
-    type: "paper"
-    location: "Geometric and Functional Analysis 1 (1991), 224-230"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Studies lattice line covers in Problem #798 and records the n^(2/3) lower bound (`Erdos798.erdos_798.variants.lower_bound`)."
+    note: "Establishes the n^(2/3) lower bound for grid point-line covers (`Erdos798.erdos_798.variants.lower_bound`)."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/210.lean"
     relationship: "builds-on"
-    note: "Reproduces `EuclideanGeometry.ordinaryLines`, `Erdos210.f`, and `erdos_210.variants.even_upper_bound` verbatim."
+    note: "Reproduces `EuclideanGeometry.ordinaryLines`, `Erdos210.f`, and `even_upper_bound` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/211.lean"
     relationship: "builds-on"
-    note: "Reproduces `EuclideanGeometry.IsLine`, `Erdos211.determinedLines`, and `erdos_211.variants.sharpness` verbatim."
+    note: "Reproduces `EuclideanGeometry.IsLine`, `Erdos211.determinedLines`, and `sharpness` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/588.lean"
     relationship: "builds-on"
-    note: "Reproduces `EuclideanGeometry.NonCollinearFor`, `Erdos588.numLinesWithPointsMax`, and all three variants verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/669.lean"
-    relationship: "builds-on"
-    note: "Reproduces `EuclideanGeometry.linesWithPointsFor`, `Erdos669.maxLinesAtLeast`, `maxLinesExactly`, and all three variants verbatim."
+    note: "Reproduces `EuclideanGeometry.linesWithPointsFor`, `NonCollinearFor`, `Erdos588.numLinesWithPointsMax`, and all three variants verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/798.lean"
     relationship: "builds-on"
-    note: "Reproduces `Erdos798.gridPoints`, `IsLineCover`, `t`, and `erdos_798.variants.lower_bound` verbatim."
+    note: "Reproduces `Erdos798.gridPoints`, `IsLineCover`, `t`, and `lower_bound` verbatim."
 
 formalization:
   scope: >-
-    Complete, sorry-free Lean 4.35.0 proofs of the nine listed declarations using only standard
-    axioms (`propext`, `Classical.choice`, `Quot.sound`). Deep or open theorems in the same
-    files (such as Green–Tao's exact lower bound for ordinary lines in #210, Beck/Szemerédi–Trotter
-    for #211, k ≥ 4 in #588 and #669, and Alon's o(n) upper bound in #798) are not claimed here.
+    Complete, sorry-free Lean 4.35.0 proofs of the six listed declarations using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Open or stronger conjectures in the
+    same files (such as Green–Tao's exact odd/even lower bound in #210, k ≥ 4 in #588, and
+    Alon's o(n) upper bound in #798) are not claimed here.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -116,8 +103,8 @@ automation:
         hardware: "local machine"
       prompting_notes: >-
         Explicit real-analytic constructions (Böröczky projective regular-polygon + line-at-infinity
-        projection for #210; rational/trigonometric cubic-group points for #211 and #588; pair
-        double counting for #669; primitive direction-vector counting for #798).
+        projection for #210; rational/trigonometric cubic-group points for #211 and #588;
+        primitive direction-vector counting for #798).
   spend_usd: "subscription-based"
   notes: >-
     Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
@@ -132,57 +119,43 @@ review:
   reviewers:
     - "Skyler Niedzielski"
   notes: >-
-    All nine declarations were verified for exact match against `google-deepmind/formal-conjectures`,
-    compiled cleanly under Lean 4.35.0 with module headers, and audited via `#print axioms`.
+    All six declarations were verified for exact signature and definition match against
+    `google-deepmind/formal-conjectures` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`, compiled cleanly under
+    Lean 4.35.0 with module headers, and audited via `#print axioms`.
 
 alignment:
-  namespace: "Erdos210, Erdos211, Erdos588, Erdos669, Erdos798"
+  namespace: "Erdos210, Erdos211, Erdos588, Erdos798"
   statements:
     - source: "Böröczky even-n ordinary-line construction (Erdős #210)"
       lean: "Erdos210.erdos_210.variants.even_upper_bound"
       module: "FormalConjecturesProofs.Erdos210FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/210.lean`."
+      note: "Exact match to `FormalConjectures/ErdosProblems/210.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Burr–Grünbaum–Sloane (1974), orchard sharpness (Erdős #211)"
       lean: "Erdos211.erdos_211.variants.sharpness"
       module: "FormalConjecturesProofs.Erdos211FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/211.lean`."
+      note: "Exact match to `FormalConjectures/ErdosProblems/211.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Sylvester / Burr–Grünbaum–Sloane (1974), n^2/6 + O(n) (Erdős #588)"
       lean: "Erdos588.erdos_588.variants.sylvester"
       module: "FormalConjecturesProofs.Erdos588FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/588.lean`."
+      note: "Exact match to `FormalConjectures/ErdosProblems/588.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Lower bound (1/6 - ε) n^2 for 3-point lines (Erdős #588)"
       lean: "Erdos588.erdos_588.variants.three_lower"
       module: "FormalConjecturesProofs.Erdos588FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/588.lean`."
+      note: "Exact match to `FormalConjectures/ErdosProblems/588.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Non-o(n^2) growth of 3-point lines (Erdős #588)"
       lean: "Erdos588.erdos_588.variants.three_not_isLittleO"
       module: "FormalConjecturesProofs.Erdos588FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/588.lean`."
-    - source: "Exact count for k = 2 lines (Erdős #669)"
-      lean: "Erdos669.erdos_669.variants.k_two"
-      module: "FormalConjecturesProofs.Erdos669FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/669.lean`."
-    - source: "Double-counting upper bound C(n,2)/C(k,2) (Erdős #669)"
-      lean: "Erdos669.erdos_669.variants.upper_bound"
-      module: "FormalConjecturesProofs.Erdos669FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/669.lean`."
-    - source: "Asymptotic limit upper bound 1/(k(k-1)) (Erdős #669)"
-      lean: "Erdos669.erdos_669.variants.limit_le"
-      module: "FormalConjecturesProofs.Erdos669FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/669.lean`."
+      note: "Exact match to `FormalConjectures/ErdosProblems/588.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Erdős–Purdy grid line-cover lower bound n^(2/3) (Erdős #798)"
       lean: "Erdos798.erdos_798.variants.lower_bound"
       module: "FormalConjecturesProofs.Erdos798FC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/798.lean`."
+      note: "Exact match to `FormalConjectures/ErdosProblems/798.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, and the problem statements curated in

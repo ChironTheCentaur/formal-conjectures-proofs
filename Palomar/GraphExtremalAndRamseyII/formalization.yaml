@@ -6,17 +6,21 @@ project:
   description: >-
     Standalone Lean 4 / Mathlib formalizations of six solved theorems in extremal graph
     theory and Ramsey theory from the Erdős problem collection, matching the statements in
-    google-deepmind/formal-conjectures verbatim:
+    google-deepmind/formal-conjectures (commit `c6192bc255fb052e82491bcd884b5a4018d0002a`) verbatim:
     (1) Erdős #1008: Folkman's disproof of the m^(3/4) C_4-free subgraph bound via K_{n,n^2}
     and Erdős's m^(1/2) lower bound via spanning forest vs maximum-degree star;
-    (2) Erdős #127: Alon's (1996) upper bound f(m) ≪ m^(1/4) on the excess of the maximum
-    bipartite subgraph over the Edwards bound;
+    (2) Erdős #127: Alon's (1996) upper bound f(m) ≪ m^(1/4), where f(m) is the largest
+    integer excess over the Edwards bound m/2 + (√(8m+1) - 1)/8 that can be guaranteed for
+    every finite graph with m edges (a worst-case guarantee over all m-edge finite graphs);
     (3) Erdős #191: Rödl's (2003) 3-colouring of pairs of {2, ..., n} with uniformly bounded
     reciprocal-logarithm monochromatic sums;
     (4) Erdős #1037: the Cambie–Chan–Hunter construction of n-vertex O(log n)-Ramsey graphs
     with at least (3/4)n distinct degrees each occurring at most twice; and
     (5) Erdős #667: classical Ramsey exponent bounds 1/(p-1) ≤ c(p, 1) ≤ 2/(p+1) for p ≥ 3
-    via Erdős–Szekeres and Spencer's (1977) asymmetric Lovász Local Lemma.
+    via Erdős–Szekeres and Spencer's (1977) asymmetric Lovász Local Lemma, where H(p, 1, n)
+    is the largest clique size guaranteed in every n-vertex graph with no independent set of
+    size p (equivalently every p-vertex subset spans at least 1 edge), and c(p, 1) is the
+    limit inferior of log H(p, 1, n) / log n as n → ∞.
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -48,7 +52,9 @@ sources:
     location: "Combinatorica 16 (1996), 301-311"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Proves f(m) ≪ m^(1/4) for maximum bipartite subgraphs (Erdős #127)."
+    note: >-
+      Proves f(m) ≪ m^(1/4) (Erdős #127), where f(m) is the largest integer excess over the
+      Edwards bound guaranteed for every finite graph with m edges.
 
   - title: "On homogeneous sets of positive integers"
     authors:
@@ -81,7 +87,10 @@ sources:
     location: "Discrete Math. 20 (1977), 69-76"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Supplies the Lovász Local Lemma upper bound c(p, 1) ≤ 2/(p+1) for p ≥ 3 (Erdős #667)."
+    note: >-
+      Supplies the Lovász Local Lemma upper bound c(p, 1) ≤ 2/(p+1) for p ≥ 3 (Erdős #667),
+      where H(p, 1, n) is the clique size guaranteed in every n-vertex graph with no independent
+      set of size p and c(p, 1) = liminf_{n→∞} log H(p, 1, n) / log n.
 
   - title: "A local density condition for triangles"
     authors:
@@ -93,14 +102,35 @@ sources:
     location: "Discrete Math. 127 (1994), 153-161"
     relationship: "background"
     author_endorsement: "n/a"
-    note: "Poses Erdős #667 and records the q = 1 Ramsey exponent bounds."
+    note: >-
+      Poses Erdős #667 and records the q = 1 Ramsey exponent bounds
+      1/(p-1) ≤ c(p, 1) ≤ 2/(p+1) for c(p, 1) = liminf_{n→∞} log H(p, 1, n) / log n.
 
-completeness:
-  scope: "partial"
-  note: >-
-    Each of the six listed target theorems is proved completely without sorry or non-standard
-    axioms. Other open or already-formalized parts of the five Erdős problem files are not
-    claimed in this entry.
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1008.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1008.erdos_1008.variants.three_quarters` and `lower_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/127.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos127.f` and `Erdos127.erdos_127.variants.alon_upper` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/191.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos191.erdos_191.variants.three_colours` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1037.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1037.erdos_1037.variants.cambie_chan_hunter` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/667.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos667.LocallyDense`, `H`, `c`, and `erdos_667.variants.ramsey_bounds` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Homogeneous.lean"
+    relationship: "builds-on"
+    note: "Reproduces the reused helper definition `SimpleGraph.IsHomogeneous` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all six listed target theorems using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`). Other open or already-formalized parts
+    of the five Erdős problem files are not claimed in this entry.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -132,17 +162,19 @@ automation:
 
 fidelity:
   divergences: >-
-    None known relative to the corresponding FormalConjectures statements. SimpleGraph.IsHomogeneous
-    is reproduced verbatim from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Homogeneous.lean.
+    None known relative to the corresponding `FormalConjectures` declarations at commit
+    `c6192bc255fb052e82491bcd884b5a4018d0002a`. The reused helper `SimpleGraph.IsHomogeneous` is reproduced verbatim from
+    `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Homogeneous.lean` at the same commit.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Skyler Niedzielski"
   notes: >-
-    All six declarations were mechanically checked for exact verbatim match against
-    google-deepmind/formal-conjectures, built cleanly under Lean 4.35.0 with autoImplicit = false,
-    and audited via #print axioms.
+    All six theorem types and supporting definitions (`SimpleGraph.IsHomogeneous`, `Erdos127.f`,
+    `Erdos667.LocallyDense`, `H`, `c`) were verified against `google-deepmind/formal-conjectures`
+    at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`, compiled cleanly under Lean 4.35.0 with `autoImplicit = false`,
+    and audited via `#print axioms`.
 
 alignment:
   namespace: "Erdos1008, Erdos127, Erdos191, Erdos1037, Erdos667"
@@ -151,32 +183,32 @@ alignment:
       lean: "Erdos1008.erdos_1008.variants.three_quarters"
       module: "FormalConjecturesProofs.Erdos1008FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1008.lean."
+      note: "Exact match to `FormalConjectures/ErdosProblems/1008.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Erdős (1971) m^(1/2) C_4-free subgraph lower bound (Erdős #1008)"
       lean: "Erdos1008.erdos_1008.variants.lower_bound"
       module: "FormalConjecturesProofs.Erdos1008FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1008.lean."
-    - source: "Alon (1996) upper bound f(m) ≪ m^(1/4) (Erdős #127)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1008.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Alon (1996) upper bound f(m) ≪ m^(1/4) on worst-case guaranteed Edwards excess (Erdős #127)"
       lean: "Erdos127.erdos_127.variants.alon_upper"
       module: "FormalConjecturesProofs.Erdos127FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/127.lean."
+      note: "Exact match to `FormalConjectures/ErdosProblems/127.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Rödl (2003) 3-colouring bound for reciprocal-log sums (Erdős #191)"
       lean: "Erdos191.erdos_191.variants.three_colours"
       module: "FormalConjecturesProofs.Erdos191FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/191.lean."
+      note: "Exact match to `FormalConjectures/ErdosProblems/191.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
     - source: "Cambie–Chan–Hunter Ramsey distinct-degree construction (Erdős #1037)"
       lean: "Erdos1037.erdos_1037.variants.cambie_chan_hunter"
       module: "FormalConjecturesProofs.Erdos1037FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/1037.lean."
-    - source: "Erdős–Szekeres & Spencer (1977) Ramsey bounds for c(p, 1) (Erdős #667)"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1037.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
+    - source: "Erdős–Szekeres & Spencer (1977) Ramsey exponent bounds for c(p, 1) (Erdős #667)"
       lean: "Erdos667.erdos_667.variants.ramsey_bounds"
       module: "FormalConjecturesProofs.Erdos667FC"
       status: "proved"
-      note: "Exact match to FormalConjectures/ErdosProblems/667.lean."
+      note: "Exact match to `FormalConjectures/ErdosProblems/667.lean` at commit `c6192bc255fb052e82491bcd884b5a4018d0002a`."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, and the problem statements curated in

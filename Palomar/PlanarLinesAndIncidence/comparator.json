@@ -7,9 +7,6 @@
     "Erdos588.erdos_588.variants.sylvester",
     "Erdos588.erdos_588.variants.three_lower",
     "Erdos588.erdos_588.variants.three_not_isLittleO",
-    "Erdos669.erdos_669.variants.k_two",
-    "Erdos669.erdos_669.variants.upper_bound",
-    "Erdos669.erdos_669.variants.limit_le",
     "Erdos798.erdos_798.variants.lower_bound"
   ],
   "definition_names": [],

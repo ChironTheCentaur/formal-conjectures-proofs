@@ -69,7 +69,7 @@ def HasPompeiuProperty (Ω : Set (EuclideanSpace ℝ (Fin (N + 1)))) : Prop :=
 def IsBall (Ω : Set (EuclideanSpace ℝ (Fin (N + 1)))) : Prop :=
   ∃ (c : EuclideanSpace ℝ (Fin (N + 1))) (r : ℝ), 0 < r ∧ Ω = Metric.ball c r
 
-/-- Euclidean balls in `ℝ^(N+1)` do not have the Pompeiu property. -/
+/-- Brown–Schreiber–Taylor (1973), classical ball case of Pompeiu (1929): Euclidean balls in `ℝ^(N+1)` do not have the Pompeiu property. -/
 theorem ball_not_hasPompeiuProperty (Ω : Set (EuclideanSpace ℝ (Fin (N + 1))))
     (hball : IsBall Ω) :
     ¬ HasPompeiuProperty Ω := by
@@ -121,7 +121,7 @@ def amplify (k : ℕ) : Mat ι →⋆ₐ[ℂ] Mat (ι × Fin k) where
     exact (Matrix.blockDiagonal_smul z (1 : Fin k → Mat ι)).trans (by rw [Matrix.blockDiagonal_one])
   map_star' A := (Matrix.blockDiagonal_conjTranspose (fun _ : Fin k ↦ A)).symm
 
-/-- Marcoux–Zhang (2021): unitary-orbit distance is invariant under finite matrix amplification for self-adjoint matrices. -/
+/-- Marcoux–Sarkowicz–Zhang (2025, arXiv:2508.13834, Corollary 3.5): unitary-orbit distance is invariant under finite matrix amplification for self-adjoint matrices of every positive order. -/
 theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by

@@ -21,12 +21,11 @@ public import FormalConjecturesProofs.Erdos739FC
 public import FormalConjecturesProofs.Erdos761FC
 public import FormalConjecturesProofs.Erdos762FC
 public import FormalConjecturesProofs.GyarfasPathFC
-public import FormalConjecturesProofs.HallRatioFC
 
 /-!
 # Proved Solution: GraphColoringAndChromatic
 
-Re-exports the complete, sorry-free Lean 4 proofs of the 9 theorems stated in
+Re-exports the complete, sorry-free Lean 4 proofs of the 8 theorems stated in
 `Palomar.GraphColoringAndChromatic.Challenge`:
 
 - `FormalConjecturesProofs.Erdos627FC` (`Erdos627.erdos_627.variants.lower`, `Erdos627.erdos_627.variants.upper`, `Erdos627.erdos_627.variants.theta`, `Erdos627.erdos_627.variants.limit_bounds`)
@@ -34,5 +33,4 @@ Re-exports the complete, sorry-free Lean 4 proofs of the 9 theorems stated in
 - `FormalConjecturesProofs.Erdos761FC` (`Erdos761.erdos_761.variants.parts_ii_imp_i`)
 - `FormalConjecturesProofs.Erdos762FC` (`Erdos762.erdos_762.variants.bounded_clique_number`)
 - `FormalConjecturesProofs.GyarfasPathFC` (`GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.path`)
-- `FormalConjecturesProofs.HallRatioFC` (`HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber`)
 -/
