@@ -36,9 +36,8 @@ def IsKConnected {V : Type*} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=
 def cycleLengths {α : Type*} (G : SimpleGraph α) : Set ℕ :=
   {m | ∃ (a : α) (w : G.Walk a a), w.IsCycle ∧ w.length = m}
 
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
-noncomputable def circumference (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
+noncomputable def circumference {α : Type*}
+    (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
   sSup G.cycleLengths
 
 noncomputable def graphRamsey {α β : Type*} [Fintype α] [Fintype β]
@@ -70,7 +69,7 @@ theorem lovasz_conjecture.variants.babai
 
 end LovaszConjecture
 
-namespace Arxiv.«2606.03696»
+namespace Arxiv2606_03696
 open SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
@@ -92,7 +91,7 @@ theorem bondy_conjecture.variants.two {G : SimpleGraph V} [DecidableRel G.Adj]
     P.support.length + 1 ≤ 2 := by
   sorry
 
-end Arxiv.«2606.03696»
+end Arxiv2606_03696
 
 namespace Erdos78
 open Filter

@@ -49,7 +49,7 @@ sources:
     location: "Proc. London Math. Soc. (3) 2 (1952), 69-81"
     relationship: "formalizes"
     author_endorsement: "n/a"
-    note: "Proves `Arxiv.«2606.03696».bondy_conjecture.variants.one` (and the 2-connected circumference bound)."
+    note: "Proves `Arxiv2606_03696.bondy_conjecture.variants.one` (and the 2-connected circumference bound)."
   - title: "Edge-disjoint Hamiltonian circuits in graphs with vertices of large valency"
     authors:
       - "C. St. J. A. Nash-Williams"
@@ -57,7 +57,7 @@ sources:
     location: "Studies in Pure Mathematics (1971), Academic Press, 157-183"
     relationship: "formalizes"
     author_endorsement: "n/a"
-    note: "Proves `Arxiv.«2606.03696».bondy_conjecture.variants.two`."
+    note: "Proves `Arxiv2606_03696.bondy_conjecture.variants.two`."
   - title: "Longest cycles and Dirac-type results in highly connected graphs"
     authors:
       - "Jie Ma"
@@ -109,7 +109,7 @@ related_formalizations:
     note: "Reproduces `LovaszConjecture.IsVertexTransitive` and `lovasz_conjecture.variants.babai` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean"
     relationship: "builds-on"
-    note: "Reproduces `Arxiv.«2606.03696».offWalk`, `bondy_conjecture.variants.one`, and `variants.two` verbatim."
+    note: "Reproduces `Arxiv2606_03696.offWalk`, `bondy_conjecture.variants.one`, and `variants.two` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/78.lean"
     relationship: "builds-on"
     note: "Reproduces `Erdos78.erdos_78.variants.nonconstructive` verbatim."
@@ -169,7 +169,7 @@ automation:
 
 fidelity:
   divergences: >-
-    None known relative to `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`. Note that
+    The Bondy longest-cycle declarations are re-exported under the canonical ASCII namespace `Arxiv2606_03696` (forwarding verbatim to `Arxiv.«2606.03696»`) for Palomar comparator identifier compatibility; no mathematical divergence relative to `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`. Note that
     the proof of `Erdos1034.erdos_1034.variants.upper_bound` obtains the sharper constant `5/12`
     (`< 2 - √(5/2)`) via a six-clique split graph and deduces the exact stated `2 - √(5/2) + ε` bound.
 
@@ -183,7 +183,7 @@ review:
     4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
 
 alignment:
-  namespace: "LovaszConjecture, Arxiv.«2606.03696», Erdos78, Erdos1013, Erdos1034"
+  namespace: "LovaszConjecture, Arxiv2606_03696, Erdos78, Erdos1013, Erdos1034"
   statements:
     - source: "Babai (1979) √(3n) cycle in connected vertex-transitive graphs"
       lean: "LovaszConjecture.lovasz_conjecture.variants.babai"
@@ -191,12 +191,12 @@ alignment:
       status: "proved"
       note: "Exact match to `FormalConjectures/Wikipedia/LovaszConjecture.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
     - source: "Dirac (1952) longest-cycle theorem (Bondy k = 1)"
-      lean: "Arxiv.«2606.03696».bondy_conjecture.variants.one"
+      lean: "Arxiv2606_03696.bondy_conjecture.variants.one"
       module: "FormalConjecturesProofs.BondyLongestCyclesFC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
     - source: "Nash-Williams (1971) 2-connected longest-cycle theorem (Bondy k = 2)"
-      lean: "Arxiv.«2606.03696».bondy_conjecture.variants.two"
+      lean: "Arxiv2606_03696.bondy_conjecture.variants.two"
       module: "FormalConjecturesProofs.BondyLongestCyclesFC"
       status: "proved"
       note: "Exact match to `FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."

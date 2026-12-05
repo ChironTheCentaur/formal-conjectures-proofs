@@ -1,5 +1,6 @@
 module
 
+public import Mathlib
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Analysis.Complex.Polynomial.Basic

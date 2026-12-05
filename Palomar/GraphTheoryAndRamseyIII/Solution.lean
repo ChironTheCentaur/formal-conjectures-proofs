@@ -25,6 +25,34 @@ public import FormalConjecturesProofs.Erdos1034FC
 /-!
 # Proved Solution: Extremal Graph Theory, Longest Cycles, and Ramsey Bounds III
 
-Re-exports the complete, unconditional Lean 4 proofs of the target theorems stated in
-`Palomar.GraphTheoryAndRamseyIII.Challenge`.
+Re-exports the complete, unconditional Lean 4 proofs of the eight theorems stated in
+`Palomar.GraphTheoryAndRamseyIII.Challenge`. The Bondy longest-cycle theorems are re-exported
+under the canonical ASCII namespace `Arxiv2606_03696` forwarding verbatim to
+`Arxiv.«2606.03696»`.
 -/
+
+@[expose] public section
+
+namespace Arxiv2606_03696
+open SimpleGraph
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+def offWalk {a b : V} {G : SimpleGraph V} (w : G.Walk a b) : Set V :=
+  {v | v ∉ w.support}
+
+theorem bondy_conjecture.variants.one {G : SimpleGraph V} [DecidableRel G.Adj]
+    (hG : IsKConnected G 1) (hd : ((Fintype.card V : ℝ)) / 2 ≤ G.minDegree)
+    {a : V} (C : G.Walk a a) (hC : C.IsCycle) (hlong : C.length = G.circumference)
+    (u v : offWalk C) (P : (G.induce (offWalk C)).Walk u v) (hP : P.IsPath) :
+    P.support.length + 1 ≤ 1 :=
+  Arxiv.«2606.03696».bondy_conjecture.variants.one hG hd C hC hlong u v P hP
+
+theorem bondy_conjecture.variants.two {G : SimpleGraph V} [DecidableRel G.Adj]
+    (hG : IsKConnected G 2) (hd : ((Fintype.card V : ℝ) + 2) / 3 ≤ G.minDegree)
+    {a : V} (C : G.Walk a a) (hC : C.IsCycle) (hlong : C.length = G.circumference)
+    (u v : offWalk C) (P : (G.induce (offWalk C)).Walk u v) (hP : P.IsPath) :
+    P.support.length + 1 ≤ 2 :=
+  Arxiv.«2606.03696».bondy_conjecture.variants.two hG hd C hC hlong u v P hP
+
+end Arxiv2606_03696
