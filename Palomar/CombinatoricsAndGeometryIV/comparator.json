@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.CombinatoricsAndGeometryIV.Challenge",
+  "solution_module": "Palomar.CombinatoricsAndGeometryIV.Solution",
+  "theorem_names": [
+    "Erdos1198.erdos_1198.variants.hindman",
+    "Erdos1032.erdos_1032.variants.simonovits_toft",
+    "Erdos1182.erdos_1182.variants.chvatal",
+    "Erdos1182.erdos_1182.variants.F_ge_pred",
+    "Erdos1084.erdos_1084.variants.upper_d2",
+    "Erdos1195.erdos_1195.variants.exists_set",
+    "Erdos1087.erdos_1087.variants.lower",
+    "Erdos1087.erdos_1087.variants.upper"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

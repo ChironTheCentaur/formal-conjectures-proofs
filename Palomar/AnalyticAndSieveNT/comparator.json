@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.AnalyticAndSieveNT.Challenge",
+  "solution_module": "Palomar.AnalyticAndSieveNT.Solution",
+  "theorem_names": [
+    "Erdos247.erdos_247.variants.strong_condition",
+    "Erdos418.erdos_418.variants.soln",
+    "Erdos418.erdos_418.variants.sigma",
+    "Erdos267.erdos_267.variants.fibonacci_inverse_sum",
+    "Erdos121.erdos_121.variants.two",
+    "Erdos244.erdos_244.variants.Romanoff",
+    "Erdos1204.erdos_1204.variants.A_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

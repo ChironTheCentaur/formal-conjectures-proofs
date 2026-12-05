@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Analytic Number Theory, Transcendence, and Sieve Bounds (Erdős Problems #121, #244, #247, #267, #418, #1204)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of seven solved theorems in analytic number theory,
+    transcendence, and sieve theory from the Erdős problem collection, matching the statements in
+    google-deepmind/formal-conjectures (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim:
+    (1) Erdős #247: Erdős's (1957) transcendence theorem showing that for any strictly increasing
+    sequence n : ℕ → ℕ satisfying limsup n_k / (k + 1)^t = ∞ for all real t ≥ 1, the binary series
+    ∑_{k=0}^∞ 1 / 2^{n_k} is transcendental over ℚ (`Erdos247.erdos_247.variants.strong_condition`);
+    (2) Erdős #418: Browkin and Schinzel's (1995) theorem that every integer of the form
+    2^{k+1} · 509203 (k ∈ ℕ) is a non-cototient (`Erdos418.erdos_418.variants.soln`, proved without
+    `native_decide` via Riesel covering and kernel-checked `decide +kernel`), together with Erdős's
+    (1973) theorem that the set of untouchable (nonaliquot) integers has strictly positive lower
+    asymptotic density (`Erdos418.erdos_418.variants.sigma`, establishing lower density ≥ 1/560);
+    (3) Erdős #267: André-Jeannin's (1989) theorem that the reciprocal Fibonacci sum
+    ∑_{k=0}^∞ 1 / F_k (with Lean's convention 1/0 = 0 for k = 0) is irrational
+    (`Erdos267.erdos_267.variants.fibonacci_inverse_sum`);
+    (4) Erdős #121: Erdős, Sós, and Sárközy's (1995) asymptotic F_2(N) ~ (6/π²) N
+    (`Erdos121.erdos_121.variants.two`) for the largest subset of {1, ..., N} containing no two
+    distinct elements whose product is a square;
+    (5) Erdős #244: Romanoff's (1934) theorem proving that for every integer C > 1, the set
+    {p + C^k : p prime, k ≥ 0} has strictly positive lower asymptotic density
+    (`Erdos244.erdos_244.variants.Romanoff`); and
+    (6) Erdős #1204: Elliott's (1965) / Polymath's (2014) Selberg-sieve lower bound
+    (1/2 - ε) k log k ≤ A(k) (`Erdos1204.erdos_1204.variants.A_lower`) on the minimum largest
+    element A(k) of an admissible k-element subset of ℕ.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N36"
+    - "11J81"
+    - "11J72"
+    - "11A25"
+
+sources:
+  - title: "On the irrationality of certain series"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Nederl. Akad. Wetensch. Proc. Ser. A 60 = Indag. Math. 19 (1957), 212-219; also Erdős–Graham (1980)"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Establishes transcendence of ∑ 1/2^{n_k} under superpolynomial growth limsup n_k / k^t = ∞
+      for all t ≥ 1 (`Erdos247.erdos_247.variants.strong_condition`).
+  - title: "On integers not of the form n - φ(n)"
+    authors:
+      - "Jerzy Browkin"
+      - "Andrzej Schinzel"
+    type: "paper"
+    location: "Colloquium Mathematicum 68 (1995), 55-58"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that 2^{k+1} · 509203 is never of the form n - φ(n) (`Erdos418.erdos_418.variants.soln`).
+  - title: "Über die Zahlen der Form σ(n) - n und n - φ(n)"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Elemente der Mathematik 28 (1973), 83-86"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that the untouchable (nonaliquot) numbers have positive lower asymptotic density
+      (`Erdos418.erdos_418.variants.sigma`).
+  - title: "Irrationalité de la somme des inverses de certaines suites récurrentes"
+    authors:
+      - "Richard André-Jeannin"
+    type: "paper"
+    location: "Comptes Rendus de l'Académie des Sciences, Série I 308 (1989), 539-541"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves irrationality of ∑ 1/F_n (`Erdos267.erdos_267.variants.fibonacci_inverse_sum`);
+      our Lean proof uses a self-contained Padé-type linear-form construction in ℤ[φ].
+  - title: "On product representations of powers. I"
+    authors:
+      - "Paul Erdős"
+      - "András Sárközy"
+      - "Vera T. Sós"
+    type: "paper"
+    location: "European Journal of Combinatorics 16 (1995), 567-588"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Establishes F_2(N) ~ (6/π²) N (`Erdos121.erdos_121.variants.two`).
+  - title: "Über einige Sätze der additiven Zahlentheorie"
+    authors:
+      - "Nikolai P. Romanoff"
+    type: "paper"
+    location: "Mathematische Annalen 109 (1934), 668-678"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves positive lower density of {p + C^k} for every integer C > 1
+      (`Erdos244.erdos_244.variants.Romanoff`).
+  - title: "On sequences of integers"
+    authors:
+      - "P. D. T. A. Elliott"
+    type: "paper"
+    location: "Quarterly Journal of Mathematics, Oxford Series (2) 16 (1965), 35-45; also Polymath (2014), arXiv:1407.4897"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the Selberg-sieve lower bound (1/2 - o(1)) k log k ≤ A(k) for admissible k-tuples
+      (`Erdos1204.erdos_1204.variants.A_lower`).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/247.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos247.erdos_247.variants.strong_condition` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/418.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Nat.IsUntouchable`, `Set.partialDensity`, `Set.lowerDensity`, `soln`, and `sigma` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/267.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos267.erdos_267.variants.fibonacci_inverse_sum` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/121.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos121.F` and `erdos_121.variants.two` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/244.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos244.erdos_244.variants.Romanoff` verbatim."
+  - id: "https://github.com/google-deepmind/formal-papers/tree/642cfe61/PaperLib/NumberTheory/Sieve"
+    relationship: "adapts"
+    note: >-
+      Part A of `Erdos244RomanoffFC` (~880 lines of generic Selberg Λ² upper-bound sieve lemmas on
+      top of Mathlib's `BoundingSieve`) is adapted under Apache-2.0 from `google-deepmind/formal-papers`
+      @ `642cfe61` (`PaperLib/NumberTheory/Sieve/{Defs,Basic,LinearFormSieve}.lean`); the second-moment
+      Romanoff argument, order-sum convergence, and density lower bound are our own.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1204.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1204.IsAdmissible`, `A`, and `erdos_1204.variants.A_lower` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all seven listed theorems using only standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`. Conditional helper
+    reductions in `Erdos121SquareProductFC` (`three_of_divisorWindowSparse`) and `Erdos1204CoveringFC`
+    (`A_upper_of_PNTLowerHalf`, `B_upper_of_PNTLowerHalf`) are not claimed in `comparator.json`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity & Claude Code multi-agent Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted
+        upstream statement-diff verification, kernel Expr comparison, and axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local and cloud workstations"
+      prompting_notes: >-
+        Self-contained Mathlib proofs: Erdős (1957) binary-tail positivity gap-walk (#247),
+        Riesel covering + kernel-checked cofactor DFS + mod-12 aliquot preimage counting (#418),
+        Padé-type ℤ[φ] linear forms with Fibonacci-product denominators (#267), Möbius squarefree
+        count via ζ(2) = π²/6 (#121), second-moment Cauchy–Schwarz + Selberg Λ² linear-form sieve
+        and multiplicative-order sum (#244), and CRT shift + Selberg Λ² sieve on `BoundingSieve` (#1204).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature, kernel Expr, and axiom audits.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit
+    `5df6107b116f0228108cccd7ef0a8158c8aa7234`. Helper definitions `Nat.IsUntouchable`,
+    `Set.partialDensity`, and `Set.lowerDensity` are reproduced verbatim from
+    `FormalConjecturesForMathlib` at the same commit.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All seven theorem signatures and supporting definitions were checked for exact kernel Expr
+    equality against `Palomar.AnalyticAndSieveNT.Challenge`, compiled cleanly under Lean 4.35.0
+    with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos247, Erdos418, Erdos267, Erdos121, Erdos244, Erdos1204"
+  statements:
+    - source: "Erdős (1957): transcendence of ∑ 1/2^{n_k} under superpolynomial growth (Erdős #247)"
+      lean: "Erdos247.erdos_247.variants.strong_condition"
+      module: "FormalConjecturesProofs.Erdos247TranscendenceFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/247.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Browkin–Schinzel (1995): 2^{k+1}·509203 are non-cototients (Erdős #418)"
+      lean: "Erdos418.erdos_418.variants.soln"
+      module: "FormalConjecturesProofs.Erdos418CototientFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/418.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős (1973): positive lower density of untouchable numbers (Erdős #418)"
+      lean: "Erdos418.erdos_418.variants.sigma"
+      module: "FormalConjecturesProofs.Erdos418CototientFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/418.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "André-Jeannin (1989): irrationality of ∑ 1/F_n (Erdős #267)"
+      lean: "Erdos267.erdos_267.variants.fibonacci_inverse_sum"
+      module: "FormalConjecturesProofs.Erdos267FibInverseFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/267.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős–Sós–Sárközy (1995): F_2(N) ~ (6/π²) N (Erdős #121)"
+      lean: "Erdos121.erdos_121.variants.two"
+      module: "FormalConjecturesProofs.Erdos121SquareProductFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/121.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Romanoff (1934): positive lower density of {p + C^k} for integer C > 1 (Erdős #244)"
+      lean: "Erdos244.erdos_244.variants.Romanoff"
+      module: "FormalConjecturesProofs.Erdos244RomanoffFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/244.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Elliott (1965) / Polymath (2014): (1/2 - o(1)) k log k ≤ A(k) (Erdős #1204)"
+      lean: "Erdos1204.erdos_1204.variants.A_lower"
+      module: "FormalConjecturesProofs.Erdos1204CoveringFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1204.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com, and (for the Selberg Λ² linear-form sieve helper block in Erdos244RomanoffFC)
+  the Apache-2.0 google-deepmind/formal-papers PaperLib Sieve library.

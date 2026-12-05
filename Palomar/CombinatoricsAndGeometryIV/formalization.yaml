@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ramsey Theory, Graph Criticality, and Discrete Geometry IV (Erdős Problems #1032, #1084, #1087, #1182, #1195, #1198)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eight solved theorems across Ramsey theory,
+    chromatic-critical graphs, geometric measure theory, and discrete geometry from the Erdős
+    problem collection, matching the statements in google-deepmind/formal-conjectures (commit
+    `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim:
+    (1) Erdős #1198: Hindman's (1974) finite sums theorem showing that every 2-colouring of ℕ
+    admits a strictly increasing positive sequence all of whose nonempty finite sums are
+    monochromatic (`Erdos1198.erdos_1198.variants.hindman`);
+    (2) Erdős #1032: Simonovits's (1972) and Toft's (1972) construction of infinitely many
+    4-chromatic critical graphs on n vertices with minimum degree at least c · n^{1/3}
+    (`Erdos1032.erdos_1032.variants.simonovits_toft`, proved explicitly with c = 1/6);
+    (3) Erdős #1182: Chvátal's (1977) theorem that every tree T on n vertices is triangle-good,
+    i.e. R(K_3, T) = 2n - 1 (`Erdos1182.erdos_1182.variants.chvatal`), and the resulting lower
+    bound F(n) ≥ n - 1 for all n ≥ 2 (`Erdos1182.erdos_1182.variants.F_ge_pred`);
+    (4) Erdős #1084: Erdős's 2D unit-disk contact bound showing there exists c > 0 such that every
+    1-separated set of n > 0 points in ℝ² determines strictly fewer than 3n - c √n unit-distance
+    pairs (`Erdos1084.erdos_1084.variants.upper_d2`, proved explicitly with c = 1/13);
+    (5) Erdős #1195: Haight's (1970) and Szemerédi's (1971) existence of a Lebesgue-measurable
+    subset S ⊆ (0, ∞) of infinite measure containing no two distinct points with integer ratio
+    (`Erdos1195.erdos_1195.variants.exists_set`); and
+    (6) Erdős #1087: Erdős and Purdy's (1971) lower and upper bounds n³ log n ≪ f(n) ≪ n^{7/2}
+    (`Erdos1087.erdos_1087.variants.lower` and `upper`) on the maximum number f(n) of degenerate
+    4-element subsets (having a repeated pairwise distance) among n points in ℝ².
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "05C55"
+    - "05C15"
+    - "52C10"
+    - "28A75"
+
+sources:
+  - title: "Finite sums from sequences within cells of a partition of ℕ"
+    authors:
+      - "Neil Hindman"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 17 (1974), 1-11"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the finite sums theorem (`Erdos1198.erdos_1198.variants.hindman`).
+  - title: "On colour-critical graphs"
+    authors:
+      - "Miklós Simonovits"
+    type: "paper"
+    location: "Studia Sci. Math. Hungar. 7 (1972), 67-81; independently B. Toft, ibid., 83-89"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Constructs 4-chromatic critical graphs with minimum degree Ω(n^{1/3})
+      (`Erdos1032.erdos_1032.variants.simonovits_toft`).
+  - title: "Tree-complete graph Ramsey numbers"
+    authors:
+      - "Václav Chvátal"
+    type: "paper"
+    location: "Journal of Graph Theory 1 (1977), 93"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves R(K_3, T) = 2n - 1 for every n-vertex tree T (`Erdos1182.erdos_1182.variants.chvatal`),
+      yielding F(n) ≥ n - 1 for n ≥ 2 (`F_ge_pred`, noted in Burr–Erdős–Faudree–Rousseau–Schelp 1980).
+  - title: "On some problems of elementary and combinatorial geometry (Erdős Problem #1084)"
+    authors:
+      - "Paul Erdős"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/1084"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Records Erdős's 2D unit-distance contact upper bound f_2(n) < 3n - c √n for all n > 0
+      (`Erdos1084.erdos_1084.variants.upper_d2`).
+  - title: "A linear set of infinite measure with no two points having integral ratio"
+    authors:
+      - "J. A. Haight"
+    type: "paper"
+    location: "Mathematika 17 (1970), 133-138; independently E. Szemerédi, Studia Sci. Math. Hungar. 6 (1971), 287-288"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes existence of a measurable integer-ratio-free subset of (0, ∞) of infinite measure
+      (`Erdos1195.erdos_1195.variants.exists_set`).
+  - title: "Some extremal problems in geometry"
+    authors:
+      - "Paul Erdős"
+      - "George Purdy"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 10 (1971), 246-252"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves n³ log n ≪ f(n) ≪ n^{7/2} for degenerate 4-subsets in ℝ²
+      (`Erdos1087.erdos_1087.variants.lower`, `upper`).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1198.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1198.erdos_1198.variants.hindman` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1032.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.IsCritical*`, `Erdos1032.IsKCritical`, and `simonovits_toft` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1182.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.graphRamsey`, `Erdos1182.IsTriangleGood`, `F`, `chvatal`, and `F_ge_pred` verbatim."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000021"
+    relationship: "independent"
+    note: "Independent Palomar formalization of Erdős #1182; our `Erdos1182TriangleGoodFC` proves `chvatal` and `F_ge_pred` independently without code reuse."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1084.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Metric.IsSeparated'`, `unitDistNum`, `Erdos1084.f`, and `upper_d2` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1195.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1195.IntegerRatioFree` and `exists_set` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1087.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1087.distanceSet`, `distinctDistances`, `HasRepeatedDistance`, `degenerateCount`, `f`, `lower`, and `upper` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all eight listed theorems using only standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`). Other open or separately formalized variants in
+    these files are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity & Claude Code multi-agent Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted
+        upstream statement-diff verification, kernel Expr comparison, and axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local and cloud workstations"
+      prompting_notes: >-
+        Self-contained Mathlib proofs: Mathlib `Hindman.FS_partition_regular` + strictly increasing
+        block sums (#1198), Simonovits three-block graph W̃ with explicit kernel-checked 3-colourings
+        of edge-deletions (#1032), Chvátal leaf-removal greedy tree embedding (#1182), hexagonal
+        reflection walks from degree-6 vertices to deficient vertices giving #S_6 ≤ 36 D² (#1084),
+        logarithmic Dirichlet-pigeonhole combs minus future shadows (#1195), and K_{2,3}-free
+        two-circle Cauchy–Schwarz double counting plus gcd-injective grid isosceles triples (#1087).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature, kernel Expr, and axiom audits.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit
+    `5df6107b116f0228108cccd7ef0a8158c8aa7234`. Helper definitions (`Metric.IsSeparated'`,
+    `unitDistNum`, `SimpleGraph.graphRamsey`, `SimpleGraph.IsCritical*`, `distanceSet`,
+    `distinctDistances`) are reproduced verbatim from `FormalConjecturesForMathlib` at the same commit.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight theorem signatures and supporting definitions were checked for exact kernel Expr
+    equality against `Palomar.CombinatoricsAndGeometryIV.Challenge`, compiled cleanly under Lean
+    4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos1198, Erdos1032, Erdos1182, Erdos1084, Erdos1195, Erdos1087"
+  statements:
+    - source: "Hindman (1974): finite sums theorem (Erdős #1198)"
+      lean: "Erdos1198.erdos_1198.variants.hindman"
+      module: "FormalConjecturesProofs.Erdos1198HindmanFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1198.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Simonovits (1972) / Toft (1972): 4-critical graphs with min degree ≥ c n^{1/3} (Erdős #1032)"
+      lean: "Erdos1032.erdos_1032.variants.simonovits_toft"
+      module: "FormalConjecturesProofs.Erdos1032SimonovitsToftFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1032.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Chvátal (1977): every tree is triangle-good (Erdős #1182)"
+      lean: "Erdos1182.erdos_1182.variants.chvatal"
+      module: "FormalConjecturesProofs.Erdos1182TriangleGoodFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1182.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Chvátal (1977) / BEFRS (1980): F(n) ≥ n - 1 for n ≥ 2 (Erdős #1182)"
+      lean: "Erdos1182.erdos_1182.variants.F_ge_pred"
+      module: "FormalConjecturesProofs.Erdos1182TriangleGoodFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1182.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős: 2D unit-disk contact upper bound f_2(n) < 3n - c √n (Erdős #1084)"
+      lean: "Erdos1084.erdos_1084.variants.upper_d2"
+      module: "FormalConjecturesProofs.Erdos1084ContactFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1084.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Haight (1970) / Szemerédi (1971): infinite-measure integer-ratio-free set (Erdős #1195)"
+      lean: "Erdos1195.erdos_1195.variants.exists_set"
+      module: "FormalConjecturesProofs.Erdos1195HaightFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1195.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős–Purdy (1971): lower bound n³ log n ≪ f(n) (Erdős #1087)"
+      lean: "Erdos1087.erdos_1087.variants.lower"
+      module: "FormalConjecturesProofs.Erdos1087QuadruplesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1087.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős–Purdy (1971): upper bound f(n) ≪ n^{7/2} (Erdős #1087)"
+      lean: "Erdos1087.erdos_1087.variants.upper"
+      module: "FormalConjecturesProofs.Erdos1087QuadruplesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1087.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

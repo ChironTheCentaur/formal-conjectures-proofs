@@ -17,7 +17,6 @@ limitations under the License.
 module
 
 public import Mathlib
-public import FormalConjecturesProofs.AsymptoticsDefs
 
 /-!
 # Challenge: Additive Number Theory and Egyptian Fractions
@@ -31,6 +30,9 @@ Statement-only module reproducing verbatim five `category research solved` theor
 
 open Filter
 open scoped Topology Real
+
+notation f " ≫ " g => Asymptotics.IsBigO Filter.atTop (g : ℕ → ℝ) (f : ℕ → ℝ)
+notation g " ≪ " f => Asymptotics.IsBigO Filter.atTop (g : ℕ → ℝ) (f : ℕ → ℝ)
 
 namespace Erdos126
 
