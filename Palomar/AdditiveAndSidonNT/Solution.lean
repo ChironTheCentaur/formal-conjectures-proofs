@@ -1,0 +1,8 @@
+module
+
+public import FormalConjecturesProofs.Erdos12DivisibilityFC
+public import FormalConjecturesProofs.Erdos158SidonFC
+public import FormalConjecturesProofs.Erdos41SidonFC
+public import FormalConjecturesProofs.Erdos481KlarnerFC
+public import FormalConjecturesProofs.Erdos123DCompleteFC
+public import FormalConjecturesProofs.Erdos535SunflowerGcdFC

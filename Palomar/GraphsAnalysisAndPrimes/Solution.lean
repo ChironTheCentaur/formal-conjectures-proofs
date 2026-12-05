@@ -1,0 +1,8 @@
+module
+
+public import FormalConjecturesProofs.Erdos165ShearerFC
+public import FormalConjecturesProofs.SnakeInTheBoxBoundsFC
+public import FormalConjecturesProofs.HardyLittlewoodIncompatibleFC
+public import FormalConjecturesProofs.Erdos509CartanFC
+public import FormalConjecturesProofs.Erdos503IsoscelesFC
+public import FormalConjecturesProofs.Erdos23BipartiteFC

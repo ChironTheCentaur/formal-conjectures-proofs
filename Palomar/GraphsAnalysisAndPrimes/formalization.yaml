@@ -1,0 +1,224 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ramsey Theory, Hypercube Snakes, Cartan's Lemma, Isosceles Sets, and Hardy–Littlewood Incompatibility"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of six solved theorems across extremal graph theory,
+    complex analysis, discrete geometry, and prime number theory, matching the statements in
+    google-deepmind/formal-conjectures (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim:
+    (1) Erdős #165: Shearer's (1983) Ramsey upper bound R(3, k) ≤ (1 + ε) k² / log k for all
+    ε > 0 and sufficiently large k (`Erdos165.erdos_165.variants.upper`);
+    (2) Snake-in-the-Box: Danzer–Klee's (1967) upper bound LongestSnakeInTheBox n ≤ 2^{n - 1} for
+    all n ≥ 1 (`SnakeInBox.snake_upper_bound`, proved via Huang's signed hypercube operator);
+    (3) Hardy–Littlewood Conjectures: Richards's (1974) incompatibility theorem showing that the
+    first and second Hardy–Littlewood conjectures cannot both hold
+    (`HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture`, verified via an explicit
+    admissible 1411-tuple of even offsets with diameter 11774 and π(11775) = 1409 using kernel
+    `decide` and zero `native_decide`);
+    (4) Erdős #509: Cartan's (1928) lemma covering the lemniscate {z ∈ ℂ : ‖f(z)‖ ≤ 1} of any
+    monic non-constant complex polynomial f by closed discs of total radius at most 2e
+    (`Erdos509.erdos_509.variants.Cartan_bound`);
+    (5) Erdős #503: Alweiss's lower bound constructing an isosceles subset of ℝ^n of cardinality
+    at least C(n + 1, 2) for every n ∈ ℕ (`Erdos503.erdos_503.variants.lower_bound`); and
+    (6) Erdős #23 (`n = 5` tightness): the balanced 25-vertex blow-up C₅[5] is triangle-free and
+    requires removing at least 25 edges to become bipartite (`Erdos23.erdos_23.variants.n5_tight`).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+    - "math.CV"
+    - "math.MG"
+  msc2020:
+    - "05C55"
+    - "05C35"
+    - "11N05"
+    - "30C15"
+    - "52C10"
+
+sources:
+  - title: "A note on the independence number of triangle-free graphs"
+    authors:
+      - "James B. Shearer"
+    type: "paper"
+    location: "Discrete Math. 46 (1983), 83-87"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves R(3, k) ≤ (1 + o(1)) k² / log k (`Erdos165.erdos_165.variants.upper`).
+  - title: "Lengths of snakes in boxes"
+    authors:
+      - "Ludwig Danzer"
+      - "Victor Klee"
+    type: "paper"
+    location: "J. Combin. Theory 2 (1967), 258-265; proof route via H. Huang, Ann. of Math. 190 (2019), 949-955"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that the longest induced path in the n-dimensional hypercube has length at most
+      2^{n-1} for all n ≥ 1 (`SnakeInBox.snake_upper_bound`).
+  - title: "On the incompatibility of two conjectures concerning primes"
+    authors:
+      - "Ian Richards"
+    type: "paper"
+    location: "Bull. Amer. Math. Soc. 80 (1974), 419-438"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that the first and second Hardy–Littlewood conjectures are mutually incompatible
+      (`HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture`).
+  - title: "Sur les systèmes de fonctions holomorphes à variétés linéaires lacunaires et leurs applications"
+    authors:
+      - "Henri Cartan"
+    type: "paper"
+    location: "Ann. Sci. ÉNS (3) 45 (1928), 255-346"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves Cartan's 2e disc-covering bound for polynomial lemniscates
+      (`Erdos509.erdos_509.variants.Cartan_bound`).
+  - title: "Erdős Problem 503 (Alweiss lower bound on isosceles sets in ℝ^n)"
+    authors:
+      - "Ryan Alweiss"
+    type: "other"
+    location: "https://www.erdosproblems.com/503"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Constructs an isosceles subset of ℝ^n of size at least C(n + 1, 2) via two-distance
+      indicator vectors projected into the orthogonal complement of the all-ones vector
+      (`Erdos503.erdos_503.variants.lower_bound`).
+  - title: "How to make a graph bipartite"
+    authors:
+      - "Paul Erdős"
+      - "Ralph Faudree"
+      - "János Pach"
+      - "Joel Spencer"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 45 (1988), 86-98"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      The balanced blow-up C₅[5] on 25 vertices is triangle-free and requires at least 25 edge
+      deletions to make bipartite (`Erdos23.erdos_23.variants.n5_tight`).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/165.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.classicalRamsey` and `Erdos165.erdos_165.variants.upper` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Wikipedia/SnakeInTheBox.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SnakeInBox.{Hypercube, IsSnakeInGraphOfLength, LongestSnakeInGraph, LongestSnakeInTheBox}` and `snake_upper_bound` verbatim."
+  - id: "https://github.com/leanprover-community/mathlib4/blob/master/Archive/Sensitivity.lean"
+    relationship: "adapts"
+    note: >-
+      `SnakeInTheBoxBoundsFC` adapts Huang's signed hypercube operator setup from Mathlib's
+      Apache-2.0 `Archive/Sensitivity.lean` to prove the induced-path bound `snake_upper_bound`.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Wikipedia/HardyLittlewood.lean"
+    relationship: "builds-on"
+    note: "Reproduces the Hardy–Littlewood definitions and `not_first_and_secondHardyLittlewoodConjecture` verbatim at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/509.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos509.BoundedDiscCover` and `Erdos509.erdos_509.variants.Cartan_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/503.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Set.Triplewise`, `IsIsosceles`, `Set.IsIsosceles`, and `Erdos503.erdos_503.variants.lower_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/23.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos23.erdos_23.variants.n5_tight` verbatim."
+  - id: "https://github.com/YuguangTong/formal-conjectures-proofs/blob/c6e4b131/FormalConjecturesProofs/Erdos23/SmallCases.lean"
+    relationship: "adapts"
+    note: >-
+      `Erdos23BipartiteFC` adapts Yuguang Tong's Apache-2.0 `blowupC5_tight` edge-counting argument
+      for `C₅[5]` transported onto `Fin 25`.
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all six listed theorems using only standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`. Partial conditional
+    reductions in `SnakeInTheBoxBoundsFC` (`coil_upper_bound_of_zemorLarge`) and
+    `Erdos23BipartiteFC` (`n5_of_midRange25`) are not claimed in `comparator.json`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity & Claude Code multi-agent Lean 4 workflow"
+      prompting_notes: >-
+        Self-contained Mathlib proofs: Shearer integral ODE f(d) = ∫₀¹ (1-s)/(1-s+ds) ds +
+        average-degree induction (#165), Huang's signed hypercube operator + three-term path
+        recurrence (`SnakeInBox`), explicit greedy-sieved admissible 1411-tuple + kernel `decide`
+        admissibility and π(11775) = 1409 + Euler-product convergence (`HardyLittlewood`), greedy
+        root-multiset disc removal + factorial lower bound (#509), two-distance indicator vectors
+        projected onto 𝟙ᗮ (#503), and C₅[5] bipartite cut count transported to Fin 25 (#23).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature, kernel Expr, and axiom audits.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit
+    `5df6107b116f0228108cccd7ef0a8158c8aa7234`. Helper definitions `SimpleGraph.graphRamsey`,
+    `SimpleGraph.classicalRamsey`, `Set.Triplewise`, `IsIsosceles`, and `Set.IsIsosceles` are
+    reproduced verbatim from `FormalConjecturesForMathlib` at the same commit.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All six theorem signatures and supporting definitions were checked for exact kernel Expr
+    equality against `Palomar.GraphsAnalysisAndPrimes.Challenge`, compiled cleanly under Lean
+    4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos165, SnakeInBox, HardyLittlewood, Erdos509, Erdos503, Erdos23"
+  statements:
+    - source: "Shearer (1983): R(3, k) ≤ (1 + ε) k² / log k (Erdős #165)"
+      lean: "Erdos165.erdos_165.variants.upper"
+      module: "FormalConjecturesProofs.Erdos165ShearerFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/165.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Danzer–Klee (1967): hypercube snake upper bound 2^{n-1} (Snake-in-the-Box)"
+      lean: "SnakeInBox.snake_upper_bound"
+      module: "FormalConjecturesProofs.SnakeInTheBoxBoundsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/SnakeInTheBox.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Richards (1974): incompatibility of first and second Hardy–Littlewood conjectures"
+      lean: "HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture"
+      module: "FormalConjecturesProofs.HardyLittlewoodIncompatibleFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/HardyLittlewood.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Cartan (1928): 2e disc-covering bound for polynomial lemniscates (Erdős #509)"
+      lean: "Erdos509.erdos_509.variants.Cartan_bound"
+      module: "FormalConjecturesProofs.Erdos509CartanFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/509.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Alweiss: isosceles set of size ≥ C(n+1, 2) in ℝ^n (Erdős #503)"
+      lean: "Erdos503.erdos_503.variants.lower_bound"
+      module: "FormalConjecturesProofs.Erdos503IsoscelesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/503.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Balanced blow-up C₅[5] tightness on 25 vertices (Erdős #23)"
+      lean: "Erdos23.erdos_23.variants.n5_tight"
+      module: "FormalConjecturesProofs.Erdos23BipartiteFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/23.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib (including `Archive/Sensitivity.lean` adapted for Huang's operator in
+  `SnakeInTheBoxBoundsFC`), the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com, and Yuguang Tong's Apache-2.0 `blowupC5_tight` proof adapted in
+  `Erdos23BipartiteFC`.

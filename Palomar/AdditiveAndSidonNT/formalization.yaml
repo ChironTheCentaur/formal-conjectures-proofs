@@ -1,0 +1,245 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Additive Combinatorics, Sidon Sets, and Divisibility Systems (Erdős Problems #12, #41, #123, #158, #481, #535)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eleven solved theorems in additive combinatorics
+    and combinatorial number theory from the Erdős problem collection, matching the statements in
+    google-deepmind/formal-conjectures (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim:
+    (1) Erdős #12: all three solved Erdős–Sárközy (1970) results on infinite sets A ⊆ ℕ with no
+    distinct a, b, c ∈ A satisfying a ∣ b + c and b, c > a — namely natural density zero
+    (`erdos_12.variants.erdos_sarkozy_density_0`), existence of such sets exceeding N / f(N)
+    infinitely often for any f : ℕ → ℕ tending to ∞ (`erdos_12.variants.erdos_sarkozy`), and the
+    prime-square example {p² : p prime, p ≡ 3 (mod 4)} achieving positive liminf of
+    |A ∩ {1, ..., N}| · log N / √N (`erdos_12.variants.example`);
+    (2) Erdős #158: Erdős–Stöhr / Erdős–Sárközy–Sós (1994) upper bound
+    liminf |A ∩ [0, N)| · N^{-1/2} (log N)^{1/2} < ∞ for every infinite Sidon set A ⊆ ℕ
+    (`Erdos158.erdos_158.variants.isSidon'`, proving explicit liminf ≤ 30);
+    (3) Erdős #41: Erdős's theorem that every infinite pairwise-distinct-sum (B_2 / Sidon) set
+    A ⊆ ℕ satisfies liminf |A ∩ {1, ..., N}| / √N = 0 (`Erdos41.erdos_41.variants.pairwise`);
+    (4) Erdős #481: Klarner's (1982) theorem that iterating finite lists of affine maps
+    x ↦ a_i x + b_i (a_i > 0, b_i ≥ 0) with ∑ 1 / a_i > 1 from [1] eventually produces a duplicate
+    (`Erdos481.erdos_481`);
+    (5) Erdős #123: Erdős and Lewin's (1996) theorem that {3^a 5^b 7^c : a, b, c ∈ ℕ} is d-complete
+    (`Erdos123.erdos_123.variants.erdos_lewin_3_5_7`, proved explicitly for all n ≥ 1728 with
+    kernel-checked `decide`); and
+    (6) Erdős #535: all four solved variants on subsets of {1, ..., N} avoiding r-element subsets
+    with constant pairwise GCD — Erdős–Rado sunflower bound c_r^k · k! for Ω(a) = k
+    (`sunflower_erdos_rado`), Abbott–Hanson (1970) upper bound f_r(N) ≤ N^{1/2 + ε}
+    (`abbott_hanson`), Erdős (1964) upper bound f_r(N) ≤ N^{3/4 + ε} (`erdos_upper_bound`), and
+    Erdős (1964) lower bound f_3(N) ≥ N^{c / log log N} (`lower_bound`).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B83"
+    - "11B75"
+    - "11B34"
+    - "05D05"
+
+sources:
+  - title: "On the divisibility properties of sequences of integers"
+    authors:
+      - "Paul Erdős"
+      - "András Sárközy"
+    type: "paper"
+    location: "Proc. London Math. Soc. (3) 21 (1970), 97-101"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Establishes density zero, arbitrarily slow upper density decay, and the p² (p ≡ 3 mod 4)
+      example (`Erdos12.erdos_12.variants.{erdos_sarkozy_density_0, erdos_sarkozy, example}`).
+  - title: "On sum sets of Sidon sets, I"
+    authors:
+      - "Paul Erdős"
+      - "András Sárközy"
+      - "Vera T. Sós"
+    type: "paper"
+    location: "J. Number Theory 47 (1994), 329-347"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves liminf |A ∩ [0, N)| · N^{-1/2} (log N)^{1/2} < ∞ for infinite Sidon sets (`Erdos158`)
+      and the weaker liminf |A ∩ {1, ..., N}| / √N = 0 (`Erdos41`).
+  - title: "A sufficient condition for certain semigroups to be free"
+    authors:
+      - "David A. Klarner"
+    type: "paper"
+    location: "J. Algebra 74 (1982), 140-148; also Kolpakov–Talambutsa, Proc. AMS (2022), 2301-2307"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves repetition in affine semigroup iterations when ∑ 1/a_i > 1 (`Erdos481.erdos_481`).
+  - title: "d-complete sequences of integers"
+    authors:
+      - "Paul Erdős"
+      - "Mordechai Lewin"
+    type: "paper"
+    location: "Math. Comp. 65 (1996), 837-840"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves d-completeness of {3^a 5^b 7^c} (`Erdos123.erdos_123.variants.erdos_lewin_3_5_7`).
+  - title: "On a problem in elementary number theory and a combinatorial problem"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Math. Comp. 18 (1964), 644-646; also Erdős (1973), A Survey of Combinatorial Theory"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves the Erdős–Rado sunflower bound (`sunflower_erdos_rado`), the N^{3/4 + o(1)} upper
+      bound (`erdos_upper_bound`), and the N^{c / log log N} lower bound (`lower_bound`).
+  - title: "An extremal problem in number theory"
+    authors:
+      - "H. L. Abbott"
+      - "D. Hanson"
+    type: "paper"
+    location: "Bull. London Math. Soc. 2 (1970), 324-326"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Improves Erdős's upper bound to f_r(N) ≤ N^{1/2 + ε} for all r ≥ 3
+      (`Erdos535.erdos_535.variants.abbott_hanson`).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/12.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos12.IsGood`, `Set.partialDensity`, `Set.HasDensity`, and all three variants verbatim."
+  - id: "https://github.com/Jaaaayden/erdos-lean-proofs"
+    relationship: "inspired-by"
+    note: >-
+      The arithmetic-progression halving induction route for `erdos_12.variants.erdos_sarkozy_density_0`
+      follows the Apache-2.0 proof in `Jaaaayden/erdos-lean-proofs`; the Lean implementation here is
+      our own write-up.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/158.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsSidon` and `Erdos158.erdos_158.variants.isSidon'` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/41.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos41.NtupleCondition` and `Erdos41.erdos_41.variants.pairwise` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/481.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos481.T` and `Erdos481.erdos_481` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/123.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos123.IsDComplete` and `Erdos123.erdos_123.variants.erdos_lewin_3_5_7` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/535.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos535.{NoConstantPairwiseGcdCoprimeSubsets, AllBigOmega, f}` and all four solved variants verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all eleven listed theorems using only standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity & Claude Code multi-agent Lean 4 workflow"
+      prompting_notes: >-
+        Self-contained Mathlib proofs: AP halving induction + factorial block construction +
+        Dirichlet character χ₄ L-series Mertens lower bound (#12), disjoint-window Sidon difference
+        counting with base-4 Cauchy–Schwarz and Abel summation (#158 & #41), harmonic-weight
+        geometric growth vs logarithmic harmonic bound (#481), tripling + antichain top-layer
+        reduction with kernel-checked table for n < 48400 (#123), and maximal coprime subfamily
+        sunflower induction + smooth/rough Euler-product splitting + Chebyshev prime-pair products
+        (#535).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature, kernel Expr, and axiom audits.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit
+    `5df6107b116f0228108cccd7ef0a8158c8aa7234`. Helper definitions `IsSidon`, `Set.partialDensity`,
+    and `Set.HasDensity` are reproduced verbatim from `FormalConjecturesForMathlib` at the same
+    commit.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eleven theorem signatures and supporting definitions were checked for exact kernel Expr
+    equality against `Palomar.AdditiveAndSidonNT.Challenge`, compiled cleanly under Lean 4.35.0
+    with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos12, Erdos158, Erdos41, Erdos481, Erdos123, Erdos535"
+  statements:
+    - source: "Erdős–Sárközy (1970): density 0 for a ∤ b + c sets (Erdős #12)"
+      lean: "Erdos12.erdos_12.variants.erdos_sarkozy_density_0"
+      module: "FormalConjecturesProofs.Erdos12DivisibilityFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/12.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős–Sárközy (1970): arbitrarily slow decay > N / f(N) infinitely often (Erdős #12)"
+      lean: "Erdos12.erdos_12.variants.erdos_sarkozy"
+      module: "FormalConjecturesProofs.Erdos12DivisibilityFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/12.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős–Sárközy (1970): prime-square p ≡ 3 (mod 4) example (Erdős #12)"
+      lean: "Erdos12.erdos_12.variants.example"
+      module: "FormalConjecturesProofs.Erdos12DivisibilityFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/12.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős–Sárközy–Sós (1994): liminf |A ∩ [0,N)| · √(log N / N) < ∞ for Sidon sets (Erdős #158)"
+      lean: "Erdos158.erdos_158.variants.isSidon'"
+      module: "FormalConjecturesProofs.Erdos158SidonFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/158.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős: liminf |A ∩ {1,...,N}| / √N = 0 for infinite B_2 sets (Erdős #41)"
+      lean: "Erdos41.erdos_41.variants.pairwise"
+      module: "FormalConjecturesProofs.Erdos41SidonFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/41.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Klarner (1982): affine semigroup repetition when ∑ 1/a_i > 1 (Erdős #481)"
+      lean: "Erdos481.erdos_481"
+      module: "FormalConjecturesProofs.Erdos481KlarnerFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/481.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős–Lewin (1996): d-completeness of {3^a 5^b 7^c} (Erdős #123)"
+      lean: "Erdos123.erdos_123.variants.erdos_lewin_3_5_7"
+      module: "FormalConjecturesProofs.Erdos123DCompleteFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/123.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős (1973): Erdős–Rado sunflower bound c_r^k · k! (Erdős #535)"
+      lean: "Erdos535.erdos_535.variants.sunflower_erdos_rado"
+      module: "FormalConjecturesProofs.Erdos535SunflowerGcdFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/535.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős (1964): upper bound f_r(N) ≤ N^{3/4 + ε} (Erdős #535)"
+      lean: "Erdos535.erdos_535.variants.erdos_upper_bound"
+      module: "FormalConjecturesProofs.Erdos535SunflowerGcdFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/535.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Abbott–Hanson (1970): upper bound f_r(N) ≤ N^{1/2 + ε} (Erdős #535)"
+      lean: "Erdos535.erdos_535.variants.abbott_hanson"
+      module: "FormalConjecturesProofs.Erdos535SunflowerGcdFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/535.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős (1964): lower bound f_3(N) ≥ N^{c / log log N} (Erdős #535)"
+      lean: "Erdos535.erdos_535.variants.lower_bound"
+      module: "FormalConjecturesProofs.Erdos535SunflowerGcdFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/535.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com, and inspired by the Apache-2.0 halving-induction route in
+  Jaaaayden/erdos-lean-proofs for `Erdos12.erdos_12.variants.erdos_sarkozy_density_0`.

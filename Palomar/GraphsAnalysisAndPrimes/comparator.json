@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.GraphsAnalysisAndPrimes.Challenge",
+  "solution_module": "Palomar.GraphsAnalysisAndPrimes.Solution",
+  "theorem_names": [
+    "Erdos165.erdos_165.variants.upper",
+    "SnakeInBox.snake_upper_bound",
+    "HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture",
+    "Erdos509.erdos_509.variants.Cartan_bound",
+    "Erdos503.erdos_503.variants.lower_bound",
+    "Erdos23.erdos_23.variants.n5_tight"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

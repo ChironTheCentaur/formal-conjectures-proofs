@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Palomar.AdditiveAndSidonNT.Challenge",
+  "solution_module": "Palomar.AdditiveAndSidonNT.Solution",
+  "theorem_names": [
+    "Erdos12.erdos_12.variants.erdos_sarkozy_density_0",
+    "Erdos12.erdos_12.variants.erdos_sarkozy",
+    "Erdos12.erdos_12.variants.example",
+    "Erdos158.erdos_158.variants.isSidon'",
+    "Erdos41.erdos_41.variants.pairwise",
+    "Erdos481.erdos_481",
+    "Erdos123.erdos_123.variants.erdos_lewin_3_5_7",
+    "Erdos535.erdos_535.variants.sunflower_erdos_rado",
+    "Erdos535.erdos_535.variants.erdos_upper_bound",
+    "Erdos535.erdos_535.variants.abbott_hanson",
+    "Erdos535.erdos_535.variants.lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
