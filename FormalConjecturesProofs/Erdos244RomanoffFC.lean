@@ -914,7 +914,7 @@ end Int
 
 end
 
-/-! ## Part B.1: the Selberg sum is at least (log M / piH h)^2 (own route) -/
+/-! ## Part B.1: divisor-sum lower bounds used for the Selberg sum (own route) -/
 
 @[expose] public section
 
@@ -1251,7 +1251,7 @@ end Erdos244RomanoffFC
 
 end
 
-/-! ## Part B.2: twin-type counts pairCount N h << piH(h)^2 N / log^2 N -/
+/-! ## Part B.2: Selberg sum >= (log(M+1) / piH h)^2 and pairCount N h << piH(h)^2 N / log^2 N -/
 
 @[expose] public section
 
