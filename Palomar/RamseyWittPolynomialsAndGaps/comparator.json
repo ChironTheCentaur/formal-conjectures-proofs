@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Palomar.RamseyWittPolynomialsAndGaps.Challenge",
+  "solution_module": "Palomar.RamseyWittPolynomialsAndGaps.Solution",
+  "theorem_names": [
+    "SteinerSystems.steiner_system_5_8_24",
+    "Green32.green_32.variants.sh20_general",
+    "Green32.green_32.variants.sh20_sqrt",
+    "Green32.green_32.variants.finite_field",
+    "Erdos351.erdos_351.variants.X",
+    "Erdos351.erdos_351.variants.X_sq",
+    "RamseyNumbers.ramsey_number_three_six",
+    "RamseyNumbers.ramsey_number_six_six_lower_bound",
+    "Erdos990.erdos_990.variants.hayman",
+    "Erdos990.erdos_990.variants.counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

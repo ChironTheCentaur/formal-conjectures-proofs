@@ -165,3 +165,8 @@ public import FormalConjecturesProofs.HardyLittlewoodIncompatibleFC
 public import FormalConjecturesProofs.Erdos509CartanFC
 public import FormalConjecturesProofs.Erdos503IsoscelesFC
 public import FormalConjecturesProofs.Erdos23BipartiteFC
+public import FormalConjecturesProofs.WittDesignS5824FC
+public import FormalConjecturesProofs.Green32DilateGapFC
+public import FormalConjecturesProofs.Erdos351GrahamCompleteFC
+public import FormalConjecturesProofs.RamseyNumbersIIFC
+public import FormalConjecturesProofs.Erdos990RootAnglesFC

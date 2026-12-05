@@ -260,3 +260,14 @@ public import FormalConjecturesProofs
 #print axioms Erdos509.erdos_509.variants.Cartan_bound
 #print axioms Erdos503.erdos_503.variants.lower_bound
 #print axioms Erdos23.erdos_23.variants.n5_tight
+#print axioms Erdos12.erdos_12.variants.erdos_sarkozy
+#print axioms SteinerSystems.steiner_system_5_8_24
+#print axioms Green32.green_32.variants.sh20_general
+#print axioms Green32.green_32.variants.sh20_sqrt
+#print axioms Green32.green_32.variants.finite_field
+#print axioms Erdos351.erdos_351.variants.X
+#print axioms Erdos351.erdos_351.variants.X_sq
+#print axioms RamseyNumbers.ramsey_number_three_six
+#print axioms RamseyNumbers.ramsey_number_six_six_lower_bound
+#print axioms Erdos990.erdos_990.variants.hayman
+#print axioms Erdos990.erdos_990.variants.counterexample
