@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.AdditiveAndCombinatorialNT.Challenge",
+  "solution_module": "Palomar.AdditiveAndCombinatorialNT.Solution",
+  "theorem_names": [
+    "Erdos785.erdos_785.variants.danzer",
+    "Erdos785.erdos_785.variants.chen_fang_sharp",
+    "Erdos1109.erdos_1109.variants.erdos_sarkozy_lower",
+    "Erdos1109.erdos_1109.variants.erdos_sarkozy_upper",
+    "Green43.green_43.variants.general_exponent_lt_half",
+    "KeithNumber.klazar_luca_keith_counting_bound",
+    "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.quadratic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

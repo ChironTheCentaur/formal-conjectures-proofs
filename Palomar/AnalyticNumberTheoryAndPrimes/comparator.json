@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.AnalyticNumberTheoryAndPrimes.Challenge",
+  "solution_module": "Palomar.AnalyticNumberTheoryAndPrimes.Solution",
+  "theorem_names": [
+    "Erdos4.erdos_4.variants.rankin",
+    "Erdos5.erdos_5.variants.westzynthius",
+    "Erdos399.erdos_399.variants.sum_two_squares",
+    "Erdos399.erdos_399.variants.pollack_shapiro",
+    "Erdos1057.erdos_1057.variants.upper_bound",
+    "Erdos1000.erdos_1000.variants.liminf_eq_zero",
+    "Erdos1000.erdos_1000.variants.not_tendsto_zero",
+    "Erdos1000.erdos_1000.variants.limsup_eq_one"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

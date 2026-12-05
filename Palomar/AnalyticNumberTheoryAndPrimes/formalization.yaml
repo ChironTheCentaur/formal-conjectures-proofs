@@ -1,0 +1,226 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Analytic Number Theory: Large Prime Gaps, Factorial Diophantine Equations, Carmichael Numbers, and Relative Totients (Erdős #4, #5, #399, #1000, #1057)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eight solved analytic and elementary number
+    theory theorems matching `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim:
+    (1) Erdős #4: Rankin's (1938) large prime gap lower bound `p_{n+1} - p_n > C log n log log n log log log log n / (log log log n)^2` infinitely often;
+    (2) Erdős #5: Westzynthius's (1931) theorem that normalized prime gaps `(p_{n+1} - p_n) / log n` are unbounded along a strictly increasing sequence;
+    (3) Erdős #399: Breusch (1932) and Erdős–Obláth (1937) proving `6! = 12^2 + 24^2` is the unique solution to `n! = x^2 + y^2` with `xy > 1`, plus Pollack–Shapiro (1973) proving `n! + 1 ≠ x^4`;
+    (4) Erdős #1057: Erdős's (1956) upper bound `C(x) < x exp(-c log x log log log x / log log x)` on Carmichael numbers up to `x`; and
+    (5) Erdős #1000: Cassels (1950) and Haight's three relative-totient theorems (`liminf (phiAvg n) = 0`, `¬ Tendsto (phiSeq n k / n k) (𝓝 0)`, and `liminf = 0 → limsup = 1`).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N05"
+    - "11A25"
+    - "11D41"
+    - "11Y11"
+
+sources:
+  - title: "The difference between consecutive prime numbers"
+    authors:
+      - "Robert A. Rankin"
+    type: "paper"
+    location: "J. London Math. Soc. 13 (1938), 242-247"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves `Erdos4.erdos_4.variants.rankin` via smooth-number sieving and the Chinese remainder theorem."
+  - title: "Über die Verteilung der Zahlen, die zu den n ersten Primzahlen teilerfremd sind"
+    authors:
+      - "Erik Westzynthius"
+    type: "paper"
+    location: "Commentat. Phys. Math. 5 (1931), 1-37"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves `Erdos5.erdos_5.variants.westzynthius` (unbounded normalized prime gaps)."
+  - title: "Zur Verallgemeinerung des Bertrandschen Postulates, daß zwischen x und 2x stets Primzahlen liegen"
+    authors:
+      - "Robert Breusch"
+    type: "paper"
+    location: "Math. Z. 34 (1932), 505-526"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Supplies the Bertrand-type existence of primes `q ≡ 3 (mod 4)` in `(n/2, n]` used for `Erdos399.erdos_399.variants.sum_two_squares`."
+  - title: "Über diophantische Gleichungen der Form n! = x^p + y^p und n! ± m! = x^p"
+    authors:
+      - "Paul Erdős"
+      - "Richárd Obláth"
+    type: "paper"
+    location: "Acta Litt. Sci. Szeged 8 (1937), 241-255"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Deduces `Erdos399.erdos_399.variants.sum_two_squares` from Breusch's theorem and Fermat's sum-of-two-squares criterion."
+  - title: "The next to last case of a factorial diophantine equation"
+    authors:
+      - "Richard M. Pollack"
+      - "Harold N. Shapiro"
+    type: "paper"
+    location: "Comm. Pure Appl. Math. 26 (1973), 313-325"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos399.erdos_399.variants.pollack_shapiro` (`n! + 1 ≠ x^4`)."
+  - title: "On pseudoprimes and Carmichael numbers"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Publ. Math. Debrecen 4 (1956), 201-206"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves `Erdos1057.erdos_1057.variants.upper_bound`."
+  - title: "Some metrical theorems in Diophantine approximation. I"
+    authors:
+      - "J. W. S. Cassels"
+    type: "paper"
+    location: "Proc. Cambridge Philos. Soc. 46 (1950), 209-218"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Introduces `phiSeq` and constructs sequences with `liminf (phiAvg n) = 0` (`Erdos1000.erdos_1000.variants.liminf_eq_zero`)."
+  - title: "Metric Diophantine approximation and related topics"
+    authors:
+      - "John A. Haight"
+    type: "other"
+    location: "PhD thesis, University of London"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Establishes `Erdos1000.erdos_1000.variants.not_tendsto_zero` and `limsup_eq_one`."
+  - title: "Problems and results on diophantine approximations"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Compositio Math. 16 (1964), 52-65"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "Surveys Erdős Problem #1000."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/4.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos4.Erdos4For` and `erdos_4.variants.rankin` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/5.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos5.normalizedGap` and `erdos_5.variants.westzynthius` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/399.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos399.erdos_399.variants.sum_two_squares` and `pollack_shapiro` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1057.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1057.carmichaelCounting` and `erdos_1057.variants.upper_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1000.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1000.phiSeq`, `phiAvg`, and the three unlinked `erdos_1000.variants.*` theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/NumberTheory/PrimeGap.lean"
+    relationship: "builds-on"
+    note: "Reproduces the reused helper definition `primeGap` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/NumberTheory/Carmichael.lean"
+    relationship: "builds-on"
+    note: "Reproduces the reused helper definition `IsCarmichael` verbatim."
+  - id: "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1000.lean"
+    relationship: "independent"
+    note: "Independent Lean formalization of the main `Erdos1000.erdos_1000` theorem; this entry formalizes the three separate variants (`liminf_eq_zero`, `not_tendsto_zero`, `limsup_eq_one`)."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all eight listed target theorems using only
+    standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures and
+    independently formalized parts of these files are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted
+        statement-matching checks against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Self-contained elementary proofs: Euler products + smooth numbers + greedy residue sieve
+        + CRT (#4, #5), Chebyshev mod-4 character combinations + Leibniz π/4 telescoping + pure
+        kernel rfl checker (#399), Korselt counting + Rankin Euler product (#1057), and
+        prime-power jumps + blockwise divisor lattices (#1000).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`. In
+    `Erdos1057.carmichaelCounting`, `_root_.IsCarmichael` is qualified explicitly because
+    Mathlib v4.35.0 defines `Nat.IsCarmichael`, preserving the exact upstream predicate.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight theorem signatures and supporting definitions were checked against
+    `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`, compiled cleanly under Lean
+    4.35.0 with `autoImplicit = false`, and verified via `#print axioms`.
+
+alignment:
+  namespace: "Erdos4, Erdos5, Erdos399, Erdos1057, Erdos1000"
+  statements:
+    - source: "Rankin (1938) large prime gap lower bound (Erdős #4)"
+      lean: "Erdos4.erdos_4.variants.rankin"
+      module: "FormalConjecturesProofs.Erdos4RankinFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/4.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Westzynthius (1931) unbounded normalized prime gaps (Erdős #5)"
+      lean: "Erdos5.erdos_5.variants.westzynthius"
+      module: "FormalConjecturesProofs.Erdos5WestzynthiusFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/5.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Breusch (1932) & Erdős–Obláth (1937) unique solution to n! = x^2 + y^2 (Erdős #399)"
+      lean: "Erdos399.erdos_399.variants.sum_two_squares"
+      module: "FormalConjecturesProofs.Erdos399FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/399.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Pollack & Shapiro (1973) impossibility of n! + 1 = x^4 (Erdős #399)"
+      lean: "Erdos399.erdos_399.variants.pollack_shapiro"
+      module: "FormalConjecturesProofs.Erdos399FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/399.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős (1956) upper bound on Carmichael numbers C(x) (Erdős #1057)"
+      lean: "Erdos1057.erdos_1057.variants.upper_bound"
+      module: "FormalConjecturesProofs.Erdos1057ErdosUpperFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1057.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Cassels (1950) sequence with liminf phiAvg = 0 (Erdős #1000)"
+      lean: "Erdos1000.erdos_1000.variants.liminf_eq_zero"
+      module: "FormalConjecturesProofs.Erdos1000FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1000.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Haight non-convergence to 0 of phiSeq n k / n k (Erdős #1000)"
+      lean: "Erdos1000.erdos_1000.variants.not_tendsto_zero"
+      module: "FormalConjecturesProofs.Erdos1000FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1000.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Haight liminf = 0 implies limsup = 1 for phiSeq n k / n k (Erdős #1000)"
+      lean: "Erdos1000.erdos_1000.variants.limsup_eq_one"
+      module: "FormalConjecturesProofs.Erdos1000FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1000.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

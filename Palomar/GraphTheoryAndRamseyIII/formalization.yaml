@@ -1,0 +1,231 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Extremal Graph Theory, Longest Cycles, and Ramsey Bounds III (Babai 1979, Dirac/Nash-Williams, Erdős #78, #1013, #1034)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of eight solved theorems in extremal graph theory,
+    Hamiltonian/longest cycles, and Ramsey theory matching `google-deepmind/formal-conjectures`
+    at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim:
+    (1) Lovász conjecture: Babai's (1979) theorem that every connected vertex-transitive graph
+    on `n ≥ 3` vertices contains a cycle of length at least `√(3n)` (including Watkins's 3-connectivity
+    theorem and 3-vertex intersection of longest cycles);
+    (2) Bondy longest-cycle conjecture: Dirac's (1952) `k = 1` theorem (`δ ≥ n/2`) and
+    Nash-Williams's (1971) `k = 2` theorem (`2`-connected with `δ ≥ (n+2)/3`);
+    (3) Erdős #78: Erdős's (1947) non-constructive exponential lower bound `R(k, k) > C^k`;
+    (4) Erdős #1013: Graver–Yackel's (1968) lower bound `h_3(k) ≫ k^2 log k / log log k` for
+    minimum triangle-free `k`-chromatic graphs (proved via a stronger Shearer-type `k^2 log k` bound); and
+    (5) Erdős #1034: the `1/6 - ε` lower bound via the Bollobás–Nikiforov book inequality, the
+    `2 - √(5/2) + ε` upper bound (proved via a six-clique split graph yielding `5/12 < 2 - √(5/2)`),
+    and the `K_4`-free `2√3 - 3 + ε` upper bound (Ma–Tang 2025).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05C38"
+    - "05C45"
+    - "05C55"
+
+sources:
+  - title: "Long cycles in vertex-transitive graphs"
+    authors:
+      - "László Babai"
+    type: "paper"
+    location: "J. Graph Theory 3 (1979), 301-304"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `LovaszConjecture.lovasz_conjecture.variants.babai` (cycle of length ≥ √(3n))."
+  - title: "Some theorems on abstract graphs"
+    authors:
+      - "Gabriel A. Dirac"
+    type: "paper"
+    location: "Proc. London Math. Soc. (3) 2 (1952), 69-81"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves `Arxiv.«2606.03696».bondy_conjecture.variants.one` (and the 2-connected circumference bound)."
+  - title: "Edge-disjoint Hamiltonian circuits in graphs with vertices of large valency"
+    authors:
+      - "C. St. J. A. Nash-Williams"
+    type: "paper"
+    location: "Studies in Pure Mathematics (1971), Academic Press, 157-183"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves `Arxiv.«2606.03696».bondy_conjecture.variants.two`."
+  - title: "Longest cycles and Dirac-type results in highly connected graphs"
+    authors:
+      - "Jie Ma"
+      - "Bo Ning"
+      - "Ziyuan Zhao"
+    type: "preprint"
+    location: "arXiv:2606.03696"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Formulates Bondy's conjecture and records the `k = 1` (Dirac) and `k = 2` (Nash-Williams) cases."
+  - title: "Some remarks on the theory of graphs"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Bull. Amer. Math. Soc. 53 (1947), 292-294"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves `Erdos78.erdos_78.variants.nonconstructive` (`R(k, k) > C^k`)."
+  - title: "Some graph theoretic results associated with Ramsey's theorem"
+    authors:
+      - "Jack E. Graver"
+      - "James Yackel"
+    type: "paper"
+    location: "J. Combinatorial Theory 4 (1968), 125-175"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos1013.erdos_1013.variants.graver_yackel`."
+  - title: "On Erdős problem #1034"
+    authors:
+      - "Jie Ma"
+      - "Quanyu Tang"
+    type: "preprint"
+    location: "http://staff.ustc.edu.cn/~jiema/Erdos-1034.pdf"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Establishes the `1/6 - ε`, `2 - √(5/2) + ε`, and `K_4`-free `2√3 - 3 + ε` bounds (`Erdos1034.erdos_1034.variants.*`)."
+  - title: "Some of my favorite solved and unsolved problems in graph theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Quaestiones Math. 16 (1993), 333-350"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "Poses Erdős Problem #1034."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Wikipedia/LovaszConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `LovaszConjecture.IsVertexTransitive` and `lovasz_conjecture.variants.babai` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Arxiv.«2606.03696».offWalk`, `bondy_conjecture.variants.one`, and `variants.two` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/78.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos78.erdos_78.variants.nonconstructive` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1013.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1013.h3` and `erdos_1013.variants.graver_yackel` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1034.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1034.JoinedToTwo` and `lower_bound`, `upper_bound`, `k4_free` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Connectivity.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.IsKConnected` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Circumference.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.cycleLengths` and `SimpleGraph.circumference` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.graphRamsey`, `classicalRamsey`, and `diagonalRamsey` verbatim."
+  - id: "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1034.lean"
+    relationship: "independent"
+    note: "Independent Lean formalization of the main disproof `Erdos1034.erdos_1034`; this entry proves the three separate quantitative variants (`lower_bound`, `upper_bound`, `k4_free`)."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all eight listed target theorems using only
+    standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures and other
+    variants in these five files are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted
+        statement-matching checks against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Self-contained proofs: Watkins 3-connectivity + ear-expansion 2-disjoint paths +
+        automorphism double-counting (Babai 1979), Pósa crossover + vine-chain 2-connected
+        circumference + cyclic gap surgery (Dirac & Nash-Williams), finite-powerset counting
+        (Erdős #78), Mycielski + Shearer discrete weight bound (#1013), and Bollobás–Nikiforov +
+        six-clique split graph + circulant bipartite Ma–Tang construction (#1034).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`. Note that
+    the proof of `Erdos1034.erdos_1034.variants.upper_bound` obtains the sharper constant `5/12`
+    (`< 2 - √(5/2)`) via a six-clique split graph and deduces the exact stated `2 - √(5/2) + ε` bound.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight theorem signatures and supporting definitions were verified against
+    `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`, compiled cleanly under Lean
+    4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "LovaszConjecture, Arxiv.«2606.03696», Erdos78, Erdos1013, Erdos1034"
+  statements:
+    - source: "Babai (1979) √(3n) cycle in connected vertex-transitive graphs"
+      lean: "LovaszConjecture.lovasz_conjecture.variants.babai"
+      module: "FormalConjecturesProofs.LovaszBabaiFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/LovaszConjecture.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Dirac (1952) longest-cycle theorem (Bondy k = 1)"
+      lean: "Arxiv.«2606.03696».bondy_conjecture.variants.one"
+      module: "FormalConjecturesProofs.BondyLongestCyclesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Nash-Williams (1971) 2-connected longest-cycle theorem (Bondy k = 2)"
+      lean: "Arxiv.«2606.03696».bondy_conjecture.variants.two"
+      module: "FormalConjecturesProofs.BondyLongestCyclesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős (1947) exponential lower bound for diagonal Ramsey numbers (Erdős #78)"
+      lean: "Erdos78.erdos_78.variants.nonconstructive"
+      module: "FormalConjecturesProofs.Erdos78RamseyFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/78.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Graver & Yackel (1968) lower bound for triangle-free k-chromatic graphs (Erdős #1013)"
+      lean: "Erdos1013.erdos_1013.variants.graver_yackel"
+      module: "FormalConjecturesProofs.Erdos1013GraverYackelFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1013.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Bollobás–Nikiforov 1/6 - ε lower bound (Erdős #1034)"
+      lean: "Erdos1034.erdos_1034.variants.lower_bound"
+      module: "FormalConjecturesProofs.Erdos1034FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1034.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Upper bound 2 - √(5/2) + ε via 5/12 six-clique split graph (Erdős #1034)"
+      lean: "Erdos1034.erdos_1034.variants.upper_bound"
+      module: "FormalConjecturesProofs.Erdos1034FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1034.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Ma–Tang K_4-free upper bound 2√3 - 3 + ε (Erdős #1034)"
+      lean: "Erdos1034.erdos_1034.variants.k4_free"
+      module: "FormalConjecturesProofs.Erdos1034FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1034.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.

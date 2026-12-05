@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.GraphTheoryAndRamseyIII.Challenge",
+  "solution_module": "Palomar.GraphTheoryAndRamseyIII.Solution",
+  "theorem_names": [
+    "LovaszConjecture.lovasz_conjecture.variants.babai",
+    "Arxiv.\u00ab2606.03696\u00bb.bondy_conjecture.variants.one",
+    "Arxiv.\u00ab2606.03696\u00bb.bondy_conjecture.variants.two",
+    "Erdos78.erdos_78.variants.nonconstructive",
+    "Erdos1013.erdos_1013.variants.graver_yackel",
+    "Erdos1034.erdos_1034.variants.lower_bound",
+    "Erdos1034.erdos_1034.variants.upper_bound",
+    "Erdos1034.erdos_1034.variants.k4_free"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

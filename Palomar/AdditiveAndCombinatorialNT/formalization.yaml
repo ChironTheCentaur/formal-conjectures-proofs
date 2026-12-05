@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Additive and Combinatorial Number Theory (Erdős #785, #1109, Green #43, Keith Numbers, Manickam–Miklós–Singhi)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalizations of seven solved theorems in additive and
+    combinatorial number theory and extremal set theory, matching `google-deepmind/formal-conjectures`
+    at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim:
+    (1) Erdős #785: Danzer's (1964) existence of infinite exact additive complements of `ℕ` and
+    Chen–Fang's (2011) sharp construction with `limsup A(x)B(x)/x = 3/2` and `A(x)B(x) - x = 1` infinitely often;
+    (2) Erdős #1109: Erdős–Sárközy's (1987) lower (`log N ≪ f(N)`) and upper (`f(N) ≪ N^(3/4) log N`)
+    bounds for subsets `A ⊆ [1, N]` whose sumset `A + A` is squarefree;
+    (3) Green #43: the `N^(1-o(1))` sieved-set lower bound for prime ranges `[N^α, 2N^α)` with `0 < α < 1/2`;
+    (4) Keith numbers: Klazar–Luca's (2007, Theorem 1.2) `O(x / √(log x))` counting bound; and
+    (5) Manickam–Miklós–Singhi: Chowdhury–Sarkis–Shahriari's (2014) quadratic threshold `n ≥ 8 k^2`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B13"
+    - "11B34"
+    - "11N36"
+    - "05D05"
+
+sources:
+  - title: "Über eine Frage von G. Hanani aus der additiven Zahlentheorie"
+    authors:
+      - "Ludwig Danzer"
+    type: "paper"
+    location: "J. Reine Angew. Math. 214/215 (1964), 392-394"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Proves `Erdos785.erdos_785.variants.danzer` (existence of exact additive complements)."
+  - title: "On additive complements. II"
+    authors:
+      - "Yong-Gao Chen"
+      - "Jin-Hui Fang"
+    type: "paper"
+    location: "Proc. Amer. Math. Soc. 139 (2011), 881-883"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos785.erdos_785.variants.chen_fang_sharp`."
+  - title: "On divisibility properties of integers of the form a + a'"
+    authors:
+      - "Paul Erdős"
+      - "András Sárközy"
+    type: "paper"
+    location: "Acta Math. Hungar. 50 (1987), 117-122"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves both `Erdos1109.erdos_1109.variants.erdos_sarkozy_lower` and `erdos_sarkozy_upper`."
+  - title: "100 open problems (Problem 43)"
+    authors:
+      - "Ben Green"
+    type: "preprint"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.43"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "States the `α < 1/2` sieved lower bound (`Green43.green_43.variants.general_exponent_lt_half`)."
+  - title: "Counting Keith numbers"
+    authors:
+      - "Martin Klazar"
+      - "Florian Luca"
+    type: "paper"
+    location: "J. Integer Seq. 10 (2007), Article 07.2.2"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Theorem 1.2 (`KeithNumber.klazar_luca_keith_counting_bound`)."
+  - title: "The Manickam–Miklós–Singhi conjectures for sets and vector spaces"
+    authors:
+      - "Ameera Chowdhury"
+      - "Ghassan Sarkis"
+      - "Shahriar Shahriari"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 128 (2014), 84-103; arXiv:1309.2212"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves the `n ≥ 8 k^2` threshold (`ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.quadratic`)."
+  - title: "On the number of nonnegative partial sums of a nonnegative sum"
+    authors:
+      - "N. Manickam"
+      - "D. Miklós"
+    type: "paper"
+    location: "Colloq. Math. Soc. János Bolyai 52 (1988), 385-392"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "Poses the Manickam–Miklós–Singhi conjecture."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/785.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos785.counting`, `IsExactAdditiveComplement`, `danzer`, and `chen_fang_sharp` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1109.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1109.f`, `erdos_sarkozy_lower`, and `erdos_sarkozy_upper` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/GreensOpenProblems/43.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Green43.sievedSet`, `sievedCard`, `SievedLowerBound`, `SievedLowerBoundExp`, and `general_exponent_lt_half` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Wikipedia/KeithNumber.lean"
+    relationship: "builds-on"
+    note: "Reproduces `KeithNumber.keithWindowStep`, `IsKeithNumberBase`, `IsKeithNumber`, and `klazar_luca_keith_counting_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `ManickamMiklosSinghiConjecture.nonnegSubsetCount` and `quadratic` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/NumberTheory/AdditiveComplement.lean"
+    relationship: "builds-on"
+    note: "Reproduces the reused helper definition `IsAdditiveComplement` verbatim."
+  - id: "https://github.com/Woett/Lean-files/blob/main/ErdosProblem785.lean"
+    relationship: "independent"
+    note: "Independent Lean formalization of the main `Erdos785.erdos_785` disproof; this entry proves the unlinked `danzer` and `chen_fang_sharp` variants."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proofs of all seven listed target theorems using only
+    standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Other open or already-formalized
+    statements in these five files are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus"
+        - "Gemini"
+      framework: "Antigravity agentic Lean 4 workflow"
+      tool_setup: >-
+        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted
+        statement-matching checks against google-deepmind/formal-conjectures, and local
+        axiom audits.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Self-contained proofs: explicit blockwise additive complements (#785), primorial greedy
+        AP + Gallagher Sobolev prime-square large sieve (#1109), central-binomial prime count
+        + Bonferroni inclusion-exclusion (Green #43), k-bonacci window-sum + Sperner/Littlewood–Offord
+        (Keith numbers), and permutation-averaging + Bhatia–Davis + without-replacement Cantelli
+        strong induction (Manickam–Miklós–Singhi).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
+    Lean formalization, with automated verbatim-signature and axiom checks.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All seven theorem signatures and supporting definitions were checked against
+    `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`, compiled cleanly under Lean
+    4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos785, Erdos1109, Green43, KeithNumber, ManickamMiklosSinghiConjecture"
+  statements:
+    - source: "Danzer (1964) exact additive complements of ℕ (Erdős #785)"
+      lean: "Erdos785.erdos_785.variants.danzer"
+      module: "FormalConjecturesProofs.Erdos785DanzerFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/785.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Chen & Fang (2011) sharp additive complements limsup = 3/2 (Erdős #785)"
+      lean: "Erdos785.erdos_785.variants.chen_fang_sharp"
+      module: "FormalConjecturesProofs.Erdos785DanzerFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/785.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős & Sárközy (1987) squarefree sumset lower bound log N ≪ f(N) (Erdős #1109)"
+      lean: "Erdos1109.erdos_1109.variants.erdos_sarkozy_lower"
+      module: "FormalConjecturesProofs.Erdos1109FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1109.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Erdős & Sárközy (1987) squarefree sumset upper bound f(N) ≪ N^(3/4) log N (Erdős #1109)"
+      lean: "Erdos1109.erdos_1109.variants.erdos_sarkozy_upper"
+      module: "FormalConjecturesProofs.Erdos1109FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1109.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Green Problem #43 sieved-set lower bound for 0 < α < 1/2"
+      lean: "Green43.green_43.variants.general_exponent_lt_half"
+      module: "FormalConjecturesProofs.Green43FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/GreensOpenProblems/43.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Klazar & Luca (2007, Theorem 1.2) Keith numbers counting bound"
+      lean: "KeithNumber.klazar_luca_keith_counting_bound"
+      module: "FormalConjecturesProofs.KeithNumberFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/KeithNumber.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+    - source: "Chowdhury, Sarkis & Shahriari (2014) Manickam–Miklós–Singhi quadratic threshold n ≥ 8 k^2"
+      lean: "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.quadratic"
+      module: "FormalConjecturesProofs.ManickamMiklosSinghiFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in
+  google-deepmind/formal-conjectures, Ben Green's 100 Open Problems, and erdosproblems.com.
