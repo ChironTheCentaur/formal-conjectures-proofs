@@ -1,0 +1,5 @@
+module
+
+public import FormalConjecturesProofs.SidorenkoConjectureFC
+public import FormalConjecturesProofs.Erdos1129LebesgueNodesFC
+public import FormalConjecturesProofs.Erdos626GirthChromaticFC

@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sidorenko's Inequality (Finite Graphs and Graphons), Optimal Interpolation Nodes, and Girth vs. Chromatic Number"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of thirteen solved theorems across
+    extremal graph and graphon homomorphism inequalities, optimal polynomial interpolation nodes,
+    and high-girth high-chromatic graphs, matching `google-deepmind/formal-conjectures` at commit
+    `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Sidorenko's conjecture (`SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite`,
+    `even_cycle`, `path_blakley_roy`, `sidorenko_completeBipartiteGraph_graphon`,
+    `sidorenko_tree_graphon`, `sidorenko_even_cycle_graphon`): unified weighted symmetric matrix
+    proofs (double Jensen for `K_{s,t}`, spectral trace for `C_{2k}`, leaf-peeling Markov tree
+    entropy for trees/paths) lifted to general measurable graphons via block-averaged step-graphon
+    `L^1` approximation;
+    (2) Erdős #1129 (`Erdos1129.erdos_1129.variants.three_nodes`, `four_nodes`,
+    `chebyshev_upper_bound`, `free_nodes_not_unique`): Bernstein's (1931) unique canonical
+    3-node minimiser `(-1, 0, 1)` (`Λ = 5/4`), Rack–Vajda's (2015) unique canonical 4-node
+    minimiser `(-1, -t, t, 1)` (`Λ = (1+t^2)/(1-t^2)`) and uncountability of free optimal node
+    sets for all `n ≥ 3`, and Erdős's (1961) `(2/π) log n + C` upper bound for Chebyshev nodes; and
+    (3) Erdős #626 (`Erdos626.erdos_626.variants.kostochka`, `h_lower`, `h_upper_odd`):
+    Kostochka's (1988) `g_k(n) ≥ (1/(4 log k) - ε) log n` lower bound and Erdős's (1959)
+    `n^(c/m - ε)` lower bound via a unified discrete `G(n, p)` cycle-deletion and edge-deletion
+    IVT construction, together with Erdős's (1959) `h^(m)(n) ≤ n^(2/(m+1) + ε)` upper bound for
+    odd `m` via bipartite BFS-ball peeling and degeneracy coloring.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.CA"
+  msc2020:
+    - "05C35"
+    - "05C15"
+    - "41A05"
+
+sources:
+  - title: "A correlation inequality for bipartite graphs; A Hölder type inequality for symmetric matrices with nonnegative entries"
+    authors:
+      - "Alexander Sidorenko"
+      - "G. R. Blakley"
+      - "Prabir Roy"
+    type: "paper"
+    location: "Graphs Combin. 9 (1993), 201-204; Proc. AMS 16 (1965), 1244-1245"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `complete_bipartite`, `even_cycle`, `path_blakley_roy`, and the three graphon variants
+      (`completeBipartiteGraph`, `tree`, `even_cycle`).
+  - title: "Sur la limitation des valeurs d'un polynôme; Problems and results on the theory of interpolation II; Optimal cubic Lagrange interpolation"
+    authors:
+      - "Sergei Bernstein"
+      - "Paul Erdős"
+      - "Heinz-Joachim Rack"
+      - "Róbert Vajda"
+    type: "paper"
+    location: "Izv. AN SSSR (1931); Acta Math. Acad. Sci. Hungar. 12 (1961); Studia UBB Math. 60 (2015); Erdős Problem 1129"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `three_nodes`, `four_nodes`, `chebyshev_upper_bound`, and `free_nodes_not_unique`.
+  - title: "Graph theory and probability; Upper bounds on the chromatic number of graphs"
+    authors:
+      - "Paul Erdős"
+      - "Alexandr V. Kostochka"
+    type: "paper"
+    location: "Canad. J. Math. 11 (1959), 34-38; Trudy Inst. Mat. (1988), 204-226; Erdős Problem 626"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `kostochka`, `h_lower`, and `h_upper_odd`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Wikipedia/SidorenkoConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.homCount`/`homDensity`, `LimitObjects.Graphon` densities, and six solved Sidorenko theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1129.lean"
+    relationship: "builds-on"
+    note: "Reproduces Lebesgue node definitions and four solved variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/626.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos626.g`, `Erdos626.h`, and all three unlinked solved variants verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all thirteen listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering finite and graphon Sidorenko inequalities
+        via weighted-matrix methods and block-averaged `L^1` approximation (`SidorenkoConjecture`),
+        Lebesgue constant minimization and Chebyshev node bounds (`Erdos1129`), and discrete
+        `G(n, p)` high-girth coloring and bipartite ball peeling (`Erdos626`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`. All
+    supporting definitions from `FormalConjecturesForMathlib` are reproduced verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.SidorenkoGraphonsLebesgueNodesAndGirthChromatic.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.SidorenkoGraphonsLebesgueNodesAndGirthChromatic.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "SidorenkoConjecture, Erdos1129, Erdos626"
+  statements:
+    - source: "Sidorenko (1993): complete bipartite graphs K_(s,t) (finite)"
+      lean: "SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite"
+      module: "FormalConjecturesProofs.SidorenkoConjectureFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/SidorenkoConjecture.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Sidorenko (1993): even cycles C_(2k) (finite)"
+      lean: "SidorenkoConjecture.sidorenko_conjecture.variants.even_cycle"
+      module: "FormalConjecturesProofs.SidorenkoConjectureFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/SidorenkoConjecture.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Blakley–Roy (1965): paths P_n (finite)"
+      lean: "SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy"
+      module: "FormalConjecturesProofs.SidorenkoConjectureFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/SidorenkoConjecture.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Sidorenko (1993): complete bipartite graphs K_(A,B) (graphon)"
+      lean: "SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon"
+      module: "FormalConjecturesProofs.SidorenkoConjectureFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/SidorenkoConjecture.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Sidorenko (1993): trees (graphon)"
+      lean: "SidorenkoConjecture.sidorenko_tree_graphon"
+      module: "FormalConjecturesProofs.SidorenkoConjectureFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/SidorenkoConjecture.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Sidorenko (1993): even cycles C_(2k) (graphon)"
+      lean: "SidorenkoConjecture.sidorenko_even_cycle_graphon"
+      module: "FormalConjecturesProofs.SidorenkoConjectureFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/SidorenkoConjecture.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Bernstein (1931): unique canonical 3-node minimiser (-1, 0, 1) with Lambda = 5/4 (Erdős #1129)"
+      lean: "Erdos1129.erdos_1129.variants.three_nodes"
+      module: "FormalConjecturesProofs.Erdos1129LebesgueNodesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1129.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Rack–Vajda (2015): unique canonical 4-node minimiser (-1, -t, t, 1) (Erdős #1129)"
+      lean: "Erdos1129.erdos_1129.variants.four_nodes"
+      module: "FormalConjecturesProofs.Erdos1129LebesgueNodesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1129.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1961): Lebesgue constant of Chebyshev nodes < (2/pi) log n + C (Erdős #1129)"
+      lean: "Erdos1129.erdos_1129.variants.chebyshev_upper_bound"
+      module: "FormalConjecturesProofs.Erdos1129LebesgueNodesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1129.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Rack–Vajda (2015, Thm. 2.5): uncountably many free optimal node sets for n >= 3 (Erdős #1129)"
+      lean: "Erdos1129.erdos_1129.variants.free_nodes_not_unique"
+      module: "FormalConjecturesProofs.Erdos1129LebesgueNodesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1129.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Kostochka (1988): g_k(n) >= (1/(4 log k) - eps) log n for k >= 4 (Erdős #626)"
+      lean: "Erdos626.erdos_626.variants.kostochka"
+      module: "FormalConjecturesProofs.Erdos626GirthChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/626.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1959): h^(m)(n) >= n^(c/m - eps) (Erdős #626)"
+      lean: "Erdos626.erdos_626.variants.h_lower"
+      module: "FormalConjecturesProofs.Erdos626GirthChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/626.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1959): h^(m)(n) <= n^(2/(m+1) + eps) for odd m (Erdős #626)"
+      lean: "Erdos626.erdos_626.variants.h_upper_odd"
+      module: "FormalConjecturesProofs.Erdos626GirthChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/626.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.

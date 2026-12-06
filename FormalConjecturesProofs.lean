@@ -213,3 +213,6 @@ public import FormalConjecturesProofs.Erdos917CriticalEdgesFC
 public import FormalConjecturesProofs.Erdos787SumFreeFC
 public import FormalConjecturesProofs.Erdos1048LemniscateFC
 public import FormalConjecturesProofs.Erdos338RestrictedBasesFC
+public import FormalConjecturesProofs.SidorenkoConjectureFC
+public import FormalConjecturesProofs.Erdos1129LebesgueNodesFC
+public import FormalConjecturesProofs.Erdos626GirthChromaticFC

@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Palomar.SidorenkoGraphonsLebesgueNodesAndGirthChromatic.Challenge",
+  "solution_module": "Palomar.SidorenkoGraphonsLebesgueNodesAndGirthChromatic.Solution",
+  "theorem_names": [
+    "SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite",
+    "SidorenkoConjecture.sidorenko_conjecture.variants.even_cycle",
+    "SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy",
+    "SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon",
+    "SidorenkoConjecture.sidorenko_tree_graphon",
+    "SidorenkoConjecture.sidorenko_even_cycle_graphon",
+    "Erdos1129.erdos_1129.variants.three_nodes",
+    "Erdos1129.erdos_1129.variants.four_nodes",
+    "Erdos1129.erdos_1129.variants.chebyshev_upper_bound",
+    "Erdos1129.erdos_1129.variants.free_nodes_not_unique",
+    "Erdos626.erdos_626.variants.kostochka",
+    "Erdos626.erdos_626.variants.h_lower",
+    "Erdos626.erdos_626.variants.h_upper_odd"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

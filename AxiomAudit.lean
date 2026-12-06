@@ -383,3 +383,16 @@ public import FormalConjecturesProofs
 #print axioms Erdos338.erdos_338.variants.kelly_lowerDensity
 #print axioms Erdos338.erdos_338.variants.squares
 #print axioms Erdos338.erdos_338.variants.hegyvari_hennecart_plagne
+#print axioms SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite
+#print axioms SidorenkoConjecture.sidorenko_conjecture.variants.even_cycle
+#print axioms SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy
+#print axioms SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon
+#print axioms SidorenkoConjecture.sidorenko_tree_graphon
+#print axioms SidorenkoConjecture.sidorenko_even_cycle_graphon
+#print axioms Erdos1129.erdos_1129.variants.three_nodes
+#print axioms Erdos1129.erdos_1129.variants.four_nodes
+#print axioms Erdos1129.erdos_1129.variants.chebyshev_upper_bound
+#print axioms Erdos1129.erdos_1129.variants.free_nodes_not_unique
+#print axioms Erdos626.erdos_626.variants.kostochka
+#print axioms Erdos626.erdos_626.variants.h_lower
+#print axioms Erdos626.erdos_626.variants.h_upper_odd
