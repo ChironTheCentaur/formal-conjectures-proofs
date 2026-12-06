@@ -45,9 +45,9 @@ def PerfectRulersLengthN (N : ℕ) :
 abbrev TrivialRuler (N : ℕ) : Finset ℕ := Finset.range (N+1)
 
 /-- Sanity Check: the trivial ruler is actually a perfect ruler if $K \geq N$ -/
-lemma trivial_ruler_is_perfect (N : ℕ) : TrivialRuler N ∈ PerfectRulersLengthN N := by
-    simp only [PerfectRulersLengthN, Finset.mem_filter, Finset.mem_powerset, Finset.range_subset]
-    exact ⟨by simp, fun k hk => ⟨0, by simp, k, hk, rfl⟩⟩
+lemma trivial_ruler_is_perfect (N : ℕ) : TrivialRuler N ∈ PerfectRulersLengthN N :=
+  Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr Finset.Subset.rfl,
+    fun k hk => ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ N), k, hk, (Nat.sub_zero k).symm⟩⟩
 
 /-- We define a function `F N` as the minimum cardinality of an `N`-perfect ruler of length `N`. -/
 def F (N : ℕ) : ℕ :=
