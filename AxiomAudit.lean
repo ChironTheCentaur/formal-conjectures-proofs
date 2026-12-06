@@ -469,3 +469,9 @@ public import FormalConjecturesProofs
 #print axioms Bugeaud53.problem_10_53.variants.all_bases
 #print axioms Bugeaud53.problem_10_53.variants.uncountable
 #print axioms Bugeaud53.problem_10_53.variants.temur
+#print axioms OpenQuantumProblem4.catalytic_majorization_positive
+#print axioms OpenQuantumProblem4.catalytic_majorization
+#print axioms OpenQuantumProblem4.catalytic_majorization.variants.approximate
+#print axioms OpenQuantumProblem4.catalytic_majorization.variants.approximate_majorizing
+#print axioms Erdos877.erdos_877.variants.cameron_erdos
+#print axioms Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown

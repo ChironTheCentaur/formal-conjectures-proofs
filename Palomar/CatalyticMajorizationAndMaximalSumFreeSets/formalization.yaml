@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Catalytic Majorization (Open Quantum Problem #4) and Maximal Sum-Free Sets (Erdős #877)"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of six solved theorems in quantum
+    information theory and additive combinatorics, matching `google-deepmind/formal-conjectures`
+    at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Open Quantum Problem #4 (`OpenQuantumProblem4.catalytic_majorization_positive`,
+    `catalytic_majorization`, `catalytic_majorization.variants.approximate`,
+    `catalytic_majorization.variants.approximate_majorizing`): complete proof of the
+    Turgut (2007) and Klimesh (2007) exact characterization of catalytic majorization (trumping)
+    via Klimesh's one-parameter Rényi/Burg functionals `klimeshFn`/`klimeshFnEReal` (proved via
+    exponential-hinge Hardy–Littlewood–Pólya duality, bilateral Laplace negativity, discretized
+    Gaussian catalysts, and doubly-stochastic zero-entry perturbations), together with the
+    Brandão–Horodecki–Ng–Oppenheim–Wehner (2015) approximate catalytic majorization theorems; and
+    (2) Erdős #877 (`Erdos877.erdos_877.variants.cameron_erdos`,
+    `erdos_877.variants.balogh_liu_sharifzadeh_treglown`): Cameron–Erdős's (1990) lower bound
+    `2^(n/4) < fm n` and the Balogh–Liu–Sharifzadeh–Treglown (2015) sharp asymptotic
+    `log_2(fm n) / n -> 1/4` for the number of maximal sum-free subsets of `{1, ..., n}`, proved
+    via Green's sum-free removal lemma, a self-contained 2-stage 3-uniform Schur hypergraph
+    container lemma, sharp sum-free stability, Moon–Moser, and Hujter–Tuza link-graph maximal
+    independent set bounds.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "81P45"
+    - "15B51"
+    - "11B75"
+    - "05D05"
+
+sources:
+  - title: "Inequalities that Collectively Completely Characterize the Catalytic Majorization Relation; Catalytic transformations for bipartite pure states; The second laws of quantum thermodynamics"
+    authors:
+      - "Matthew Klimesh"
+      - "Sadi Turgut"
+      - "Fernando G. S. L. Brandão"
+      - "Michał Horodecki"
+      - "Nelly H. Y. Ng"
+      - "Jonathan Oppenheim"
+      - "Stephanie Wehner"
+    type: "paper"
+    location: "arXiv:0709.3680 (2007); J. Phys. A 40 (2007), 12185-12212; PNAS 112 (2015), 3275-3279; Open Quantum Problem 4"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves all four catalytic majorization statements in `OpenQuantumProblem4`."
+  - title: "On the number of sets of integers with various properties; The number of maximal sum-free subsets of integers"
+    authors:
+      - "Peter J. Cameron"
+      - "Paul Erdős"
+      - "József Balogh"
+      - "Hong Liu"
+      - "Maryam Sharifzadeh"
+      - "Andrew Treglown"
+    type: "paper"
+    location: "Number Theory (Banff 1988/1990), 61-79; Proc. Amer. Math. Soc. 143 (2015), 4713-4721; Erdős Problem 877"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_877.variants.cameron_erdos` and `erdos_877.variants.balogh_liu_sharifzadeh_treglown`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/OpenQuantumProblems/4.lean"
+    relationship: "builds-on"
+    note: "Reproduces all seven public definitions and all four solved catalytic majorization theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/877.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsSumFree`, `Erdos877.IsMaximalSumFree`, `Erdos877.fm`, and both solved variants verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all six listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering discretized Gaussian catalysts and
+        bilateral Laplace negativity for catalytic majorization (`OpenQuantumProblem4`) and
+        3-uniform Schur hypergraph containers with Moon–Moser / Hujter–Tuza link-graph bounds
+        (`Erdos877`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.CatalyticMajorizationAndMaximalSumFreeSets.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.CatalyticMajorizationAndMaximalSumFreeSets.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "OpenQuantumProblem4, Erdos877"
+  statements:
+    - source: "Klimesh (2007, Thm. 2) / Turgut (2007): strictly positive catalytic majorization iff f_r(p) < f_r(q) for all r"
+      lean: "OpenQuantumProblem4.catalytic_majorization_positive"
+      module: "FormalConjecturesProofs.OpenQuantumProblem4CatalyticMajorizationFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OpenQuantumProblems/4.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Klimesh (2007, Thm. 2) / Turgut (2007): full catalytic majorization with extended-real klimeshFnEReal"
+      lean: "OpenQuantumProblem4.catalytic_majorization"
+      module: "FormalConjecturesProofs.OpenQuantumProblem4CatalyticMajorizationFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OpenQuantumProblems/4.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Brandão et al. (2015, App. B Prop. 5): approximate catalytic majorization (approximating p)"
+      lean: "OpenQuantumProblem4.catalytic_majorization.variants.approximate"
+      module: "FormalConjecturesProofs.OpenQuantumProblem4CatalyticMajorizationFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OpenQuantumProblems/4.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Approximate catalytic majorization (approximating the majorizing vector q)"
+      lean: "OpenQuantumProblem4.catalytic_majorization.variants.approximate_majorizing"
+      module: "FormalConjecturesProofs.OpenQuantumProblem4CatalyticMajorizationFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OpenQuantumProblems/4.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Cameron–Erdős (1990): 2^(n/4) < fm n for all sufficiently large n (Erdős #877)"
+      lean: "Erdos877.erdos_877.variants.cameron_erdos"
+      module: "FormalConjecturesProofs.Erdos877MaximalSumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/877.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Balogh–Liu–Sharifzadeh–Treglown (2015): log_2(fm n) / n -> 1/4 (Erdős #877)"
+      lean: "Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown"
+      module: "FormalConjecturesProofs.Erdos877MaximalSumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/877.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures,
+  Open Quantum Problems, and erdosproblems.com.

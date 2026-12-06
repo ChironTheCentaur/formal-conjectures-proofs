@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.CatalyticMajorizationAndMaximalSumFreeSets.Challenge",
+  "solution_module": "Palomar.CatalyticMajorizationAndMaximalSumFreeSets.Solution",
+  "theorem_names": [
+    "OpenQuantumProblem4.catalytic_majorization_positive",
+    "OpenQuantumProblem4.catalytic_majorization",
+    "OpenQuantumProblem4.catalytic_majorization.variants.approximate",
+    "OpenQuantumProblem4.catalytic_majorization.variants.approximate_majorizing",
+    "Erdos877.erdos_877.variants.cameron_erdos",
+    "Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
