@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.ConsecutiveTripleLcmAndDistinctInducedSubgraphs.Challenge",
+  "solution_module": "Palomar.ConsecutiveTripleLcmAndDistinctInducedSubgraphs.Solution",
+  "theorem_names": [
+    "Erdos873.erdos_873.variants.triple_upper_bound",
+    "Erdos873.erdos_873.variants.triple_lower_bound_infinitely_often",
+    "Erdos636.erdos_636.variants.erdos_faudree_sos",
+    "Erdos636.erdos_636.variants.best_possible"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

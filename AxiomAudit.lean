@@ -454,3 +454,7 @@ public import FormalConjecturesProofs
 #print axioms Erdos652.erdos_652.variants.kth_lower_bound
 #print axioms Erdos652.erdos_652.variants.order_sqrt
 #print axioms Erdos652.erdos_652
+#print axioms Erdos873.erdos_873.variants.triple_upper_bound
+#print axioms Erdos873.erdos_873.variants.triple_lower_bound_infinitely_often
+#print axioms Erdos636.erdos_636.variants.erdos_faudree_sos
+#print axioms Erdos636.erdos_636.variants.best_possible

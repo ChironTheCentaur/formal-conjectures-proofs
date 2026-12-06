@@ -1,0 +1,4 @@
+module
+
+public import FormalConjecturesProofs.Erdos873ConsecutiveLcmFC
+public import FormalConjecturesProofs.Erdos636InducedSubgraphsFC

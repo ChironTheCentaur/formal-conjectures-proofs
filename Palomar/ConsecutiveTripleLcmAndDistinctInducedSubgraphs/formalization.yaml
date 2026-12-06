@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Consecutive Triple LCM Counts and Distinct Induced Subgraphs of Ramsey Graphs"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of four solved theorems in multiplicative
+    number theory and extremal graph theory matching `google-deepmind/formal-conjectures` at commit
+    `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #873 (`Erdos873.erdos_873.variants.triple_upper_bound`,
+    `erdos_873.variants.triple_lower_bound_infinitely_often`): Erdős's (1992) matching
+    `Theta(X^(1/3) log X)` upper bound and infinitely-often lower bound for the count `F(A, X, 3)`
+    of consecutive triples `a_i < a_(i+1) < a_(i+2)` with `lcm(a_i, a_(i+1), a_(i+2)) < X`, proved
+    via the 3-integer gap inequality `4 x y z <= lcm(x, y, z) (z - x)^3` with dyadic parity
+    splitting for the upper bound, and multi-scale squarefree mediant triples with Cauchy–Schwarz
+    box-collision control (Dirichlet pigeonhole + Liouville denominator bounds) for the lower bound;
+    and
+    (2) Erdős #636 (`Erdos636.erdos_636.variants.erdos_faudree_sos`,
+    `erdos_636.variants.best_possible`): the Erdős–Faudree–Sós `Omega(n^(3/2))` lower bound on
+    induced subgraphs differing in vertex or edge count in Ramsey graphs (proved via iterative
+    high-degree pruning, an exact 4-tuple variance identity, permutation + Rademacher averaging,
+    and single-vertex swap paths) together with the sharp `O(n^(5/2))` upper bound witnessed by
+    uniform finite graph counting (`G(n, 1/2)` concentration via exponential moments).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B83"
+    - "05C35"
+    - "05D10"
+
+sources:
+  - title: "Some of my forgotten problems in number theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Hardy-Ramanujan J. 15 (1992), 34-50; Erdős Problem 873"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_873.variants.triple_upper_bound` and `triple_lower_bound_infinitely_often`."
+  - title: "Some of my favorite solved and unsolved problems in graph theory; Proof of a conjecture on induced subgraphs of Ramsey graphs"
+    authors:
+      - "Paul Erdős"
+      - "Ralph Faudree"
+      - "Vera T. Sós"
+      - "Matthew Kwan"
+      - "Benny Sudakov"
+    type: "paper"
+    location: "Quaestiones Math. (1993), 333-350; Trans. Amer. Math. Soc. 372 (2019), 5571-5594; Erdős Problem 636"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_636.variants.erdos_faudree_sos` and `erdos_636.variants.best_possible`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/873.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos873.F`, `triple_upper_bound`, and `triple_lower_bound_infinitely_often` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/636.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos636.HasManyDistinctInducedSubgraphs`, `erdos_faudree_sos`, and `best_possible` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all four listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering consecutive triple LCM dyadic/mediant
+        bounds (`Erdos873`) and Ramsey induced-subgraph counting via iterative pruning, 4-tuple
+        variance, Rademacher averaging, and uniform graph counting (`Erdos636`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.ConsecutiveTripleLcmAndDistinctInducedSubgraphs.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.ConsecutiveTripleLcmAndDistinctInducedSubgraphs.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos873, Erdos636"
+  statements:
+    - source: "Erdős (1992): F(A, X, 3) <= C X^(1/3) log X (Erdős #873)"
+      lean: "Erdos873.erdos_873.variants.triple_upper_bound"
+      module: "FormalConjecturesProofs.Erdos873ConsecutiveLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/873.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1992): existence of sequence with F(A, X, 3) >= c X^(1/3) log X infinitely often (Erdős #873)"
+      lean: "Erdos873.erdos_873.variants.triple_lower_bound_infinitely_often"
+      module: "FormalConjecturesProofs.Erdos873ConsecutiveLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/873.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Faudree–Sós: Omega(n^(3/2)) induced subgraphs differing in vertex or edge count (Erdős #636)"
+      lean: "Erdos636.erdos_636.variants.erdos_faudree_sos"
+      module: "FormalConjecturesProofs.Erdos636InducedSubgraphsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/636.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Faudree–Sós / Alon–Kostochka / Kwan–Sudakov: O(n^(5/2)) upper bound is best possible (Erdős #636)"
+      lean: "Erdos636.erdos_636.variants.best_possible"
+      module: "FormalConjecturesProofs.Erdos636InducedSubgraphsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/636.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.
