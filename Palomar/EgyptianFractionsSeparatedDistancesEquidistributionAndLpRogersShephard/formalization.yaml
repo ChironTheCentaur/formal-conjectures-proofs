@@ -1,0 +1,190 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Short Egyptian Fractions, Separated Distances, Equidistribution of (3/2)^n, and Planar L_p Rogers-Shephard"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of eight solved theorems across
+    elementary number theory, discrete geometry, uniform distribution modulo one, and planar
+    convex geometry, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #304 (`Erdos304.erdos_304.variants.upper_1985`, `upper_1950`): Vose's (1985)
+    `N(b) ≪ √(log b)` Egyptian-fraction bound (and Erdős's 1950 corollary `log b / log log b`) via
+    explicit dyadic practical numbers `2^(s^2 + s + 3) ∏_(j=1)^s (2^j + 1)` and two-phase greedy
+    divisor representation;
+    (2) Erdős #670 (`Erdos670.erdos_670.variants.dim_one`, `uniform_in_dim`): Erdős's (1997) 1D
+    diameter bound `(1 - ε) n^2` via integer sliding-window Cauchy–Schwarz, and a Ho-style
+    high-dimensional refutation using Ruzsa's cyclic Sidon set in `ZMod (p(p-1))` with
+    Fourier-projected half-circle indicator vectors achieving diameter `< 0.97 n^2`;
+    (3) Kuipers–Niederreiter `(3/2)^n` equidistribution
+    (`Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow`,
+    `isAccumulationPoint_three_halves_pow_infinite`): nested-interval Cantor set of transcendental
+    non-equidistributed multipliers and a `3/2`-expansion proof of infinitely many accumulation
+    points of `{(3/2)^n}`; and
+    (4) Planar `L_p` Rogers–Shephard (`Arxiv2607_03582.volume_lpSum_le`,
+    `volume_lpSum_eq_of_isParallelogramAtOrigin`): Fradelizi–Manui–Meyer–Ndiaye (2026) Corollary 29
+    and parallelogram sharpness via exact quarter `ℓ_q`-ball Beta-integral evaluation, planar
+    zonotope angular cone covering, and radial boundary approximation.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.MG"
+    - "math.CO"
+  msc2020:
+    - "11D68"
+    - "11K06"
+    - "52A40"
+    - "52C10"
+
+sources:
+  - title: "Egyptian fractions; Az 1/x_1 + ... + 1/x_n = A/B egyenlet egész számú megoldásairól"
+    authors:
+      - "Michael D. Vose"
+      - "Paul Erdős"
+    type: "paper"
+    location: "Bull. London Math. Soc. 17 (1985), 21-24; Mat. Lapok 1 (1950), 192-210; Erdős Problem 304"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_304.variants.upper_1985` and `erdos_304.variants.upper_1950`."
+  - title: "Some unsolved problems; Erdős's diameter conjecture for separated distances fails in high dimensions"
+    authors:
+      - "Paul Erdős"
+      - "B. S. Ho"
+    type: "paper"
+    location: "Combinatorics, Geometry and Probability (1997), 1-10; arXiv:2604.15305 (2026); Erdős Problem 670"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_670.variants.dim_one` and `erdos_670.variants.uniform_in_dim`."
+  - title: "Uniform Distribution of Sequences; On the density of sequence {n_k ξ}"
+    authors:
+      - "L. Kuipers"
+      - "H. Niederreiter"
+      - "Andrew Douglas Pollington"
+      - "Bernard de Mathan"
+    type: "book"
+    location: "Wiley (1974); Illinois J. Math. 23 (1979), 511-515; Acta Math. Hungar. 36 (1980), 237-241"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `isEquidistributedModuloOne_transcendental_three_halves_pow` and `isAccumulationPoint_three_halves_pow_infinite`."
+  - title: "L_p-Rogers-Shephard type inequalities for L_p-zonoids and symmetric bodies"
+    authors:
+      - "Matthieu Fradelizi"
+      - "Auttawich Manui"
+      - "Mark Meyer"
+      - "Cheikh Saliou Ndiaye"
+    type: "paper"
+    location: "arXiv:2607.03582 (2026), Corollary 29"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `volume_lpSum_le` and `volume_lpSum_eq_of_isParallelogramAtOrigin`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/304.lean"
+    relationship: "builds-on"
+    note: "Reproduces `unitFractionExpressible`, `smallestCollection`, `smallestCollectionTo`, and both unlinked upper bounds verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/670.lean"
+    relationship: "builds-on"
+    note: "Reproduces `HasSeparatedDistances`, `dim_one`, and `uniform_in_dim` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsEquidistributed`, `IsEquidistributedModuloOne`, `IsAccumulationPoint`, and both solved `(3/2)^n` theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean"
+    relationship: "builds-on"
+    note: "Reproduces `supportFunction`, `lpSum`, `HasCentreOfSymmetry`, `rsConstant`, `IsParallelogramAtOrigin`, and both Corollary 29 theorems verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all eight listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering dyadic practical-number Egyptian fractions
+        (`Erdos304`), 1D sliding-window and high-dimensional Ruzsa-Sidon separated distances
+        (`Erdos670`), nested-interval Cantor sets and `3/2`-expansion accumulation points
+        (`Equidistribution`), and planar `L_p` Rogers–Shephard inequalities via zonotope
+        approximation (`LpRogersShephard`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    Theorem names in `comparator.json` use canonical ASCII namespace `Arxiv2607_03582` in place of
+    guillemet-quoted `Arxiv.«2607.03582»` (forwarding verbatim to `Arxiv.«2607.03582»` in
+    `FormalConjecturesProofs.LpRogersShephardFC`) for Palomar comparator identifier compatibility.
+    No mathematical divergence relative to `google-deepmind/formal-conjectures` at commit
+    `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos304, Erdos670, Equidistribution, Arxiv2607_03582"
+  statements:
+    - source: "Erdős (1950): N(b) << log b / log log b (Erdős #304)"
+      lean: "Erdos304.erdos_304.variants.upper_1950"
+      module: "FormalConjecturesProofs.Erdos304EgyptianFractionsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/304.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Vose (1985): N(b) << sqrt(log b) (Erdős #304)"
+      lean: "Erdos304.erdos_304.variants.upper_1985"
+      module: "FormalConjecturesProofs.Erdos304EgyptianFractionsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/304.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1997): 1D separated-distance diameter >= (1 - eps) n^2 (Erdős #670)"
+      lean: "Erdos670.erdos_670.variants.dim_one"
+      module: "FormalConjecturesProofs.Erdos670SeparatedDistancesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/670.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Ho (2026): separated-distance bound fails uniformly in dimension d (Erdős #670)"
+      lean: "Erdos670.erdos_670.variants.uniform_in_dim"
+      module: "FormalConjecturesProofs.Erdos670SeparatedDistancesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/670.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Pollington (1979) / de Mathan (1980): transcendental x with x*(3/2)^n not equidistributed mod 1"
+      lean: "Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow"
+      module: "FormalConjecturesProofs.EquidistributionThreeHalvesPowFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Infinitely many accumulation points of frac((3/2)^n)"
+      lean: "Equidistribution.isAccumulationPoint_three_halves_pow_infinite"
+      module: "FormalConjecturesProofs.EquidistributionThreeHalvesPowFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Fradelizi–Manui–Meyer–Ndiaye (2026, Cor. 29): planar L_p Rogers–Shephard upper bound"
+      lean: "Arxiv2607_03582.volume_lpSum_le"
+      module: "FormalConjecturesProofs.LpRogersShephardFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Fradelizi–Manui–Meyer–Ndiaye (2026, Cor. 29): parallelogram-at-origin sharpness"
+      lean: "Arxiv2607_03582.volume_lpSum_eq_of_isParallelogramAtOrigin"
+      module: "FormalConjecturesProofs.LpRogersShephardFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.

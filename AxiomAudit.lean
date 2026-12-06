@@ -427,3 +427,11 @@ public import FormalConjecturesProofs
 #print axioms OeisA206911.conjecture_2
 #print axioms Mathoverflow34145.rectangles_pack_square_133_div_132
 #print axioms Mathoverflow34145.rectangles_pack_square_501_div_500
+#print axioms Erdos304.erdos_304.variants.upper_1950
+#print axioms Erdos304.erdos_304.variants.upper_1985
+#print axioms Erdos670.erdos_670.variants.dim_one
+#print axioms Erdos670.erdos_670.variants.uniform_in_dim
+#print axioms Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow
+#print axioms Equidistribution.isAccumulationPoint_three_halves_pow_infinite
+#print axioms Arxiv.«2607.03582».volume_lpSum_le
+#print axioms Arxiv.«2607.03582».volume_lpSum_eq_of_isParallelogramAtOrigin

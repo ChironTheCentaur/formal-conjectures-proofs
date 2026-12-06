@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard.Challenge",
+  "solution_module": "Palomar.EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard.Solution",
+  "theorem_names": [
+    "Erdos304.erdos_304.variants.upper_1950",
+    "Erdos304.erdos_304.variants.upper_1985",
+    "Erdos670.erdos_670.variants.dim_one",
+    "Erdos670.erdos_670.variants.uniform_in_dim",
+    "Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow",
+    "Equidistribution.isAccumulationPoint_three_halves_pow_infinite",
+    "Arxiv2607_03582.volume_lpSum_le",
+    "Arxiv2607_03582.volume_lpSum_eq_of_isParallelogramAtOrigin"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
