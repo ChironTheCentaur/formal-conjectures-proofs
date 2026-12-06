@@ -475,3 +475,7 @@ public import FormalConjecturesProofs
 #print axioms OpenQuantumProblem4.catalytic_majorization.variants.approximate_majorizing
 #print axioms Erdos877.erdos_877.variants.cameron_erdos
 #print axioms Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown
+#print axioms Erdos1133.erdos_1133
+#print axioms Erdos1133.erdos_1133.variants.weaker
+#print axioms Erdos805.erdos_805.variants.alon_sudakov
+#print axioms Erdos805.erdos_805.variants.alon_bucic_sudakov

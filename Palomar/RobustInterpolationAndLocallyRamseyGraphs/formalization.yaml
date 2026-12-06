@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Robust Polynomial Interpolation (Erdős #1133) and Locally Ramsey Graphs (Erdős #805)"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of four solved theorems in approximation
+    theory and Ramsey graph theory, matching `google-deepmind/formal-conjectures` at commit
+    `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #1133 (`Erdos1133.erdos_1133` and `Erdos1133.erdos_1133.variants.weaker`):
+    Erdős's (1967) oversampled polynomial interpolation blow-up theorem (proved via Hahn–Banach
+    reproducing weights, orthonormal Chebyshev bases, and Fejér/Gibbs frequency averaging) and
+    Yang's (2026) full robust interpolation theorem allowing repeated nodes and partial matching
+    (proved via Hermitian spectral decomposition, Rademacher sign averaging, cube-vertex convex
+    lifting, and truncated pseudoinverse testing); and
+    (2) Erdős #805 (`Erdos805.erdos_805.variants.alon_sudakov` and
+    `Erdos805.erdos_805.variants.alon_bucic_sudakov`): Alon–Sudakov's (2007) nonexistence of
+    `(c (log n)^3 / log log n, log n)`-locally Ramsey graphs (via iterated double-counting
+    independent set extraction) and Alon–Bucić–Sudakov's (2021) sub-polynomial construction at
+    threshold `2^(2^((log_2 log_2 n)^(1/2 + ε)))` (via pure finite-counting edge scrambling,
+    dyadic-bucket lexicographic powers, and multi-level induction).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.CO"
+  msc2020:
+    - "41A05"
+    - "05D10"
+    - "05C35"
+
+sources:
+  - title: "Problems and results on the convergence and divergence properties of the Lagrange interpolation polynomials; Erdős's Robust Polynomial Interpolation Problem: the Optimal Exponential Scale"
+    authors:
+      - "Paul Erdős"
+      - "J.-Q. Yang"
+    type: "paper"
+    location: "Mathematica (Cluj) (1967), 65-73; arXiv:2609.14769 (2026); Erdős Problem 1133"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos1133.erdos_1133` and `Erdos1133.erdos_1133.variants.weaker`."
+  - title: "On graphs with subgraphs having large independence numbers; Large cliques and independent sets all over the place"
+    authors:
+      - "Noga Alon"
+      - "Benny Sudakov"
+      - "Matija Bucić"
+    type: "paper"
+    location: "J. Graph Theory 56 (2007), 149-157; Proc. Amer. Math. Soc. 149 (2021), 3145-3157; Erdős Problem 805"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos805.erdos_805.variants.alon_sudakov` and `Erdos805.erdos_805.variants.alon_bucic_sudakov`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1133.lean"
+    relationship: "builds-on"
+    note: "Reproduces both solved robust polynomial interpolation theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/805.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos805.IsLocallyRamsey` and both solved locally Ramsey variants verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all four listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering Chebyshev/Hahn–Banach and spectral
+        Rademacher robust interpolation (`Erdos1133`) and iterated double-counting plus finite
+        edge-scrambling / lexicographic power locally Ramsey graphs (`Erdos805`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.RobustInterpolationAndLocallyRamseyGraphs.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.RobustInterpolationAndLocallyRamseyGraphs.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos1133, Erdos805"
+  statements:
+    - source: "Yang (2026, Thm. 2.1): robust polynomial interpolation blow-up with repeated nodes (Erdős #1133)"
+      lean: "Erdos1133.erdos_1133"
+      module: "FormalConjecturesProofs.Erdos1133RobustInterpolationFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1133.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1967): oversampled polynomial interpolation blow-up (Erdős #1133 weaker variant)"
+      lean: "Erdos1133.erdos_1133.variants.weaker"
+      module: "FormalConjecturesProofs.Erdos1133RobustInterpolationFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1133.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Alon–Sudakov (2007): nonexistence of (c (log n)^3 / log log n, log n)-locally Ramsey graphs (Erdős #805)"
+      lean: "Erdos805.erdos_805.variants.alon_sudakov"
+      module: "FormalConjecturesProofs.Erdos805LocallyRamseyFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/805.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Alon–Bucić–Sudakov (2021, Thm. 2): locally Ramsey graphs at 2^(2^((log_2 log_2 n)^(1/2 + ε))) (Erdős #805)"
+      lean: "Erdos805.erdos_805.variants.alon_bucic_sudakov"
+      module: "FormalConjecturesProofs.Erdos805LocallyRamseyFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/805.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.

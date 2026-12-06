@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.RobustInterpolationAndLocallyRamseyGraphs.Challenge",
+  "solution_module": "Palomar.RobustInterpolationAndLocallyRamseyGraphs.Solution",
+  "theorem_names": [
+    "Erdos1133.erdos_1133",
+    "Erdos1133.erdos_1133.variants.weaker",
+    "Erdos805.erdos_805.variants.alon_sudakov",
+    "Erdos805.erdos_805.variants.alon_bucic_sudakov"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
