@@ -481,3 +481,10 @@ public import FormalConjecturesProofs
 #print axioms Erdos805.erdos_805.variants.alon_bucic_sudakov
 #print axioms Erdos930.erdos_930.variants.consecutive_strong
 #print axioms Erdos930.erdos_930.variants.consecutive_integers
+#print axioms Erdos856.erdos_856.variants.erdos_upper
+#print axioms Erdos856.erdos_856.variants.tang_zhang_lower
+#print axioms Erdos856.erdos_856.variants.tang_zhang_three_lower
+#print axioms Erdos856.erdos_856.variants.tang_zhang_three_upper
+#print axioms Erdos1190.erdos_1190.variants.tendsto_zero
+#print axioms Erdos1190.erdos_1190.variants.lower_bound
+#print axioms Erdos1190.erdos_1190.variants.upper_bound

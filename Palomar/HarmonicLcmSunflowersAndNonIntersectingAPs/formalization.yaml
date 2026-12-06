@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Harmonic LCM Patterns (Erdős #856) and Non-Intersecting Arithmetic Progressions (Erdős #1190)"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of seven solved theorems in combinatorial
+    and analytic number theory, matching `google-deepmind/formal-conjectures` at commit
+    `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #856 (`Erdos856.erdos_856.variants.erdos_upper`, `tang_zhang_lower`,
+    `tang_zhang_three_lower`, `tang_zhang_three_upper`): Erdős's (1970) `O(log N / log log N)`
+    upper bound and Tang–Zhang's (2025) harmonic LCM sunflower-free capacity bounds for general
+    `k ≥ 3` and `k = 3` (via elementary Mertens theorems, tensor-power prime-bucket lifting, a
+    verified 27-set Sperner 3-sunflower-free brick on `Fin 8` with DEGKM chain lifting, and Tao's
+    slice-rank / Naslund–Sawin upper bound); and
+    (2) Erdős #1190 (`Erdos1190.erdos_1190.variants.tendsto_zero`, `lower_bound`, `upper_bound`):
+    de la Bretèche–Ford–Vandehey's (2013) bounds `scaleL m ^ (-1 - ε) < eps m < scaleL m ^ (-√3/2 + ε)`
+    and convergence `eps m → 0` for the maximum reciprocal sum of pairwise non-intersecting
+    arithmetic progressions with moduli `> m` (proved via geometric CRT prime chains, 4-level
+    Rankin / `k`-th LCM moment Euler products, and Hölder dyadic shell bounds).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B83"
+    - "11B25"
+    - "05D05"
+
+sources:
+  - title: "Some extremal problems in combinatorial number theory; Harmonic LCM patterns and sunflower-free capacity"
+    authors:
+      - "Paul Erdős"
+      - "Quanyu Tang"
+      - "Shengtong Zhang"
+    type: "paper"
+    location: "Mathematical Essays Dedicated to A. J. Macintyre (1970), 123-133; arXiv:2512.20055 (2025); Erdős Problem 856"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves all four solved theorems in `Erdos856`."
+  - title: "On non-intersecting arithmetic progressions"
+    authors:
+      - "Régis de la Bretèche"
+      - "Kevin Ford"
+      - "Joseph Vandehey"
+    type: "paper"
+    location: "Acta Arithmetica 157 (2013), 381-392; Erdős Problem 1190"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_1190.variants.tendsto_zero`, `lower_bound`, and `upper_bound`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/856.lean"
+    relationship: "builds-on"
+    note: "Reproduces `HasEqualLcmTuple`, `f`, `tangZhangExponent`, and all four solved variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1190.lean"
+    relationship: "builds-on"
+    note: "Reproduces `scaleL`, `Erdos1190.eps`, and all three solved BFV13 variants verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all seven listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering Mertens estimates, DEGKM 3-sunflower-free
+        chain lifting, Tao slice-rank / Naslund–Sawin bounds (`Erdos856`), and CRT prime-chain /
+        4-level Rankin + LCM-moment Euler products (`Erdos1190`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.HarmonicLcmSunflowersAndNonIntersectingAPs.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.HarmonicLcmSunflowersAndNonIntersectingAPs.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos856, Erdos1190"
+  statements:
+    - source: "Erdős (1970): f_k(N) ≪ log N / log log N (Erdős #856)"
+      lean: "Erdos856.erdos_856.variants.erdos_upper"
+      module: "FormalConjecturesProofs.Erdos856HarmonicLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/856.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Tang–Zhang (2025, Thm. 1.2): f_k(N) ≥ (log N)^(c_k - ε) (Erdős #856)"
+      lean: "Erdos856.erdos_856.variants.tang_zhang_lower"
+      module: "FormalConjecturesProofs.Erdos856HarmonicLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/856.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Tang–Zhang (2025, Cor. 1.7): f_3(N) ≥ (log N)^(log 1.551 - ε) (Erdős #856)"
+      lean: "Erdos856.erdos_856.variants.tang_zhang_three_lower"
+      module: "FormalConjecturesProofs.Erdos856HarmonicLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/856.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Tang–Zhang (2025, Cor. 1.7): f_3(N) ≤ (log N)^(3/2^(2/3) - 1 + ε) (Erdős #856)"
+      lean: "Erdos856.erdos_856.variants.tang_zhang_three_upper"
+      module: "FormalConjecturesProofs.Erdos856HarmonicLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/856.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "de la Bretèche–Ford–Vandehey (2013): eps m → 0 (Erdős #1190)"
+      lean: "Erdos1190.erdos_1190.variants.tendsto_zero"
+      module: "FormalConjecturesProofs.Erdos1190NonIntersectingAPsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1190.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "de la Bretèche–Ford–Vandehey (2013): scaleL m ^ (-1 - ε) < eps m (Erdős #1190)"
+      lean: "Erdos1190.erdos_1190.variants.lower_bound"
+      module: "FormalConjecturesProofs.Erdos1190NonIntersectingAPsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1190.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "de la Bretèche–Ford–Vandehey (2013): eps m < scaleL m ^ (-√3/2 + ε) (Erdős #1190)"
+      lean: "Erdos1190.erdos_1190.variants.upper_bound"
+      module: "FormalConjecturesProofs.Erdos1190NonIntersectingAPsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1190.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.HarmonicLcmSunflowersAndNonIntersectingAPs.Challenge",
+  "solution_module": "Palomar.HarmonicLcmSunflowersAndNonIntersectingAPs.Solution",
+  "theorem_names": [
+    "Erdos856.erdos_856.variants.erdos_upper",
+    "Erdos856.erdos_856.variants.tang_zhang_lower",
+    "Erdos856.erdos_856.variants.tang_zhang_three_lower",
+    "Erdos856.erdos_856.variants.tang_zhang_three_upper",
+    "Erdos1190.erdos_1190.variants.tendsto_zero",
+    "Erdos1190.erdos_1190.variants.lower_bound",
+    "Erdos1190.erdos_1190.variants.upper_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
