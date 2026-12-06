@@ -447,3 +447,10 @@ public import FormalConjecturesProofs
 #print axioms Erdos997.erdos_997.variants.irrational
 #print axioms Erdos763.erdos_763.variants.montgomery_vaughan
 #print axioms Erdos763.erdos_763.variants.erdos_fuchs
+#print axioms Erdos652.erdos_652.variants.first
+#print axioms Erdos652.erdos_652.variants.product
+#print axioms Erdos652.erdos_652.variants.elekes
+#print axioms Erdos652.erdos_652.variants.mathialagan
+#print axioms Erdos652.erdos_652.variants.kth_lower_bound
+#print axioms Erdos652.erdos_652.variants.order_sqrt
+#print axioms Erdos652.erdos_652

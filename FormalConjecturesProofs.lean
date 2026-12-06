@@ -238,3 +238,4 @@ public import FormalConjecturesProofs.Erdos480ChungGrahamFC
 public import FormalConjecturesProofs.Erdos1092RodlNearlyBipartiteFC
 public import FormalConjecturesProofs.Erdos997WellDistributedFC
 public import FormalConjecturesProofs.Erdos763MontgomeryVaughanFC
+public import FormalConjecturesProofs.Erdos652BipartiteDistancesFC

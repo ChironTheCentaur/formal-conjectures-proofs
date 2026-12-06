@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.Erdos652PlanarDistinctDistancesAndCrossingLemma.Challenge",
+  "solution_module": "Palomar.Erdos652PlanarDistinctDistancesAndCrossingLemma.Solution",
+  "theorem_names": [
+    "Erdos652.erdos_652.variants.first",
+    "Erdos652.erdos_652.variants.product",
+    "Erdos652.erdos_652.variants.elekes",
+    "Erdos652.erdos_652.variants.mathialagan",
+    "Erdos652.erdos_652.variants.kth_lower_bound",
+    "Erdos652.erdos_652.variants.order_sqrt",
+    "Erdos652.erdos_652"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
