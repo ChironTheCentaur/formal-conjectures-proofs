@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Palomar.InducedSubgraphsPerfectDifferenceSetsAndSimultaneousEntropies.Challenge",
+  "solution_module": "Palomar.InducedSubgraphsPerfectDifferenceSetsAndSimultaneousEntropies.Solution",
+  "theorem_names": [
+    "Erdos1036.erdos_1036.variants.erdos_hajnal",
+    "Erdos1036.erdos_1036.variants.alon_hajnal",
+    "Erdos707.erdos_707.variants.counterexample_prime",
+    "Erdos707.erdos_707.variants.counterexample_mian_chowla",
+    "Erdos707.erdos_707.variants.counterexample_hall",
+    "Erdos707.erdos_707.variants.prime_power",
+    "Erdos707.erdos_707.variants.prime",
+    "Bugeaud53.problem_10_53",
+    "Bugeaud53.problem_10_53.variants.all_bases",
+    "Bugeaud53.problem_10_53.variants.uncountable",
+    "Bugeaud53.problem_10_53.variants.temur"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

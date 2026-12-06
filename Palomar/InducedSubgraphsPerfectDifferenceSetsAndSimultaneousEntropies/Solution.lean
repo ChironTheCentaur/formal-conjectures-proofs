@@ -1,0 +1,5 @@
+module
+
+public import FormalConjecturesProofs.Erdos1036InducedSubgraphsFC
+public import FormalConjecturesProofs.Erdos707PerfectDiffSetsFC
+public import FormalConjecturesProofs.BugeaudProblem10_53TemurFC

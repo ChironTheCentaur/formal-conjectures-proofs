@@ -458,3 +458,14 @@ public import FormalConjecturesProofs
 #print axioms Erdos873.erdos_873.variants.triple_lower_bound_infinitely_often
 #print axioms Erdos636.erdos_636.variants.erdos_faudree_sos
 #print axioms Erdos636.erdos_636.variants.best_possible
+#print axioms Erdos1036.erdos_1036.variants.erdos_hajnal
+#print axioms Erdos1036.erdos_1036.variants.alon_hajnal
+#print axioms Erdos707.erdos_707.variants.counterexample_prime
+#print axioms Erdos707.erdos_707.variants.counterexample_mian_chowla
+#print axioms Erdos707.erdos_707.variants.counterexample_hall
+#print axioms Erdos707.erdos_707.variants.prime_power
+#print axioms Erdos707.erdos_707.variants.prime
+#print axioms Bugeaud53.problem_10_53
+#print axioms Bugeaud53.problem_10_53.variants.all_bases
+#print axioms Bugeaud53.problem_10_53.variants.uncountable
+#print axioms Bugeaud53.problem_10_53.variants.temur
