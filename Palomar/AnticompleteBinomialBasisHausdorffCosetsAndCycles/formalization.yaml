@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Anticomplete Subgraphs, Central Binomial Primes, Minimal Additive Bases, Hausdorff Dimension, Sumset Cosets, and Cycle Length Gaps"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of thirteen solved theorems across
+    structural graph theory, analytic and additive number theory, fractal geometry, and additive
+    combinatorics, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #1111 (`Erdos1111.erdos_1111.variants.three_three`, `el_zahar_erdos`): El-Zahar and
+    Erdős's (1985) anticomplete 3-chromatic subgraph theorem `d(3, 3) ≤ 8` and existence of
+    `d(t, 3)` for every `t ≥ 1`;
+    (2) Erdős #377 (`Erdos377.erdos_377.variants.limit.i`, `limit.ii`, `ae`): Erdős–Graham–Ruzsa–Straus's
+    (1975) first-moment, second-moment, and natural-density-1 normal-order theorems for the sum of
+    reciprocals of primes `p ≤ n` not dividing `C(2n, n)`, proved elementarily via Kummer digit
+    counting, Mertens estimates, and an explicit Fejér trigonometric majorant;
+    (3) Erdős #868 (`Erdos868.erdos_868.variants.fixed_ε`): Erdős and Nathanson's (1979) existence
+    of minimal asymptotic additive bases of order 2 whenever `r_A(n) > c log n` with
+    `c > (log (4/3))⁻¹`, proved via elementary finite powerset conditional expectations;
+    (4) Erdős #1154 (`Erdos1154.erdos_1154.variants.group`, `continuumHypothesis_field`):
+    Erdős–Volkmann's (1966) additive subgroups of `ℝ` of arbitrary Hausdorff dimension `a ∈ [0, 1]`
+    and Mauldin's (2016) subfields of `ℝ` of arbitrary Hausdorff dimension under CH via
+    large-intersection `G_δ` hulls, binary-tree min-cut/max-flow duality, and transfinite induction;
+    (5) Green #51 (`Green51.green_51.lower`, `upper`): linear-dimension cosets in `A + A ⊆ 𝔽₂^n` via
+    Walsh–Fourier orthogonality, Chang's lemma, and density increment, together with the Hamming-ball
+    `n - √n` upper-bound obstruction; and
+    (6) Erdős #751 (`Erdos751.erdos_751.variants.bondy_vince`, `parts.i`, `parts.ii`): Bondy and
+    Vince's (1998) cycle-length-gap theorem for graphs of minimum degree at least 3 via Thomassen
+    non-separating induced cycles and 2-cut splicing, lifted to infinite 4-chromatic graphs via
+    de Bruijn–Erdős Tychonoff compactness.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+    - "math.MG"
+  msc2020:
+    - "05C15"
+    - "05C38"
+    - "11B13"
+    - "11N37"
+    - "28A78"
+    - "11B30"
+
+sources:
+  - title: "On the existence of two non-neighboring subgraphs in a graph"
+    authors:
+      - "Mohamed El-Zahar"
+      - "Paul Erdős"
+    type: "paper"
+    location: "Combinatorica 5 (1985), 295-300; Erdős Problem 1111"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `three_three` and `el_zahar_erdos`.
+  - title: "On the prime factors of C(2n, n)"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+      - "Imre Z. Ruzsa"
+      - "Ernst G. Straus"
+    type: "paper"
+    location: "Math. Comp. 29 (1975), 83-92; Erdős Problem 377"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `limit.i`, `limit.ii`, and `ae`.
+  - title: "Systems of distinct representatives and minimal bases in additive number theory"
+    authors:
+      - "Paul Erdős"
+      - "Melvyn B. Nathanson"
+    type: "paper"
+    location: "Number Theory, Carbondale 1979 (LNM 751), 89-107; Erdős Problem 868"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `erdos_868.variants.fixed_ε`.
+  - title: "Additive Gruppen mit vorgegebener Hausdorffscher Dimension; Subfields of R with arbitrary Hausdorff dimension"
+    authors:
+      - "Paul Erdős"
+      - "Bodo Volkmann"
+      - "R. Daniel Mauldin"
+    type: "paper"
+    location: "J. Reine Angew. Math. 221 (1966), 203-208; Math. Proc. Cambridge Philos. Soc. 160 (2016), 157-165; Erdős Problem 1154"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `erdos_1154.variants.group` and `erdos_1154.variants.continuumHypothesis_field`.
+  - title: "Restriction and Kakeya phenomena (2003 course notes)"
+    authors:
+      - "Ben Green"
+    type: "paper"
+    location: "Green's Open Problems #51"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `Green51.green_51.lower` and `Green51.green_51.upper`.
+  - title: "Cycles in a graph whose lengths differ by one or two"
+    authors:
+      - "J. Adrian Bondy"
+      - "Andrew Vince"
+    type: "paper"
+    location: "J. Graph Theory 27 (1998), 11-15; Erdős Problem 751"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `bondy_vince`, `parts.i`, and `parts.ii`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1111.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Anticomplete`, `three_three`, and `el_zahar_erdos` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/377.lean"
+    relationship: "builds-on"
+    note: "Reproduces `sumInvPrimesNotDvdCentralBinom`, `Set.HasDensity`, `limit.i`, `limit.ii`, and `ae` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/868.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Set.IsAsymptoticAddBasisOfOrder`, `ncard_add_repr`, and `fixed_ε` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1154.lean"
+    relationship: "builds-on"
+    note: "Reproduces `group` and `continuumHypothesis_field` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/GreensOpenProblems/51.lean"
+    relationship: "builds-on"
+    note: "Reproduces `𝔽`, `𝔽₂`, `maxCosetDim`, `guaranteedMaxCosetDim`, `lower`, and `upper` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/751.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.cycleLengths`, `bondy_vince`, `parts.i`, and `parts.ii` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all thirteen listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering El-Zahar–Erdős anticomplete subgraphs
+        (`Erdos1111`), Kummer/Mertens/Fejér central binomial prime sums (`Erdos377`), finite powerset
+        conditional expectations for minimal bases (`Erdos868`), Erdős–Volkmann & Mauldin Hausdorff
+        dimension (`Erdos1154`), Walsh–Fourier Chang density increment & Hamming ball obstruction
+        (`Green51`), and Bondy–Vince end-block / Thomassen non-separating cycle splicing + Tychonoff
+        compactness (`Erdos751`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`. All
+    supporting definitions from `FormalConjecturesForMathlib` (`Set.partialDensity`,
+    `Set.HasDensity`, `Set.IsAsymptoticMulBasisOfOrder`, `Set.IsAsymptoticAddBasisOfOrder`, `𝔽`,
+    `𝔽₂`, `maxCosetDim`, `SimpleGraph.cycleLengths`) are reproduced verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.AnticompleteBinomialBasisHausdorffCosetsAndCycles.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.AnticompleteBinomialBasisHausdorffCosetsAndCycles.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos1111, Erdos377, Erdos868, Erdos1154, Green51, Erdos751"
+  statements:
+    - source: "El-Zahar–Erdős (1985): d(3, 3) <= 8 (Erdős #1111)"
+      lean: "Erdos1111.erdos_1111.variants.three_three"
+      module: "FormalConjecturesProofs.Erdos1111AnticompleteFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1111.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "El-Zahar–Erdős (1985): existence of d(t, 3) (Erdős #1111)"
+      lean: "Erdos1111.erdos_1111.variants.el_zahar_erdos"
+      module: "FormalConjecturesProofs.Erdos1111AnticompleteFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1111.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "EGRS (1975): first moment of f(n) (Erdős #377)"
+      lean: "Erdos377.erdos_377.variants.limit.i"
+      module: "FormalConjecturesProofs.Erdos377CentralBinomFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/377.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "EGRS (1975): second moment of f(n) (Erdős #377)"
+      lean: "Erdos377.erdos_377.variants.limit.ii"
+      module: "FormalConjecturesProofs.Erdos377CentralBinomFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/377.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "EGRS (1975): normal order f(n) = gamma_0 + o(1) a.e. (Erdős #377)"
+      lean: "Erdos377.erdos_377.variants.ae"
+      module: "FormalConjecturesProofs.Erdos377CentralBinomFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/377.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Nathanson (1979): minimal order-2 basis for c > (log(4/3))^-1 (Erdős #868)"
+      lean: "Erdos868.erdos_868.variants.fixed_ε"
+      module: "FormalConjecturesProofs.Erdos868MinimalBasisFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/868.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Volkmann (1966): additive subgroups of R of arbitrary Hausdorff dim (Erdős #1154)"
+      lean: "Erdos1154.erdos_1154.variants.group"
+      module: "FormalConjecturesProofs.Erdos1154HausdorffDimFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1154.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Mauldin (2016): subfields of R of arbitrary Hausdorff dim under CH (Erdős #1154)"
+      lean: "Erdos1154.erdos_1154.variants.continuumHypothesis_field"
+      module: "FormalConjecturesProofs.Erdos1154HausdorffDimFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1154.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Green (2003): linear-dimension coset in A + A in F_2^n (Green #51)"
+      lean: "Green51.green_51.lower"
+      module: "FormalConjecturesProofs.Green51CosetSumsetFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/GreensOpenProblems/51.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Green (2003): n - sqrt(n) coset obstruction in F_2^n (Green #51)"
+      lean: "Green51.green_51.upper"
+      module: "FormalConjecturesProofs.Green51CosetSumsetFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/GreensOpenProblems/51.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Bondy–Vince (1998): cycle lengths differing by 1 or 2 for minDegree >= 3 (Erdős #751)"
+      lean: "Erdos751.erdos_751.variants.bondy_vince"
+      module: "FormalConjecturesProofs.Erdos751BondyVinceFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/751.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Bondy–Vince + de Bruijn–Erdős: cycle gaps in 4-chromatic graphs (Erdős #751)"
+      lean: "Erdos751.erdos_751.parts.i"
+      module: "FormalConjecturesProofs.Erdos751BondyVinceFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/751.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Bondy–Vince + de Bruijn–Erdős: cycle gaps with arbitrary girth (Erdős #751)"
+      lean: "Erdos751.erdos_751.parts.ii"
+      module: "FormalConjecturesProofs.Erdos751BondyVinceFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/751.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.

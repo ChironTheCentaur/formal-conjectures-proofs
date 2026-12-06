@@ -324,3 +324,16 @@ public import FormalConjecturesProofs
 #print axioms Erdos860.erdos_860.variants.erdos_pomerance_upper
 #print axioms Erdos860.erdos_860.variants.ruzsa
 #print axioms Erdos860.erdos_860.variants.erdos_selfridge_lower
+#print axioms Erdos1111.erdos_1111.variants.three_three
+#print axioms Erdos1111.erdos_1111.variants.el_zahar_erdos
+#print axioms Erdos377.erdos_377.variants.limit.i
+#print axioms Erdos377.erdos_377.variants.limit.ii
+#print axioms Erdos377.erdos_377.variants.ae
+#print axioms Erdos868.erdos_868.variants.fixed_ε
+#print axioms Erdos1154.erdos_1154.variants.group
+#print axioms Erdos1154.erdos_1154.variants.continuumHypothesis_field
+#print axioms Green51.green_51.lower
+#print axioms Green51.green_51.upper
+#print axioms Erdos751.erdos_751.variants.bondy_vince
+#print axioms Erdos751.erdos_751.parts.i
+#print axioms Erdos751.erdos_751.parts.ii

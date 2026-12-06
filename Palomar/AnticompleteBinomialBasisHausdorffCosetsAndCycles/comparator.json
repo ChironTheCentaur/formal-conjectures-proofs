@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Palomar.AnticompleteBinomialBasisHausdorffCosetsAndCycles.Challenge",
+  "solution_module": "Palomar.AnticompleteBinomialBasisHausdorffCosetsAndCycles.Solution",
+  "theorem_names": [
+    "Erdos1111.erdos_1111.variants.three_three",
+    "Erdos1111.erdos_1111.variants.el_zahar_erdos",
+    "Erdos377.erdos_377.variants.limit.i",
+    "Erdos377.erdos_377.variants.limit.ii",
+    "Erdos377.erdos_377.variants.ae",
+    "Erdos868.erdos_868.variants.fixed_\u03b5",
+    "Erdos1154.erdos_1154.variants.group",
+    "Erdos1154.erdos_1154.variants.continuumHypothesis_field",
+    "Green51.green_51.lower",
+    "Green51.green_51.upper",
+    "Erdos751.erdos_751.variants.bondy_vince",
+    "Erdos751.erdos_751.parts.i",
+    "Erdos751.erdos_751.parts.ii"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
