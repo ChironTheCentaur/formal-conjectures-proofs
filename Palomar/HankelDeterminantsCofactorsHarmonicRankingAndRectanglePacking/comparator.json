@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking.Challenge",
+  "solution_module": "Palomar.HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking.Solution",
+  "theorem_names": [
+    "OeisA228304.conjecture_1",
+    "OeisA228304.conjecture_2",
+    "Erdos539.erdos_539.variants.sq_isBigO",
+    "Erdos539.erdos_539.variants.isBigO_sq_cube_root",
+    "OeisA206911.conjecture_1",
+    "OeisA206911.conjecture_2",
+    "Mathoverflow34145.rectangles_pack_square_133_div_132",
+    "Mathoverflow34145.rectangles_pack_square_501_div_500"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

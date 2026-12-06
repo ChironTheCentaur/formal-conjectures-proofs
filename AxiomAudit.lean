@@ -419,3 +419,11 @@ public import FormalConjecturesProofs
 #print axioms Erdos975.erdos_975.variants.n2_plus_1
 #print axioms Erdos756.erdos_756.variants.bhowmick_general
 #print axioms Erdos756.erdos_756
+#print axioms OeisA228304.conjecture_1
+#print axioms OeisA228304.conjecture_2
+#print axioms Erdos539.erdos_539.variants.sq_isBigO
+#print axioms Erdos539.erdos_539.variants.isBigO_sq_cube_root
+#print axioms OeisA206911.conjecture_1
+#print axioms OeisA206911.conjecture_2
+#print axioms Mathoverflow34145.rectangles_pack_square_133_div_132
+#print axioms Mathoverflow34145.rectangles_pack_square_501_div_500

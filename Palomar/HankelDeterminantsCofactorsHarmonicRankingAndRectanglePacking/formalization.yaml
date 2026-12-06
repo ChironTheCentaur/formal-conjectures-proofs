@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hankel Determinants Mod p, Cofactor Thresholds, Harmonic Joint Ranking, and Reciprocal Rectangle Packing"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of eight solved theorems across
+    combinatorial number theory, analytic asymptotics, and discrete packing geometry, matching
+    `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) OEIS A228304 (`OeisA228304.conjecture_1`, `conjecture_2`): anti-triangular Hankel
+    determinant reduction in `ZMod p` via Lucas's theorem showing `det(a(i+j)) ≡ (-1)^((p-1)/2)`
+    and `det(c(i+j)) ≡ 1 (mod p)` for every odd prime `p`;
+    (2) Erdős #539 (`Erdos539.erdos_539.variants.sq_isBigO`, `isBigO_sq_cube_root`):
+    Erdős–Szemerédi lower bound `√n ≪ h(n)` via cofactor-pair injectivity and Granville–Roesler
+    upper bound `h(n) ≪ n^(2/3)` via a two-prime diagonal strip `2^x 3^(k^2 - x + s)`;
+    (3) OEIS A206911 (`OeisA206911.conjecture_1`, `conjecture_2`): proof that differences of
+    `a(n) = n + ⌊exp(H_n) - 1⌋` lie in `{2, 3}` for all `n ≥ 1` and the ratio of 3s to 2s
+    converges to `(exp γ - 1) / (2 - exp γ) ∈ (3.5, 3.6)`; and
+    (4) MathOverflow #34145 (`Mathoverflow34145.rectangles_pack_square_501_div_500`,
+    `rectangles_pack_square_133_div_132`): explicit binary guillotine partition of `[0, 501/500]^2`
+    combined with a telescoping greedy shelf-packing lemma for the infinite tail of
+    `1/(n+1) × 1/(n+2)` rectangles.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "11B65"
+    - "11B75"
+    - "52C15"
+
+sources:
+  - title: "OEIS Open: How many conjectures can language models turn into theorems? (A228304 & A206911)"
+    authors:
+      - "T. Adamczewski"
+      - "Clark Kimberling"
+    type: "paper"
+    location: "arXiv:2608.11941 (2026); OEIS A228304; OEIS A206911"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `OeisA228304.conjecture_1`, `OeisA228304.conjecture_2`, `OeisA206911.conjecture_1`, and `OeisA206911.conjecture_2`."
+  - title: "Problems and results on combinatorial number theory; The Set of Differences of a Given Set"
+    authors:
+      - "Paul Erdős"
+      - "Endre Szemerédi"
+      - "Andrew Granville"
+      - "Friedrich Roesler"
+    type: "paper"
+    location: "Survey of Combinatorial Theory (1973), 117-138; Amer. Math. Monthly 106 (1999), 338-344; Erdős Problem 539"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_539.variants.sq_isBigO` and `erdos_539.variants.isBigO_sq_cube_root`."
+  - title: "On packing rectangles of sides 1/k × 1/(k+1) into a square"
+    authors:
+      - "Derek Jennings"
+      - "Antal Joós"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 68 (1994), 465-469; Discrete Math. 308 (2008); MathOverflow 34145"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `rectangles_pack_square_501_div_500` and `rectangles_pack_square_133_div_132`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/OEIS/228304.lean"
+    relationship: "builds-on"
+    note: "Reproduces `OeisA228304.a`, `OeisA228304.c`, and both Hankel determinant conjectures verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/539.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsCofactorLowerBound`, `cofactorThreshold`, and both unlinked solved bounds verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/OEIS/206911.lean"
+    relationship: "builds-on"
+    note: "Reproduces `a`, `diff`, `count3`, `count2`, and both Kimberling conjectures verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Mathoverflow/34145.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Rectangle`, `Configuration`, `IsPacking`, and both square-packing bounds verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all eight listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering Lucas-theorem Hankel determinants
+        (`OeisA228304`), cofactor-threshold extremal bounds (`Erdos539`), harmonic-exponential
+        joint-ranking asymptotics (`OeisA206911`), and binary guillotine + greedy-shelf infinite
+        rectangle packing (`Mathoverflow34145`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "OeisA228304, Erdos539, OeisA206911, Mathoverflow34145"
+  statements:
+    - source: "OEIS A228304 Conjecture 1: det(a(i+j)) ≡ (-1)^((p-1)/2) (mod p)"
+      lean: "OeisA228304.conjecture_1"
+      module: "FormalConjecturesProofs.OeisA228304HankelDetFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OEIS/228304.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "OEIS A228304 Conjecture 2: det(c(i+j)) ≡ 1 (mod p)"
+      lean: "OeisA228304.conjecture_2"
+      module: "FormalConjecturesProofs.OeisA228304HankelDetFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OEIS/228304.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Szemerédi (1973): sqrt(n) << h(n) (Erdős #539)"
+      lean: "Erdos539.erdos_539.variants.sq_isBigO"
+      module: "FormalConjecturesProofs.Erdos539CofactorThresholdFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/539.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Granville–Roesler (1999): h(n) << n^(2/3) (Erdős #539)"
+      lean: "Erdos539.erdos_539.variants.isBigO_sq_cube_root"
+      module: "FormalConjecturesProofs.Erdos539CofactorThresholdFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/539.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Kimberling / OEIS A206911 Conjecture 1: diff n ∈ {2, 3} for all n >= 1"
+      lean: "OeisA206911.conjecture_1"
+      module: "FormalConjecturesProofs.OeisA206911HarmonicRankingFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OEIS/206911.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Kimberling / OEIS A206911 Conjecture 2: count3(N)/count2(N) -> l ∈ (3.5, 3.6)"
+      lean: "OeisA206911.conjecture_2"
+      module: "FormalConjecturesProofs.OeisA206911HarmonicRankingFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OEIS/206911.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Jennings (1994): pack 1/(n+1) × 1/(n+2) rectangles into 133/132 square (MO #34145)"
+      lean: "Mathoverflow34145.rectangles_pack_square_133_div_132"
+      module: "FormalConjecturesProofs.Mathoverflow34145RectanglePackingFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Mathoverflow/34145.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Joós (2008): pack 1/(n+1) × 1/(n+2) rectangles into 501/500 square (MO #34145)"
+      lean: "Mathoverflow34145.rectangles_pack_square_501_div_500"
+      module: "FormalConjecturesProofs.Mathoverflow34145RectanglePackingFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Mathoverflow/34145.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures,
+  erdosproblems.com, OEIS, and MathOverflow.
