@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Palomar.GeometryGraphsRulersAndSeries.Challenge",
+  "solution_module": "Palomar.GeometryGraphsRulersAndSeries.Solution",
+  "theorem_names": [
+    "Green70.green_70.variants.empty_pentagon",
+    "Green70.green_70.variants.five_visible",
+    "Erdos1041.exists_connected_component_contains_two_roots",
+    "Erdos1010.erdos_1010.variants.erdos",
+    "SimpleGraph.theorem1",
+    "SimpleGraph.theorem2",
+    "Erdos170.erdos170.existing_bounds",
+    "Erdos188.erdos_188.variants.nonempty",
+    "Erdos188.erdos_188.variants.estimate",
+    "Erdos263.erdos_263.variants.sub_doubly_exponential"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

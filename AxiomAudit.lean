@@ -282,3 +282,13 @@ public import FormalConjecturesProofs
 #print axioms Erdos373.erdos_373.variants.of_lower_bound
 #print axioms Erdos373.erdos_373.variants.of_limit
 #print axioms Erdos263.erdos_263.parts.ii
+#print axioms Green70.green_70.variants.empty_pentagon
+#print axioms Green70.green_70.variants.five_visible
+#print axioms Erdos1041.exists_connected_component_contains_two_roots
+#print axioms Erdos1010.erdos_1010.variants.erdos
+#print axioms SimpleGraph.theorem1
+#print axioms SimpleGraph.theorem2
+#print axioms Erdos170.erdos170.existing_bounds
+#print axioms Erdos188.erdos_188.variants.nonempty
+#print axioms Erdos188.erdos_188.variants.estimate
+#print axioms Erdos263.erdos_263.variants.sub_doubly_exponential
