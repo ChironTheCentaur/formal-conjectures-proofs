@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Balanced Subgraphs of Dense Graphs: Alon (2008) & Janzer–Sudakov (2023) (Erdős #803)"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of both solved balanced-subgraph bounds
+    in `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/803.lean`) at commit
+    `3c015386985e74819d9e30929dda3ed181f2d08e`:
+    (1) `Erdos803.erdos_803.variants.alon` (Alon 2008): layered random `d`-out bipartite graph
+    construction with `≥ n log n` edges in which every `D`-balanced subgraph on `m` vertices has
+    `≤ C (m √(log m) + log D)` edges (proved via finite-probability first-moment union bounds);
+    and (2) `Erdos803.erdos_803.variants.janzer_sudakov` (Janzer–Sudakov 2023): every graph on
+    `n` vertices with `≥ n log n` edges contains a `D`-balanced subgraph on `m ≥ k` vertices with
+    `≥ c · m · √(log m) / (log log m)^(3/2)` edges (proved via `K_{t,t}` extraction, core and
+    double-exponential bucketing, polynomial regularization, KST codegree cleaning, and uniform &
+    non-uniform `C_4`-free probabilistic subsampling).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05D40"
+
+sources:
+  - title: "Problems and results in extremal combinatorics. II; Resolution of the Erdős-Sauer problem on regular subgraphs"
+    authors:
+      - "Noga Alon"
+      - "Oliver Janzer"
+      - "Benny Sudakov"
+    type: "paper"
+    location: "Discrete Math. 308 (2008), 4460-4472; Forum Math. Pi 11 (2023), e19; Erdős Problem 803"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos803.erdos_803.variants.alon` and `Erdos803.erdos_803.variants.janzer_sudakov`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/803.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.IsBalanced` and both solved balanced-subgraph variants verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of both listed theorems using
+    only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs of Alon's (2008) layered random bipartite upper
+        bound and Janzer–Sudakov's (2023) `C_4`-free subsampling and polynomial regularization
+        balanced-subgraph lower bound.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.BalancedSubgraphsAlonAndJanzerSudakov.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.BalancedSubgraphsAlonAndJanzerSudakov.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos803"
+  statements:
+    - source: "Alon (2008): n-vertex graph with ≥ n log n edges whose D-balanced subgraphs have ≤ C(m √(log m) + log D) edges (Erdős #803)"
+      lean: "Erdos803.erdos_803.variants.alon"
+      module: "FormalConjecturesProofs.Erdos803BalancedSubgraphsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/803.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Janzer–Sudakov (2023): every n-vertex graph with ≥ n log n edges has a D-balanced subgraph on m ≥ k vertices with ≫ m √(log m) / (log log m)^(3/2) edges (Erdős #803)"
+      lean: "Erdos803.erdos_803.variants.janzer_sudakov"
+      module: "FormalConjecturesProofs.Erdos803BalancedSubgraphsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/803.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.

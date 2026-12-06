@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.BalancedSubgraphsAlonAndJanzerSudakov.Challenge",
+  "solution_module": "Palomar.BalancedSubgraphsAlonAndJanzerSudakov.Solution",
+  "theorem_names": [
+    "Erdos803.erdos_803.variants.alon",
+    "Erdos803.erdos_803.variants.janzer_sudakov"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

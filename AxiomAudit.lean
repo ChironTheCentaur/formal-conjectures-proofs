@@ -488,3 +488,5 @@ public import FormalConjecturesProofs
 #print axioms Erdos1190.erdos_1190.variants.tendsto_zero
 #print axioms Erdos1190.erdos_1190.variants.lower_bound
 #print axioms Erdos1190.erdos_1190.variants.upper_bound
+#print axioms Erdos803.erdos_803.variants.alon
+#print axioms Erdos803.erdos_803.variants.janzer_sudakov

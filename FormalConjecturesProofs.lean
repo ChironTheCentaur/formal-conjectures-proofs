@@ -251,3 +251,4 @@ public import FormalConjecturesProofs.Erdos805LocallyRamseyFC
 public import FormalConjecturesProofs.Erdos930ConsecutivePowerFC
 public import FormalConjecturesProofs.Erdos856HarmonicLcmFC
 public import FormalConjecturesProofs.Erdos1190NonIntersectingAPsFC
+public import FormalConjecturesProofs.Erdos803BalancedSubgraphsFC
