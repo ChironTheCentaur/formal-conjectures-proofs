@@ -271,3 +271,14 @@ public import FormalConjecturesProofs
 #print axioms RamseyNumbers.ramsey_number_six_six_lower_bound
 #print axioms Erdos990.erdos_990.variants.hayman
 #print axioms Erdos990.erdos_990.variants.counterexample
+#print axioms Green5.green_5.variants.gowers_sl_two
+#print axioms Erdos455.erdos_455.variants.liminf
+#print axioms Erdos489.erdos_489.variants.squarefree
+#print axioms Erdos145.erdos_145.variants.le_two
+#print axioms Erdos541.erdos_541.variants.general_moduli
+#print axioms Erdos541.erdos_541.variants.large_primes
+#print axioms Green27.green_27.variants.previous_lower
+#print axioms Green27.green_27.variants.previous_upper
+#print axioms Erdos373.erdos_373.variants.of_lower_bound
+#print axioms Erdos373.erdos_373.variants.of_limit
+#print axioms Erdos263.erdos_263.parts.ii

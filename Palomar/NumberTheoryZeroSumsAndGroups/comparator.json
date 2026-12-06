@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Palomar.NumberTheoryZeroSumsAndGroups.Challenge",
+  "solution_module": "Palomar.NumberTheoryZeroSumsAndGroups.Solution",
+  "theorem_names": [
+    "Green5.green_5.variants.gowers_sl_two",
+    "Erdos455.erdos_455.variants.liminf",
+    "Erdos489.erdos_489.variants.squarefree",
+    "Erdos145.erdos_145.variants.le_two",
+    "Erdos541.erdos_541.variants.general_moduli",
+    "Erdos541.erdos_541.variants.large_primes",
+    "Green27.green_27.variants.previous_lower",
+    "Green27.green_27.variants.previous_upper",
+    "Erdos373.erdos_373.variants.of_lower_bound",
+    "Erdos373.erdos_373.variants.of_limit",
+    "Erdos263.erdos_263.parts.ii"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
