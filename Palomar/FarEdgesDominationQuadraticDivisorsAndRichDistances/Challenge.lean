@@ -24,7 +24,7 @@ public import Mathlib
 Statement-only module reproducing verbatim twelve `category research solved` theorems from
 `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`:
 - `Erdos934.erdos_934.variants.{h_one, upper, ccjk_conjecture_false, kmp_liminf, lower_liminf, lower_large_t}`
-- `Arxiv.«2107.00295».{independentDominationEven, independentDominationOdd}`
+- `Arxiv2107_00295.{independentDominationEven, independentDominationOdd}`
 - `Erdos975.erdos_975.variants.{n2_plus_1_strong, n2_plus_1}`
 - `Erdos756.erdos_756`, `Erdos756.erdos_756.variants.bhowmick_general`
 
@@ -108,7 +108,7 @@ theorem erdos_934.variants.lower_large_t :
 
 end Erdos934
 
-namespace Arxiv.«2107.00295»
+namespace Arxiv2107_00295
 
 section
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -129,7 +129,7 @@ theorem independentDominationOdd (hIso : 0 < G.minDegree) (hOdd : Odd G.maxDegre
 
 end
 
-end Arxiv.«2107.00295»
+end Arxiv2107_00295
 
 namespace Erdos975
 
