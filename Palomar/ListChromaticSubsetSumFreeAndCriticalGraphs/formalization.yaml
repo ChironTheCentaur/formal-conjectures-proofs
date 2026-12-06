@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bipartite List Chromatic Numbers, Subset-Sum-Free Sequences, and Edges in Critical Graphs"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of fifteen solved theorems across
+    hypergraph and list coloring, additive subset-sum-free sequences, and extremal color-critical
+    graphs, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #629 (`Erdos629.erdos_629.variants.property_b`, `ert_bounds`, `hmt_recursion`,
+    `radhakrishnan_srinivasan`, `n_three`): Erdős–Rubin–Taylor's (1980) Property B equivalence
+    `m(k) ≤ n(k) ≤ 2 m(k)` and bounds `2^(k-1) < n(k) < k^2 2^(k+2)`, Hanson–MacGillivray–Toft's
+    (1996) recursion `n(k) ≤ k n(k-2) + 2^k` and exact determination `n(3) = 14`, and
+    Radhakrishnan–Srinivasan's (2000) `Ω(2^k √(k / log k))` lower bound via a purely discrete
+    Cherkashin–Kozik (2015) random greedy coloring;
+    (2) Erdős #876 (`Erdos876.erdos_876.variants.density_zero`, `recip_sum_lt`, `recip_sum_bounds`,
+    `dem_ratio`, `dem_polynomial`): Erdős's (1962) density-zero and `< 103` reciprocal-sum theorems,
+    Levine–O'Sullivan's (1977) `< 4` upper bound (proved to `≤ 3.98` via disjoint-translate bounds
+    and a 1D layer-cake integral) paired with Abbott's (1987) `> 2.064` lower bound (proved via a
+    two-layer arithmetic-progression extension), and Deshouillers–Erdős–Melfi's (1999) `a_{k+1}/a_k → 1`
+    and `a_k ≤ C (k+1)^(3+δ)` constructions via golden-ratio Fibonacci discrepancy; and
+    (3) Erdős #917 (`Erdos917.erdos_917.parts.i`, `variants.lower_construction`,
+    `variants.not_asymptotic`, `parts.iii`, `variants.stiebitz_upper`): Toft's (1970) quadratic
+    edge density for all `k ≥ 4`, Toft/Stiebitz's dense `k`-critical constructions attaining
+    `δ_k ∈ {0, 1/7, 24/69}` and refuting Erdős's asymptotic for `3 ∤ k`, and Stiebitz's (1987)
+    upper bound `f_k(n) < ex(n; K_{k-1})` via regularity-free Kővári–Sós–Turán, Erdős–Stone
+    stability, and Simonovits max-cut refinement.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05C15"
+    - "05C35"
+    - "05C65"
+    - "11B75"
+
+sources:
+  - title: "Choosability in graphs; Choosability of bipartite graphs; Improved bounds and algorithms for hypergraph 2-coloring"
+    authors:
+      - "Paul Erdős"
+      - "Arthur L. Rubin"
+      - "Herbert Taylor"
+      - "Denis Hanson"
+      - "Gary MacGillivray"
+      - "Bjarne Toft"
+      - "Jaikumar Radhakrishnan"
+      - "Aravind Srinivasan"
+    type: "paper"
+    location: "Congress. Numer. 26 (1980), 125-157; Ars Combin. (1996), 183-192; RSA (2000), 4-32; Erdős Problem 629"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `property_b`, `ert_bounds`, `hmt_recursion`, `radhakrishnan_srinivasan`, and `n_three`.
+  - title: "Some remarks on number theory III; An upper estimate for the reciprocal sum of a sum-free sequence; On sum-free sequences; On a question about sum-free sequences"
+    authors:
+      - "Paul Erdős"
+      - "Eugene Levine"
+      - "Joseph O'Sullivan"
+      - "Harvey L. Abbott"
+      - "Jean-Marc Deshouillers"
+      - "Giuseppe Melfi"
+    type: "paper"
+    location: "Mat. Lapok 13 (1962); Acta Arith. 34 (1977), 9-24; Acta Arith. 48 (1987), 93-96; Discrete Math. 200 (1999), 49-54; Erdős Problem 876"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `density_zero`, `recip_sum_lt`, `recip_sum_bounds`, `dem_ratio`, and `dem_polynomial`.
+  - title: "On the maximal number of edges of critical k-chromatic graphs; Subgraphs of colour-critical graphs"
+    authors:
+      - "Bjarne Toft"
+      - "Michael Stiebitz"
+    type: "paper"
+    location: "Studia Sci. Math. Hungar. 5 (1970), 461-470; Combinatorica 7 (1987), 303-312; Erdős Problem 917"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `parts.i`, `lower_construction`, `not_asymptotic`, `parts.iii`, and `stiebitz_upper`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/629.lean"
+    relationship: "builds-on"
+    note: "Reproduces list-coloring and hypergraph chromatic definitions and all five solved variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/876.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Set.HasDensity`, `subsetSums`, `IsSubsetSumFree`, `maxRecipSum`, and all five solved variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/917.lean"
+    relationship: "builds-on"
+    note: "Reproduces critical-graph definitions, `f`, `conjecturedValue`, `delta`, and all five unlinked solved targets verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all fifteen listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering bipartite list chromatic numbers and
+        discrete Cherkashin–Kozik hypergraph coloring (`Erdos629`), subset-sum-free layer-cake
+        reciprocal bounds and Fibonacci discrepancy sequences (`Erdos876`), and Toft/Stiebitz
+        dense k-critical constructions plus regularity-free stability upper bounds (`Erdos917`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`. All
+    supporting definitions from `FormalConjecturesForMathlib` are reproduced verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.ListChromaticSubsetSumFreeAndCriticalGraphs.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.ListChromaticSubsetSumFreeAndCriticalGraphs.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos629, Erdos876, Erdos917"
+  statements:
+    - source: "Erdős–Rubin–Taylor (1980): m(k) <= n(k) <= 2 m(k) (Erdős #629)"
+      lean: "Erdos629.erdos_629.variants.property_b"
+      module: "FormalConjecturesProofs.Erdos629ListChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Rubin–Taylor (1980): 2^(k-1) < n(k) < k^2 2^(k+2) (Erdős #629)"
+      lean: "Erdos629.erdos_629.variants.ert_bounds"
+      module: "FormalConjecturesProofs.Erdos629ListChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Hanson–MacGillivray–Toft (1996): n(k) <= k n(k-2) + 2^k (Erdős #629)"
+      lean: "Erdos629.erdos_629.variants.hmt_recursion"
+      module: "FormalConjecturesProofs.Erdos629ListChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Radhakrishnan–Srinivasan (2000): Omega(2^k sqrt(k / log k)) lower bound (Erdős #629)"
+      lean: "Erdos629.erdos_629.variants.radhakrishnan_srinivasan"
+      module: "FormalConjecturesProofs.Erdos629ListChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Hanson–MacGillivray–Toft (1996): n(3) = 14 (Erdős #629)"
+      lean: "Erdos629.erdos_629.variants.n_three"
+      module: "FormalConjecturesProofs.Erdos629ListChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1962, Thm. I): subset-sum-free sets have density 0 (Erdős #876)"
+      lean: "Erdos876.erdos_876.variants.density_zero"
+      module: "FormalConjecturesProofs.Erdos876SubsetSumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1962, Thm. II): reciprocal sum < 103 (Erdős #876)"
+      lean: "Erdos876.erdos_876.variants.recip_sum_lt"
+      module: "FormalConjecturesProofs.Erdos876SubsetSumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Levine–O'Sullivan (1977) & Abbott (1987): 2.064 < maxRecipSum < 4 (Erdős #876)"
+      lean: "Erdos876.erdos_876.variants.recip_sum_bounds"
+      module: "FormalConjecturesProofs.Erdos876SubsetSumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Deshouillers–Erdős–Melfi (1999, Thm. 3): a_(k+1)/a_k -> 1 (Erdős #876)"
+      lean: "Erdos876.erdos_876.variants.dem_ratio"
+      module: "FormalConjecturesProofs.Erdos876SubsetSumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Deshouillers–Erdős–Melfi (1999, Thm. 4): a_k <= C (k+1)^(3+delta) (Erdős #876)"
+      lean: "Erdos876.erdos_876.variants.dem_polynomial"
+      module: "FormalConjecturesProofs.Erdos876SubsetSumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Toft (1970): f_k(n) >>_k n^2 for k >= 4 (Erdős #917)"
+      lean: "Erdos917.erdos_917.parts.i"
+      module: "FormalConjecturesProofs.Erdos917CriticalEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Toft (1970) / Stiebitz (1987): dense k-critical constructions with delta_k (Erdős #917)"
+      lean: "Erdos917.erdos_917.variants.lower_construction"
+      module: "FormalConjecturesProofs.Erdos917CriticalEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Stiebitz (1987): refutation of asymptotic for 3 not dividing k (Erdős #917)"
+      lean: "Erdos917.erdos_917.variants.not_asymptotic"
+      module: "FormalConjecturesProofs.Erdos917CriticalEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Stiebitz (1987): negative answer to Erdős #917 part (iii)"
+      lean: "Erdos917.erdos_917.parts.iii"
+      module: "FormalConjecturesProofs.Erdos917CriticalEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Stiebitz (1987): f_k(n) < ex(n; K_(k-1)) for large n (Erdős #917)"
+      lean: "Erdos917.erdos_917.variants.stiebitz_upper"
+      module: "FormalConjecturesProofs.Erdos917CriticalEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.
