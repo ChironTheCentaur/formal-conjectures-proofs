@@ -1052,13 +1052,13 @@ lemma exists_inA_of_Bpos {R : E.Point} (hR : Bpos R) :
     · rcases Bpos_step_or_InA h2 with h3 | h3
       · refine ⟨3, by omega, ?_⟩
         have heq : R + 3 • Q0 = R + Q0 + Q0 + Q0 := by
-          rw [show (3 : ℕ) = 1 + 1 + 1 from rfl, add_nsmul, add_nsmul, one_nsmul]
-          abel
+          rw [show (3 : ℕ) = 1 + 1 + 1 from rfl, add_nsmul, add_nsmul, one_nsmul,
+            ← add_assoc, ← add_assoc]
         rwa [heq]
       · exfalso
         have heq : R + 3 • Q0 = R + Q0 + Q0 + Q0 := by
-          rw [show (3 : ℕ) = 1 + 1 + 1 from rfl, add_nsmul, add_nsmul, one_nsmul]
-          abel
+          rw [show (3 : ℕ) = 1 + 1 + 1 from rfl, add_nsmul, add_nsmul, one_nsmul,
+            ← add_assoc, ← add_assoc]
         rw [← heq] at h3
         exact not_both_Bpos_add_three_Q0 hR h3
 
@@ -1086,7 +1086,7 @@ lemma exists_inA_of_seven (R : E.Point) : ∃ j < 7, InA (R + j • Q0) := by
       rwa [add_nsmul, ← add_assoc]
     · exfalso
       have hnegR' : Bpos (-(R + 3 • Q0)) := (Bneg_iff_neg_Bpos _).mp hBn'
-      have hsum : -(R + 3 • Q0) + 3 • Q0 = -R := by abel
+      have hsum : -(R + 3 • Q0) + 3 • Q0 = -R := by rw [neg_add, add_assoc, neg_add_cancel, add_zero]
       rw [← hsum] at hnegR
       exact not_both_Bpos_add_three_Q0 hnegR' hnegR
 
