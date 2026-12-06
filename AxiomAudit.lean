@@ -479,3 +479,5 @@ public import FormalConjecturesProofs
 #print axioms Erdos1133.erdos_1133.variants.weaker
 #print axioms Erdos805.erdos_805.variants.alon_sudakov
 #print axioms Erdos805.erdos_805.variants.alon_bucic_sudakov
+#print axioms Erdos930.erdos_930.variants.consecutive_strong
+#print axioms Erdos930.erdos_930.variants.consecutive_integers

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.ErdosSelfridgeConsecutivePowers.Challenge",
+  "solution_module": "Palomar.ErdosSelfridgeConsecutivePowers.Solution",
+  "theorem_names": [
+    "Erdos930.erdos_930.variants.consecutive_strong",
+    "Erdos930.erdos_930.variants.consecutive_integers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős–Selfridge Theorem: The Product of Consecutive Integers Is Never a Power (Erdős #930)"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalization of the classic Erdős–Selfridge (1975)
+    theorem that the product of two or more consecutive positive integers is never a perfect power,
+    matching both solved theorems in `google-deepmind/formal-conjectures`
+    (`FormalConjectures/ErdosProblems/930.lean`) at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    `Erdos930.erdos_930.variants.consecutive_strong` (Theorem 2: for `k ≥ 3`, `l ≥ 2`, and
+    `nextPrime k ≤ n + k`, some prime `p ≥ k` has `¬ (l ∣ v_p((n+1)⋯(n+k)))`) and
+    `Erdos930.erdos_930.variants.consecutive_integers` (Theorem 1: for all `n` and `k ≥ 2`,
+    `(n+1)⋯(n+k)` is not a perfect power). Proved cleanly via the full Erdős–Selfridge method:
+    `l = 2` square-part graph/inclusion-exclusion bounds, smooth-deletion contradiction and
+    chunked prime covers for `3 ≤ k < 1400`, telescoping Legendre/Stirling bounds, `l = 3` and
+    `l ≥ 5` lexicographic stripped-product lower bounds with Chebyshev prime-counting bounds, and
+    Bertrand's postulate for small `n + k < nextPrime k`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D61"
+    - "11A41"
+
+sources:
+  - title: "The product of consecutive integers is never a power"
+    authors:
+      - "Paul Erdős"
+      - "John L. Selfridge"
+    type: "paper"
+    location: "Illinois Journal of Mathematics 19 (1975), 292-301; Erdős Problem 930"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves both Theorem 2 (`erdos_930.variants.consecutive_strong`) and Theorem 1 (`erdos_930.variants.consecutive_integers`)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/930.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos930.IsPower`, `Erdos930.nextPrime`, and both solved Erdős–Selfridge theorems verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of both listed theorems using
+    only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib formalization of the full Erdős–Selfridge (1975) proof
+        covering `l = 2`, `3 ≤ k < 1400`, `l = 3`, and `l ≥ 5` (`k ≥ 1400`), plus Bertrand's
+        postulate reduction for Theorem 1.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.ErdosSelfridgeConsecutivePowers.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.ErdosSelfridgeConsecutivePowers.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos930"
+  statements:
+    - source: "Erdős–Selfridge (1975, Theorem 2): prime p ≥ k with l ∤ v_p((n+1)⋯(n+k)) when nextPrime k ≤ n + k (Erdős #930)"
+      lean: "Erdos930.erdos_930.variants.consecutive_strong"
+      module: "FormalConjecturesProofs.Erdos930ConsecutivePowerFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/930.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Selfridge (1975, Theorem 1): the product of k ≥ 2 consecutive positive integers is never a perfect power (Erdős #930)"
+      lean: "Erdos930.erdos_930.variants.consecutive_integers"
+      module: "FormalConjecturesProofs.Erdos930ConsecutivePowerFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/930.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.

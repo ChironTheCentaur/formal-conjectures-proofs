@@ -1,0 +1,3 @@
+module
+
+public import FormalConjecturesProofs.Erdos930ConsecutivePowerFC
