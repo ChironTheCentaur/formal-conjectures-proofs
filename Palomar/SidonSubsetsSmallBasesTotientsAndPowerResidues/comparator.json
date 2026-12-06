@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Palomar.SidonSubsetsSmallBasesTotientsAndPowerResidues.Challenge",
+  "solution_module": "Palomar.SidonSubsetsSmallBasesTotientsAndPowerResidues.Solution",
+  "theorem_names": [
+    "Erdos772.erdos_772.variants.alon_erdos",
+    "Erdos772.erdos_772.variants.upper_bound",
+    "Erdos806.erdos_806.variants.alon_bukh_sudakov",
+    "Erdos806.erdos_806.variants.erdos_newman",
+    "Erdos1064.erdos_1064",
+    "Erdos1064.erdos_1064.variants.general_function",
+    "Erdos436.erdos_436.parts.i",
+    "Erdos436.erdos_436.variants.two_two",
+    "Erdos436.erdos_436.variants.three_two",
+    "Erdos436.erdos_436.variants.even_three",
+    "Erdos436.erdos_436.variants.ge_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

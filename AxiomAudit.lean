@@ -396,3 +396,14 @@ public import FormalConjecturesProofs
 #print axioms Erdos626.erdos_626.variants.kostochka
 #print axioms Erdos626.erdos_626.variants.h_lower
 #print axioms Erdos626.erdos_626.variants.h_upper_odd
+#print axioms Erdos772.erdos_772.variants.alon_erdos
+#print axioms Erdos772.erdos_772.variants.upper_bound
+#print axioms Erdos806.erdos_806.variants.alon_bukh_sudakov
+#print axioms Erdos806.erdos_806.variants.erdos_newman
+#print axioms Erdos1064.erdos_1064
+#print axioms Erdos1064.erdos_1064.variants.general_function
+#print axioms Erdos436.erdos_436.parts.i
+#print axioms Erdos436.erdos_436.variants.two_two
+#print axioms Erdos436.erdos_436.variants.three_two
+#print axioms Erdos436.erdos_436.variants.even_three
+#print axioms Erdos436.erdos_436.variants.ge_four

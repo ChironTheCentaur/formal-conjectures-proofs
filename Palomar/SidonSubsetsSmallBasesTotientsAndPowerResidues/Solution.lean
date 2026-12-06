@@ -1,0 +1,6 @@
+module
+
+public import FormalConjecturesProofs.Erdos772SidonSubsetsFC
+public import FormalConjecturesProofs.Erdos806SmallBasesFC
+public import FormalConjecturesProofs.Erdos1064TotientInequalityFC
+public import FormalConjecturesProofs.Erdos436PowerResidueRunsFC

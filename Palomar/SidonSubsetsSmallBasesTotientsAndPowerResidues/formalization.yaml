@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sidon Subsets, Small Additive Bases, Euler Totient Inequalities, and Consecutive Power Residues"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of eleven solved theorems across
+    additive combinatorics, arithmetic functions, and algebraic number theory, matching
+    `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #772 (`Erdos772.erdos_772.variants.alon_erdos`, `upper_bound`): Alon–Erdős (1985)
+    `H_k(n) ≫_k n^(2/3)` via the 3-uniform hypergraph / independent-set method and Erdős (1984)
+    `H_k(n) ≪ n^(2/3)` for all `k ≥ 4`;
+    (2) Erdős #806 (`Erdos806.erdos_806.variants.alon_bukh_sudakov`, `erdos_newman`):
+    Alon–Bukh–Sudakov (2009) small additive basis upper bound `|B| ≪ (log log n / log n) √n`
+    for `|A| ≤ √n` and Erdős–Newman (1977) matching lower bound `|B| ≫ (log log n / log n) √n`;
+    (3) Erdős #1064 (`Erdos1064.erdos_1064`, `erdos_1064.variants.general_function`):
+    Luca–Pomerance (2002) density-1 proof that `φ(n) > φ(n - φ(n)) + f(n)` for every `f(n) = o(n)`;
+    and (4) Erdős #436 (`Erdos436.erdos_436.parts.i`, `two_two`, `three_two`, `even_three`,
+    `ge_four`): Hildebrand's (1991) finiteness `Λ(k, 2) < ∞` for all `k ≥ 2`, Lehmer–Lehmer's
+    (1962) `Λ(2, 2) = 9` and `Λ(k, 3) = ∞` for even `k`, Dunton's (1965) `Λ(3, 2) = 77`, and
+    Graham's (1964) `Λ(k, l) = ∞` for `l ≥ 4` via Bauer's theorem (Dedekind zeta residue) and
+    Kummer–Bauer power residue characters.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B34"
+    - "11A15"
+    - "11A25"
+    - "11B13"
+
+sources:
+  - title: "An application of graph theory to additive number theory; Extremal problems in number theory, combinatorics and geometry"
+    authors:
+      - "Noga Alon"
+      - "Paul Erdős"
+    type: "paper"
+    location: "European J. Combin. 6 (1985), 201-203; Proc. ICM Warsaw (1984), 51-70; Erdős Problem 772"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_772.variants.alon_erdos` and `erdos_772.variants.upper_bound`."
+  - title: "Discrete Kakeya-type problems and small bases; Bases for sets of integers"
+    authors:
+      - "Noga Alon"
+      - "Boris Bukh"
+      - "Benny Sudakov"
+      - "Paul Erdős"
+      - "Donald J. Newman"
+    type: "paper"
+    location: "Israel J. Math. 174 (2009), 285-301; J. Number Theory 9 (1977), 420-425; Erdős Problem 806"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_806.variants.alon_bukh_sudakov` and `erdos_806.variants.erdos_newman`."
+  - title: "On some problems of Mąkowski–Schinzel and Erdős concerning the arithmetical functions φ and σ"
+    authors:
+      - "Florian Luca"
+      - "Carl Pomerance"
+    type: "paper"
+    location: "Colloq. Math. 92 (2002), 111-130; Erdős Problem 1064"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_1064` and `erdos_1064.variants.general_function`."
+  - title: "On runs of residues; Bounds for pairs of cubic residues; On quadruples of consecutive kth power residues; On consecutive kth power residues II"
+    authors:
+      - "D. H. Lehmer"
+      - "Emma Lehmer"
+      - "M. Dunton"
+      - "Ronald L. Graham"
+      - "Adolf Hildebrand"
+    type: "paper"
+    location: "Proc. AMS 13 (1962), 102-106; Proc. AMS 15 (1964), 196-197; Proc. AMS 16 (1965), 330-332; Michigan Math. J. 38 (1991), 241-253; Erdős Problem 436"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_436.parts.i`, `two_two`, `three_two`, `even_three`, and `ge_four`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/772.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos772.H`, `AdditiveCombinatorics.sumRep`, `IsSidon`, and two solved variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/806.lean"
+    relationship: "builds-on"
+    note: "Reproduces both unlinked solved variants of Erdős #806 verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1064.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Set.HasDensity` and both unlinked solved theorems of Erdős #1064 verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/436.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsPowerResidue`, `r`, `runLimsup`, and five solved theorems of Erdős #436 verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all eleven listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering Sidon subsets under bounded representation
+        counts (`Erdos772`), small additive bases (`Erdos806`), Euler totient inequality density
+        (`Erdos1064`), and consecutive power residues including Bauer's theorem via Dedekind zeta
+        residues and Kummer–Bauer characters (`Erdos436`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`. All
+    supporting definitions from `FormalConjecturesForMathlib` are reproduced verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.SidonSubsetsSmallBasesTotientsAndPowerResidues.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.SidonSubsetsSmallBasesTotientsAndPowerResidues.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos772, Erdos806, Erdos1064, Erdos436"
+  statements:
+    - source: "Alon–Erdős (1985): H_k(n) >>_k n^(2/3) (Erdős #772)"
+      lean: "Erdos772.erdos_772.variants.alon_erdos"
+      module: "FormalConjecturesProofs.Erdos772SidonSubsetsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/772.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1984): H_k(n) << n^(2/3) for k >= 4 (Erdős #772)"
+      lean: "Erdos772.erdos_772.variants.upper_bound"
+      module: "FormalConjecturesProofs.Erdos772SidonSubsetsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/772.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Alon–Bukh–Sudakov (2009): small additive basis |B| << (log log n / log n) sqrt(n) (Erdős #806)"
+      lean: "Erdos806.erdos_806.variants.alon_bukh_sudakov"
+      module: "FormalConjecturesProofs.Erdos806SmallBasesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/806.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Newman (1977): lower bound |B| >> (log log n / log n) sqrt(n) (Erdős #806)"
+      lean: "Erdos806.erdos_806.variants.erdos_newman"
+      module: "FormalConjecturesProofs.Erdos806SmallBasesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/806.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Luca–Pomerance (2002): phi(n) > phi(n - phi(n)) has density 1 (Erdős #1064)"
+      lean: "Erdos1064.erdos_1064"
+      module: "FormalConjecturesProofs.Erdos1064TotientInequalityFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1064.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Luca–Pomerance (2002): phi(n) > phi(n - phi(n)) + f(n) has density 1 for f(n) = o(n) (Erdős #1064)"
+      lean: "Erdos1064.erdos_1064.variants.general_function"
+      module: "FormalConjecturesProofs.Erdos1064TotientInequalityFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1064.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Hildebrand (1991): Lambda(k, 2) < infinity for all k >= 2 (Erdős #436)"
+      lean: "Erdos436.erdos_436.parts.i"
+      module: "FormalConjecturesProofs.Erdos436PowerResidueRunsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Lehmer–Lehmer (1962): Lambda(2, 2) = 9 (Erdős #436)"
+      lean: "Erdos436.erdos_436.variants.two_two"
+      module: "FormalConjecturesProofs.Erdos436PowerResidueRunsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Dunton (1965): Lambda(3, 2) = 77 (Erdős #436)"
+      lean: "Erdos436.erdos_436.variants.three_two"
+      module: "FormalConjecturesProofs.Erdos436PowerResidueRunsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Lehmer–Lehmer (1962): Lambda(k, 3) = infinity for even k >= 2 (Erdős #436)"
+      lean: "Erdos436.erdos_436.variants.even_three"
+      module: "FormalConjecturesProofs.Erdos436PowerResidueRunsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Graham (1964): Lambda(k, l) = infinity for k >= 2 and l >= 4 (Erdős #436)"
+      lean: "Erdos436.erdos_436.variants.ge_four"
+      module: "FormalConjecturesProofs.Erdos436PowerResidueRunsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.
