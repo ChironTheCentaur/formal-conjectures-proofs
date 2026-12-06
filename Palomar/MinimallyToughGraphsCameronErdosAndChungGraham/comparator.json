@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.MinimallyToughGraphsCameronErdosAndChungGraham.Challenge",
+  "solution_module": "Palomar.MinimallyToughGraphsCameronErdosAndChungGraham.Solution",
+  "theorem_names": [
+    "Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga",
+    "Mathoverflow210811.generalized_kriesell_conjecture_false",
+    "Erdos748.erdos_748.variants.green_sapozhenko",
+    "Erdos748.erdos_748.variants.asymptotic",
+    "Erdos480.erdos_480.variants.chung_graham",
+    "Erdos480.erdos_480.variants.chung_graham_best_possible"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

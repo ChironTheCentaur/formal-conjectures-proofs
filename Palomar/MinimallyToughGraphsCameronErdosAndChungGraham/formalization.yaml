@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Minimally Tough Graphs, the Cameron-Erdős Conjecture, and Chung-Graham Sequence Irregularities"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of six solved theorems across graph
+    toughness, additive combinatorics, and irregularities of distribution of real sequences,
+    matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) MathOverflow #210811 (`Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga`,
+    `generalized_kriesell_conjecture_false`): Katona–Soltész–Varga (2018, Thm. 1.7) upper bound
+    `deg(v) ≤ n/3 + 1` for minimally 1-tough graphs (including a clean-room proof of Ore's
+    Hamiltonian-connectedness theorem) and Zheng–Sun's (2024) refutation of the generalized
+    Kriesell conjecture via the 10-vertex 4-regular minimally `4/3`-tough blow-up `C_5[bar K_2]`;
+    (2) Erdős #748 (`Erdos748.erdos_748.variants.green_sapozhenko`, `asymptotic`): complete
+    elementary proof of the Cameron–Erdős conjecture `f(n) ≪ 2^(n/2)` and the stronger parity
+    asymptotics `f(2m)/2^m → c_0 > 0`, `f(2m+1)/2^((2m+1)/2) → c_1 > 0` via Freiman difference-set
+    diameter bounds, Schur arithmetic removal (from Mathlib's triangle removal lemma), 1-round
+    hypergraph containers, geometric near-half tail decay, and exact profile bijections; and
+    (3) Erdős #480 (`Erdos480.erdos_480.variants.chung_graham`, `chung_graham_best_possible`):
+    Chung–Graham's (1981/1984) sharp constant `1 / (1 + ∑_(k ≥ 1) 1 / F_(2k))` for
+    `inf_n liminf_m n |x_(m+n) - x_m|`, proved via Cassini-identity Fibonacci-block span induction
+    and the even-Fibonacci digit expansion with Galois norm / Pell descent in `ℤ[φ]`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05C42"
+    - "11B75"
+    - "11K38"
+
+sources:
+  - title: "Properties of minimally t-tough graphs; Disproof of a conjecture on minimally t-tough graphs"
+    authors:
+      - "Gyula Y. Katona"
+      - "Dániel Soltész"
+      - "Kitti Varga"
+      - "Wei Zheng"
+      - "Lei Sun"
+    type: "paper"
+    location: "Discrete Math. 341 (2018), 221-231; Discrete Math. 347 (2024), 113982; MathOverflow 210811"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `kriesell_conjecture.variants.katona_soltesz_varga` and `generalized_kriesell_conjecture_false`."
+  - title: "The Cameron–Erdős conjecture"
+    authors:
+      - "Ben Green"
+      - "A. A. Sapozhenko"
+    type: "paper"
+    location: "Bull. London Math. Soc. 36 (2004), 769-778; Dokl. Akad. Nauk (2003), 749-752; Erdős Problem 748"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_748.variants.green_sapozhenko` and `erdos_748.variants.asymptotic`."
+  - title: "On irregularities of distribution of real sequences"
+    authors:
+      - "F. R. K. Chung"
+      - "R. L. Graham"
+    type: "paper"
+    location: "Proc. Natl. Acad. Sci. USA 78 (1981), 4001; J. London Math. Soc. (1984); Erdős Problem 480"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_480.variants.chung_graham` and `erdos_480.variants.chung_graham_best_possible`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Mathoverflow/210811.lean"
+    relationship: "builds-on"
+    note: "Reproduces `numComponents`, `IsTough`, `HasToughness`, `IsMinimallyTough`, and both solved theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/748.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsSumFree`, `Erdos748.f`, and both Green–Sapozhenko theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/480.lean"
+    relationship: "builds-on"
+    note: "Reproduces both Chung–Graham theorems verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all six listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering minimally tough graphs and Ore's
+        Hamiltonian-connectedness (`Mathoverflow210811`), elementary Schur-removal and hypergraph
+        container asymptotics for sum-free sets (`Erdos748`), and Fibonacci-block span induction
+        with even-Fibonacci digit expansions (`Erdos480`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.MinimallyToughGraphsCameronErdosAndChungGraham.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.MinimallyToughGraphsCameronErdosAndChungGraham.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Mathoverflow210811, Erdos748, Erdos480"
+  statements:
+    - source: "Katona–Soltész–Varga (2018, Thm. 1.7): minimally 1-tough graph has vertex of degree <= n/3 + 1"
+      lean: "Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga"
+      module: "FormalConjecturesProofs.Mathoverflow210811MinimallyToughFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Mathoverflow/210811.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Zheng–Sun (2024): generalized Kriesell conjecture is false"
+      lean: "Mathoverflow210811.generalized_kriesell_conjecture_false"
+      module: "FormalConjecturesProofs.Mathoverflow210811MinimallyToughFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Mathoverflow/210811.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Green (2004) / Sapozhenko (2003): f(n) << 2^(n/2) (Cameron–Erdős, Erdős #748)"
+      lean: "Erdos748.erdos_748.variants.green_sapozhenko"
+      module: "FormalConjecturesProofs.Erdos748CameronErdosFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/748.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Green (2004) / Sapozhenko (2003): parity asymptotics f(2m)/2^m -> c_0, f(2m+1)/2^((2m+1)/2) -> c_1 (Erdős #748)"
+      lean: "Erdos748.erdos_748.variants.asymptotic"
+      module: "FormalConjecturesProofs.Erdos748CameronErdosFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/748.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Chung–Graham (1981/1984): inf_n liminf_m n |x_(m+n) - x_m| <= 1/c (Erdős #480)"
+      lean: "Erdos480.erdos_480.variants.chung_graham"
+      module: "FormalConjecturesProofs.Erdos480ChungGrahamFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/480.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Chung–Graham (1981/1984): constant 1/c is best possible (Erdős #480)"
+      lean: "Erdos480.erdos_480.variants.chung_graham_best_possible"
+      module: "FormalConjecturesProofs.Erdos480ChungGrahamFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/480.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures,
+  erdosproblems.com, and MathOverflow.

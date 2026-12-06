@@ -435,3 +435,9 @@ public import FormalConjecturesProofs
 #print axioms Equidistribution.isAccumulationPoint_three_halves_pow_infinite
 #print axioms Arxiv.«2607.03582».volume_lpSum_le
 #print axioms Arxiv.«2607.03582».volume_lpSum_eq_of_isParallelogramAtOrigin
+#print axioms Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga
+#print axioms Mathoverflow210811.generalized_kriesell_conjecture_false
+#print axioms Erdos748.erdos_748.variants.green_sapozhenko
+#print axioms Erdos748.erdos_748.variants.asymptotic
+#print axioms Erdos480.erdos_480.variants.chung_graham
+#print axioms Erdos480.erdos_480.variants.chung_graham_best_possible
