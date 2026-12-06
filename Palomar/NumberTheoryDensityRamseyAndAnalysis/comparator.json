@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Palomar.NumberTheoryDensityRamseyAndAnalysis.Challenge",
+  "solution_module": "Palomar.NumberTheoryDensityRamseyAndAnalysis.Solution",
+  "theorem_names": [
+    "Erdos1136.erdos_1136.variants.multiples_of_three",
+    "Erdos1136.erdos_1136.variants.mueller",
+    "Erdos1136.erdos_1136.variants.upper_bound",
+    "Erdos590.erdos_590.variants.two",
+    "Erdos590.erdos_590.variants.ge_three_false",
+    "Erdos420.erdos_420.variants.log_frequently_lt_two",
+    "Erdos420.erdos_420.variants.rankin_frequently_lt_two",
+    "Erdos1119.erdos_1119.variants.erdos_wetzel",
+    "Erdos1119.erdos_1119.variants.erdos_wetzel_ch",
+    "Erdos1022.erdos_1022.variants.lt_two",
+    "Erdos939.erdos_939.variants.infinite_of_six_le",
+    "Erdos939.erdos_939.variants.finite",
+    "Erdos939.erdos_939.variants.seven",
+    "Erdos939.erdos_939.variants.eight",
+    "Erdos939.erdos_939.variants.triples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

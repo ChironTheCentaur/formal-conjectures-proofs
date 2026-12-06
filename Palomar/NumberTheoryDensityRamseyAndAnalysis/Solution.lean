@@ -1,0 +1,8 @@
+module
+
+public import FormalConjecturesProofs.Erdos1136MuellerFC
+public import FormalConjecturesProofs.Erdos590SpeckerRamseyFC
+public import FormalConjecturesProofs.Erdos420FactorialDivisorsFC
+public import FormalConjecturesProofs.Erdos1119WetzelFC
+public import FormalConjecturesProofs.Erdos1022WoodFC
+public import FormalConjecturesProofs.Erdos939PowerfulSumsFC

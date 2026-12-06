@@ -1,0 +1,251 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Power-of-Two Avoidance, Ordinal Ramsey, Factorial Divisors, Entire Functions, Hypergraphs, and Powerful Sums"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of fifteen solved theorems across
+    combinatorial and analytic number theory, set-theoretic Ramsey theory, complex analysis, and
+    hypergraph coloring, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim:
+    (1) Erdős #1136: multiples of 3 (`Erdos1136.erdos_1136.variants.multiples_of_three`) and
+    Müller's (2011) optimal density `1/2` power-of-two-avoiding set and upper bound (`mueller`,
+    `upper_bound`);
+    (2) Erdős #590: Specker's (1957) ordinal partition theorems `ω² → (ω², 3)²`
+    (`Erdos590.erdos_590.variants.two`) and `ω^n ↛ (ω^n, 3)²` for `n ≥ 3` (`ge_three_false`),
+    universe-polymorphic;
+    (3) Erdős #420: Erdős–Graham–Ivić–Pomerance (1996, Corollary 2) divisor-ratio inequalities
+    `F(c log n, n) < 2` (`Erdos420.erdos_420.variants.log_frequently_lt_two`) and the sharp
+    iterated-logarithm Rankin bound (`rankin_frequently_lt_two`), proved elementarily via an
+    explicit Selberg sieve, Mertens/Rankin smooth bounds, and three-stage CRT covering without PNT;
+    (4) Erdős #1119: Erdős's (1964) complete resolution of Wetzel's problem on pointwise-countable
+    families of entire functions both under `ℵ₁ < 𝔠` (`Erdos1119.erdos_1119.variants.erdos_wetzel`)
+    and under CH `𝔠 = ℵ₁` (`erdos_wetzel_ch`);
+    (5) Erdős #1022: Wood's (2013) `c_t < 2` hypergraph Property B threshold
+    (`Erdos1022.erdos_1022.variants.lt_two`); and
+    (6) Erdős #939: infinitely many coprime `r`-powerful `(r-2)`-term sums for all `r ≥ 6`
+    (`Erdos939.erdos_939.variants.infinite_of_six_le`, `finite`, `seven`, `eight`) and Nitaj's
+    (1995) infinite family of coprime `3`-powerful triples `a + b = c` (`triples`).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+    - "math.LO"
+    - "math.CV"
+  msc2020:
+    - "11B05"
+    - "11N25"
+    - "11D41"
+    - "03E02"
+    - "30D20"
+    - "05C65"
+
+sources:
+  - title: "Über ein additiv-zahlentheoretisches Problem von P. Erdős"
+    authors:
+      - "Helmut Müller"
+    type: "paper"
+    location: "Mitt. Math. Ges. Hamburg (2011), 75-78; Erdős Problem 1136"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `multiples_of_three`, `mueller`, and `upper_bound`.
+  - title: "Teilmengen von Mengen mit Relationen"
+    authors:
+      - "Ernst Specker"
+    type: "paper"
+    location: "Comment. Math. Helv. 31 (1957), 302-314; Erdős Problem 590"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves `Erdos590.erdos_590.variants.two` and `ge_three_false`.
+  - title: "On the number of divisors of n!"
+    authors:
+      - "Paul Erdős"
+      - "Sidney W. Graham"
+      - "Aleksandar Ivić"
+      - "Carl Pomerance"
+    type: "paper"
+    location: "Analytic Number Theory, Vol. 1, Progr. Math. 138, Birkhäuser (1996), 337-355; Erdős Problem 420"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `log_frequently_lt_two` and `rankin_frequently_lt_two` (Corollary 2).
+  - title: "An interpolation problem associated with the continuum hypothesis"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Michigan Math. J. 11 (1964), 9-10; Erdős Problem 1119"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves `erdos_wetzel` and `erdos_wetzel_ch`.
+  - title: "Hypergraph colouring and degeneracy"
+    authors:
+      - "David R. Wood"
+    type: "paper"
+    location: "arXiv:1310.2972 (2013); Erdős Problem 1022"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `Erdos1022.erdos_1022.variants.lt_two`.
+  - title: "On a conjecture of Erdős on 3-powerful numbers (and r-powerful sums for r ≥ 6)"
+    authors:
+      - "Abderrahmane Nitaj"
+    type: "paper"
+    location: "Bull. London Math. Soc. 27 (1995), 317-318; Erdős Problem 939"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `infinite_of_six_le`, `finite`, `seven`, `eight`, and `triples`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1136.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Set.{partialDensity, lowerDensity, HasDensity}`, `Erdos1136.{AvoidsPowersOfTwo, muellerSet}`, and all three variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/590.lean"
+    relationship: "builds-on"
+    note: "Reproduces `OrdinalCardinalRamsey` and both Specker variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/420.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos420.F` and both Corollary 2 variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1119.lean"
+    relationship: "builds-on"
+    note: "Reproduces `erdos_wetzel` and `erdos_wetzel_ch` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1022.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Finset.{HasPropertyB, hypergraphInduce}`, `Erdos1022.SparseImpliesPropertyB`, and `lt_two` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/939.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Nat.Full`, `Finset.Coprime`, `Erdos939.Erdos939Sums`, and all five variants verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all fifteen listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs: Müller dyadic-valuation pairing and density
+        (`Erdos1136`), ultrafilter/hyperfilter column-selection and shift-coloring (`Erdos590`),
+        elementary Selberg sieve + Mertens/Rankin smooth bounds + 3-stage CRT covering (`Erdos420`),
+        isolated zeros of entire functions + Newton-series transfinite recursion under CH
+        (`Erdos1119`), explicit 2-degenerate non-Property-B hypergraph (`Erdos1022`), and
+        binomial-splitting `(q^r + B^r)^r` plus Nitaj's cubic recurrence (`Erdos939`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo and axiom audits.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`. All
+    supporting definitions from `FormalConjecturesForMathlib` (`Set.partialDensity`, `Set.lowerDensity`,
+    `Set.HasDensity`, `Finset.HasPropertyB`, `Finset.hypergraphInduce`, `Nat.Full`, `Finset.Coprime`,
+    `OrdinalCardinalRamsey`) are reproduced verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.NumberTheoryDensityRamseyAndAnalysis.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.NumberTheoryDensityRamseyAndAnalysis.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "Erdos1136, Erdos590, Erdos420, Erdos1119, Erdos1022, Erdos939"
+  statements:
+    - source: "Multiples of 3 avoid powers of two with density 1/3 (Erdős #1136)"
+      lean: "Erdos1136.erdos_1136.variants.multiples_of_three"
+      module: "FormalConjecturesProofs.Erdos1136MuellerFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1136.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Müller (2011): muellerSet avoids powers of two with density 1/2 (Erdős #1136)"
+      lean: "Erdos1136.erdos_1136.variants.mueller"
+      module: "FormalConjecturesProofs.Erdos1136MuellerFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1136.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Müller (2011): lower density upper bound 1/2 for avoiding powers of two (Erdős #1136)"
+      lean: "Erdos1136.erdos_1136.variants.upper_bound"
+      module: "FormalConjecturesProofs.Erdos1136MuellerFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1136.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Specker (1957): omega^2 -> (omega^2, 3)^2 (Erdős #590)"
+      lean: "Erdos590.erdos_590.variants.two"
+      module: "FormalConjecturesProofs.Erdos590SpeckerRamseyFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/590.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Specker (1957): omega^n -/-> (omega^n, 3)^2 for n >= 3 (Erdős #590)"
+      lean: "Erdos590.erdos_590.variants.ge_three_false"
+      module: "FormalConjecturesProofs.Erdos590SpeckerRamseyFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/590.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "EGIP (1996, Cor. 2): F(c log n, n) < 2 infinitely often (Erdős #420)"
+      lean: "Erdos420.erdos_420.variants.log_frequently_lt_two"
+      module: "FormalConjecturesProofs.Erdos420FactorialDivisorsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/420.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "EGIP (1996, Cor. 2): Rankin iterated-log bound F(f, n) < 2 infinitely often (Erdős #420)"
+      lean: "Erdos420.erdos_420.variants.rankin_frequently_lt_two"
+      module: "FormalConjecturesProofs.Erdos420FactorialDivisorsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/420.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1964): Wetzel problem affirmative when c > aleph_1 (Erdős #1119)"
+      lean: "Erdos1119.erdos_1119.variants.erdos_wetzel"
+      module: "FormalConjecturesProofs.Erdos1119WetzelFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1119.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1964): Wetzel problem counterexample under CH c = aleph_1 (Erdős #1119)"
+      lean: "Erdos1119.erdos_1119.variants.erdos_wetzel_ch"
+      module: "FormalConjecturesProofs.Erdos1119WetzelFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1119.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Wood (2013): Property B sparsity threshold c_t < 2 (Erdős #1022)"
+      lean: "Erdos1022.erdos_1022.variants.lt_two"
+      module: "FormalConjecturesProofs.Erdos1022WoodFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1022.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Infinitely many coprime r-powerful (r-2)-term sums for r >= 6 (Erdős #939)"
+      lean: "Erdos939.erdos_939.variants.infinite_of_six_le"
+      module: "FormalConjecturesProofs.Erdos939PowerfulSumsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/939.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Negation of finiteness for all r >= 4 (Erdős #939)"
+      lean: "Erdos939.erdos_939.variants.finite"
+      module: "FormalConjecturesProofs.Erdos939PowerfulSumsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/939.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Existence of coprime 7-powerful 5-term sum (Erdős #939)"
+      lean: "Erdos939.erdos_939.variants.seven"
+      module: "FormalConjecturesProofs.Erdos939PowerfulSumsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/939.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Existence of coprime 8-powerful 6-term sum (Erdős #939)"
+      lean: "Erdos939.erdos_939.variants.eight"
+      module: "FormalConjecturesProofs.Erdos939PowerfulSumsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/939.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Nitaj (1995): infinitely many coprime 3-powerful triples a + b = c (Erdős #939)"
+      lean: "Erdos939.erdos_939.variants.triples"
+      module: "FormalConjecturesProofs.Erdos939PowerfulSumsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/939.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.
