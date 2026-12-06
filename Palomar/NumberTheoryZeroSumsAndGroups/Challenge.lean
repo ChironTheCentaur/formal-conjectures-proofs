@@ -48,7 +48,20 @@ open scoped Pointwise
 A set $S$ is said to be product-free if the product set $S \cdot S$ is disjoint from $S$,
 i.e. if the equation $x \cdot y = z$ has no solution with $x, y, z \in S$.
 -/
-def IsProductFree {M : Type*} [Mul M] (S : Set M) : Prop := Disjoint (S * S) S
+def IsProductFree {M : Type*} [Mul M] (S : Set M) : Prop :=
+  @Disjoint (Set M)
+    (@ChainCompletePartialOrder.toPartialOrder (Set M)
+      (@ChainCompletePartialOrder.instOfCompleteLattice (Set M)
+        (@CompleteBooleanAlgebra.toCompleteLattice (Set M)
+          (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set M)
+            Set.instCompleteAtomicBooleanAlgebra))))
+    (@HeytingAlgebra.toOrderBot (Set M)
+      (@Order.Frame.toHeytingAlgebra (Set M)
+        (@CompleteDistribLattice.toFrame (Set M)
+          (@CompleteBooleanAlgebra.toCompleteDistribLattice (Set M)
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra (Set M)
+              Set.instCompleteAtomicBooleanAlgebra)))))
+    (S * S) S
 
 /--
 `allUniqueSums A` is the set of elements in `α` that can be written as the sum of exactly one
