@@ -1,0 +1,5 @@
+module
+
+public import FormalConjecturesProofs.Erdos787SumFreeFC
+public import FormalConjecturesProofs.Erdos1048LemniscateFC
+public import FormalConjecturesProofs.Erdos338RestrictedBasesFC

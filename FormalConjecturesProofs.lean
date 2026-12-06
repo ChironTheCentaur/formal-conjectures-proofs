@@ -210,3 +210,6 @@ public import FormalConjecturesProofs.Erdos441PairwiseLcmFC
 public import FormalConjecturesProofs.Erdos629ListChromaticFC
 public import FormalConjecturesProofs.Erdos876SubsetSumFreeFC
 public import FormalConjecturesProofs.Erdos917CriticalEdgesFC
+public import FormalConjecturesProofs.Erdos787SumFreeFC
+public import FormalConjecturesProofs.Erdos1048LemniscateFC
+public import FormalConjecturesProofs.Erdos338RestrictedBasesFC

@@ -1,0 +1,216 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sum-Free Subsets, Polynomial Lemniscate Components, and Restricted Additive Bases"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of sixteen solved theorems across
+    sum-avoiding subsets in additive combinatorics, complex polynomial lemniscates, and restricted
+    orders of asymptotic additive bases, matching `google-deepmind/formal-conjectures` at commit
+    `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #787 (`Erdos787.erdos_787.variants.integers`, `klarner`, `choi`, `ruzsa`): Choi's
+    reduction from reals to integers `g(ℝ, n) = g(ℤ, n)`, Klarner's greedy `Ω(log n)` lower bound,
+    Choi's (1971) `n^(2/5 + ε)` upper bound, and Ruzsa's (2005) `exp(C √(log n))` upper bound;
+    (2) Erdős #1048 (`Erdos1048.erdos_1048.variants.pommerenke_ncard_components`,
+    `pommerenke_diam_tendsto_zero`, `r_le_one`, `diam_ge_two`, `diam_ge_two_is_best`,
+    `diam_gt_inv_r`, `diam_gt_two_sub_sq`): Pommerenke's (1961) full suite of diameter and
+    connected-component results for monic complex polynomial lemniscates, including `z^n - r^n`
+    for `r > 1` (`n` components with vanishing diameter), optimality of `z^n`, and the sharp
+    diameter bounds `≥ 2` (`r ≤ 1/2`), `> 1/r` (`1/2 < r ≤ (√5 - 1)/2`), `> 2 - r^2`
+    (`(√5 - 1)/2 ≤ r ≤ 1`), and `> 2 - r` on the open level set (`0 < r ≤ 1`); and
+    (3) Erdős #338 (`Erdos338.erdos_338.variants.bateman`, `kelly`, `kelly_lowerDensity`,
+    `squares`, `hegyvari_hennecart_plagne`): Bateman's order-`h` basis with no restricted order,
+    Kelly's (1957) restricted-order bounds `≤ 4` for all order-2 bases and `≤ 3` for positive
+    lower-density order-2 bases (via Roth's 3-AP theorem), Pall/Lagrange's determination `(4, 5)`
+    for the squares (including a clean-room proof of Legendre's three-squares theorem via Ankeny's
+    1957 Dirichlet + Minkowski lattice argument), and Hegyvári–Hennecart–Plagne's (2007) exact
+    `(k, 2^(k-2) + k - 1)` construction.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+    - "math.CV"
+  msc2020:
+    - "11B13"
+    - "11B75"
+    - "30C10"
+
+sources:
+  - title: "On a combinatorial problem in number theory; Sum-avoiding subsets"
+    authors:
+      - "S. L. G. Choi"
+      - "Imre Z. Ruzsa"
+      - "David A. Klarner"
+    type: "paper"
+    location: "Proc. LMS (3) (1971), 629-642; Ramanujan J. (2005), 77-82; Erdős Problem 787"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `integers`, `klarner`, `choi`, and `ruzsa`.
+  - title: "On metric properties of complex polynomials"
+    authors:
+      - "Christian Pommerenke"
+    type: "paper"
+    location: "Michigan Math. J. 8 (1961), 97-115; Erdős Problem 1048"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves all seven Pommerenke lemniscate theorems in `Erdos1048`.
+  - title: "Restricted bases; On Sums of Squares; Answer to a question by Burr and Erdős on restricted addition"
+    authors:
+      - "John B. Kelly"
+      - "Gordon Pall"
+      - "Norbert Hegyvári"
+      - "François Hennecart"
+      - "Alain Plagne"
+    type: "paper"
+    location: "Amer. J. Math. (1957), 258-264; Amer. Math. Monthly (1933), 10-18; CPC (2007), 747-756; Erdős Problem 338"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `bateman`, `kelly`, `kelly_lowerDensity`, `squares`, and `hegyvari_hennecart_plagne`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/787.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Finset.restrictedSumset`, `Erdos787.g`, and four solved variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1048.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1043.levelSet`, `Erdos1048.openLevelSet`, and all seven Pommerenke variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/338.lean"
+    relationship: "builds-on"
+    note: "Reproduces `HasOrder`, `HasRestrictedOrder`, `basisOrder`, `restrictedOrder`, and five solved variants verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all sixteen listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering sum-avoiding subsets (`Erdos787`),
+        complex lemniscate topology, Blaschke-factor maximum modulus principle, and analytic
+        continuation (`Erdos1048`), and restricted additive bases including Roth's 3-AP theorem and
+        Ankeny's Minkowski-lattice proof of Legendre's three-squares theorem (`Erdos338`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`. All
+    supporting definitions from `FormalConjecturesForMathlib` are reproduced verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.SumFreeLemniscatesAndRestrictedBases.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.SumFreeLemniscatesAndRestrictedBases.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos787, Erdos1048, Erdos338"
+  statements:
+    - source: "Choi: reduction of g(n) from R to Z (Erdős #787)"
+      lean: "Erdos787.erdos_787.variants.integers"
+      module: "FormalConjecturesProofs.Erdos787SumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/787.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Klarner: g(n) >= c log n (Erdős #787)"
+      lean: "Erdos787.erdos_787.variants.klarner"
+      module: "FormalConjecturesProofs.Erdos787SumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/787.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Choi (1971): g(n) <= n^(2/5 + eps) (Erdős #787)"
+      lean: "Erdos787.erdos_787.variants.choi"
+      module: "FormalConjecturesProofs.Erdos787SumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/787.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Ruzsa (2005): g(n) <= exp(C sqrt(log n)) (Erdős #787)"
+      lean: "Erdos787.erdos_787.variants.ruzsa"
+      module: "FormalConjecturesProofs.Erdos787SumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/787.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Pommerenke (1961): n components for z^n - r^n, r > 1 (Erdős #1048)"
+      lean: "Erdos1048.erdos_1048.variants.pommerenke_ncard_components"
+      module: "FormalConjecturesProofs.Erdos1048LemniscateFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Pommerenke (1961): component diameters -> 0 for z^n - r^n, r > 1 (Erdős #1048)"
+      lean: "Erdos1048.erdos_1048.variants.pommerenke_diam_tendsto_zero"
+      module: "FormalConjecturesProofs.Erdos1048LemniscateFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Pommerenke (1961): open level-set component diameter > 2 - r for 0 < r <= 1 (Erdős #1048)"
+      lean: "Erdos1048.erdos_1048.variants.r_le_one"
+      module: "FormalConjecturesProofs.Erdos1048LemniscateFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Pommerenke (1961): origin component diameter >= 2 for 0 <= r <= 1/2 (Erdős #1048)"
+      lean: "Erdos1048.erdos_1048.variants.diam_ge_two"
+      module: "FormalConjecturesProofs.Erdos1048LemniscateFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Pommerenke (1961): exact diameter 2 for z^n (Erdős #1048)"
+      lean: "Erdos1048.erdos_1048.variants.diam_ge_two_is_best"
+      module: "FormalConjecturesProofs.Erdos1048LemniscateFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Pommerenke (1961): origin component diameter > 1/r for 1/2 < r <= (sqrt 5 - 1)/2 (Erdős #1048)"
+      lean: "Erdos1048.erdos_1048.variants.diam_gt_inv_r"
+      module: "FormalConjecturesProofs.Erdos1048LemniscateFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Pommerenke (1961): origin component diameter > 2 - r^2 for (sqrt 5 - 1)/2 <= r <= 1 (Erdős #1048)"
+      lean: "Erdos1048.erdos_1048.variants.diam_gt_two_sub_sq"
+      module: "FormalConjecturesProofs.Erdos1048LemniscateFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Bateman: order-h basis with no restricted order for h >= 3 (Erdős #338)"
+      lean: "Erdos338.erdos_338.variants.bateman"
+      module: "FormalConjecturesProofs.Erdos338RestrictedBasesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/338.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Kelly (1957): order-2 basis has restricted order <= 4 (Erdős #338)"
+      lean: "Erdos338.erdos_338.variants.kelly"
+      module: "FormalConjecturesProofs.Erdos338RestrictedBasesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/338.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Kelly (1957): positive lower-density order-2 basis has restricted order <= 3 (Erdős #338)"
+      lean: "Erdos338.erdos_338.variants.kelly_lowerDensity"
+      module: "FormalConjecturesProofs.Erdos338RestrictedBasesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/338.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Lagrange / Pall (1933): squares have basisOrder = 4 and restrictedOrder = 5 (Erdős #338)"
+      lean: "Erdos338.erdos_338.variants.squares"
+      module: "FormalConjecturesProofs.Erdos338RestrictedBasesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/338.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Hegyvári–Hennecart–Plagne (2007): basisOrder = k and restrictedOrder = 2^(k-2)+k-1 (Erdős #338)"
+      lean: "Erdos338.erdos_338.variants.hegyvari_hennecart_plagne"
+      module: "FormalConjecturesProofs.Erdos338RestrictedBasesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/338.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.
