@@ -1,0 +1,6 @@
+module
+
+public import FormalConjecturesProofs.Erdos934FarEdgesFC
+public import FormalConjecturesProofs.IndependentDominationFC
+public import FormalConjecturesProofs.Erdos975DivisorQuadraticFC
+public import FormalConjecturesProofs.Erdos756RichDistancesFC

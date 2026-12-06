@@ -407,3 +407,15 @@ public import FormalConjecturesProofs
 #print axioms Erdos436.erdos_436.variants.three_two
 #print axioms Erdos436.erdos_436.variants.even_three
 #print axioms Erdos436.erdos_436.variants.ge_four
+#print axioms Erdos934.erdos_934.variants.h_one
+#print axioms Erdos934.erdos_934.variants.upper
+#print axioms Erdos934.erdos_934.variants.ccjk_conjecture_false
+#print axioms Erdos934.erdos_934.variants.kmp_liminf
+#print axioms Erdos934.erdos_934.variants.lower_liminf
+#print axioms Erdos934.erdos_934.variants.lower_large_t
+#print axioms Arxiv.«2107.00295».independentDominationEven
+#print axioms Arxiv.«2107.00295».independentDominationOdd
+#print axioms Erdos975.erdos_975.variants.n2_plus_1_strong
+#print axioms Erdos975.erdos_975.variants.n2_plus_1
+#print axioms Erdos756.erdos_756.variants.bhowmick_general
+#print axioms Erdos756.erdos_756

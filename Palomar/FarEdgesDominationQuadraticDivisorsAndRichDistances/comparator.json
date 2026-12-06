@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Palomar.FarEdgesDominationQuadraticDivisorsAndRichDistances.Challenge",
+  "solution_module": "Palomar.FarEdgesDominationQuadraticDivisorsAndRichDistances.Solution",
+  "theorem_names": [
+    "Erdos934.erdos_934.variants.h_one",
+    "Erdos934.erdos_934.variants.upper",
+    "Erdos934.erdos_934.variants.ccjk_conjecture_false",
+    "Erdos934.erdos_934.variants.kmp_liminf",
+    "Erdos934.erdos_934.variants.lower_liminf",
+    "Erdos934.erdos_934.variants.lower_large_t",
+    "Arxiv.\u00ab2107.00295\u00bb.independentDominationEven",
+    "Arxiv.\u00ab2107.00295\u00bb.independentDominationOdd",
+    "Erdos975.erdos_975.variants.n2_plus_1_strong",
+    "Erdos975.erdos_975.variants.n2_plus_1",
+    "Erdos756.erdos_756.variants.bhowmick_general",
+    "Erdos756.erdos_756"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

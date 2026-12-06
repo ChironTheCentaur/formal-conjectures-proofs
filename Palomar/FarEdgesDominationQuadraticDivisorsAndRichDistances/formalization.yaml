@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Far Edges in Bounded-Degree Graphs, Independent Domination, Quadratic Divisor Sums, and Planar Rich Distances"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of twelve solved theorems across
+    extremal graph theory, domination theory, analytic number theory, and discrete geometry,
+    matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #934 (`Erdos934.erdos_934.variants.h_one`, `upper`, `ccjk_conjecture_false`,
+    `kmp_liminf`, `lower_liminf`, `lower_large_t`): star-graph exact value `h_1(d) = d + 1` for
+    `d ≠ 2`, Cambie–Cames van Batenburg–de Joannis de Verclos–Kang (2022) upper bound
+    `2 h_t(d) ≤ 3 d^t + 2`, Kumar–Mohar–Pragada (2026) odd-graph `KG(7,3)` refutation of the
+    CCJK conjecture and `253/225 - ε` cubic lower bound via the extended binary Golay code `G_24`,
+    Steiner system `S(5,8,24)`, 506-vertex Witt octad graph, and polarity graphs, and Cames van
+    Batenburg–Korsky (2026) asymptotic Moore-bound lower bound `(1 - ε) d^t` for all `t ≥ 2` via
+    bipartite flag tensor products and Bruhat odd-even transposition sorting;
+    (2) Independent domination (`Arxiv.«2107.00295».independentDominationEven`,
+    `independentDominationOdd`): Cho–Kim–Kim–Oum (2023) sharp max-degree bounds for isolate-free
+    graphs via leaf-pruning reduction and weighted Caro–Wei;
+    (3) Erdős #975 (`Erdos975.erdos_975.variants.n2_plus_1_strong`, `n2_plus_1`): asymptotic
+    `∑_(n ≤ x) τ(n^2 + 1) = (3/π) x log x + O(x)` via exact hyperbola splitting, Dirichlet
+    convolution `ρ = μ^2 * (χ_4 * 1)`, Abel summation, and `ζ(2) = π^2 / 6`; and
+    (4) Erdős #756 (`Erdos756.erdos_756`, `erdos_756.variants.bhowmick_general`): Bhowmick's
+    (2024) chained regular `k`-gon construction yielding `≥ n / (2(m+1))` distances each of
+    multiplicity `≥ n + m`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+    - "math.MG"
+  msc2020:
+    - "05C35"
+    - "05C69"
+    - "11N37"
+    - "52C10"
+
+sources:
+  - title: "Maximising line subgraphs of diameter at most t; An improved bound for the strong clique index of graphs; Asymptotically attaining the Moore bound"
+    authors:
+      - "Stijn Cambie"
+      - "Wouter Cames van Batenburg"
+      - "Rémi de Joannis de Verclos"
+      - "Ross J. Kang"
+      - "Hitesh Kumar"
+      - "Bojan Mohar"
+      - "Shivaramakrishna Pragada"
+      - "Sam Korsky"
+    type: "paper"
+    location: "SIAM J. Discrete Math. 36 (2022), 939-950; arXiv:2607.02698 (2026); arXiv:2608.03965 (2026); Erdős Problem 934"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `h_one`, `upper`, `ccjk_conjecture_false`, `kmp_liminf`, `lower_liminf`, and `lower_large_t`."
+  - title: "Independent domination of graphs with bounded maximum degree"
+    authors:
+      - "Eun-Kyung Cho"
+      - "Ilkyoo Choi"
+      - "Ringi Kim"
+      - "Boram Park"
+      - "Sang-il Oum"
+    type: "paper"
+    location: "arXiv:2202.09594 (2022), Corollary 1.3; arXiv:2107.00295"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `independentDominationEven` and `independentDominationOdd`."
+  - title: "Divisor sums over quadratic polynomials (Erdős Problem 975)"
+    authors:
+      - "Paul Erdős"
+      - "Christopher Hooley"
+    type: "paper"
+    location: "Erdős Problem 975; J. London Math. Soc. (1952); Acta Math. 110 (1963)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_975.variants.n2_plus_1_strong` and `erdos_975.variants.n2_plus_1`."
+  - title: "A note on rich distances in the plane (Erdős Problem 756)"
+    authors:
+      - "P. Bhowmick"
+    type: "paper"
+    location: "arXiv:2407.01174 (2024); Erdős Problem 756"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `erdos_756.variants.bhowmick_general` and `erdos_756`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/934.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos934.HasFarEdges`, `Erdos934.h`, and six solved variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.IsDominating`, `IsNIndepDominatingSet`, `indepDominationNumber`, and both max-degree bounds verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/975.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos975.Erdos975Sum` and both `X^2 + 1` asymptotic theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/756.lean"
+    relationship: "builds-on"
+    note: "Reproduces `distanceSet`, `distanceMultiplicity`, `richDistances`, `maxRichDistances`, and both solved theorems verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all twelve listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering bounded-degree far-edge extremal numbers
+        including Golay/Witt/flag-graph constructions (`Erdos934`), leaf-pruned weighted Caro–Wei
+        independent domination (`IndependentDomination`), hyperbola-method Dirichlet convolution for
+        `τ(n^2 + 1)` (`Erdos975`), and chained regular polygon rich distances (`Erdos756`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`. All
+    supporting definitions from `FormalConjecturesForMathlib` are reproduced verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.FarEdgesDominationQuadraticDivisorsAndRichDistances.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.FarEdgesDominationQuadraticDivisorsAndRichDistances.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos934, Arxiv.«2107.00295», Erdos975, Erdos756"
+  statements:
+    - source: "Star-graph exact value h_1(d) = d + 1 for d != 2 (Erdős #934)"
+      lean: "Erdos934.erdos_934.variants.h_one"
+      module: "FormalConjecturesProofs.Erdos934FarEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "CCJK (2022, Thm. 6): 2 h_t(d) <= 3 d^t + 2 (Erdős #934)"
+      lean: "Erdos934.erdos_934.variants.upper"
+      module: "FormalConjecturesProofs.Erdos934FarEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "KMP (2026, Lem. 3.1): Odd graph KG(7,3) refutes CCJK conjecture (Erdős #934)"
+      lean: "Erdos934.erdos_934.variants.ccjk_conjecture_false"
+      module: "FormalConjecturesProofs.Erdos934FarEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "KMP (2026, Thm. 1.11): liminf h_3(d)/d^3 >= 253/225 via Witt octad & polarity graphs (Erdős #934)"
+      lean: "Erdos934.erdos_934.variants.kmp_liminf"
+      module: "FormalConjecturesProofs.Erdos934FarEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "CvBK (2026, Cor. 1.2): liminf h_t(d)/d^t >= 1 for all t >= 2 (Erdős #934)"
+      lean: "Erdos934.erdos_934.variants.lower_liminf"
+      module: "FormalConjecturesProofs.Erdos934FarEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "CCJK (2022, Prop. 5): h_t(d) >= (629/1000)^t d^t infinitely often (Erdős #934)"
+      lean: "Erdos934.erdos_934.variants.lower_large_t"
+      module: "FormalConjecturesProofs.Erdos934FarEdgesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Cho–Kim–Kim–Oum (2023, Cor. 1.3): independent domination bound for even max degree"
+      lean: "Arxiv.«2107.00295».independentDominationEven"
+      module: "FormalConjecturesProofs.IndependentDominationFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Cho–Kim–Kim–Oum (2023, Cor. 1.3): independent domination bound for odd max degree"
+      lean: "Arxiv.«2107.00295».independentDominationOdd"
+      module: "FormalConjecturesProofs.IndependentDominationFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Divisor sum asymptote: sum_(n <= x) tau(n^2 + 1) = (3/pi) x log x + O(x) (Erdős #975)"
+      lean: "Erdos975.erdos_975.variants.n2_plus_1_strong"
+      module: "FormalConjecturesProofs.Erdos975DivisorQuadraticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/975.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Divisor sum limit: sum_(n <= x) tau(n^2 + 1) / (x log x) -> c > 0 (Erdős #975)"
+      lean: "Erdos975.erdos_975.variants.n2_plus_1"
+      module: "FormalConjecturesProofs.Erdos975DivisorQuadraticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/975.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Bhowmick (2024): >= n / (2(m+1)) distances of multiplicity >= n + m (Erdős #756)"
+      lean: "Erdos756.erdos_756.variants.bhowmick_general"
+      module: "FormalConjecturesProofs.Erdos756RichDistancesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/756.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Bhowmick (2024): n = O(maxRichDistances n) (Erdős #756)"
+      lean: "Erdos756.erdos_756"
+      module: "FormalConjecturesProofs.Erdos756RichDistancesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/756.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.
