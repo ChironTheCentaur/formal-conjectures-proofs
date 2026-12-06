@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Palomar.AdditiveComplementsCubesDivisorsAndColoring.Challenge",
+  "solution_module": "Palomar.AdditiveComplementsCubesDivisorsAndColoring.Solution",
+  "theorem_names": [
+    "OneTwoThreeConjecture.one_two_three_conjecture",
+    "Erdos1099.erdos_1099.variants.factorial",
+    "Erdos1099.erdos_1099.variants.lcm",
+    "Erdos1099.erdos_1099.variants.ratio_sum",
+    "Erdos867.erdos_867.variants.coppersmith_phillips_lower_bound",
+    "Erdos867.erdos_867.variants.freud",
+    "Erdos829.variants.mahler",
+    "Erdos829.variants.mordell",
+    "Erdos785.erdos_785.variants.narkiewicz",
+    "Erdos785.erdos_785.variants.ruzsa_lower_bound",
+    "Erdos785.erdos_785.variants.chen_fang",
+    "Erdos785.erdos_785.variants.sarkozy_szemeredi",
+    "Erdos785.erdos_785",
+    "Erdos785.erdos_785.variants.ruzsa_upper_bound",
+    "Erdos860.erdos_860.variants.erdos_pomerance_upper",
+    "Erdos860.erdos_860.variants.ruzsa",
+    "Erdos860.erdos_860.variants.erdos_selfridge_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

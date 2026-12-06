@@ -1,0 +1,8 @@
+module
+
+public import FormalConjecturesProofs.OneTwoThreeConjectureFC
+public import FormalConjecturesProofs.Erdos1099DivisorRatiosFC
+public import FormalConjecturesProofs.Erdos867ConsecutiveSumFreeFC
+public import FormalConjecturesProofs.Erdos829CubeSumsFC
+public import FormalConjecturesProofs.Erdos785AdditiveComplementsFC
+public import FormalConjecturesProofs.Erdos860PrimeMultiplesFC

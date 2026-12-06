@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The 1-2-3 Conjecture, Tenenbaum Divisor Ratios, Consecutive-Sum-Free Sets, Sums of Two Cubes, Exact Additive Complements, and Prime Multiples"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of seventeen solved theorems across
+    graph edge-weighting, analytic and combinatorial number theory, Diophantine elliptic curves,
+    and additive bases, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim:
+    (1) The 1-2-3 Conjecture (`OneTwoThreeConjecture.one_two_three_conjecture`): Keusch's (2024)
+    full resolution of the Karoński–Łuczak–Thomason 1-2-3 conjecture for every finite simple graph
+    with no isolated edge, proved cleanly via max-cut flows, bipartite T-joins, normal spanning
+    trees, and exhaustive connected case analysis;
+    (2) Erdős #1099 (`Erdos1099.erdos_1099.variants.factorial`, `lcm`, `ratio_sum`): Tenenbaum's
+    (1987) boundedness of consecutive-divisor ratio sums for `n!` and `lcm(1..n)` and Erdős's
+    ratio-sum corollary, proved 100% elementarily via iterated MVT finite-difference blocks and
+    exponential-potential selection;
+    (3) Erdős #867 (`Erdos867.erdos_867.variants.coppersmith_phillips_lower_bound`, `freud`):
+    Coppersmith–Phillips's (1996) `(13/24) N - O(1)` and Freud's (1993) `19/36` lower bounds for
+    consecutive-sum-free sets via an explicit 9-piece periodic construction of density `6241/11520`;
+    (4) Erdős #829 (`Erdos829.variants.mahler`, `mordell`): Mahler's (1935) `(log n)^(1/4)` (proved
+    to `(log n)^(1/3)`) and Mordell's unboundedness theorem for sums of two positive cubes via
+    Mathlib's `WeierstrassCurve` on `y² = x³ - 48`, a 37-adic formal group, pure-algebraic Vieta
+    every-7-steps positivity, and quadratic naive height parallelogram bounds;
+    (5) Erdős #785 (`Erdos785.erdos_785`, `narkiewicz`, `ruzsa_lower_bound`, `chen_fang`,
+    `sarkozy_szemeredi`, `ruzsa_upper_bound`): Narkiewicz (1959), Sárközy–Szemerédi (1994),
+    Chen–Fang (2015), and Ruzsa (2017, Theorems 1.1 & 1.2) on exact additive complements; and
+    (6) Erdős #860 (`Erdos860.erdos_860.variants.erdos_pomerance_upper`, `ruzsa`,
+    `erdos_selfridge_lower`): Erdős–Pomerance's (1980) `O(n^(3/2)/√log n)` upper bound via
+    weighted Cauchy–Schwarz and Hall's Marriage Theorem, and Ruzsa's (1992) `h(n)/n → ∞` via
+    base-`Q` greedy zero-digit avoidance and CRT.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05C15"
+    - "11N25"
+    - "11B13"
+    - "11D25"
+    - "11G05"
+    - "11A07"
+
+sources:
+  - title: "A solution to the 1-2-3 conjecture"
+    authors:
+      - "Ralph Keusch"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 166 (2024), 183-202 (arXiv:2303.02611)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `OneTwoThreeConjecture.one_two_three_conjecture`.
+  - title: "Sur un problème extrémal en arithmétique"
+    authors:
+      - "Gérald Tenenbaum"
+    type: "paper"
+    location: "Ann. Inst. Fourier 37 (1987), 1-18; Erdős Problem 1099"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `factorial`, `lcm`, and `ratio_sum`.
+  - title: "On a question of Erdős on subsequence sums; Adding numbers - on a problem of P. Erdős"
+    authors:
+      - "Don Coppersmith"
+      - "Steven Phillips"
+      - "Robert Freud"
+    type: "paper"
+    location: "SIAM J. Discrete Math. 9 (1996), 173-177; James Cook Math. Notes (1993); Erdős Problem 867"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `coppersmith_phillips_lower_bound` and `freud`.
+  - title: "On the lattice points on curves of genus 1"
+    authors:
+      - "Kurt Mahler"
+      - "Louis J. Mordell"
+    type: "paper"
+    location: "Proc. London Math. Soc. (2) 39 (1935), 431-466; Erdős Problem 829"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Proves `Erdos829.variants.mahler` and `Erdos829.variants.mordell`.
+  - title: "Exact additive complements; On a conjecture of Sárközy and Szemerédi; Remarks on a conjecture of Hanani"
+    authors:
+      - "Władysław Narkiewicz"
+      - "András Sárközy"
+      - "Endre Szemerédi"
+      - "Yong-Gao Chen"
+      - "Jin-Hui Fang"
+      - "Imre Z. Ruzsa"
+    type: "paper"
+    location: "Colloq. Math. 7 (1959/60), 161-165; Acta Math. Hungar. (1994); Acta Arith. (2015); Q. J. Math. 68 (2017), 227-235; Erdős Problem 785"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `erdos_785`, `narkiewicz`, `sarkozy_szemeredi`, `chen_fang`, `ruzsa_lower_bound`, and `ruzsa_upper_bound`.
+  - title: "Matching the natural numbers up to n with distinct multiples in another interval; Some of my forgotten problems in number theory"
+    authors:
+      - "Paul Erdős"
+      - "Carl Pomerance"
+      - "Imre Z. Ruzsa"
+      - "John L. Selfridge"
+    type: "paper"
+    location: "Indag. Math. 42 (1980), 147-161; Hardy-Ramanujan J. 15 (1992), 34-50; Erdős Problem 860"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `erdos_pomerance_upper`, `ruzsa`, and `erdos_selfridge_lower`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Paper/OneTwoThreeConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `weightedDegree`, `IsVertexColouringWeighting`, `NoIsolatedEdge`, and `one_two_three_conjecture` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1099.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1099.h` and all three variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/867.lean"
+    relationship: "builds-on"
+    note: "Reproduces `ConsecutiveSumFree`, `freud`, and `coppersmith_phillips_lower_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/829.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Set.indicatorOne`, `AdditiveCombinatorics.{sumConv, sumRep}`, `Erdos829.cubes`, `mahler`, and `mordell` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/785.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsAdditiveComplement`, `Erdos785.{counting, aStar, IsExactAdditiveComplement}`, `erdos_785`, and five solved variants verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/860.lean"
+    relationship: "builds-on"
+    note: "Reproduces `HasPrimeMultiples`, `Erdos860.h`, and all three variants verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all seventeen listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs: Keusch 2024 max-cut flow & bipartite T-join
+        engine (`OneTwoThreeConjecture`), iterated MVT finite-difference divisor blocks
+        (`Erdos1099`), 9-piece periodic density `6241/11520` construction (`Erdos867`), 37-adic
+        formal group + Vieta positivity + parallelogram height bound on `y² = x³ - 48` (`Erdos829`),
+        Narkiewicz/Ruzsa/Chen–Fang exact additive complements (`Erdos785`), and weighted
+        Cauchy–Schwarz Hall matching + base-`Q` zero-digit CRT (`Erdos860`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo and axiom audits.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`. All
+    supporting definitions from `FormalConjecturesForMathlib` (`Set.indicatorOne`,
+    `AdditiveCombinatorics.sumConv`, `AdditiveCombinatorics.sumRep`, `IsAdditiveComplement`) are
+    reproduced verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.AdditiveComplementsCubesDivisorsAndColoring.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.AdditiveComplementsCubesDivisorsAndColoring.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
+
+alignment:
+  namespace: "OneTwoThreeConjecture, Erdos1099, Erdos867, Erdos829, Erdos785, Erdos860"
+  statements:
+    - source: "Keusch (2024): The 1-2-3 Conjecture"
+      lean: "OneTwoThreeConjecture.one_two_three_conjecture"
+      module: "FormalConjecturesProofs.OneTwoThreeConjectureFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Paper/OneTwoThreeConjecture.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Tenenbaum (1987): boundedness of h_alpha(n!) (Erdős #1099)"
+      lean: "Erdos1099.erdos_1099.variants.factorial"
+      module: "FormalConjecturesProofs.Erdos1099DivisorRatiosFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1099.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Tenenbaum (1987): boundedness of h_alpha(lcm(1..n)) (Erdős #1099)"
+      lean: "Erdos1099.erdos_1099.variants.lcm"
+      module: "FormalConjecturesProofs.Erdos1099DivisorRatiosFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1099.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Tenenbaum: consecutive divisor ratio sum bound (Erdős #1099)"
+      lean: "Erdos1099.erdos_1099.variants.ratio_sum"
+      module: "FormalConjecturesProofs.Erdos1099DivisorRatiosFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1099.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Coppersmith–Phillips (1996): (13/24) N - O(1) lower bound (Erdős #867)"
+      lean: "Erdos867.erdos_867.variants.coppersmith_phillips_lower_bound"
+      module: "FormalConjecturesProofs.Erdos867ConsecutiveSumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/867.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Freud (1993): 19/36 lower bound (Erdős #867)"
+      lean: "Erdos867.erdos_867.variants.freud"
+      module: "FormalConjecturesProofs.Erdos867ConsecutiveSumFreeFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/867.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Mahler (1935): (log n)^(1/4) representations as sum of two cubes (Erdős #829)"
+      lean: "Erdos829.variants.mahler"
+      module: "FormalConjecturesProofs.Erdos829CubeSumsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/829.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Mordell: unbounded representations as sum of two cubes (Erdős #829)"
+      lean: "Erdos829.variants.mordell"
+      module: "FormalConjecturesProofs.Erdos829CubeSumsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/829.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Narkiewicz (1959): doubling ratios of exact additive complements (Erdős #785)"
+      lean: "Erdos785.erdos_785.variants.narkiewicz"
+      module: "FormalConjecturesProofs.Erdos785AdditiveComplementsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/785.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Ruzsa (2017, Thm. 1.2): lower bound (1 - eps) a*(x)/A(x) (Erdős #785)"
+      lean: "Erdos785.erdos_785.variants.ruzsa_lower_bound"
+      module: "FormalConjecturesProofs.Erdos785AdditiveComplementsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/785.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Chen–Fang (2015, Thm. 0.2): superpolynomial min(A(x), B(x))^M lower bound (Erdős #785)"
+      lean: "Erdos785.erdos_785.variants.chen_fang"
+      module: "FormalConjecturesProofs.Erdos785AdditiveComplementsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/785.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Sárközy–Szemerédi (1994): linear min(A(x), B(x)) lower bound (Erdős #785)"
+      lean: "Erdos785.erdos_785.variants.sarkozy_szemeredi"
+      module: "FormalConjecturesProofs.Erdos785AdditiveComplementsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/785.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Sárközy–Szemerédi (1994): A(x)B(x) - x -> infinity (Erdős #785)"
+      lean: "Erdos785.erdos_785"
+      module: "FormalConjecturesProofs.Erdos785AdditiveComplementsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/785.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Ruzsa (2017, Thm. 1.1): exact additive complements below arbitrary w(x) (Erdős #785)"
+      lean: "Erdos785.erdos_785.variants.ruzsa_upper_bound"
+      module: "FormalConjecturesProofs.Erdos785AdditiveComplementsFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/785.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Pomerance (1980): h(n) = O(n^(3/2)/sqrt(log n)) (Erdős #860)"
+      lean: "Erdos860.erdos_860.variants.erdos_pomerance_upper"
+      module: "FormalConjecturesProofs.Erdos860PrimeMultiplesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/860.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Ruzsa (1992): h(n)/n -> infinity (Erdős #860)"
+      lean: "Erdos860.erdos_860.variants.ruzsa"
+      module: "FormalConjecturesProofs.Erdos860PrimeMultiplesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/860.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Selfridge (1980): h(n) >= (3 - eps) n infinitely often (Erdős #860)"
+      lean: "Erdos860.erdos_860.variants.erdos_selfridge_lower"
+      module: "FormalConjecturesProofs.Erdos860PrimeMultiplesFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/860.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.
