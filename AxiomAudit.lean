@@ -441,3 +441,9 @@ public import FormalConjecturesProofs
 #print axioms Erdos748.erdos_748.variants.asymptotic
 #print axioms Erdos480.erdos_480.variants.chung_graham
 #print axioms Erdos480.erdos_480.variants.chung_graham_best_possible
+#print axioms Erdos1092.f_asymptotic_2
+#print axioms Erdos1092.f_asymptotic_general
+#print axioms Erdos997.erdos_997.variants.lacunary
+#print axioms Erdos997.erdos_997.variants.irrational
+#print axioms Erdos763.erdos_763.variants.montgomery_vaughan
+#print axioms Erdos763.erdos_763.variants.erdos_fuchs

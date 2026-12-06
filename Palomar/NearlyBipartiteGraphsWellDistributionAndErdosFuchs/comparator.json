@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.NearlyBipartiteGraphsWellDistributionAndErdosFuchs.Challenge",
+  "solution_module": "Palomar.NearlyBipartiteGraphsWellDistributionAndErdosFuchs.Solution",
+  "theorem_names": [
+    "Erdos1092.f_asymptotic_2",
+    "Erdos1092.f_asymptotic_general",
+    "Erdos997.erdos_997.variants.lacunary",
+    "Erdos997.erdos_997.variants.irrational",
+    "Erdos763.erdos_763.variants.montgomery_vaughan",
+    "Erdos763.erdos_763.variants.erdos_fuchs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

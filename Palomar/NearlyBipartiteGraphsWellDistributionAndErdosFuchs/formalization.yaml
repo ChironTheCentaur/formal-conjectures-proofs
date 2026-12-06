@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Nearly Bipartite Graphs, Well-Distribution Modulo One, and the Erdős-Fuchs / Montgomery-Vaughan Theorem"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of six solved theorems across graph
+    coloring, Diophantine uniform distribution, and additive number theory, matching
+    `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #1092 (`Erdos1092.f_asymptotic_2`, `Erdos1092.f_asymptotic_general`): refutation of
+    the linear edge-budget admissibility conjecture via deterministic projective-plane cube-surface
+    quadrangulations `projCube R` (discrete Green's theorem non-3-colorability plus antipodal
+    hyperplane-cut averaging showing every m-vertex subgraph is made bipartite by removing at most
+    `15 m / (4 R + 3)` edges);
+    (2) Erdős #997 (`Erdos997.erdos_997.variants.lacunary`, `erdos_997.variants.irrational`):
+    Erdős's almost-everywhere non-well-distribution theorem for lacunary sequences `{α n_k}` and
+    the Champagne–Le–Liu–Wooley (2024) theorem establishing the existence of an irrational `α` for
+    which `{α p_n}` is not well-distributed; and
+    (3) Erdős #763 (`Erdos763.erdos_763.variants.montgomery_vaughan`, `erdos_763.variants.erdos_fuchs`):
+    the Montgomery–Vaughan (1990) improvement `o(N^(1/4))` and the classical Erdős–Fuchs (1956)
+    `o(N^(1/4) / sqrt(log N))` obstruction to linear additive representation counts
+    `∑_(n ≤ N) (1_A ∗ 1_A)(n) = c N + E(N)`, proved via radial differences `f(r e^(iθ)) - f(r^2 e^(iθ))`,
+    a Fejér triangle lower bound, radial IVT branch selection, and Parseval's identity.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05C15"
+    - "11K06"
+    - "11B34"
+
+sources:
+  - title: "On nearly bipartite graphs"
+    authors:
+      - "Vojtěch Rödl"
+    type: "paper"
+    location: "Graph Theory, Combinatorics, and Algorithms (Kalamazoo 1982); Erdős Problem 1092"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos1092.f_asymptotic_2` and `Erdos1092.f_asymptotic_general`."
+  - title: "Problems and results on diophantine approximations; Well-distribution modulo one and the primes"
+    authors:
+      - "Paul Erdős"
+      - "J. Champagne"
+      - "T. Le"
+      - "Y.-R. Liu"
+      - "T. D. Wooley"
+    type: "paper"
+    location: "Compositio Math. (1964), 52-65; arXiv:2406.19491 (2024); Erdős Problem 997"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos997.erdos_997.variants.lacunary` and `Erdos997.erdos_997.variants.irrational`."
+  - title: "On the Erdős-Fuchs theorems; On a problem of additive number theory"
+    authors:
+      - "Hugh L. Montgomery"
+      - "Robert C. Vaughan"
+      - "Paul Erdős"
+      - "W. H. J. Fuchs"
+    type: "paper"
+    location: "J. London Math. Soc. (1956), 67-73; Analytic Number Theory (1990), 331-338; Erdős Problem 763"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos763.erdos_763.variants.montgomery_vaughan` and `Erdos763.erdos_763.variants.erdos_fuchs`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1092.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1092.IsAdmissible`, `f_asymptotic_2`, and `f_asymptotic_general` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/997.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsLacunary`, `Erdos997.IsWellDistributed`, `lacunary`, and `irrational` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/763.lean"
+    relationship: "builds-on"
+    note: "Reproduces `sumRep`, `erdos_763.variants.montgomery_vaughan`, and `erdos_763.variants.erdos_fuchs` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all six listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering projective-plane cube-surface
+        quadrangulations (`Erdos1092`), measure-theoretic lacunary and nested-interval prime
+        non-well-distribution (`Erdos997`), and elementary complex-analytic Fejér/Parseval radial
+        differences (`Erdos763`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.NearlyBipartiteGraphsWellDistributionAndErdosFuchs.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.NearlyBipartiteGraphsWellDistributionAndErdosFuchs.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos1092, Erdos997, Erdos763"
+  statements:
+    - source: "Rödl: no admissible edge-budget function g for r = 2 satisfies n = O(g(n)) (Erdős #1092)"
+      lean: "Erdos1092.f_asymptotic_2"
+      module: "FormalConjecturesProofs.Erdos1092RodlNearlyBipartiteFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1092.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Rödl: general r >= 2 linear admissibility disproof (Erdős #1092)"
+      lean: "Erdos1092.f_asymptotic_general"
+      module: "FormalConjecturesProofs.Erdos1092RodlNearlyBipartiteFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/1092.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1964): lacunary sequences {α n_k} are not well-distributed for a.e. α (Erdős #997)"
+      lean: "Erdos997.erdos_997.variants.lacunary"
+      module: "FormalConjecturesProofs.Erdos997WellDistributedFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/997.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Champagne–Le–Liu–Wooley (2024): existence of irrational α with {α p_n} not well-distributed (Erdős #997)"
+      lean: "Erdos997.erdos_997.variants.irrational"
+      module: "FormalConjecturesProofs.Erdos997WellDistributedFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/997.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Montgomery–Vaughan (1990): ∑_(n ≤ N) (1_A ∗ 1_A)(n) = c N + o(N^(1/4)) is impossible (Erdős #763)"
+      lean: "Erdos763.erdos_763.variants.montgomery_vaughan"
+      module: "FormalConjecturesProofs.Erdos763MontgomeryVaughanFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/763.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Fuchs (1956): ∑_(n ≤ N) (1_A ∗ 1_A)(n) = c N + o(N^(1/4) / sqrt(log N)) is impossible (Erdős #763)"
+      lean: "Erdos763.erdos_763.variants.erdos_fuchs"
+      module: "FormalConjecturesProofs.Erdos763MontgomeryVaughanFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/763.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.
