@@ -1,0 +1,253 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unit-Distance Chromatic Numbers, Kaplansky's u-Invariant, Tree Packings, Odd-Cycle Ramsey Numbers, and Pairwise LCM Sets"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of fifteen solved theorems across
+    discrete geometry, quadratic forms over fields, extremal graph theory, multicolour Ramsey
+    theory, and multiplicative combinatorics, matching `google-deepmind/formal-conjectures` at
+    commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #704 (`Erdos704.erdos_704.variants.frankl_wilson`, `parts.i`): Frankl and Wilson's
+    (1981) `(1 - ε) 1.2^n` chromatic lower bound for the unit-distance graph on `ℝ^n` via
+    elementary Chebyshev short-interval primes and `ZMod p` incidence operators, paired with the
+    `9^n` exponential upper bound via Zorn's Lemma, Haar ball volume packing, and Tychonoff
+    compactness;
+    (2) Kaplansky's u-invariant (`KaplanskyUInvariant.u_invariant_values.variants.not_three`,
+    `not_five`, `not_seven`): Kaplansky's (1953) and Elman–Lam's (1973) theorems ruling out
+    `u(F) ∈ {3, 5, 7}` over every field of characteristic not 2 via diagonalization,
+    Brahmagupta–Fibonacci identities, Householder Witt cancellation, and 3-fold Pfister
+    hyperbolicity;
+    (3) Erdős #743 (`Erdos743.erdos_743.variants.stars_or_paths`, `all_but_two_stars`): Gyárfás
+    and Lehel's (1978) tree-packing theorems for `K_n` when all trees are stars or paths or when
+    all but two are stars;
+    (4) Erdős #554 (`Erdos554.erdos_554.variants.lower_bound`, `upper_bound`, `acjmr`,
+    `day_johnson`): Bondy–Erdős (1973) and Erdős–Graham (1975) lower and upper bounds, Axenovich–
+    Cames van Batenburg–Janzer–Michel–Rundström's (2026) `(4n - 2)^k k^(k/n) + 1` upper bound via
+    BFS-layer coloring and strong-induction weight bounds, and Day–Johnson's (2017) exponential
+    improvement via Bohman–Holzman (2003) separated vectors and lexicographic products; and
+    (5) Erdős #441 (`Erdos441.erdos_441.variants.lower_bound`, `erdos_upper_bound`,
+    `chen_dai_upper_bound`, `chen`): Erdős's (1951) `√(9/8 N)` lower and `√(4N)` upper bounds,
+    Chen's (1998) asymptotic `g(N) ~ √(9/8 N)`, and Dai–Chen's (2006) `O(√(N / log N) log log N)`
+    error bound via an elementary multi-prime bilinear product theorem.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+    - "math.RA"
+  msc2020:
+    - "05C15"
+    - "05C55"
+    - "05C70"
+    - "11E04"
+    - "11B83"
+
+sources:
+  - title: "Intersection theorems with geometric consequences"
+    authors:
+      - "Peter Frankl"
+      - "Richard M. Wilson"
+    type: "paper"
+    location: "Combinatorica 1 (1981), 357-368; Erdős Problem 704"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `frankl_wilson` and `parts.i`.
+  - title: "Quadratic forms; Introduction to quadratic forms over fields"
+    authors:
+      - "Irving Kaplansky"
+      - "Richard Elman"
+      - "Tsit-Yuen Lam"
+    type: "paper"
+    location: "J. Math. Soc. Japan 5 (1953), 200-207; Lam GSM 67 Prop. XI.6.8"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `not_three`, `not_five`, and `not_seven`.
+  - title: "Packing trees of different order into K_n"
+    authors:
+      - "András Gyárfás"
+      - "Jenő Lehel"
+    type: "paper"
+    location: "Colloq. Math. Soc. János Bolyai 18 (1978), 463-469; Erdős Problem 743"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `stars_or_paths` and `all_but_two_stars`.
+  - title: "An improved upper bound for the multicolour Ramsey number of odd cycles; Multicolour Ramsey numbers of odd cycles; Ramsey numbers for cycles in graphs"
+    authors:
+      - "Maria Axenovich"
+      - "Wouter Cames van Batenburg"
+      - "Oliver Janzer"
+      - "Lukas Michel"
+      - "Mikael Rundström"
+      - "A. Nicholas Day"
+      - "J. Robert Johnson"
+      - "J. Adrian Bondy"
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    type: "paper"
+    location: "JCTB 179 (2026), 293-298; JCTB 124 (2017), 56-63; JCTB 14 (1973), 46-54; Erdős Problem 554"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `lower_bound`, `upper_bound`, `acjmr`, and `day_johnson`.
+  - title: "Sequences with bounded l.c.m. of each pair of terms (I & II)"
+    authors:
+      - "Paul Erdős"
+      - "Yong-Gao Chen"
+      - "Li-Xia Dai"
+    type: "paper"
+    location: "Mat. Lapok (1951), 233; Acta Arith. 85 (1998), 71-95; Acta Arith. 122 (2006), 315-326; Erdős Problem 441"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `lower_bound`, `erdos_upper_bound`, `chen_dai_upper_bound`, and `chen`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/704.lean"
+    relationship: "builds-on"
+    note: "Reproduces `unitDistanceGraph`, `frankl_wilson`, and `parts.i` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Paper/KaplanskyUInvariant.lean"
+    relationship: "builds-on"
+    note: "Reproduces `QuadraticForm.anisotropicDims`, `IsUInvariant`, `not_three`, `not_five`, and `not_seven` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/743.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos743.IsPacking`, `stars_or_paths`, and `all_but_two_stars` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/554.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.multicolourGraphRamsey`, `lower_bound`, `upper_bound`, `acjmr`, and `day_johnson` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/441.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos441.g`, `lower_bound`, `erdos_upper_bound`, `chen_dai_upper_bound`, and `chen` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all fifteen listed theorems
+    using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs covering Frankl–Wilson unit-distance chromatic
+        bounds (`Erdos704`), Kaplansky/Elman–Lam quadratic form u-invariant obstructions
+        (`KaplanskyUInvariant`), Gyárfás–Lehel tree packing (`Erdos743`), Bondy–Erdős / ACJMR 2026
+        / Day–Johnson odd-cycle Ramsey bounds (`Erdos554`), and Erdős / Chen / Dai–Chen pairwise
+        LCM bounds (`Erdos441`).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`. All
+    supporting definitions from `FormalConjecturesForMathlib` (`QuadraticForm.anisotropicDims`,
+    `SimpleGraph.multicolourGraphRamsey`) are reproduced verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.UnitDistanceQuadraticFormsTreePackingRamseyAndLcm.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.UnitDistanceQuadraticFormsTreePackingRamseyAndLcm.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos704, KaplanskyUInvariant, Erdos743, Erdos554, Erdos441"
+  statements:
+    - source: "Frankl–Wilson (1981): 1.2^n chromatic lower bound (Erdős #704)"
+      lean: "Erdos704.erdos_704.variants.frankl_wilson"
+      module: "FormalConjecturesProofs.Erdos704UnitDistChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/704.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Frankl–Wilson + Haar packing: exponential growth of chi(G_n) (Erdős #704)"
+      lean: "Erdos704.erdos_704.parts.i"
+      module: "FormalConjecturesProofs.Erdos704UnitDistChromaticFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/704.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Kaplansky (1953): u(F) != 3"
+      lean: "KaplanskyUInvariant.u_invariant_values.variants.not_three"
+      module: "FormalConjecturesProofs.KaplanskyUInvariantFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Paper/KaplanskyUInvariant.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Lam Prop. XI.6.8: u(F) != 5"
+      lean: "KaplanskyUInvariant.u_invariant_values.variants.not_five"
+      module: "FormalConjecturesProofs.KaplanskyUInvariantFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Paper/KaplanskyUInvariant.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Elman–Lam (1973): u(F) != 7"
+      lean: "KaplanskyUInvariant.u_invariant_values.variants.not_seven"
+      module: "FormalConjecturesProofs.KaplanskyUInvariantFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Paper/KaplanskyUInvariant.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Gyárfás–Lehel (1978): packing stars or paths (Erdős #743)"
+      lean: "Erdos743.erdos_743.variants.stars_or_paths"
+      module: "FormalConjecturesProofs.Erdos743TreePackingFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/743.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Gyárfás–Lehel (1978): packing all but two stars (Erdős #743)"
+      lean: "Erdos743.erdos_743.variants.all_but_two_stars"
+      module: "FormalConjecturesProofs.Erdos743TreePackingFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/743.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Bondy–Erdős (1973): n 2^k + 1 lower bound (Erdős #554)"
+      lean: "Erdos554.erdos_554.variants.lower_bound"
+      module: "FormalConjecturesProofs.Erdos554OddCycleRamseyFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/554.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős–Graham (1975): 2n (k+2)! upper bound (Erdős #554)"
+      lean: "Erdos554.erdos_554.variants.upper_bound"
+      module: "FormalConjecturesProofs.Erdos554OddCycleRamseyFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/554.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "ACJMR (2026): (4n - 2)^k k^(k/n) + 1 upper bound (Erdős #554)"
+      lean: "Erdos554.erdos_554.variants.acjmr"
+      module: "FormalConjecturesProofs.Erdos554OddCycleRamseyFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/554.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Day–Johnson (2017): 2n (2 + c)^(k-1) lower bound (Erdős #554)"
+      lean: "Erdos554.erdos_554.variants.day_johnson"
+      module: "FormalConjecturesProofs.Erdos554OddCycleRamseyFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/554.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1951): sqrt(9/8 N) - C lower bound (Erdős #441)"
+      lean: "Erdos441.erdos_441.variants.lower_bound"
+      module: "FormalConjecturesProofs.Erdos441PairwiseLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/441.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős (1951): sqrt(4N) + C upper bound (Erdős #441)"
+      lean: "Erdos441.erdos_441.variants.erdos_upper_bound"
+      module: "FormalConjecturesProofs.Erdos441PairwiseLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/441.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Dai–Chen (2006): O(sqrt(N / log N) log log N) error bound (Erdős #441)"
+      lean: "Erdos441.erdos_441.variants.chen_dai_upper_bound"
+      module: "FormalConjecturesProofs.Erdos441PairwiseLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/441.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Chen (1998): g(N) ~ sqrt(9/8 N) asymptotic (Erdős #441)"
+      lean: "Erdos441.erdos_441.variants.chen"
+      module: "FormalConjecturesProofs.Erdos441PairwiseLcmFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/441.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.

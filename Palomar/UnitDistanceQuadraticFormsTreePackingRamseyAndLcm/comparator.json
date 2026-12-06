@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Palomar.UnitDistanceQuadraticFormsTreePackingRamseyAndLcm.Challenge",
+  "solution_module": "Palomar.UnitDistanceQuadraticFormsTreePackingRamseyAndLcm.Solution",
+  "theorem_names": [
+    "Erdos704.erdos_704.variants.frankl_wilson",
+    "Erdos704.erdos_704.parts.i",
+    "KaplanskyUInvariant.u_invariant_values.variants.not_three",
+    "KaplanskyUInvariant.u_invariant_values.variants.not_five",
+    "KaplanskyUInvariant.u_invariant_values.variants.not_seven",
+    "Erdos743.erdos_743.variants.stars_or_paths",
+    "Erdos743.erdos_743.variants.all_but_two_stars",
+    "Erdos554.erdos_554.variants.lower_bound",
+    "Erdos554.erdos_554.variants.upper_bound",
+    "Erdos554.erdos_554.variants.acjmr",
+    "Erdos554.erdos_554.variants.day_johnson",
+    "Erdos441.erdos_441.variants.lower_bound",
+    "Erdos441.erdos_441.variants.erdos_upper_bound",
+    "Erdos441.erdos_441.variants.chen_dai_upper_bound",
+    "Erdos441.erdos_441.variants.chen"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
