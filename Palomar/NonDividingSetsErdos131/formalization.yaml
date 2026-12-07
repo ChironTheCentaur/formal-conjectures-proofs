@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Non-Dividing Sets: ELRSS Bound and Disproof of N^(1/2-o(1)) (Erdős #131)"
+  description: >-
+    Standalone Lean 4 / Mathlib clean-room formalizations of two `category research solved`
+    theorems in `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/131.lean`)
+    at commit `3c015386985e74819d9e30929dda3ed181f2d08e`:
+    (1) `Erdos131.erdos_131.variants.elrss` (Erdős–Lev–Rauzy–Sándor–Sárközy 1999): every
+    non-dividing subset `A ⊆ {1, ..., N}` satisfies `F(N) < 3 √N + 1`, proved via reduction to
+    zero-sum-free subsets of `ZMod (max A)`, Hamidoune's symmetric atom growth bound, Kemperman-type
+    double-counting / Abel-summation increment bounds, and deterministic two-sided sequence
+    recursion; and
+    (2) `Erdos131.erdos_131` (main Erdős Problem 131): `¬ ∃ f → 0, ∀ᶠ N, N^(1/2 - f N) < F(N)`,
+    proved via `F(N) ≤ 10^10000 · N^(45/100)` using a clean-room mutual 1D/2D induction on
+    non-averaging sets in intervals and integer ellipses combining finite Fourier lifting, 2D
+    Gauss and 3D Hermite lattice reduction, and 2D convex geometry (Radon, Helly, and floating-body
+    parallelogram cap).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B75"
+    - "11B30"
+
+sources:
+  - title: "Greedy algorithm, arithmetic progressions, subset sums and divisibility; Sharp bound for the Erdős–Straus non-averaging set problem"
+    authors:
+      - "Paul Erdős"
+      - "Vsevolod Lev"
+      - "Gérard Rauzy"
+      - "Csaba Sándor"
+      - "András Sárközy"
+      - "Huy Tuan Pham"
+      - "Dmitrii Zakharov"
+    type: "paper"
+    location: "Discrete Math. 200 (1999), 119-135; arXiv:2410.14624 (2024); Erdős Problem 131"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos131.erdos_131.variants.elrss` and `Erdos131.erdos_131`."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/131.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos131.NonDividing`, its `Decidable` instance, `Erdos131.F`, and both theorems verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of both listed theorems using
+    only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs of ELRSS (1999) `F(N) < 3 √N + 1` and the
+        sub-square-root bound `F(N) ≪ N^(0.45)` disproving `F(N) > N^(1/2 - o(1))` (Erdős #131).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
+    independent `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration (public and private) in `Palomar.NonDividingSetsErdos131.Challenge` was checked for exact
+    kernel ConstantInfo match against `Palomar.NonDividingSetsErdos131.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
+    `nanoda_bin`.
+
+alignment:
+  namespace: "Erdos131"
+  statements:
+    - source: "ELRSS (1999): F(N) < 3 √N + 1 for non-dividing subsets of {1, ..., N} (Erdős #131)"
+      lean: "Erdos131.erdos_131.variants.elrss"
+      module: "FormalConjecturesProofs.Erdos131NonDividingFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/131.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+    - source: "Erdős Problem 131 (disproved): ¬ ∃ f → 0, ∀ᶠ N, N^(1/2 - f(N)) < F(N)"
+      lean: "Erdos131.erdos_131"
+      module: "FormalConjecturesProofs.Erdos131NonDividingFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/131.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.

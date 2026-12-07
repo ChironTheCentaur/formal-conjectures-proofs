@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.NonDividingSetsErdos131.Challenge",
+  "solution_module": "Palomar.NonDividingSetsErdos131.Solution",
+  "theorem_names": [
+    "Erdos131.erdos_131.variants.elrss",
+    "Erdos131.erdos_131"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
