@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.PermutationsHallRatioIncidenceAndGraphs.Challenge",
+  "solution_module": "Palomar.PermutationsHallRatioIncidenceAndGraphs.Solution",
+  "theorem_names": [
+    "Green87.green_87.variants.exists_tendsto",
+    "HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber",
+    "Erdos669.erdos_669.variants.upper_bound",
+    "Erdos669.erdos_669.variants.k_two",
+    "Erdos669.erdos_669.variants.limit_le",
+    "Erdos668.erdos_668.variants.four_points",
+    "Erdos668.erdos_668.parts.ii",
+    "Erdos133.erdos_133.variants.lower_bound",
+    "Erdos533.erdos_533.variants.delta_four_eq_zero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
