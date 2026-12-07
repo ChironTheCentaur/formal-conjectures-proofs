@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.Green87FixedSetConvergence.Challenge",
+  "solution_module": "Palomar.Green87FixedSetConvergence.Solution",
+  "theorem_names": [
+    "Green87.green_87.variants.exists_tendsto"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
