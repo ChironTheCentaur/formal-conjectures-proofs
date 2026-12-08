@@ -1262,7 +1262,7 @@ def gammaFactor (s : ℂ) : ℂ :=
 structure HasCompletedDedekindZeta (Z ξ : ℂ → ℂ) : Prop where
   isZeta : ERH.IsDedekindZeta K Z
   diff_xi : Differentiable ℂ ξ
-  xi_eq : ∀ s : ℂ, s ≠ 0 → s ≠ 1 → ξ s = s * (s - 1) * gammaFactor K s * Z s
+  xi_eq : ∀ s : ℂ, (∀ m : ℕ, s ≠ -(m : ℂ)) → s ≠ 1 → ξ s = s * (s - 1) * gammaFactor K s * Z s
   func_eq : ∀ s : ℂ, ξ (1 - s) = ξ s
   strip_growth :
     ∃ c < Real.pi / 2, ∃ B : ℝ,
@@ -1344,10 +1344,18 @@ theorem hasConvexDedekindZeta_of_completed {Z ξ : ℂ → ℂ}
     have hs0 : s ≠ 0 := fun h => by rw [h, Complex.zero_re] at hs; norm_num at hs
     have hs1 : s ≠ 1 := fun h => by rw [h, Complex.one_re] at hs; norm_num at hs
     have h1ms_re : (1 - s).re = 3 / 2 := by simp [hs]; norm_num
-    have h1ms0 : 1 - s ≠ 0 := fun h => by rw [h, Complex.zero_re] at h1ms_re; norm_num at h1ms_re
+    have h1ms_np : ∀ m : ℕ, 1 - s ≠ -(m : ℂ) := fun m h => by
+      have hre := congr_arg Complex.re h
+      simp only [h1ms_re, Complex.neg_re, Complex.natCast_re] at hre
+      linarith [Nat.cast_nonneg (α := ℝ) m]
+    have hs_np : ∀ m : ℕ, s ≠ -(m : ℂ) := fun m h => by
+      have hre := congr_arg Complex.re h
+      simp only [hs, Complex.neg_re, Complex.natCast_re] at hre
+      have hm : (2 * m : ℕ) = 1 := by exact_mod_cast (by linarith : (2 * m : ℝ) = 1)
+      omega
     have h1ms1 : 1 - s ≠ 1 := fun h => by rw [h, Complex.one_re] at h1ms_re; norm_num at h1ms_re
     have hfe := hcomp.func_eq s
-    rw [hcomp.xi_eq (1 - s) h1ms0 h1ms1, hcomp.xi_eq s hs0 hs1] at hfe
+    rw [hcomp.xi_eq (1 - s) h1ms_np h1ms1, hcomp.xi_eq s hs_np hs1] at hfe
     have hpoly : (1 - s) * (1 - s - 1) = s * (s - 1) := by ring
     rw [hpoly] at hfe
     have hmul_ne : s * (s - 1) ≠ 0 := mul_ne_zero hs0 (sub_ne_zero.mpr hs1)
@@ -1579,14 +1587,19 @@ theorem hasConvexDedekindZeta_of_completed {Z ξ : ℂ → ℂ}
       have hq_diff : DifferentiableAt ℂ q 1 :=
         (hcomp.diff_xi 1).div (differentiableAt_id.mul hgf_diff1) (by simp [hgf1_ne])
       have hq_eq_g_ne : ∀ᶠ s in 𝓝[≠] (1 : ℂ), g s = q s := by
-        have hnhds : ({0} : Set ℂ)ᶜ ∈ 𝓝 (1 : ℂ) :=
-          isOpen_compl_singleton.mem_nhds one_ne_zero
+        have hnhds : {s : ℂ | 0 < s.re} ∈ 𝓝 (1 : ℂ) :=
+          (isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by simp)
         have hgf_ne_ev : ∀ᶠ s in 𝓝 (1 : ℂ), gammaFactor K s ≠ 0 :=
           hgf_diff1.continuousAt.eventually_ne hgf1_ne
         filter_upwards [nhdsWithin_le_nhds hnhds, nhdsWithin_le_nhds hgf_ne_ev,
-          self_mem_nhdsWithin] with s hs0 hgf_ne hs1
-        simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hs0 hs1
-        have hxi := hcomp.xi_eq s hs0 hs1
+          self_mem_nhdsWithin] with s hs_pos hgf_ne hs1
+        simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hs_pos hs1
+        have hs_np : ∀ m : ℕ, s ≠ -(m : ℂ) := fun m h => by
+          have hre := congr_arg Complex.re h
+          simp only [Complex.neg_re, Complex.natCast_re] at hre
+          linarith [Nat.cast_nonneg (α := ℝ) m]
+        have hs0 : s ≠ 0 := by simpa using hs_np 0
+        have hxi := hcomp.xi_eq s hs_np hs1
         simp only [g, hs1, ↓reduceIte, q, hxi]
         have hden : s * gammaFactor K s ≠ 0 := mul_ne_zero hs0 hgf_ne
         field_simp
