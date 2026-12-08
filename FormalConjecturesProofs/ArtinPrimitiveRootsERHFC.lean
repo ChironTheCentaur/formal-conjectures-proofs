@@ -32,44 +32,10 @@ verbatim from `FormalConjecturesProofs.Artin.ArtinERH`.
 
 set_option autoImplicit false
 
-namespace Nat
-
-/-- `n.squarefreePart` is the unique `a₀ : ℕ` such that `a₀` is squarefree and `n = a₀ * b ^ 2`,
-for some `b : ℕ`. -/
-def squarefreePart (n : ℕ) : ℕ := n.factorization.prod fun (p e : ℕ) ↦ p ^ (e % 2)
-
-end Nat
-
 open ERH
 open scoped Topology Nat
 
 namespace ArtinPrimitiveRootsConjecture
-
-open Polynomial in
-/-- **Hooley's hypothesis** for `a`: the Riemann hypothesis holds for the Dedekind zeta function
-of the Kummer field `ℚ(ζ_k, a^{1/k})`, the splitting field of `X^k - a` over `ℚ`, for every
-squarefree `k`. -/
-def HooleyHypothesis (a : ℤ) : Prop :=
-  ∀ k : ℕ, Squarefree k →
-    letI := NumberField.of_module_finite ℚ (X ^ k - C (a : ℚ)).SplittingField
-    ExtendedRiemannHypothesis (X ^ k - C (a : ℚ)).SplittingField
-
-/-- Let `S(a)` be the set of primes such that `a` is a primitive root modulo `p`. -/
-abbrev S (a : ℤ) : Set ℕ :=
-  {p : ℕ | p.Prime ∧ orderOf (a : ZMod p) = (p-1 : ℕ)}
-
-/-- **Artin's Constant**: `∏_{p prime} (1 - 1 / (p * (p - 1)))`. -/
-noncomputable def ArtinConstant : ℝ :=
-  ∏' p : Nat.Primes, (1 - 1 / (p * (p - 1)) : ℝ)
-
-/-- Odd-power correction factor `∏_{p ∣ m} p * (p - 2) / (p^2 - p - 1)`. -/
-noncomputable def powCorrectionFactor (m : ℕ) : ℝ :=
-  ∏ p ∈ m.primeFactors, p * (p - 2 : ℝ) / (p ^ 2 - p - 1)
-
-/-- Entanglement correction factor for `a = b^m` when `b.squarefreePart ≡ 1 [MOD 4]`. -/
-noncomputable def entanglementFactor (b : ℕ) (m : ℕ) : ℝ :=
-  (1 - (∏ p ∈ (b.squarefreePart.gcd m).primeFactors, 1 / (2 - p : ℝ)) *
-    (∏ p ∈ b.squarefreePart.primeFactors \ m.primeFactors, 1 / (1 + p - p ^ 2 : ℝ)))
 
 private lemma hooley_bridge {a : ℤ} (h : HooleyHypothesis a) :
     ∀ k : ℕ, Squarefree k →

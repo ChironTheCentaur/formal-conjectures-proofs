@@ -15,6 +15,7 @@ limitations under the License.
 -/
 module
 
+public import FormalConjecturesProofs.Artin.PalomarSharedDefs
 public import Mathlib.Analysis.Complex.PhragmenLindelof
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.NumberTheory.EulerProduct.ExpLog
@@ -50,23 +51,6 @@ set_option autoImplicit false
 
 open Complex Filter Ideal IsDedekindDomain NumberField UniqueFactorizationMonoid
 open scoped BigOperators Topology LSeries.notation
-
-namespace ERH
-
-/-- `Z` is a Dedekind zeta function of the number field `K`: it is holomorphic away from `s = 1`
-and agrees with the Dedekind zeta series of `K` on `Re s > 1`, where that series converges.
-Copied verbatim from `FormalConjectures/Millennium/RiemannHypothesis.lean`. -/
-def IsDedekindZeta (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ) : Prop :=
-  DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ s : ℂ, 1 < s.re → Z s = NumberField.dedekindZeta K s
-
-/-- The **Extended Riemann Hypothesis** for a number field `K`: every zero of (the analytic
-continuation of) the Dedekind zeta function `ζ_K` in the critical strip `0 < Re s < 1` has
-real part `1 / 2`.
-Copied verbatim from `FormalConjectures/Millennium/RiemannHypothesis.lean`. -/
-def ExtendedRiemannHypothesis (K : Type*) [Field K] [NumberField K] : Prop :=
-  ∀ Z : ℂ → ℂ, IsDedekindZeta K Z → ∀ s : ℂ, 0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2
-
-end ERH
 
 namespace ArtinLayerB
 
