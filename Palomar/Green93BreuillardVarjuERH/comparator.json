@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.Green93BreuillardVarjuERH.Challenge",
+  "solution_module": "Palomar.Green93BreuillardVarjuERH.Solution",
+  "theorem_names": [
+    "Green93.green_93.variants.breuillard_varju"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

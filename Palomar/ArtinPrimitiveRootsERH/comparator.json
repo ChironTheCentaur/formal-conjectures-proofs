@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.ArtinPrimitiveRootsERH.Challenge",
+  "solution_module": "Palomar.ArtinPrimitiveRootsERH.Solution",
+  "theorem_names": [
+    "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.i",
+    "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii",
+    "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one",
+    "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

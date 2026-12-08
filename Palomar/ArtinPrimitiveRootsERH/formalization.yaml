@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hooley's Theorem on Artin's Primitive Root Conjecture under ERH"
+  description: >-
+    Complete, sorry-free Lean 4.35.0 / Mathlib formalization of all four ERH-conditional density
+    theorems for Artin's conjecture on primitive roots in `google-deepmind/formal-conjectures`
+    (`FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @
+    `18f6ef9d92b92f79bfa97afddfd781152d51db89`). Proves the unconditional analytic continuation and
+    functional equation of the Dedekind zeta function of every number field `K` (via multidimensional
+    Gaussian lattice Poisson summation and Hecke theta functions), a zero-Hadamard
+    Borel–Carathéodory + 2nd-order Cesàro Perron effective explicit formula for `ψ_K(x)` under
+    verbatim `ERH.ExtendedRiemannHypothesis`, Kummer field degrees, conductors, discriminants,
+    complete prime splitting, Selberg-sieve Brun–Titchmarsh, and Hooley's four-range sieve assembly.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N37"
+    - "11R42"
+    - "11A07"
+
+sources:
+  - title: "On Artin's conjecture"
+    authors:
+      - "Christopher Hooley"
+    type: "paper"
+    location: "J. Reine Angew. Math. 225 (1967), 209–220"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves positive prime density and the exact Artin constant / odd-power / entanglement
+      density formulas under `HooleyHypothesis a`.
+  - title: "Character sums for primitive root densities"
+    authors:
+      - "Hendrik W. Lenstra, Jr."
+      - "Pieter Moree"
+      - "Peter Stevenhagen"
+    type: "paper"
+    location: "arXiv:1112.4816 (2014), Eqs. (1.2), (1.4)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Matches the exact odd-power correction factor and quadratic entanglement factor in the two
+      power-variant density theorems.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/18f6ef9d92b92f79bfa97afddfd781152d51db89/FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Reproduces `HooleyHypothesis`, `S`, `ArtinConstant`, `powCorrectionFactor`,
+      `entanglementFactor`, and all four `conditional_artin_primitive_roots.*` theorems verbatim.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/18f6ef9d92b92f79bfa97afddfd781152d51db89/FormalConjectures/Millennium/RiemannHypothesis.lean"
+    relationship: "builds-on"
+    note: "Reproduces `ERH.IsDedekindZeta` and `ERH.ExtendedRiemannHypothesis` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proof of all four `conditional_artin_primitive_roots.*`
+    density theorems purely from verbatim `HooleyHypothesis a`, including unconditional
+    analytic continuation and functional equation of `ζ_K(s)` for every `[NumberField K]`
+    (making `ERH.ExtendedRiemannHypothesis` non-vacuous), using only standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity Lean 4 proving workflow"
+      prompting_notes: >-
+        Clean-room modular formalization across 16 Lean modules (`FormalConjecturesProofs/Artin/*`):
+        Layer A (Kummer degrees, quadratic subfields of cyclotomic fields, Selberg-sieve
+        Brun–Titchmarsh, large-prime bound, 4-range Hooley sieve assembly) and Layer B
+        (multidimensional Gaussian Poisson summation, Hecke theta functional equation,
+        zero-Stirling Dedekind zeta continuation, Borel–Carathéodory + Perron explicit formula,
+        and Kummer discriminant/splitting bridge).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    formalization, with automated kernel ConstantInfo comparison, `#print axioms` audit, and
+    `nanoda_bin` verification.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit
+    `18f6ef9d92b92f79bfa97afddfd781152d51db89`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Every declaration in `Palomar.ArtinPrimitiveRootsERH.Challenge` was checked for exact kernel
+    ConstantInfo match against `Palomar.ArtinPrimitiveRootsERH.Solution`, compiled cleanly under
+    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified via Palomar
+    preflight (`comparator` + `nanoda_bin`).
+
+alignment:
+  namespace: "ArtinPrimitiveRootsConjecture"
+  statements:
+    - source: "Hooley (1967): positive density of primes with primitive root `a` under ERH"
+      lean: "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.i"
+      module: "FormalConjecturesProofs.ArtinPrimitiveRootsERHFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`."
+    - source: "Hooley (1967): density equals Artin's constant for non-power `a` with `a₀ ≢ 1 (mod 4)`"
+      lean: "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii"
+      module: "FormalConjecturesProofs.ArtinPrimitiveRootsERHFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`."
+    - source: "Hooley (1967) / LMS (2014): density for odd power `a = b^m` with `b₀ ≢ 1 (mod 4)`"
+      lean: "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one"
+      module: "FormalConjecturesProofs.ArtinPrimitiveRootsERHFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`."
+    - source: "Hooley (1967) / LMS (2014): density for odd power `a = b^m` with `b₀ ≡ 1 (mod 4)`"
+      lean: "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one"
+      module: "FormalConjecturesProofs.ArtinPrimitiveRootsERHFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
