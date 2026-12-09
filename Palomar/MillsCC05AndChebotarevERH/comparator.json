@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.MillsCC05AndChebotarevERH.Challenge",
+  "solution_module": "Palomar.MillsCC05AndChebotarevERH.Solution",
+  "theorem_names": [
+    "Mills.lower_bound_of_RH",
+    "ChebotarevSplitERH.abs_splitTheta_sub_le",
+    "ChebotarevSplitERH.abs_splitPrimeCounting_sub_integral_le",
+    "ChebotarevSplitERH.abs_splitPrimeCounting_sub_primeCounting_div_le",
+    "ChebotarevSplitERH.exists_splitsCompletely_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
