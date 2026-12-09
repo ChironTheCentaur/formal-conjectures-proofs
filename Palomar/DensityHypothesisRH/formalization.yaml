@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unconditional Zero-Counting Bound N(1/2, T) ≪ T^{1+ε} and the Density Hypothesis under RH"
+  description: >-
+    Complete, sorry-free Lean 4.35.0 / Mathlib formalization proving (1) an unconditional weak
+    Riemann–von Mangoldt zero-counting bound `N(1/2, T) ≤ C T^{1+ε}` for the Riemann zeta function
+    via Jensen's formula on unit strips, and (2) the Density Hypothesis for zeta zeros conditional
+    on Mathlib's `RiemannHypothesis`, matching the definitions `Complex.zeroCountOn` and
+    `DensityHypothesis.zetaZeroCount` and the conclusion of
+    `DensityHypothesis.density_hypothesis_zeta_zeros` from `google-deepmind/formal-conjectures` @
+    `5df6107b116f` verbatim.
+
+    Definitions: For `f : ℂ → ℂ` and `S : Set ℂ`, `Complex.zeroCountOn f S = ∑ᶠ s ∈ S,
+    analyticOrderNatAt f s` counts zeros of `f` in `S` with analytic multiplicity. For real
+    parameters `σ, T : ℝ`, `DensityHypothesis.zetaZeroCount σ T` (written `N(σ, T)`) is
+    `Complex.zeroCountOn riemannZeta {s : ℂ | σ ≤ s.re ∧ s.re ≤ 1 ∧ 0 < s.im ∧ s.im ≤ T}`, i.e. the
+    multiplicity-weighted count of zeros of `riemannZeta` in the upper-half rectangle `σ ≤ Re s ≤ 1`,
+    `0 < Im s ≤ T` (half the symmetric count `|Im s| ≤ T`).
+
+    Plain-language account of the two compared theorems and their hypotheses:
+    (1) `DensityHypothesisRH.zetaZeroCount_half_le_rpow` (**unconditional**, zero hypotheses): for
+    every real `ε > 0`, there exists `C > 0` such that for every real `T ≥ 2`,
+    `(zetaZeroCount (1 / 2) T : ℝ) ≤ C * T ^ (1 + ε)`. Proved from scratch via a telescoping
+    analytic continuation of `ζ(s) - 1/(s - 1)` on `Re s > 0` giving polynomial growth of
+    `(s - 1)ζ(s)`, the lower bound `‖ζ(2 + it)‖ ≥ 2 - π²/6`, and Mathlib's Jensen formula
+    `AnalyticOnNhd.sum_divisor_le` on discs of radii `8/5 < 19/10` centred at `2 + (k + 1/2)i`.
+    (2) `DensityHypothesis.density_hypothesis_zeta_zeros_of_riemannHypothesis` (**conditional on
+    Mathlib's `RiemannHypothesis`**): assuming `hRH : RiemannHypothesis` (every nontrivial zero of
+    `riemannZeta` has `Re s = 1/2`), for every real `ε > 0`, there exists `C > 0` such that for all
+    real `σ, T` with `1/2 ≤ σ ≤ 1` and `T ≥ 2`,
+    `(zetaZeroCount σ T : ℝ) ≤ C * T ^ (2 * (1 - σ) + ε)`. For `σ > 1/2`, `hRH` forces
+    `zetaZeroCount σ T = 0`; for `σ = 1/2`, `2 * (1 - 1/2) + ε = 1 + ε` reduces directly to the
+    unconditional bound `zetaZeroCount_half_le_rpow`. (The unconditional upstream Density
+    Hypothesis `DensityHypothesis.density_hypothesis_zeta_zeros` remains open and is not claimed
+    unconditionally.)
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11M26"
+    - "11M06"
+
+sources:
+  - title: "The Theory of the Riemann Zeta-Function (2nd ed.)"
+    authors:
+      - "Edward Charles Titchmarsh"
+    type: "book"
+    location: "Oxford University Press (1986), §§9.2–9.4 & Ch. IX"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Standard Jensen-formula upper bound on `N(T)` (here yielding unconditional
+      `N(1/2, T) ≤ C_ε T^{1+ε}`) and its implication `RH ⇒ Density Hypothesis`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/DensityHypothesis.lean"
+    relationship: "builds-on"
+    note: >-
+      Reproduces `DensityHypothesis.zetaZeroCount` and the conclusion of
+      `DensityHypothesis.density_hypothesis_zeta_zeros` verbatim (with explicit hypothesis
+      `hRH : RiemannHypothesis`).
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjecturesForMathlib/NumberTheory/RiemannZetaZeros.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Complex.zeroCountOn` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proof of the unconditional zero-counting bound
+    `DensityHypothesisRH.zetaZeroCount_half_le_rpow` (`N(1/2, T) ≤ C_ε T^{1+ε}`, `T ≥ 2`) and the
+    RH-conditional Density Hypothesis
+    `DensityHypothesis.density_hypothesis_zeta_zeros_of_riemannHypothesis` (assuming Mathlib's
+    `RiemannHypothesis`), using only Mathlib and standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`) with zero `native_decide`. See also `Palomar/DensityHypothesisRH/README.md`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Clean-room Mathlib-only proof in `FormalConjecturesProofs/DensityHypothesisRHFC.lean`
+        (683 lines): telescoping analytic continuation of `ζ(s) - 1/(s-1)`, center lower bound
+        `2 - π²/6` on `Re s = 2`, and Jensen divisor bound on unit strips.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski, audited with `#print axioms`, planted-sorry
+    control, statement-diff verification, and kernel ConstantInfo alignment.
+
+fidelity:
+  divergences: >-
+    The upstream `DensityHypothesis.density_hypothesis_zeta_zeros` is an open unconditional
+    conjecture; `density_hypothesis_zeta_zeros_of_riemannHypothesis` adds the explicit hypothesis
+    `hRH : RiemannHypothesis` while keeping the conclusion and all definitions verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, 0 warnings, and
+    `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "DensityHypothesis"
+  statements:
+    - source: >-
+        Unconditional weak Riemann–von Mangoldt zero-counting upper bound: for every `ε > 0`, there
+        exists `C > 0` such that the multiplicity-weighted zero count `N(1/2, T)` of `riemannZeta`
+        in `1/2 ≤ Re s ≤ 1`, `0 < Im s ≤ T` satisfies `N(1/2, T) ≤ C T^{1+ε}` for all `T ≥ 2`.
+      lean: "DensityHypothesisRH.zetaZeroCount_half_le_rpow"
+      module: "FormalConjecturesProofs.DensityHypothesisRHFC"
+      status: "proved"
+      note: "Unconditional (zero hypotheses); proved via telescoping growth bound and Jensen's formula."
+    - source: >-
+        Conditional Density Hypothesis under RH: assuming Mathlib's `RiemannHypothesis`, for every
+        `ε > 0`, there exists `C > 0` such that `N(σ, T) ≤ C T^{2(1-σ)+ε}` for all `1/2 ≤ σ ≤ 1`
+        and `T ≥ 2`.
+      lean: "DensityHypothesis.density_hypothesis_zeta_zeros_of_riemannHypothesis"
+      module: "FormalConjecturesProofs.DensityHypothesisRHFC"
+      status: "proved"
+      note: >-
+        Explicitly conditional on `hRH : RiemannHypothesis`; conclusion and definitions match
+        `FormalConjectures/Wikipedia/DensityHypothesis.lean` @ `5df6107b116f` verbatim.
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.DensityHypothesisRH.Challenge",
+  "solution_module": "Palomar.DensityHypothesisRH.Solution",
+  "theorem_names": [
+    "DensityHypothesisRH.zetaZeroCount_half_le_rpow",
+    "DensityHypothesis.density_hypothesis_zeta_zeros_of_riemannHypothesis"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
