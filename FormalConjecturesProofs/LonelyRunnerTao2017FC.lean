@@ -18,7 +18,7 @@ module
 public import Mathlib
 
 /-!
-# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-4)
+# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-5)
 
 Definitions `deltaTuple`, `deltaGap` and the statement of
 `lonely_runner_conjecture.variants.tao_2017` are copied verbatim from
@@ -47,6 +47,12 @@ upstream docstring calls it Theorem 1.3.
   (session 4): Tao's dyadic step (3.10)-(3.12). A pair with large rank-three mass has, for some
   dyadic `A₁`, `≫ A₁ n / (A log A)` indices `k` with
   `μ(P(vᵢ, vⱼ; N)) ≤ C A₁ δ μ(P(vᵢ, vⱼ, vₖ; N))` at the scale `N ≍ 1/δ`.
+* `relCount_double`, `relCount_three_le`, `exists_close_pair`, `prop33_count`, `prop33`,
+  `prop33_of_pair` (session 5): Tao's Proposition 3.3. If
+  `μ(P(vᵢ, vⱼ; N)) ≤ C A₁ δ μ(P(vᵢ, vⱼ, vₖ; N))` then `s vₖ = x vᵢ + y vⱼ` with
+  `0 < s ≤ 8 C A₁` and `|x|, |y| ≤ 2N`. The third coordinates of rank-three relations number
+  at least `μ₃ / (16 μ₂)` (each fiber is a translate of rank-two relations at scale `2N`, and
+  `μ(P(a; 2N)) ≤ 4^r μ(P(a; N))`), so two of them in `[-N, N]` are close.
 * `tao_2017_of_taoCore`: the verbatim upstream statement from one named hypothesis, `TaoCore`
   (the arithmetic part of Section 3: Props 3.3-3.4, major arcs and the sieve bound).
 
@@ -1121,6 +1127,260 @@ theorem dyadic_step_mult {n : ℕ} (v : Fin n → ℤ) (hv : ∀ i, v i ≠ 0) {
   exact le_of_mul_le_mul_left hk' (by positivity)
 
 end DyadicStep
+
+section Prop33
+
+/-- Same block of length `N + 1` forces distance at most `N`. -/
+lemma abs_sub_le_of_ediv_eq {x y : ℤ} {K : ℤ} (hK : 0 < K) (h : x / K = y / K) :
+    |x - y| ≤ K - 1 := by
+  have h1 := Int.ediv_mul_le x hK.ne'
+  have h2 := Int.lt_ediv_add_one_mul_self x hK
+  have h3 := Int.ediv_mul_le y hK.ne'
+  have h4 := Int.lt_ediv_add_one_mul_self y hK
+  rw [h] at h1 h2
+  rw [abs_le]; constructor <;> nlinarith
+
+/-- **Doubling of the relation count**: `μ(P(a; 2N)) ≤ 4^r μ(P(a; N))`. -/
+theorem relCount_double {r : ℕ} (a : Fin r → ℤ) (N : ℕ) :
+    relCount a (2 * N) ≤ 4 ^ r * relCount a N := by
+  classical
+  set S := (Fintype.piFinset fun _ : Fin r => Finset.Icc (-((2 * N : ℕ) : ℤ)) (2 * N : ℕ)).filter
+    (fun m => ∑ j, m j * a j = 0)
+  set f : (Fin r → ℤ) → (Fin r → ℤ) := fun x j => (x j + 2 * N) / (N + 1)
+  have hK : (0 : ℤ) < N + 1 := by positivity
+  have himg : S.image f ⊆ Fintype.piFinset fun _ : Fin r => Finset.Icc (0 : ℤ) 3 := by
+    intro y hy
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hy
+    simp only [S, Finset.mem_filter, Fintype.mem_piFinset, Finset.mem_Icc] at hx
+    simp only [Fintype.mem_piFinset, Finset.mem_Icc, f]
+    intro j
+    obtain ⟨h1, h2⟩ := hx.1 j
+    push_cast at h1 h2
+    constructor
+    · exact Int.ediv_nonneg (by omega) hK.le
+    · rw [Int.ediv_le_iff_le_mul hK]; nlinarith
+  have hcard := Finset.card_le_mul_card_image S (relCount a N) (by
+    intro y _
+    by_cases hne : (S.filter fun x => f x = y).Nonempty
+    · obtain ⟨x₀, hx₀⟩ := hne
+      have hx₀' := (Finset.mem_filter.1 hx₀)
+      unfold relCount
+      refine Finset.card_le_card_of_injOn (fun x j => x j - x₀ j) ?_ ?_
+      · intro x hx
+        have hx' := Finset.mem_filter.1 (Finset.mem_coe.1 hx)
+        have hxS := Finset.mem_filter.1 hx'.1
+        have hx₀S := Finset.mem_filter.1 hx₀'.1
+        simp only [Finset.coe_filter, Fintype.mem_piFinset, Finset.mem_Icc, Set.mem_ofPred_eq]
+        refine ⟨fun j => ?_, ?_⟩
+        · have he : f x j = f x₀ j := congr_fun (hx'.2.trans hx₀'.2.symm) j
+          have := abs_sub_le_of_ediv_eq hK he
+          rw [abs_le] at this
+          constructor <;> linarith
+        · simp only [sub_mul, Finset.sum_sub_distrib]; rw [hxS.2, hx₀S.2]; ring
+      · intro x₁ _ x₂ _ h
+        funext j
+        have := congr_fun h j
+        simp only at this
+        omega
+    · rw [Finset.not_nonempty_iff_eq_empty.1 hne]; simp)
+  calc relCount a (2 * N) = S.card := rfl
+    _ ≤ relCount a N * (S.image f).card := hcard
+    _ ≤ relCount a N * 4 ^ r := by
+      refine Nat.mul_le_mul_left _ ((Finset.card_le_card himg).trans ?_)
+      rw [Fintype.card_piFinset]; simp
+    _ = 4 ^ r * relCount a N := Nat.mul_comm _ _
+
+/-- The third coordinates of rank-three relations: `m₂ ∈ [-N, N]` with
+`m₂ c ∈ {m₀ a + m₁ b : |mᵢ| ≤ N}`. -/
+def thirdCoords (a b c : ℤ) (N : ℕ) : Finset ℤ :=
+  ((Fintype.piFinset fun _ : Fin 3 => Finset.Icc (-(N : ℤ)) N).filter
+    (fun m => ∑ j, m j * ![a, b, c] j = 0)).image (fun m => m 2)
+
+/-- **Fiber count**: `μ(P(a, b, c; N)) ≤ #{third coordinates} · μ(P(a, b; 2N))`. -/
+theorem relCount_three_le (a b c : ℤ) (N : ℕ) :
+    relCount ![a, b, c] N ≤ relCount ![a, b] (2 * N) * (thirdCoords a b c N).card := by
+  classical
+  unfold relCount thirdCoords
+  refine Finset.card_le_mul_card_image _ _ ?_
+  intro y _
+  by_cases hne : (((Fintype.piFinset fun _ : Fin 3 => Finset.Icc (-(N : ℤ)) N).filter
+      (fun m => ∑ j, m j * ![a, b, c] j = 0)).filter fun x => x 2 = y).Nonempty
+  · obtain ⟨x₀, hx₀⟩ := hne
+    have hx₀' := Finset.mem_filter.1 hx₀
+    have hx₀S := Finset.mem_filter.1 hx₀'.1
+    refine Finset.card_le_card_of_injOn (fun x => ![x 0 - x₀ 0, x 1 - x₀ 1]) ?_ ?_
+    · intro x hx
+      have hx' := Finset.mem_filter.1 (Finset.mem_coe.1 hx)
+      have hxS := Finset.mem_filter.1 hx'.1
+      simp only [Fintype.mem_piFinset, Finset.mem_Icc] at hxS hx₀S
+      simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at hxS hx₀S
+      simp only [Finset.coe_filter, Fintype.mem_piFinset, Finset.mem_Icc, Set.mem_ofPred_eq,
+        Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+        Fin.forall_fin_two]
+      have h2 : x 2 = x₀ 2 := by rw [hx'.2, hx₀'.2]
+      have b0 := hxS.1 0; have b1 := hxS.1 1
+      have c0 := hx₀S.1 0; have c1 := hx₀S.1 1
+      push_cast
+      refine ⟨⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩, ?_⟩
+      have e := hxS.2; have e₀ := hx₀S.2
+      rw [h2] at e
+      linear_combination e - e₀
+    · intro x₁ hx₁ x₂ hx₂ h
+      have h1 := (Finset.mem_filter.1 (Finset.mem_coe.1 hx₁)).2
+      have h2 := (Finset.mem_filter.1 (Finset.mem_coe.1 hx₂)).2
+      have e0 := congr_fun h 0
+      have e1 := congr_fun h 1
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at e0 e1
+      funext j
+      fin_cases j
+      · simp only [Fin.zero_eta, Fin.isValue]; omega
+      · simp only [Fin.mk_one, Fin.isValue]; omega
+      · simp only [Fin.reduceFinMk, Fin.isValue]; rw [h1, h2]
+  · rw [Finset.not_nonempty_iff_eq_empty.1 hne]; simp
+
+/-- **Block pigeonhole**: more than `2N/(D+1) + 1` integers in `[-N, N]` contain two distinct
+ones at distance at most `D`. -/
+theorem exists_close_pair (M : Finset ℤ) (N D : ℕ) (hM : ∀ m ∈ M, |m| ≤ N)
+    (hcard : 2 * N / (D + 1) + 1 < M.card) :
+    ∃ m ∈ M, ∃ m' ∈ M, m ≠ m' ∧ |m - m'| ≤ D := by
+  have hK : (0 : ℤ) < D + 1 := by positivity
+  set q : ℕ := 2 * N / (D + 1) with hqdef
+  have hqz : (q : ℤ) = (2 * N : ℤ) / (D + 1) := by rw [hqdef]; push_cast; rfl
+  have hmaps : ∀ m ∈ M, (m + N) / (D + 1) ∈ Finset.Icc (0 : ℤ) (q : ℤ) := by
+    intro m hm
+    have := abs_le.1 (hM m hm)
+    rw [Finset.mem_Icc]
+    constructor
+    · exact Int.ediv_nonneg (by omega) hK.le
+    · rw [hqz]
+      exact Int.ediv_le_ediv hK (by omega)
+  have hlt : (Finset.Icc (0 : ℤ) (q : ℤ)).card < M.card := by
+    rw [Int.card_Icc, sub_zero, ← Nat.cast_add_one, Int.toNat_natCast]; exact hcard
+  obtain ⟨m, hm, m', hm', hne, he⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to hlt hmaps
+  refine ⟨m, hm, m', hm', hne, ?_⟩
+  have := abs_sub_le_of_ediv_eq hK he
+  have e : m + N - (m' + N) = m - m' := by ring
+  rw [e] at this
+  linarith
+
+/-- **Tao's Proposition 3.3, counting form.** If
+`16 μ(P(a, b; N)) (⌊2N/(D+1)⌋ + 1) < μ(P(a, b, c; N))`, then
+`s c = x a + y b` for some `0 < s ≤ D` and `|x|, |y| ≤ 2N`. -/
+theorem prop33_count (a b c : ℤ) (N D : ℕ)
+    (h : 16 * relCount ![a, b] N * (2 * N / (D + 1) + 1) < relCount ![a, b, c] N) :
+    ∃ s : ℤ, 0 < s ∧ s ≤ D ∧ ∃ x y : ℤ, |x| ≤ 2 * N ∧ |y| ≤ 2 * N ∧ s * c = x * a + y * b := by
+  have h3 := relCount_three_le a b c N
+  have hd := relCount_double ![a, b] N
+  have hM : 2 * N / (D + 1) + 1 < (thirdCoords a b c N).card := by
+    by_contra hle
+    push Not at hle
+    have : relCount ![a, b, c] N ≤ 16 * relCount ![a, b] N * (2 * N / (D + 1) + 1) :=
+      calc _ ≤ relCount ![a, b] (2 * N) * (thirdCoords a b c N).card := h3
+        _ ≤ (16 * relCount ![a, b] N) * (2 * N / (D + 1) + 1) :=
+          Nat.mul_le_mul (by simpa using hd) hle
+    omega
+  have hbd : ∀ m ∈ thirdCoords a b c N, |m| ≤ N := by
+    intro m hm
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hm
+    have := (Fintype.mem_piFinset.1 (Finset.mem_filter.1 hx).1) 2
+    exact abs_le.2 (Finset.mem_Icc.1 this)
+  obtain ⟨m, hm, m', hm', hne, hdist⟩ := exists_close_pair _ N D hbd hM
+  obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hm
+  obtain ⟨x', hx', rfl⟩ := Finset.mem_image.1 hm'
+  have hxS := Finset.mem_filter.1 hx
+  have hx'S := Finset.mem_filter.1 hx'
+  simp only [Fintype.mem_piFinset, Finset.mem_Icc] at hxS hx'S
+  simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at hxS hx'S
+  have b0 := hxS.1 0; have b1 := hxS.1 1
+  have c0 := hx'S.1 0; have c1 := hx'S.1 1
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · refine ⟨x' 2 - x 2, by omega, ?_, x 0 - x' 0, x 1 - x' 1, ?_, ?_, ?_⟩
+    · rw [abs_sub_comm] at hdist; exact le_trans (le_abs_self _) hdist
+    · rw [abs_le]; constructor <;> omega
+    · rw [abs_le]; constructor <;> omega
+    · linear_combination hx'S.2 - hxS.2
+  · refine ⟨x 2 - x' 2, by omega, le_trans (le_abs_self _) hdist, x' 0 - x 0, x' 1 - x 1,
+      ?_, ?_, ?_⟩
+    · rw [abs_le]; constructor <;> omega
+    · rw [abs_le]; constructor <;> omega
+    · linear_combination hxS.2 - hx'S.2
+
+lemma one_le_relCount {r : ℕ} (a : Fin r → ℤ) (N : ℕ) : 1 ≤ relCount a N := by
+  unfold relCount
+  refine Finset.card_pos.2 ⟨0, ?_⟩
+  simp
+
+/-- **Tao's Proposition 3.3** (real form, at the scale of `dyadic_step_mult`): if
+`μ(P(a, b; N)) ≤ K μ(P(a, b, c; N))` with `K = 2621440 · 2^l · δ`, `8(N+1)δ ≤ 1` and
+`32 K < 1`, then `s c = x a + y b` with `0 < s ≤ 8 · 2621440 · 2^l` (that is, `s = O(A₁)`) and
+`|x|, |y| ≤ 2N ≤ 1/(4δ)`. -/
+theorem prop33 (a b c : ℤ) {δ : ℝ} (hδ : 0 < δ) (N l : ℕ) (hN : 8 * ((N : ℝ) + 1) * δ ≤ 1)
+    (hK : 32 * (2621440 * 2 ^ l * δ) < 1)
+    (h : (relCount ![a, b] N : ℝ) ≤ 2621440 * 2 ^ l * δ * relCount ![a, b, c] N) :
+    ∃ s : ℤ, 0 < s ∧ s ≤ 8 * 2621440 * 2 ^ l ∧
+      ∃ x y : ℤ, |x| ≤ 2 * N ∧ |y| ≤ 2 * N ∧ s * c = x * a + y * b := by
+  set D : ℕ := 8 * 2621440 * 2 ^ l
+  set K : ℝ := 2621440 * 2 ^ l * δ with hKdef
+  have hKpos : 0 < K := by positivity
+  have hμ2 : (1 : ℝ) ≤ relCount ![a, b] N := by exact_mod_cast one_le_relCount _ _
+  have hq : ((2 * N / (D + 1) : ℕ) : ℝ) ≤ 1 / (32 * K) := by
+    have h1 : ((2 * N / (D + 1) : ℕ) : ℝ) ≤ (2 * N : ℕ) / ((D : ℝ) + 1) := by
+      have := Nat.cast_div_le (α := ℝ) (m := 2 * N) (n := D + 1)
+      simpa using this
+    refine h1.trans ?_
+    have hD : (D : ℝ) + 1 ≥ 8 * 2621440 * 2 ^ l := by simp only [D]; push_cast; linarith
+    have hN' : (2 * N : ℕ) * (4 * δ) ≤ (1 : ℝ) := by push_cast; nlinarith
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    have : 32 * K = 4 * δ * (8 * 2621440 * 2 ^ l) := by rw [hKdef]; ring
+    rw [this]
+    nlinarith [Nat.cast_nonneg (α := ℝ) (2 * N)]
+  obtain ⟨s, hs0, hsD, rest⟩ := prop33_count a b c N D (by
+    have key : (16 * relCount ![a, b] N * (2 * N / (D + 1) + 1) : ℕ) <
+        (relCount ![a, b, c] N : ℝ) := by
+      push_cast
+      have h16 : (16 : ℝ) * ((2 * N / (D + 1) : ℕ) + 1) ≤ 1 / (2 * K) + 16 := by
+        have : (16 : ℝ) * (1 / (32 * K)) = 1 / (2 * K) := by field_simp; ring
+        nlinarith
+      have hinv : 1 / (2 * K) + 16 < 1 / K := by
+        rw [div_add' _ _ _ (by positivity), div_lt_div_iff₀ (by positivity) hKpos]; nlinarith
+      have hμ3 : (relCount ![a, b] N : ℝ) / K ≤ relCount ![a, b, c] N := by
+        rw [div_le_iff₀ hKpos]; linarith
+      calc (16 : ℝ) * relCount ![a, b] N * ((2 * N / (D + 1) : ℕ) + 1)
+          = relCount ![a, b] N * (16 * ((2 * N / (D + 1) : ℕ) + 1)) := by ring
+        _ ≤ relCount ![a, b] N * (1 / (2 * K) + 16) :=
+          mul_le_mul_of_nonneg_left h16 (by linarith)
+        _ < relCount ![a, b] N * (1 / K) := mul_lt_mul_of_pos_left hinv (by linarith)
+        _ = relCount ![a, b] N / K := by ring
+        _ ≤ _ := hμ3
+    exact_mod_cast key)
+  exact ⟨s, hs0, by exact_mod_cast hsD, rest⟩
+
+open Classical in
+/-- **Tao's Proposition 3.3 from the dyadic step.** A pair `i, j` with large rank-three mass has,
+for some dyadic `A₁ = 2^l ≤ 2^L`, at a scale `N + 1 ≍ 1/(8δ)`, at least
+`A₁ / (5000 e) / (2(L+1))` indices `k` with a relation `s vₖ = x vᵢ + y vⱼ`,
+`0 < s ≤ 20971520 · 2^l` and `|x|, |y| ≤ 2N`. -/
+theorem prop33_of_pair {n : ℕ} (v : Fin n → ℤ) (hv : ∀ i, v i ≠ 0) {δ e : ℝ} (hδ : 0 < δ)
+    (he : 0 < e) (i j : Fin n)
+    (hij : m2 v δ i j ≤ 5000 * e * ∑ k, m3 v δ i j k) (L : ℕ)
+    (hL : (n : ℝ) ≤ 2 ^ L / (5000 * e)) (hδL : 32 * (2621440 * 2 ^ L * δ) < 1) :
+    ∃ N : ℕ, 8 * ((N : ℝ) + 1) * δ ≤ 1 ∧ 1 ≤ 16 * ((N : ℝ) + 1) * δ ∧
+      ∃ l ∈ Finset.range (L + 1), (2 : ℝ) ^ l / (5000 * e) / (2 * (L + 1)) ≤
+        ((Finset.univ.filter fun k => ∃ s : ℤ, 0 < s ∧ s ≤ 8 * 2621440 * 2 ^ l ∧
+            ∃ x y : ℤ, |x| ≤ 2 * N ∧ |y| ≤ 2 * N ∧ s * v k = x * v i + y * v j).card : ℝ) := by
+  have hδ16 : δ ≤ 1 / 16 := by
+    have : (1 : ℝ) ≤ 2 ^ L := one_le_pow₀ (by norm_num)
+    nlinarith
+  obtain ⟨N, hN1, hN2, l, hl, hc⟩ := dyadic_step_mult v hv hδ hδ16 he i j hij L hL
+  refine ⟨N, hN1, hN2, l, hl, hc.trans (Nat.cast_le.2 (Finset.card_le_card fun k hk => ?_))⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk ⊢
+  have hlL : (2 : ℝ) ^ l ≤ 2 ^ L :=
+    pow_le_pow_right₀ (by norm_num) (Nat.lt_succ_iff.1 (Finset.mem_range.1 hl))
+  exact prop33 (v i) (v j) (v k) hδ N l hN1 (by nlinarith) hk
+
+end Prop33
 
 /-! ### The named hypothesis and the main theorem -/
 
