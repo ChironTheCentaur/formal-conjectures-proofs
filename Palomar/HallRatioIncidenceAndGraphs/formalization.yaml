@@ -1,0 +1,174 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hall Ratio, Planar Incidence, Unit Distances, and Extremal Graphs"
+  description: >-
+    Standalone Lean 4.35.0 / Mathlib clean-room formalizations of eight unconditional
+    `category research solved` theorems from `google-deepmind/formal-conjectures` at commit
+    `28503fd490f4419ab2301b0503d9223ed764ef8a`:
+    (1) `HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber`
+    (Scheinerman–Ullman 1997: `ρ(G) ≤ χ_f(G)` for every finite simple graph);
+    (2) `Erdos669.erdos_669.variants.upper_bound`, `k_two`, and `limit_le` (Erdős #669:
+    double-counting upper bound `F_k(n) ≤ C(n,2)/C(k,2)`, exact `k = 2` value `C(n,2)`, and
+    asymptotic upper bound `L ≤ 1/(k(k-1))` for `k`-rich planar lines);
+    (3) `Erdos668.erdos_668.variants.four_points` and `parts.ii` (Erdős #668: uniqueness up to
+    planar isometry of the 4-point unit-distance maximizer diamond and refutation of the universal
+    claim that every `n > 3` admits two incongruent maximizers);
+    (4) `Erdos133.erdos_133.variants.lower_bound` (Erdős–Pach / Moore bound: triangle-free
+    diameter-2 graphs on `n` vertices have maximum degree `≥ (1 - ε) √n`); and
+    (5) `Erdos533.erdos_533.variants.delta_four_eq_zero` (Erdős–Hajnal–Simonovits–Sós–Szemerédi
+    1994: `δ_3(4) = 0`, linear-size triangle-free vertex set via maximum-degree neighborhood).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "05C35"
+    - "05C15"
+    - "52C10"
+
+sources:
+  - title: "Fractional Graph Theory"
+    authors:
+      - "Edward R. Scheinerman"
+      - "Daniel H. Ullman"
+    type: "book"
+    location: "Wiley (1997); Hall Ratio Conjecture"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber`."
+  - title: "Turán–Ramsey theorems and K_p-independence numbers"
+    authors:
+      - "Paul Erdős"
+      - "András Hajnal"
+      - "Miklós Simonovits"
+      - "Vera T. Sós"
+      - "Endre Szemerédi"
+    type: "paper"
+    location: "Combin. Probab. Comput. 3 (1994), 297–325; Erdős Problem #533"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves `Erdos533.erdos_533.variants.delta_four_eq_zero` (`δ_3(4) = 0` for `K_4`-free graphs)."
+  - title: "Erdős Problems #133, #668, and #669"
+    authors:
+      - "Paul Erdős"
+    type: "webpage"
+    location: "https://www.erdosproblems.com/133, /668, /669"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: >-
+      Formalizes the elementary solved bounds and counterexample variants curated on erdosproblems.com:
+      Erdős #669 (`upper_bound`, `k_two`, `limit_le`), Erdős #668 (`four_points`, `parts.ii`), and
+      Erdős #133 (`lower_bound`).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/Paper/HallRatioConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SimpleGraph.fractionalChromaticNumber`, `HallRatioConjecture.hallRatio`, and `hallRatio_le_fractionalChromaticNumber` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/ErdosProblems/669.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos669` line-count definitions and `upper_bound`, `k_two`, and `limit_le` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/ErdosProblems/668.lean"
+    relationship: "builds-on"
+    note: "Reproduces `unitDistNum`, `Erdos90.maxUnitDistances`, `four_points`, and `parts.ii` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/ErdosProblems/133.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos133.f` and `erdos_133.variants.lower_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/ErdosProblems/533.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos533.erdos_533.variants.delta_four_eq_zero` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free, original clean-room Lean 4.35.0 proofs of all eight listed theorems using
+    only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity parallel Lean 4 proving workflow"
+      prompting_notes: >-
+        Self-contained clean-room Mathlib proofs of the Hall ratio lower bound, Erdős #669 planar
+        line bounds, Erdős #668 4-point unit-distance uniqueness, Erdős #133 diameter-2 lower
+        bound, and Erdős #533 `δ_3(4) = 0`.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
+    search and Lean formalization. Local verification checked theorem types, universe parameters,
+    and auxiliary definition/structure declarations against the challenge module, audited axioms
+    via `#print axioms`, and replayed exports with `nanoda_bin`.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `28503fd490f4419ab2301b0503d9223ed764ef8a`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    All eight theorem types, universe parameters, and auxiliary definition/structure declarations
+    in `Palomar.HallRatioIncidenceAndGraphs.Challenge` were checked locally against
+    `Palomar.HallRatioIncidenceAndGraphs.Solution`, compiled cleanly under Lean 4.35.0 with
+    `autoImplicit = false`, and audited via `#print axioms` (strictly `[propext, Classical.choice,
+    Quot.sound]`).
+
+alignment:
+  namespace: "HallRatioConjecture"
+  statements:
+    - source: "Scheinerman–Ullman (1997): ρ(G) ≤ χ_f(G) (Hall Ratio Conjecture)"
+      lean: "HallRatioConjecture.hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber"
+      module: "FormalConjecturesProofs.HallRatioFC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/Paper/HallRatioConjecture.lean` @ `28503fd490f4419ab2301b0503d9223ed764ef8a`."
+    - source: "Erdős #669 trivial upper bound F_k(n) ≤ C(n,2)/C(k,2)"
+      lean: "Erdos669.erdos_669.variants.upper_bound"
+      module: "FormalConjecturesProofs.Erdos669FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/669.lean` @ `28503fd490f4419ab2301b0503d9223ed764ef8a`."
+    - source: "Erdős #669 exact k = 2 value f_2(n) = F_2(n) = C(n,2)"
+      lean: "Erdos669.erdos_669.variants.k_two"
+      module: "FormalConjecturesProofs.Erdos669FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/669.lean` @ `28503fd490f4419ab2301b0503d9223ed764ef8a`."
+    - source: "Erdős #669 limit upper bound lim F_k(n)/n^2 ≤ 1/(k(k-1))"
+      lean: "Erdos669.erdos_669.variants.limit_le"
+      module: "FormalConjecturesProofs.Erdos669FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/669.lean` @ `28503fd490f4419ab2301b0503d9223ed764ef8a`."
+    - source: "Erdős #668 unique 4-point unit-distance maximizer up to isometry"
+      lean: "Erdos668.erdos_668.variants.four_points"
+      module: "FormalConjecturesProofs.Erdos668FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/668.lean` @ `28503fd490f4419ab2301b0503d9223ed764ef8a`."
+    - source: "Erdős #668 part (ii): not always > 1 incongruent maximizers for n > 3"
+      lean: "Erdos668.erdos_668.parts.ii"
+      module: "FormalConjecturesProofs.Erdos668FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/668.lean` @ `28503fd490f4419ab2301b0503d9223ed764ef8a`."
+    - source: "Erdős #133 Moore lower bound f(n) ≥ (1 - ε) √n"
+      lean: "Erdos133.erdos_133.variants.lower_bound"
+      module: "FormalConjecturesProofs.Erdos133FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/133.lean` @ `28503fd490f4419ab2301b0503d9223ed764ef8a`."
+    - source: "EHSSS (1994) δ_3(4) = 0 for K_4-free graphs (Erdős #533)"
+      lean: "Erdos533.erdos_533.variants.delta_four_eq_zero"
+      module: "FormalConjecturesProofs.Erdos533FC"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/533.lean` @ `28503fd490f4419ab2301b0503d9223ed764ef8a`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and erdosproblems.com.
