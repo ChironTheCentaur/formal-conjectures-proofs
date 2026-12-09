@@ -59,28 +59,28 @@ sources:
     authors: ["Terence Tao"]
     type: "paper"
     location: "Contrib. Discrete Math. 13 (2018), no. 2, 1–31 (arXiv:1701.02048)"
-    relationship: "builds-on"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: "Conditional reduction from named hypothesis `TaoCore c₀`; arithmetic core remains unproved."
   - title: "On a question of Erdős and Ulam"
     authors: ["József Solymosi", "Frank de Zeeuw"]
     type: "paper"
     location: "Discrete Comput. Geom. 43 (2010), 393–401"
-    relationship: "builds-on"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: "Conditional reduction from named Faltings genus-5 hypothesis `FaltingsThreeSquares`."
   - title: "A proof of Ringel's conjecture"
     authors: ["Richard Montgomery", "Alexey Pokrovskiy", "Benny Sudakov"]
     type: "paper"
     location: "Geom. Funct. Anal. 31 (2021), 663–720 (arXiv:2001.02665)"
-    relationship: "builds-on"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: "Conditional reductions of large-`n` Kotzig and Ringel from named hypothesis `RainbowTreeLarge`."
   - title: "Irrationality of Mills' constant"
     authors: ["Kota Saito"]
     type: "paper"
     location: "Mathematika 71 (2025)"
-    relationship: "builds-on"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: "Conditional reduction from named hypotheses `ShortIntervalPrimes θ` (`θ < 2/3`) and `MahlerRationalPowers`."
 
