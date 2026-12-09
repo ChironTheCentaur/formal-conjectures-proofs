@@ -463,6 +463,40 @@ theorem bohr_lower_rank_two (a b : ℤ) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤
   have : (K : ℝ) * δ ≤ 2 := by rw [le_div_iff₀ hδ] at hKle; linarith
   nlinarith [mul_pos hK' hδ]
 
+lemma dist_zsmul_le (m : ℤ) (x : T) : dist (m • x : T) 0 ≤ |(m : ℝ)| * dist x 0 := by
+  rw [dist_zero_right, dist_zero_right]
+  have := norm_zsmul_le m x
+  rwa [Int.norm_eq_abs] at this
+
+/-- Rank-two Bohr sets of commensurable frequencies `a = h₁ g`, `b = h₂ g` contain the rank-one
+Bohr set `B(g; δ/K)` once `|h₁|, |h₂| ≤ K`. -/
+lemma bohr_of_dvd_subset {g h₁ h₂ : ℤ} {K δ : ℝ} (hK : 0 < K) (h1 : |(h₁ : ℝ)| ≤ K)
+    (h2 : |(h₂ : ℝ)| ≤ K) :
+    bohr g (δ / K) ⊆ bohr (h₁ * g) δ ∩ bohr (h₂ * g) δ := by
+  intro t ht
+  have key : ∀ h : ℤ, |(h : ℝ)| ≤ K → t ∈ bohr (h * g) δ := fun h hh => by
+    show dist ((h * g) • t : T) 0 ≤ δ
+    rw [mul_zsmul]
+    refine (dist_zsmul_le h _).trans ?_
+    have ht' : dist (g • t : T) 0 ≤ δ / K := ht
+    calc |(h : ℝ)| * dist (g • t : T) 0 ≤ K * (δ / K) :=
+          mul_le_mul hh ht' dist_nonneg hK.le
+      _ = δ := by field_simp
+  exact ⟨key h₁ h1, key h₂ h2⟩
+
+/-- **Rank-two Bohr lower bound with height.** For `a = h₁ g`, `b = h₂ g` with `g ≠ 0` and
+`|h₁|, |h₂| ≤ K`: `m(B(a, b; δ, δ)) ≥ 2δ/K` (when `δ/K ≤ 1/2`). Together with
+`bohr_lower_rank_two` this is the lower half of Tao's Lemma 2.2 in rank two,
+`m(B(vᵢ, vⱼ; δ, δ)) ≫ δ² (1 + 1/(δH))`. -/
+theorem bohr_lower_rank_two_height {g h₁ h₂ : ℤ} (hg : g ≠ 0) {K δ : ℝ} (hK : 0 < K)
+    (h1 : |(h₁ : ℝ)| ≤ K) (h2 : |(h₂ : ℝ)| ≤ K) (hδ : 0 ≤ δ) (hδK : δ / K ≤ 1 / 2) :
+    2 * δ / K ≤ (volume : Measure T).real (bohr (h₁ * g) δ ∩ bohr (h₂ * g) δ) := by
+  have hsub := bohr_of_dvd_subset (g := g) (δ := δ) hK h1 h2
+  have := measureReal_mono (μ := (volume : Measure T)) hsub
+  rw [measureReal_bohr hg (by positivity) hδK] at this
+  calc 2 * δ / K = 2 * (δ / K) := by ring
+    _ ≤ _ := this
+
 end BohrLower
 
 /-! ### Bohr sets: upper bound by the number of relations (Tao, Lemma 2.2, upper half) -/
