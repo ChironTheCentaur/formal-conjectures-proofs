@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Palomar.OhbaCernyAlspachUnconditional.Challenge",
+  "solution_module": "Palomar.OhbaCernyAlspachUnconditional.Solution",
+  "theorem_names": [
+    "OhbaConjecture.ohba_conjecture",
+    "CernyConjecture.shitov_upper_bound",
+    "AlspachConjecture.alspach_conjecture.variants.one",
+    "AlspachConjecture.alspach_conjecture.variants.three",
+    "AlspachConjecture.alspach_conjecture_of_le_eleven",
+    "AlspachConjecture.alspach_conjecture.variants.long_cycles_of_le_eleven",
+    "LonelyRunnerConjecture.Tao2017.deltaGap_ge_half",
+    "Arxiv2001_02665.kotzig_of_rainbow",
+    "Arxiv2001_02665.kotzig_of_graceful",
+    "Arxiv2001_02665.ringel_large_of_kotzig_large"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
