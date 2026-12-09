@@ -18,7 +18,7 @@ module
 public import Mathlib
 
 /-!
-# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-9)
+# Lonely runner conjecture, Tao (2017) variant (sessions 1-9; completed in `LonelyRunnerTaoCore`)
 
 Definitions `deltaTuple`, `deltaGap` and the statement of
 `lonely_runner_conjecture.variants.tao_2017` are copied verbatim from
@@ -76,7 +76,9 @@ upstream docstring calls it Theorem 1.3.
 * `tao_2017_of_taoCore`: the verbatim upstream statement from one named hypothesis, `TaoCore`
   (the arithmetic part of Section 3: Props 3.3-3.4, major arcs and the sieve bound).
 
-See `HANDOFF` in the project folder for the remaining rungs.
+`TaoCore` itself is proved in `FormalConjecturesProofs.LonelyRunnerTaoCore` (with the medium-prime
+sieve of `LonelyRunnerSieve` and the Mertens estimates of `LonelyRunnerMertens`), which also
+states `lonely_runner_conjecture.variants.tao_2017` with no hypotheses.
 -/
 
 @[expose] public section
