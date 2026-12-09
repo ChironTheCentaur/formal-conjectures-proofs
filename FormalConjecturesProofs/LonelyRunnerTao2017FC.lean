@@ -18,7 +18,7 @@ module
 public import Mathlib
 
 /-!
-# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-6)
+# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-7)
 
 Definitions `deltaTuple`, `deltaGap` and the statement of
 `lonely_runner_conjecture.variants.tao_2017` are copied verbatim from
@@ -58,7 +58,13 @@ upstream docstring calls it Theorem 1.3.
   `a' vₖ = n' v₀` ((3.20), (3.25)), its commensurable case in the form `|n'| ≪ A₁ (|hᵢ| + |hⱼ|)`
   for every `k` satisfying the Prop. 3.3 hypothesis, and the two exceptional-set counts
   (`≤ A (2B+1)²` and `≤ A (2B+1)` indices with small relations, using distinct velocities).
-  The incommensurable cases `H > 10 n` remain.
+* `ap_density`, `forbidden_gap`, `mem_thirdCoords`, `thirdCoords_red`, `incomm_arith`,
+  `prop34_incomm`, `prop34`, `prop34_of_pair` (session 7): the incommensurable cases
+  `H = max(|hᵢ|, |hⱼ|) ≥ 8N` in one argument (Tao's moderate and high cases together): the
+  third coordinates `a' t` have `|t| ≤ N(|hᵢ|+|hⱼ|)/|n'|`, and no two differ by `j s` with
+  `2N/B < j < (H - 2N)/B` (`B` the size of the Prop. 3.3 coefficients), so there are
+  `≤ 48 N²/|n'| + O(A₁ N / B)` of them. Outside `≤ A₁ (2B₁+1)²` exceptions (`B₁ ≫ A₁²`),
+  every `k` then has `a' vₖ = n' v₀`, `a' ≪ A₁`, `|n'| ≪ A₁ N` (Tao (3.18)-(3.20)).
 * `tao_2017_of_taoCore`: the verbatim upstream statement from one named hypothesis, `TaoCore`
   (the arithmetic part of Section 3: Props 3.3-3.4, major arcs and the sieve bound).
 
@@ -1609,6 +1615,500 @@ theorem card_small_rational {n : ℕ} (v : Fin n → ℤ) (hv : Function.Injecti
       have e1 : ((A : ℤ) + 1 - 1).toNat = A := by omega
       have e2 : ((B : ℤ) + 1 - -(B : ℤ)).toNat = 2 * B + 1 := by omega
       rw [e1, e2]
+
+
+/-- **AP density**: a set `U ⊂ [-Q, Q]` of integers containing no two elements whose
+difference is `j d` with `m < j < M` has at most `(2m+1) · d · (⌊2Q/(dM)⌋ + 1)` elements.
+(Split by residue mod `d` and blocks of length `dM`; each class lies in `u₀ + d[-m, m]`.) -/
+theorem ap_density (U : Finset ℤ) (Q d M m : ℕ) (hd : 0 < d) (hM : 0 < M)
+    (hU : ∀ u ∈ U, |u| ≤ Q)
+    (hgap : ∀ u ∈ U, ∀ u' ∈ U, ∀ j : ℤ, u - u' = j * d → (m : ℤ) < j → j < M → False) :
+    U.card ≤ (2 * m + 1) * (d * (2 * Q / (d * M) + 1)) := by
+  classical
+  have hdz : (0 : ℤ) < d := by exact_mod_cast hd
+  have hMz : (0 : ℤ) < M := by exact_mod_cast hM
+  have hdM : (0 : ℤ) < (d : ℤ) * M := mul_pos hdz hMz
+  set f : ℤ → ℤ × ℤ := fun u => (u % d, (u + Q) / ((d : ℤ) * M)) with hfdef
+  refine (Finset.card_le_mul_card_image (f := f) U (2 * m + 1) ?_).trans (Nat.mul_le_mul_left _ ?_)
+  · intro p hp
+    obtain ⟨u₀, hu₀, rfl⟩ := Finset.mem_image.1 hp
+    have hmem : ∀ u ∈ U.filter (fun x => f x = f u₀), (d : ℤ) ∣ u - u₀ ∧
+        |(u - u₀) / d| < M := by
+      intro u hu
+      have hu' := Finset.mem_filter.1 hu
+      have hfe : f u = f u₀ := hu'.2
+      simp only [hfdef, Prod.mk.injEq] at hfe
+      have hdvd : (d : ℤ) ∣ u - u₀ := Int.ModEq.dvd hfe.1.symm
+      refine ⟨hdvd, ?_⟩
+      obtain ⟨j, hj⟩ := hdvd
+      have hjd : (u - u₀) / d = j := by rw [hj]; exact Int.mul_ediv_cancel_left _ hdz.ne'
+      have hab := abs_sub_le_of_ediv_eq hdM hfe.2
+      have e : u + Q - (u₀ + Q) = u - u₀ := by ring
+      rw [e, hj, abs_mul, abs_of_pos hdz] at hab
+      rw [hjd]
+      by_contra hc
+      push Not at hc
+      nlinarith
+    refine (Finset.card_le_card_of_injOn (fun u => (u - u₀) / d)
+      (t := Finset.Icc (-(m : ℤ)) m) ?_ ?_).trans ?_
+    · intro u hu
+      have hu' := Finset.mem_filter.1 (Finset.mem_coe.1 hu)
+      obtain ⟨⟨j, hj⟩, hjM⟩ := hmem u (Finset.mem_coe.1 hu)
+      have hjd : (u - u₀) / d = j := by rw [hj]; exact Int.mul_ediv_cancel_left _ hdz.ne'
+      rw [hjd] at hjM
+      rw [abs_lt] at hjM
+      simp only [Finset.coe_Icc, Set.mem_Icc]
+      rw [hjd]
+      constructor
+      · by_contra hc
+        push Not at hc
+        exact hgap u₀ hu₀ u hu'.1 (-j) (by linear_combination -hj) (by omega) (by omega)
+      · by_contra hc
+        push Not at hc
+        exact hgap u hu'.1 u₀ hu₀ j (by rw [hj]; ring) hc (by omega)
+    · intro u hu u' hu' h
+      obtain ⟨⟨j, hj⟩, -⟩ := hmem u (Finset.mem_coe.1 hu)
+      obtain ⟨⟨j', hj'⟩, -⟩ := hmem u' (Finset.mem_coe.1 hu')
+      simp only at h
+      rw [hj, hj', Int.mul_ediv_cancel_left _ hdz.ne', Int.mul_ediv_cancel_left _ hdz.ne'] at h
+      rw [h] at hj
+      linarith
+    · simp only [Int.card_Icc]
+      omega
+  · set q : ℕ := 2 * Q / (d * M) with hqdef
+    have hqz : (q : ℤ) = (2 * Q : ℤ) / ((d : ℤ) * M) := by rw [hqdef]; push_cast; rfl
+    have hsub : U.image f ⊆ Finset.Ico (0 : ℤ) d ×ˢ Finset.Icc (0 : ℤ) q := by
+      intro p hp
+      obtain ⟨u, hu, rfl⟩ := Finset.mem_image.1 hp
+      have := abs_le.1 (hU u hu)
+      simp only [hfdef, Finset.mem_product, Finset.mem_Ico, Finset.mem_Icc]
+      refine ⟨⟨Int.emod_nonneg _ hdz.ne', Int.emod_lt_of_pos _ hdz⟩,
+        Int.ediv_nonneg (by omega) hdM.le, ?_⟩
+      rw [hqz]
+      exact Int.ediv_le_ediv hdM (by omega)
+    refine (Finset.card_le_card hsub).trans ?_
+    rw [Finset.card_product, Int.card_Ico, Int.card_Icc]
+    simp
+
+/-- **Forbidden gaps** (incommensurable cases of Tao's Prop. 3.4). Let `a = h₁ g`, `b = h₂ g`
+with `h₁, h₂` coprime and `s c = x a + y b`. If `m s c = X a + Y b` with `|X|, |Y| ≤ 2N`,
+`m ≥ 0` and `m · max(|x|, |y|) + 2N < max(|h₁|, |h₂|)`, then the representation is
+`m (x, y)` itself, so `m · max(|x|, |y|) ≤ 2N`. -/
+lemma forbidden_gap {g h₁ h₂ c s x y X Y m : ℤ} (hg : g ≠ 0) (hcop : IsCoprime h₁ h₂) (N : ℕ)
+    (hrel : s * c = x * (h₁ * g) + y * (h₂ * g))
+    (hX : |X| ≤ 2 * N) (hY : |Y| ≤ 2 * N) (hm : 0 ≤ m)
+    (hXY : m * s * c = X * (h₁ * g) + Y * (h₂ * g))
+    (hH : m * max |x| |y| + 2 * N < max |h₁| |h₂|) :
+    m * max |x| |y| ≤ 2 * N := by
+  obtain ⟨u, w, huw⟩ := hcop
+  have h0 : (X - m * x) * h₁ + (Y - m * y) * h₂ = 0 := by
+    have : ((X - m * x) * h₁ + (Y - m * y) * h₂) * g = 0 := by
+      linear_combination m * hrel - hXY
+    exact (mul_eq_zero.1 this).resolve_right hg
+  obtain ⟨e1, e2⟩ := coprime_relation huw h0
+  set j := w * (X - m * x) - u * (Y - m * y)
+  have hmx : m * |x| ≤ m * max |x| |y| := mul_le_mul_of_nonneg_left (le_max_left _ _) hm
+  have hmy : m * |y| ≤ m * max |x| |y| := mul_le_mul_of_nonneg_left (le_max_right _ _) hm
+  rcases eq_or_ne j 0 with hj | hj
+  · have hx : X = m * x := by rw [hj] at e1; linarith
+    have hy : Y = m * y := by rw [hj] at e2; linarith
+    rw [mul_max_of_nonneg _ _ hm, max_le_iff]
+    constructor
+    · have : |X| = m * |x| := by rw [hx, abs_mul, abs_of_nonneg hm]
+      linarith
+    · have : |Y| = m * |y| := by rw [hy, abs_mul, abs_of_nonneg hm]
+      linarith
+  · exfalso
+    have hj1 : 1 ≤ |j| := Int.one_le_abs hj
+    have a1 : |h₂| ≤ |X - m * x| := by
+      rw [e1, abs_mul]; nlinarith [abs_nonneg h₂]
+    have a2 : |h₁| ≤ |Y - m * y| := by
+      rw [e2, abs_neg, abs_mul]; nlinarith [abs_nonneg h₁]
+    have b1 : |X - m * x| ≤ 2 * N + m * max |x| |y| := by
+      have := abs_sub X (m * x)
+      rw [abs_mul, abs_of_nonneg hm] at this
+      linarith
+    have b2 : |Y - m * y| ≤ 2 * N + m * max |x| |y| := by
+      have := abs_sub Y (m * y)
+      rw [abs_mul, abs_of_nonneg hm] at this
+      linarith
+    have : max |h₁| |h₂| ≤ 2 * N + m * max |x| |y| := max_le (a2.trans b2) (a1.trans b1)
+    linarith
+
+/-- Membership in `thirdCoords`, unfolded. -/
+lemma mem_thirdCoords {a b c m : ℤ} {N : ℕ} (hm : m ∈ thirdCoords a b c N) :
+    |m| ≤ N ∧ ∃ x₀ x₁ : ℤ, |x₀| ≤ N ∧ |x₁| ≤ N ∧ x₀ * a + x₁ * b + m * c = 0 := by
+  obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hm
+  have hxS := Finset.mem_filter.1 hx
+  simp only [Fintype.mem_piFinset, Finset.mem_Icc] at hxS
+  simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at hxS
+  exact ⟨abs_le.2 (hxS.1 2), x 0, x 1, abs_le.2 (hxS.1 0), abs_le.2 (hxS.1 1), hxS.2⟩
+
+
+/-- Third coordinates are multiples `a t` with `|t| |n| ≤ N (|h₁| + |h₂|)` when `a c = n g` is
+reduced (the inclusion `P_ij ∩ P_k ⊂ P(a' vₖ; 10 H n / |n'|)` of Tao's proof). -/
+lemma thirdCoords_red {g h₁ h₂ c a n m : ℤ} (hg : g ≠ 0) (hcop : IsCoprime a n)
+    (hrel : a * c = n * g) {N : ℕ} (hm : m ∈ thirdCoords (h₁ * g) (h₂ * g) c N) :
+    a ∣ m ∧ ∃ x₀ x₁ : ℤ, |x₀| ≤ N ∧ |x₁| ≤ N ∧ x₀ * (h₁ * g) + x₁ * (h₂ * g) + m * c = 0 ∧
+      |m / a| * |n| ≤ N * (|h₁| + |h₂|) := by
+  obtain ⟨-, x₀, x₁, b0, b1, he⟩ := mem_thirdCoords hm
+  have key : (m * n + a * (x₀ * h₁ + x₁ * h₂)) * g = 0 := by
+    linear_combination a * he - m * hrel
+  have key' : m * n = -(a * (x₀ * h₁ + x₁ * h₂)) := by
+    have := (mul_eq_zero.1 key).resolve_right hg; linarith
+  have hdvd : a ∣ m := hcop.dvd_of_dvd_mul_right ⟨-(x₀ * h₁ + x₁ * h₂), by rw [key']; ring⟩
+  refine ⟨hdvd, x₀, x₁, b0, b1, he, ?_⟩
+  obtain ⟨t, rfl⟩ := hdvd
+  rcases eq_or_ne a 0 with ha | ha
+  · subst ha; simp; positivity
+  rw [Int.mul_ediv_cancel_left _ ha]
+  have hteq : a * (t * n + (x₀ * h₁ + x₁ * h₂)) = 0 := by linear_combination key'
+  have hteq' : t * n = -(x₀ * h₁ + x₁ * h₂) := by
+    have := (mul_eq_zero.1 hteq).resolve_left ha; linarith
+  rw [← abs_mul, hteq', abs_neg]
+  calc |x₀ * h₁ + x₁ * h₂| ≤ |x₀| * |h₁| + |x₁| * |h₂| := by
+        rw [← abs_mul, ← abs_mul]; exact abs_add_le _ _
+    _ ≤ N * |h₁| + N * |h₂| := by gcongr
+    _ = N * (|h₁| + |h₂|) := by ring
+
+/-- The real arithmetic closing `prop34_incomm`. -/
+lemma incomm_arith {t n N B M d mk qq Q H C δ : ℝ}
+    (hcard : t ≤ (2 * mk + 1) * (d * (qq + 1))) (hlow : 1 ≤ 16 * (C * δ) * t)
+    (f4 : qq * (d * M) ≤ 2 * Q) (f2 : Q * n ≤ 2 * N * H) (f3 : H ≤ 2 * M * B)
+    (f1 : mk * B ≤ 2 * N) (f5 : B ≤ 2 * N) (hB1 : 1 ≤ B) (hd1 : 1 ≤ d) (hdC : d ≤ 8 * C)
+    (hM0 : 0 < M) (hn : 0 < n) (hN : 0 ≤ N) (hNδ : N * δ ≤ 1 / 8) (hC2 : 512 * C ^ 2 ≤ B)
+    (hδ2 : 512 * C ^ 2 * δ ≤ 1) (hδ : 0 < δ) (hC1 : 1 ≤ C) (hqq : 0 ≤ qq) :
+    n ≤ 192 * C * N := by
+  have A2 : d * qq * n ≤ 8 * N * B := by
+    have e1 : d * qq * M * n ≤ 2 * Q * n := by
+      have := mul_le_mul_of_nonneg_right f4 hn.le
+      calc d * qq * M * n = qq * (d * M) * n := by ring
+        _ ≤ 2 * Q * n := this
+    have e2 : 2 * Q * n ≤ 8 * N * B * M := by
+      have : 2 * N * H ≤ 2 * N * (2 * M * B) := mul_le_mul_of_nonneg_left f3 (by positivity)
+      linarith
+    have : d * qq * n * M ≤ 8 * N * B * M := by linarith
+    exact le_of_mul_le_mul_right this hM0
+  have A3 : (2 * mk + 1) * B ≤ 4 * N + B := by linarith
+  have A4 : (2 * mk + 1) * (d * qq * n) ≤ 48 * N ^ 2 := by
+    have hq0 : 0 ≤ d * qq * n := by positivity
+    have h1 : (2 * mk + 1) * (d * qq * n) * B ≤ (4 * N + B) * (8 * N * B) := by
+      calc (2 * mk + 1) * (d * qq * n) * B = ((2 * mk + 1) * B) * (d * qq * n) := by ring
+        _ ≤ (4 * N + B) * (8 * N * B) := mul_le_mul A3 A2 hq0 (by positivity)
+    have h2 : (4 * N + B) * (8 * N * B) ≤ 48 * N ^ 2 * B := by
+      have : (4 * N + B) * (8 * N) ≤ 48 * N ^ 2 := by nlinarith
+      nlinarith
+    exact le_of_mul_le_mul_right (h1.trans h2) (by linarith)
+  have Bt : (2 * mk + 1) * d * (32 * (C * δ)) ≤ 3 / 4 := by
+    have h0 : (2 * mk + 1) * B * d ≤ (4 * N + B) * (8 * C) :=
+      mul_le_mul A3 hdC (by positivity) (by positivity)
+    have e1 : (2 * mk + 1) * d * (32 * (C * δ)) * B ≤ (4 * N + B) * (8 * C) * (32 * C * δ) := by
+      calc (2 * mk + 1) * d * (32 * (C * δ)) * B = ((2 * mk + 1) * B * d) * (32 * C * δ) := by
+            ring
+        _ ≤ (4 * N + B) * (8 * C) * (32 * C * δ) := mul_le_mul_of_nonneg_right h0 (by positivity)
+    have e2 : (4 * N + B) * (8 * C) * (32 * C * δ) =
+        1024 * C ^ 2 * (N * δ) + 256 * C ^ 2 * δ * B := by ring
+    have e3 : 1024 * C ^ 2 * (N * δ) ≤ 128 * C ^ 2 := by
+      have := mul_le_mul_of_nonneg_left hNδ (show (0 : ℝ) ≤ 1024 * C ^ 2 by positivity)
+      linarith
+    have e4 : 256 * C ^ 2 * δ * B ≤ B / 2 := by
+      have := mul_le_mul_of_nonneg_right hδ2 (show (0 : ℝ) ≤ B by linarith)
+      linarith
+    have : (2 * mk + 1) * d * (32 * (C * δ)) * B ≤ 3 / 4 * B := by linarith
+    exact le_of_mul_le_mul_right this (by linarith)
+  have hTn : t * n ≤ 48 * N ^ 2 + (2 * mk + 1) * d * n := by
+    have := mul_le_mul_of_nonneg_right hcard hn.le
+    have e : (2 * mk + 1) * (d * (qq + 1)) * n =
+        (2 * mk + 1) * (d * qq * n) + (2 * mk + 1) * d * n := by ring
+    linarith
+  have hK0 : 0 ≤ 16 * (C * δ) := by positivity
+  have e1 : n ≤ 16 * (C * δ) * (t * n) := by
+    have := mul_le_mul_of_nonneg_right hlow hn.le
+    linarith
+  have e2 : 16 * (C * δ) * (t * n) ≤ 16 * (C * δ) * (48 * N ^ 2) + 3 / 8 * n := by
+    have h1 := mul_le_mul_of_nonneg_left hTn hK0
+    have h2 : 16 * (C * δ) * ((2 * mk + 1) * d * n) ≤ 3 / 8 * n := by
+      have := mul_le_mul_of_nonneg_right Bt hn.le
+      calc 16 * (C * δ) * ((2 * mk + 1) * d * n) = (2 * mk + 1) * d * (32 * (C * δ)) * n / 2 := by
+            ring
+        _ ≤ 3 / 4 * n / 2 := by linarith
+        _ = 3 / 8 * n := by ring
+    linarith
+  have e3 : 16 * (C * δ) * (48 * N ^ 2) ≤ 96 * C * N := by
+    have : 16 * (C * δ) * (48 * N ^ 2) = 768 * C * N * (N * δ) := by ring
+    rw [this]
+    have := mul_le_mul_of_nonneg_left hNδ (show (0 : ℝ) ≤ 768 * C * N by positivity)
+    linarith
+  nlinarith
+
+set_option maxHeartbeats 1600000 in
+/-- **Tao's Proposition 3.4, incommensurable form** (`H = max(|h₁|, |h₂|) ≥ 8N`, which covers
+Tao's moderately and highly incommensurable cases at once). Under the hypothesis of `prop33`
+for `a = h₁ g`, `b = h₂ g` (`h₁, h₂` coprime), if `k` is not exceptional (every Prop 3.3
+relation `s c = x a + y b`, `0 < s ≤ 8 · 2621440 · 2^l`, `|x|, |y| ≤ 2N`, has
+`max(|x|, |y|) ≥ B₁`, with `B₁ ≥ 512 (2621440 · 2^l)²`), then `a' c = n' g` with
+`0 < a' ≤ 8 · 2621440 · 2^l`, `a', n'` coprime and `|n'| ≤ 192 · 2621440 · 2^l · N`
+(Tao (3.18)-(3.20): `a' ≪ A₁`, `|n'| ≪ A₁ n`). Route: the third coordinates `a' t` have
+`|t| ≤ N(|h₁|+|h₂|)/|n'|`, and two of them never differ by `j s` with
+`2N/B < j < (H - 2N)/B` (`forbidden_gap`), so `ap_density` bounds their number by
+`48 N²/|n'| + O(A₁ N / B₁)`. -/
+theorem prop34_incomm {g h₁ h₂ c : ℤ} (hg : g ≠ 0) (hcop : IsCoprime h₁ h₂) {δ : ℝ}
+    (hδ : 0 < δ) (N l B₁ : ℕ) (hN : 8 * ((N : ℝ) + 1) * δ ≤ 1)
+    (hK : 32 * (2621440 * 2 ^ l * δ) < 1)
+    (h : (relCount ![h₁ * g, h₂ * g] N : ℝ) ≤
+      2621440 * 2 ^ l * δ * relCount ![h₁ * g, h₂ * g, c] N)
+    (hH : 8 * (N : ℤ) ≤ max |h₁| |h₂|)
+    (hexc : ∀ s x y : ℤ, 0 < s → s ≤ 8 * 2621440 * 2 ^ l → |x| ≤ 2 * N → |y| ≤ 2 * N →
+      s * c = x * (h₁ * g) + y * (h₂ * g) → (B₁ : ℤ) ≤ max |x| |y|)
+    (hB₁ : 512 * ((2621440 : ℝ) * 2 ^ l) ^ 2 ≤ B₁)
+    (hδB : 512 * ((2621440 : ℝ) * 2 ^ l) ^ 2 * δ ≤ 1) :
+    ∃ a n : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧ IsCoprime a n ∧ a * c = n * g ∧
+      (|n| : ℝ) ≤ 192 * (2621440 * 2 ^ l) * N := by
+  classical
+  obtain ⟨s, hs0, hsD, x, y, hx, hy, hxy⟩ := prop33 _ _ c hδ N l hN hK h
+  have hBx := hexc s x y hs0 hsD hx hy hxy
+  obtain ⟨a, n', ha0, has, hcop', -, hrel⟩ :=
+    lowest_terms (g := g) hs0 (x * h₁ + y * h₂) (by rw [hxy]; ring)
+  refine ⟨a, n', ha0, has.trans hsD, hcop', hrel, ?_⟩
+  rcases eq_or_ne n' 0 with hn | hn
+  · rw [hn]; simp only [abs_zero, Int.cast_zero]; positivity
+  -- constants
+  set C : ℝ := 2621440 * 2 ^ l with hCdef
+  have hC1 : (1 : ℝ) ≤ C := by
+    have : (1 : ℝ) ≤ 2 ^ l := one_le_pow₀ (by norm_num)
+    rw [hCdef]; nlinarith
+  set B : ℤ := max |x| |y| with hBdef
+  set H : ℤ := max |h₁| |h₂| with hHdef
+  have hBr : (B₁ : ℝ) ≤ B := by exact_mod_cast hBx
+  have hB1 : (1 : ℤ) ≤ B := by
+    have : (1 : ℝ) ≤ B := le_trans (le_trans (by nlinarith) hB₁) hBr
+    exact_mod_cast this
+  have hB0 : (0 : ℤ) < B := by omega
+  have hB2N : B ≤ 2 * N := max_le hx hy
+  have hh12 : |h₁| + |h₂| ≤ 2 * H := by
+    have := le_max_left |h₁| |h₂|; have := le_max_right |h₁| |h₂|; linarith
+  -- a ∣ s
+  have hsn : s * n' = a * (x * h₁ + y * h₂) := by
+    have e : (s * n' - a * (x * h₁ + y * h₂)) * g = 0 := by
+      linear_combination (-s) * hrel + a * hxy
+    have := (mul_eq_zero.1 e).resolve_right hg; linarith
+  obtain ⟨d, hd⟩ : a ∣ s := hcop'.dvd_of_dvd_mul_right ⟨x * h₁ + y * h₂, hsn⟩
+  have hd0 : 0 < d := by
+    rcases lt_or_ge 0 d with h' | h'
+    · exact h'
+    · nlinarith
+  have hdle : d ≤ s := by nlinarith
+  -- the third coordinates
+  set T := thirdCoords (h₁ * g) (h₂ * g) c N with hTdef
+  have hKpos : 0 < C * δ := by positivity
+  have h3 := relCount_three_le (h₁ * g) (h₂ * g) c N
+  have hdbl := relCount_double ![h₁ * g, h₂ * g] N
+  have hμ2 : (1 : ℝ) ≤ relCount ![h₁ * g, h₂ * g] N := by exact_mod_cast one_le_relCount _ _
+  have h3r : (relCount ![h₁ * g, h₂ * g, c] N : ℝ) ≤
+      16 * relCount ![h₁ * g, h₂ * g] N * T.card := by
+    have : relCount ![h₁ * g, h₂ * g, c] N ≤ 16 * relCount ![h₁ * g, h₂ * g] N * T.card :=
+      h3.trans (Nat.mul_le_mul_right _ (by simpa using hdbl))
+    exact_mod_cast this
+  have hlow : 1 ≤ 16 * (C * δ) * T.card := by
+    have h' : (relCount ![h₁ * g, h₂ * g] N : ℝ) ≤ C * δ * relCount ![h₁ * g, h₂ * g, c] N := by
+      rw [hCdef]; exact h
+    have : (relCount ![h₁ * g, h₂ * g] N : ℝ) * 1 ≤
+        relCount ![h₁ * g, h₂ * g] N * (16 * (C * δ) * T.card) := by nlinarith
+    exact le_of_mul_le_mul_left this (by linarith)
+  -- reduced coordinates
+  set U := T.image (fun t => t / a) with hUdef
+  have hinj : Set.InjOn (fun t => t / a) (T : Set ℤ) := by
+    intro t ht t' ht' he
+    have h1 := (thirdCoords_red hg hcop' hrel (Finset.mem_coe.1 ht)).1
+    have h2 := (thirdCoords_red hg hcop' hrel (Finset.mem_coe.1 ht')).1
+    simp only at he
+    rw [← Int.ediv_mul_cancel h1, ← Int.ediv_mul_cancel h2, he]
+  have hcardU : U.card = T.card := Finset.card_image_of_injOn hinj
+  set Q : ℕ := ((N * (|h₁| + |h₂|)) / |n'|).toNat with hQdef
+  have hnpos : 0 < |n'| := abs_pos.2 hn
+  have hQz : (Q : ℤ) = (N * (|h₁| + |h₂|)) / |n'| :=
+    Int.toNat_of_nonneg (Int.ediv_nonneg (by positivity) hnpos.le)
+  have hUQ : ∀ u ∈ U, |u| ≤ Q := by
+    intro u hu
+    obtain ⟨t, ht, rfl⟩ := Finset.mem_image.1 hu
+    obtain ⟨-, -, -, -, -, -, hb⟩ := thirdCoords_red hg hcop' hrel ht
+    rw [hQz]
+    exact (Int.le_ediv_iff_mul_le hnpos).2 hb
+  set M : ℕ := ((H - 2 * N) / B).toNat with hMdef
+  have hHN : 0 ≤ H - 2 * N := by omega
+  have hMz : (M : ℤ) = (H - 2 * N) / B := Int.toNat_of_nonneg (Int.ediv_nonneg hHN hB0.le)
+  have hMB : (M : ℤ) * B ≤ H - 2 * N := by rw [hMz]; exact Int.ediv_mul_le _ hB0.ne'
+  have hMB' : H - 2 * N < (M + 1) * B := by
+    rw [hMz]; exact Int.lt_ediv_add_one_mul_self _ hB0
+  have hHM : H ≤ 2 * M * B := by nlinarith
+  have hM0 : 0 < M := by
+    by_contra hc
+    push Not at hc
+    have : (M : ℤ) = 0 := by omega
+    rw [this] at hMB'
+    nlinarith
+  set mk : ℕ := ((2 * N : ℤ) / B).toNat with hmkdef
+  have hmkz : (mk : ℤ) = (2 * N : ℤ) / B := Int.toNat_of_nonneg (Int.ediv_nonneg (by positivity) hB0.le)
+  have hmkB : (mk : ℤ) * B ≤ 2 * N := by rw [hmkz]; exact Int.ediv_mul_le _ hB0.ne'
+  have hmkB' : (2 * N : ℤ) < (mk + 1) * B := by
+    rw [hmkz]; exact Int.lt_ediv_add_one_mul_self _ hB0
+  -- the forbidden gaps
+  have hgap : ∀ u ∈ U, ∀ u' ∈ U, ∀ j : ℤ, u - u' = j * (d.toNat : ℕ) → (mk : ℤ) < j →
+      j < M → False := by
+    intro u hu u' hu' j hj hj1 hj2
+    obtain ⟨t, ht, rfl⟩ := Finset.mem_image.1 hu
+    obtain ⟨t', ht', rfl⟩ := Finset.mem_image.1 hu'
+    obtain ⟨hdv, x₀, x₁, b0, b1, he, -⟩ := thirdCoords_red hg hcop' hrel ht
+    obtain ⟨hdv', x₀', x₁', b0', b1', he', -⟩ := thirdCoords_red hg hcop' hrel ht'
+    rw [Int.toNat_of_nonneg hd0.le] at hj
+    have htt : t - t' = j * s := by
+      rw [← Int.ediv_mul_cancel hdv, ← Int.ediv_mul_cancel hdv', hd]
+      linear_combination a * hj
+    have hXY : j * s * c = (x₀' - x₀) * (h₁ * g) + (x₁' - x₁) * (h₂ * g) := by
+      rw [← htt]; linear_combination he - he'
+    have hX : |x₀' - x₀| ≤ 2 * N := by
+      rw [abs_le] at b0 b0' ⊢; constructor <;> linarith
+    have hY : |x₁' - x₁| ≤ 2 * N := by
+      rw [abs_le] at b1 b1' ⊢; constructor <;> linarith
+    have hj0 : 0 ≤ j := le_trans (Nat.cast_nonneg mk) hj1.le
+    have hjB : j * B + 2 * N < H := by
+      have : j * B ≤ ((M : ℤ) - 1) * B :=
+        mul_le_mul_of_nonneg_right (Int.le_sub_one_of_lt hj2) hB0.le
+      linarith
+    have := forbidden_gap hg hcop N hxy hX hY hj0 hXY hjB
+    have : ((mk : ℤ) + 1) * B ≤ j * B :=
+      mul_le_mul_of_nonneg_right (Int.add_one_le_of_lt hj1) hB0.le
+    linarith
+  have hap := ap_density U Q d.toNat M mk (by omega) hM0 hUQ hgap
+  rw [hcardU] at hap
+  -- real arithmetic
+  set qq : ℕ := 2 * Q / (d.toNat * M) with hqqdef
+  have hdnat : ((d.toNat : ℕ) : ℝ) = (d : ℝ) := by
+    rw [← Int.cast_natCast, Int.toNat_of_nonneg hd0.le]
+  have hcard : (T.card : ℝ) ≤ (2 * mk + 1) * (d * (qq + 1)) := by
+    have : (T.card : ℝ) ≤ ((2 * mk + 1) * (d.toNat * (qq + 1)) : ℕ) := by exact_mod_cast hap
+    rw [← hdnat]; push_cast at this; exact this
+  have f4 : (qq : ℝ) * ((d : ℝ) * M) ≤ 2 * Q := by
+    have : qq * (d.toNat * M) ≤ 2 * Q := Nat.div_mul_le_self _ _
+    rw [← hdnat]; exact_mod_cast this
+  have f2 : (Q : ℝ) * |(n' : ℝ)| ≤ 2 * N * H := by
+    have : (Q : ℤ) * |n'| ≤ 2 * N * H := by
+      rw [hQz]
+      calc N * (|h₁| + |h₂|) / |n'| * |n'| ≤ N * (|h₁| + |h₂|) := Int.ediv_mul_le _ hnpos.ne'
+        _ ≤ N * (2 * H) := by gcongr
+        _ = 2 * N * H := by ring
+    have : ((Q * |n'| : ℤ) : ℝ) ≤ ((2 * N * H : ℤ) : ℝ) := by exact_mod_cast this
+    push_cast at this; exact this
+  have f3 : (H : ℝ) ≤ 2 * M * B := by exact_mod_cast hHM
+  have f1 : (mk : ℝ) * B ≤ 2 * N := by exact_mod_cast hmkB
+  have f5 : (B : ℝ) ≤ 2 * N := by exact_mod_cast hB2N
+  have hB1r : (1 : ℝ) ≤ B := by exact_mod_cast hB1
+  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd0
+  have hdC : (d : ℝ) ≤ 8 * C := by
+    have : (d : ℝ) ≤ s := by exact_mod_cast hdle
+    have hs : (s : ℝ) ≤ 8 * 2621440 * 2 ^ l := by exact_mod_cast hsD
+    rw [hCdef]; linarith
+  have hM0r : (0 : ℝ) < M := by exact_mod_cast hM0
+  have hnr : (0 : ℝ) < |(n' : ℝ)| := by rw [abs_pos]; exact_mod_cast hn
+  have hNδ : (N : ℝ) * δ ≤ 1 / 8 := by nlinarith
+  have hC2 : 512 * C ^ 2 ≤ (B : ℝ) := le_trans (by rw [hCdef]; exact hB₁) hBr
+  have hδ2 : 512 * C ^ 2 * δ ≤ 1 := by rw [hCdef]; exact hδB
+  have := incomm_arith hcard hlow f4 f2 f3 f1 f5 hB1r hd1 hdC hM0r hnr (Nat.cast_nonneg N) hNδ
+    hC2 hδ2 hδ hC1 (Nat.cast_nonneg _)
+  rw [hCdef] at this
+  exact this
+
+/-- **Tao's Proposition 3.4** (both cases, explicit constants). Under the hypothesis of `prop33`
+for `a = h₁ g`, `b = h₂ g` with `h₁, h₂` coprime, and for `k` outside the exceptional set
+(every Prop 3.3 relation `s c = x a + y b` with `0 < s ≤ 8 · 2621440 · 2^l`, `|x|, |y| ≤ 2N` has
+`max(|x|, |y|) ≥ B₁`), there are `0 < a' ≤ 8 · 2621440 · 2^l` and `n'` coprime to `a'` with
+`a' c = n' g` and `|n'| ≤ 192 · 2621440 · 2^l · N`. Tao (3.18)-(3.20). -/
+theorem prop34 {g h₁ h₂ c : ℤ} (hg : g ≠ 0) (hcop : IsCoprime h₁ h₂) {δ : ℝ}
+    (hδ : 0 < δ) (N l B₁ : ℕ) (hN : 8 * ((N : ℝ) + 1) * δ ≤ 1)
+    (hK : 32 * (2621440 * 2 ^ l * δ) < 1)
+    (h : (relCount ![h₁ * g, h₂ * g] N : ℝ) ≤
+      2621440 * 2 ^ l * δ * relCount ![h₁ * g, h₂ * g, c] N)
+    (hexc : ∀ s x y : ℤ, 0 < s → s ≤ 8 * 2621440 * 2 ^ l → |x| ≤ 2 * N → |y| ≤ 2 * N →
+      s * c = x * (h₁ * g) + y * (h₂ * g) → (B₁ : ℤ) ≤ max |x| |y|)
+    (hB₁ : 512 * ((2621440 : ℝ) * 2 ^ l) ^ 2 ≤ B₁)
+    (hδB : 512 * ((2621440 : ℝ) * 2 ^ l) ^ 2 * δ ≤ 1) :
+    ∃ a n : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧ IsCoprime a n ∧ a * c = n * g ∧
+      (|n| : ℝ) ≤ 192 * (2621440 * 2 ^ l) * N := by
+  rcases le_or_gt (8 * (N : ℤ)) (max |h₁| |h₂|) with hH | hH
+  · exact prop34_incomm hg hcop hδ N l B₁ hN hK h hH hexc hB₁ hδB
+  · obtain ⟨a, n, ha, haD, hc, hr, hb⟩ := prop34_comm hg hδ N l hN hK h
+    refine ⟨a, n, ha, haD, hc, hr, hb.trans ?_⟩
+    have h1 : (|h₁| : ℤ) + |h₂| ≤ 16 * N := by
+      have := le_max_left |h₁| |h₂|; have := le_max_right |h₁| |h₂|; linarith
+    have h1r : ((|h₁| : ℤ) : ℝ) + ((|h₂| : ℤ) : ℝ) ≤ 16 * N := by exact_mod_cast h1
+    have hm := mul_le_mul_of_nonneg_left h1r (show (0 : ℝ) ≤ 8 * 2621440 * 2 ^ l by positivity)
+    have hCN : (0 : ℝ) ≤ 2621440 * 2 ^ l * N := by positivity
+    linarith
+
+open Classical in
+/-- **Tao's Proposition 3.4 from the dyadic step.** For a pair `vᵢ = h₁ g`, `vⱼ = h₂ g` (coprime
+`h₁, h₂`) with large rank-three mass, there are a scale `N + 1 ≍ 1/(8δ)` and a dyadic `2^l ≤ 2^L`
+such that, apart from at most `8 · 2621440 · 2^l · (2B₁ + 1)²` exceptional indices, at least
+`2^l / (5000 e) / (2(L+1))` indices `k` have a reduced relation `a' vₖ = n' g` with
+`0 < a' ≤ 8 · 2621440 · 2^l` and `|n'| ≤ 192 · 2621440 · 2^l · N`. -/
+theorem prop34_of_pair {n : ℕ} (v : Fin n → ℤ) (hv : ∀ i, v i ≠ 0) (hinj : Function.Injective v)
+    {δ e : ℝ} (hδ : 0 < δ) (he : 0 < e) (i j : Fin n) {g h₁ h₂ : ℤ} (hg : g ≠ 0)
+    (hcop : IsCoprime h₁ h₂) (hi : v i = h₁ * g) (hj : v j = h₂ * g)
+    (hij : m2 v δ i j ≤ 5000 * e * ∑ k, m3 v δ i j k) (L B₁ : ℕ)
+    (hL : (n : ℝ) ≤ 2 ^ L / (5000 * e)) (hδL : 32 * (2621440 * 2 ^ L * δ) < 1)
+    (hB₁ : 512 * ((2621440 : ℝ) * 2 ^ L) ^ 2 ≤ B₁)
+    (hδB : 512 * ((2621440 : ℝ) * 2 ^ L) ^ 2 * δ ≤ 1) :
+    ∃ N : ℕ, 8 * ((N : ℝ) + 1) * δ ≤ 1 ∧ 1 ≤ 16 * ((N : ℝ) + 1) * δ ∧
+      ∃ l ∈ Finset.range (L + 1), (2 : ℝ) ^ l / (5000 * e) / (2 * (L + 1)) ≤
+        ((Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+            IsCoprime a m ∧ a * v k = m * g ∧
+            (|m| : ℝ) ≤ 192 * (2621440 * 2 ^ l) * N).card : ℝ) +
+          8 * 2621440 * 2 ^ l * (2 * B₁ + 1) ^ 2 := by
+  have hδ16 : δ ≤ 1 / 16 := by
+    have : (1 : ℝ) ≤ 2 ^ L := one_le_pow₀ (by norm_num)
+    nlinarith
+  obtain ⟨N, hN1, hN2, l, hl, hc⟩ := dyadic_step_mult v hv hδ hδ16 he i j hij L hL
+  refine ⟨N, hN1, hN2, l, hl, hc.trans ?_⟩
+  have hlL : (2 : ℝ) ^ l ≤ 2 ^ L :=
+    pow_le_pow_right₀ (by norm_num) (Nat.lt_succ_iff.1 (Finset.mem_range.1 hl))
+  set A : ℕ := 8 * 2621440 * 2 ^ l
+  set Exc := Finset.univ.filter fun k => ∃ s x y : ℤ, 0 < s ∧ s ≤ A ∧ |x| ≤ B₁ ∧ |y| ≤ B₁ ∧
+      s * v k = x * v i + y * v j
+  have hExc := card_small_relation v hinj (v i) (v j) A B₁
+  have hsub : (Finset.univ.filter fun k => (relCount ![v i, v j] N : ℝ) ≤
+      2621440 * 2 ^ l * δ * relCount ![v i, v j, v k] N) ⊆
+      (Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+        IsCoprime a m ∧ a * v k = m * g ∧ (|m| : ℝ) ≤ 192 * (2621440 * 2 ^ l) * N) ∪ Exc := by
+    intro k hk
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk
+    by_cases hx : k ∈ Exc
+    · exact Finset.mem_union_right _ hx
+    refine Finset.mem_union_left _ ?_
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    rw [hi, hj] at hk
+    refine prop34 hg hcop hδ N l B₁ hN1 (by nlinarith) hk ?_
+      (le_trans (by gcongr) hB₁) (le_trans (by gcongr) hδB)
+    intro s x y hs0 hsA hx2 hy2 hrel
+    by_contra hlt
+    push Not at hlt
+    apply hx
+    simp only [Exc, Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨s, x, y, hs0, by exact_mod_cast hsA, ?_, ?_, by rw [hi, hj]; exact hrel⟩
+    · have := le_max_left |x| |y|; omega
+    · have := le_max_right |x| |y|; omega
+  have h1 := Finset.card_le_card hsub
+  have h2 := Finset.card_union_le (Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧
+    a ≤ 8 * 2621440 * 2 ^ l ∧ IsCoprime a m ∧ a * v k = m * g ∧
+    (|m| : ℝ) ≤ 192 * (2621440 * 2 ^ l) * N) Exc
+  have h3 : ((Finset.univ.filter fun k => (relCount ![v i, v j] N : ℝ) ≤
+      2621440 * 2 ^ l * δ * relCount ![v i, v j, v k] N).card : ℝ) ≤
+      ((Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+        IsCoprime a m ∧ a * v k = m * g ∧ (|m| : ℝ) ≤ 192 * (2621440 * 2 ^ l) * N).card : ℝ) +
+        (A * (2 * B₁ + 1) ^ 2 : ℕ) := by
+    exact_mod_cast h1.trans (h2.trans (Nat.add_le_add_left hExc _))
+  refine h3.trans (le_of_eq ?_)
+  simp only [A]; push_cast; ring
 
 end Prop34
 
