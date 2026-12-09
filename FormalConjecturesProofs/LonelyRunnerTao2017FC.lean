@@ -18,7 +18,7 @@ module
 public import Mathlib
 
 /-!
-# Lonely runner conjecture, Tao (2017) variant: session 1 (PARTIAL)
+# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-2)
 
 Definitions `deltaTuple`, `deltaGap` and the statement of
 `lonely_runner_conjecture.variants.tao_2017` are copied verbatim from
@@ -38,6 +38,9 @@ upstream docstring calls it Theorem 1.3.
   `(S₂ - 2S₁ + 1)² ≤ (S₁ - 1) S₃` for the multiplicity function of the covering.
 * `pigeonhole_pair`: from the moment step and a rank-two Bohr lower bound, some pair `i, j`
   carries a large rank-three mass.
+* `bohr_upper` (session 2): for `δ ≤ 1/(8(N+1))`,
+  `m(B(a₁, …, a_r; δ)) ≤ (4/(N+1))^r · #{m ∈ [-N, N]^r : ∑ mⱼ aⱼ = 0}` (Tao, Lemma 2.2, upper
+  direction, via the Dirichlet kernel and orthogonality of `fourier` on `ℝ/ℤ`).
 * `tao_2017_of_core`: the verbatim upstream statement from two named hypotheses,
   `BohrLowerRankTwo` (rank-two Bohr set lower bound, Tao Corollary 2.3) and `TaoCore` (the
   arithmetic part of Section 3: Props 3.3-3.4, major arcs and the sieve bound).
@@ -461,6 +464,216 @@ theorem bohr_lower_rank_two (a b : ℤ) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤
   nlinarith [mul_pos hK' hδ]
 
 end BohrLower
+
+/-! ### Bohr sets: upper bound by the number of relations (Tao, Lemma 2.2, upper half) -/
+
+section BohrUpper
+
+lemma integral_fourier (n : ℤ) : ∫ t : T, fourier n t = if n = 0 then 1 else 0 := by
+  have h := congr_fun (fourierCoeff_fourier (T := 1) n) 0
+  rw [fourierCoeff, AddCircle.integral_haarAddCircle] at h
+  simp only [neg_zero, fourier_zero, one_smul, inv_one] at h
+  rw [h]; by_cases hn : n = 0 <;> simp [hn, eq_comm]
+
+lemma integrable_fourier (n : ℤ) : Integrable (fun t : T => fourier n t) :=
+  (fourier n).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+
+lemma fourier_zsmul (m a : ℤ) (t : T) : fourier m (a • t) = fourier (m * a) t := by
+  rw [fourier_apply, fourier_apply, mul_smul]
+
+lemma fourier_finset_sum {ι : Type*} (s : Finset ι) (f : ι → ℤ) (t : T) :
+    ∏ i ∈ s, fourier (f i) t = fourier (∑ i ∈ s, f i) t := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert x s hx ih => rw [Finset.prod_insert hx, Finset.sum_insert hx, ih, fourier_add]
+
+/-- The Dirichlet kernel `S_N(x) = ∑_{k=0}^{N} e(kx)`. -/
+noncomputable def dirichlet (N : ℕ) (x : T) : ℂ := ∑ k ∈ Finset.range (N + 1), fourier (k : ℤ) x
+
+lemma continuous_dirichlet (N : ℕ) : Continuous (dirichlet N) :=
+  continuous_finsetSum _ fun k _ => (fourier (k : ℤ)).continuous
+
+lemma exists_rep_small (x : T) : ∃ s : ℝ, (s : T) = x ∧ |s| = ‖x‖ := by
+  obtain ⟨r, rfl⟩ := QuotientAddGroup.mk_surjective x
+  refine ⟨r - round r, ?_, ?_⟩
+  · rw [QuotientAddGroup.eq]
+    have : -(r - (round r : ℝ)) + r = ((round r : ℤ) : ℝ) * 1 := by ring
+    rw [this]
+    exact AddSubgroup.mem_zmultiples_iff.2 ⟨round r, by simp⟩
+  · change |r - round r| = ‖((r : ℝ) : T)‖
+    rw [AddCircle.norm_eq]; simp
+
+/-- Near the origin the Dirichlet kernel is large: `‖S_N(x)‖ ≥ (N+1)/2` for
+`‖x‖ ≤ 1/(8(N+1))`. -/
+lemma dirichlet_lower (N : ℕ) (x : T) (hx : ‖x‖ ≤ 1 / (8 * ((N : ℝ) + 1))) :
+    ((N : ℝ) + 1) / 2 ≤ ‖dirichlet N x‖ := by
+  obtain ⟨s, rfl, hs⟩ := exists_rep_small x
+  rw [← hs] at hx
+  have hN : (0 : ℝ) < N + 1 := by positivity
+  have hre : ∀ k ∈ Finset.range (N + 1), (1 : ℝ) / 2 ≤ (fourier (k : ℤ) (s : T)).re := by
+    intro k hk
+    have hk' : (k : ℝ) ≤ N := by
+      have := Finset.mem_range.1 hk; exact_mod_cast Nat.lt_succ_iff.1 this
+    rw [fourier_coe_apply]
+    have : 2 * (Real.pi : ℂ) * Complex.I * ((k : ℤ) : ℂ) * (s : ℂ) / ((1 : ℝ) : ℂ) =
+        ((2 * Real.pi * k * s : ℝ) : ℂ) * Complex.I := by push_cast; ring
+    rw [this, Complex.exp_ofReal_mul_I_re]
+    have hθ : |2 * Real.pi * k * s| ≤ 1 := by
+      have hpi := Real.pi_lt_d2
+      have hpi0 := Real.pi_pos
+      rw [abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 2 * Real.pi * k)]
+      have hk2 : (k : ℝ) / (N + 1) ≤ 1 := by rw [div_le_one hN]; linarith
+      calc 2 * Real.pi * k * |s| ≤ 2 * Real.pi * k * (1 / (8 * ((N : ℝ) + 1))) :=
+            mul_le_mul_of_nonneg_left hx (by positivity)
+        _ = Real.pi / 4 * ((k : ℝ) / (N + 1)) := by field_simp; ring
+        _ ≤ Real.pi / 4 * 1 := mul_le_mul_of_nonneg_left hk2 (by positivity)
+        _ ≤ 1 := by linarith
+    have := Real.one_sub_sq_div_two_le_cos (x := 2 * Real.pi * k * s)
+    have h2 : (2 * Real.pi * k * s) ^ 2 ≤ 1 := by
+      rw [← sq_abs]; exact pow_le_one₀ (abs_nonneg _) hθ
+    linarith
+  calc ((N : ℝ) + 1) / 2 = ∑ _k ∈ Finset.range (N + 1), (1 : ℝ) / 2 := by
+        simp; ring
+    _ ≤ ∑ k ∈ Finset.range (N + 1), (fourier (k : ℤ) (s : T)).re := Finset.sum_le_sum hre
+    _ = (dirichlet N s).re := by rw [dirichlet, Complex.re_sum]
+    _ ≤ ‖dirichlet N s‖ := Complex.re_le_norm _
+
+/-- The number of relations `∑ⱼ mⱼ aⱼ = 0` with `|mⱼ| ≤ N`: the multiplicity of the
+generalised progression `P(a; N, …, N)` (Tao, §2). -/
+def relCount {r : ℕ} (a : Fin r → ℤ) (N : ℕ) : ℕ :=
+  ((Fintype.piFinset fun _ : Fin r => Finset.Icc (-(N : ℤ)) N).filter
+    (fun m => ∑ j, m j * a j = 0)).card
+
+lemma pairCount_le {r : ℕ} (a : Fin r → ℤ) (N : ℕ) :
+    (((Fintype.piFinset fun _ : Fin r => Finset.range (N + 1)) ×ˢ
+      (Fintype.piFinset fun _ : Fin r => Finset.range (N + 1))).filter
+      (fun p => ∑ j, (p.1 j : ℤ) * a j = ∑ j, (p.2 j : ℤ) * a j)).card ≤
+      (N + 1) ^ r * relCount a N := by
+  classical
+  set B := Fintype.piFinset fun _ : Fin r => Finset.range (N + 1)
+  rw [Finset.card_filter, Finset.sum_product]
+  have hinner : ∀ k ∈ B, (∑ l ∈ B, if ∑ j, (k j : ℤ) * a j = ∑ j, (l j : ℤ) * a j then 1 else 0)
+      ≤ relCount a N := by
+    intro k hk
+    rw [← Finset.card_filter]
+    refine Finset.card_le_card_of_injOn (fun l j => (k j : ℤ) - l j) ?_ ?_
+    · intro l hl
+      simp only [Finset.coe_filter, Set.mem_ofPred_eq] at hl
+      simp only [Finset.coe_filter, Fintype.mem_piFinset, Finset.mem_Icc, Set.mem_ofPred_eq]
+      refine ⟨fun j => ?_, ?_⟩
+      · have h1 := Finset.mem_range.1 (Fintype.mem_piFinset.1 hk j)
+        have h2 := Finset.mem_range.1 (Fintype.mem_piFinset.1 hl.1 j)
+        constructor <;> omega
+      · simp only [sub_mul, Finset.sum_sub_distrib]; rw [hl.2]; ring
+    · intro l₁ _ l₂ _ h
+      funext j
+      have := congr_fun h j
+      simp only at this
+      omega
+  calc _ ≤ ∑ _k ∈ B, relCount a N := Finset.sum_le_sum hinner
+    _ = (N + 1) ^ r * relCount a N := by
+      rw [Finset.sum_const, smul_eq_mul, Fintype.card_piFinset]; simp
+
+/-- The product `P(t) = ∏ⱼ S_N(aⱼ t)`. -/
+noncomputable def dirProd {r : ℕ} (a : Fin r → ℤ) (N : ℕ) (t : T) : ℂ :=
+  ∏ j, dirichlet N (a j • t)
+
+lemma dirProd_eq {r : ℕ} (a : Fin r → ℤ) (N : ℕ) (t : T) :
+    dirProd a N t = ∑ k ∈ Fintype.piFinset (fun _ : Fin r => Finset.range (N + 1)),
+      fourier (∑ j, (k j : ℤ) * a j) t := by
+  simp_rw [dirProd, dirichlet, fourier_zsmul]
+  rw [Finset.prod_univ_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [fourier_finset_sum]
+
+lemma norm_sq_dirProd {r : ℕ} (a : Fin r → ℤ) (N : ℕ) (t : T) :
+    ‖dirProd a N t‖ ^ 2 = (∑ k ∈ Fintype.piFinset (fun _ : Fin r => Finset.range (N + 1)),
+      ∑ l ∈ Fintype.piFinset (fun _ : Fin r => Finset.range (N + 1)),
+        fourier (∑ j, (k j : ℤ) * a j - ∑ j, (l j : ℤ) * a j) t).re := by
+  have h : ‖dirProd a N t‖ ^ 2 = (dirProd a N t * (starRingEnd ℂ) (dirProd a N t)).re := by
+    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re]
+  rw [h, dirProd_eq, map_sum, Finset.sum_mul_sum]
+  congr 1
+  refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+  rw [← fourier_neg, ← fourier_add, sub_eq_add_neg]
+
+lemma integral_norm_sq_dirProd {r : ℕ} (a : Fin r → ℤ) (N : ℕ) :
+    ∫ t, ‖dirProd a N t‖ ^ 2 =
+      ((((Fintype.piFinset fun _ : Fin r => Finset.range (N + 1)) ×ˢ
+        (Fintype.piFinset fun _ : Fin r => Finset.range (N + 1))).filter
+        (fun p => ∑ j, (p.1 j : ℤ) * a j = ∑ j, (p.2 j : ℤ) * a j)).card : ℝ) := by
+  simp_rw [norm_sq_dirProd]
+  have h := integral_re (μ := (volume : Measure T)) (integrable_finsetSum
+    (Fintype.piFinset fun _ : Fin r => Finset.range (N + 1)) fun k _ => integrable_finsetSum
+      (Fintype.piFinset fun _ : Fin r => Finset.range (N + 1)) fun l _ =>
+        integrable_fourier (∑ j, (k j : ℤ) * a j - ∑ j, (l j : ℤ) * a j))
+  refine h.trans ?_
+  rw [RCLike.re_to_complex, integral_finsetSum _ fun k _ => integrable_finsetSum _ fun l _ =>
+    integrable_fourier _]
+  simp_rw [integral_finsetSum _ fun l _ => integrable_fourier _, integral_fourier, sub_eq_zero]
+  rw [Finset.card_filter, Finset.sum_product]
+  push_cast
+  simp only [Complex.re_sum]
+  refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+  split_ifs <;> simp
+
+/-- **Bohr upper bound via multiplicities** (Tao, Lemma 2.2, upper direction, any rank). For
+`δ ≤ 1/(8(N+1))`: `m(B(a₁, …, a_r; δ)) ≤ (4/(N+1))^r · #{m ∈ [-N, N]^r : ∑ mⱼ aⱼ = 0}`. -/
+theorem bohr_upper {r : ℕ} (a : Fin r → ℤ) (N : ℕ) {δ : ℝ}
+    (hδ : δ ≤ 1 / (8 * ((N : ℝ) + 1))) :
+    (volume : Measure T).real (⋂ j, bohr (a j) δ) ≤ (4 / ((N : ℝ) + 1)) ^ r * relCount a N := by
+  have hN : (0 : ℝ) < N + 1 := by positivity
+  set c : ℝ := (4 / ((N : ℝ) + 1) ^ 2) ^ r
+  have hmeas : MeasurableSet (⋂ j, bohr (a j) δ) := MeasurableSet.iInter fun j => by
+    have : bohr (a j) δ = (fun t : T => a j • t) ⁻¹' Metric.closedBall 0 δ := by
+      ext t; simp [bohr, Metric.mem_closedBall]
+    rw [this]
+    exact (continuous_const_smul _).measurable Metric.isClosed_closedBall.measurableSet
+  have hcont : Continuous fun t => ‖dirProd a N t‖ ^ 2 :=
+    ((continuous_finsetProd _ fun j _ =>
+      (continuous_dirichlet N).comp (continuous_const_smul _)).norm).pow 2
+  have hint : Integrable (fun t => ‖dirProd a N t‖ ^ 2) (volume : Measure T) :=
+    hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hpt : ∀ t, (⋂ j, bohr (a j) δ).indicator (1 : T → ℝ) t ≤ c * ‖dirProd a N t‖ ^ 2 := by
+    intro t
+    by_cases ht : t ∈ ⋂ j, bohr (a j) δ
+    · rw [Set.indicator_of_mem ht, Pi.one_apply]
+      have hlow : ∀ j ∈ Finset.univ, ((N : ℝ) + 1) / 2 ≤ ‖dirichlet N (a j • t)‖ := by
+        intro j _
+        refine dirichlet_lower N _ ?_
+        have := Set.mem_iInter.1 ht j
+        simp only [bohr, Set.mem_ofPred_eq, dist_zero_right] at this
+        linarith
+      have hprod : (((N : ℝ) + 1) / 2) ^ r ≤ ‖dirProd a N t‖ := by
+        rw [dirProd, norm_prod]
+        have := Finset.prod_le_prod₀ (fun j _ => by positivity) hlow
+        simpa [div_pow] using this
+      have hsq : ((((N : ℝ) + 1) / 2) ^ r) ^ 2 ≤ ‖dirProd a N t‖ ^ 2 :=
+        pow_le_pow_left₀ (by positivity) hprod 2
+      have hc1 : c * ((((N : ℝ) + 1) / 2) ^ r) ^ 2 = 1 := by
+        rw [← pow_mul, mul_comm r 2, pow_mul]
+        simp only [c]
+        rw [← mul_pow]
+        have : 4 / ((N : ℝ) + 1) ^ 2 * (((N : ℝ) + 1) / 2) ^ 2 = 1 := by field_simp; ring
+        rw [this, one_pow]
+      calc (1 : ℝ) = c * ((((N : ℝ) + 1) / 2) ^ r) ^ 2 := hc1.symm
+        _ ≤ c * ‖dirProd a N t‖ ^ 2 := mul_le_mul_of_nonneg_left hsq (by positivity)
+    · rw [Set.indicator_of_notMem ht]; positivity
+  have hpc := pairCount_le a N
+  calc (volume : Measure T).real (⋂ j, bohr (a j) δ)
+      = ∫ t, (⋂ j, bohr (a j) δ).indicator (1 : T → ℝ) t := (integral_indicator_one hmeas).symm
+    _ ≤ ∫ t, c * ‖dirProd a N t‖ ^ 2 :=
+        integral_mono ((integrable_const (1 : ℝ)).indicator hmeas) (hint.const_mul c) hpt
+    _ = c * _ := by rw [integral_const_mul, integral_norm_sq_dirProd]
+    _ ≤ c * (((N + 1) ^ r * relCount a N : ℕ) : ℝ) :=
+        mul_le_mul_of_nonneg_left (by exact_mod_cast hpc) (by positivity)
+    _ = (4 / ((N : ℝ) + 1)) ^ r * relCount a N := by
+        simp only [c]; push_cast
+        rw [← mul_assoc, ← mul_pow]
+        congr 2; field_simp
+
+end BohrUpper
 
 /-! ### Pigeonhole: a pair `i, j` with a large rank-three mass -/
 
