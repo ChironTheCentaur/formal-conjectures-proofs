@@ -39,7 +39,7 @@ sources:
       - "Péter P. Varjú"
     type: "paper"
     location: "Acta Math. 223 (2019), 195–249; arXiv:1810.13360, Theorem 1"
-    relationship: "builds-on"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Formalizes the binary asymptotic consequence of Theorem 1 encoded by the Formal Conjectures
