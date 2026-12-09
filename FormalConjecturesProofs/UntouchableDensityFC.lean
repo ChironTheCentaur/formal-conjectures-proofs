@@ -3,6 +3,7 @@ module
 public import FormalConjecturesProofs.Erdos418CototientFC
 public import Mathlib.Algebra.BigOperators.Ring.List
 public import Mathlib.Data.Nat.ChineseRemainder
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 /-!
 # Untouchable numbers have lower density at least `0.06` (Chen–Zhao)
@@ -24,14 +25,21 @@ the Erdős 418 `sigma` lemmas (`sd`, `sigma_mul_le`, `IsRare`, `rare_small`, `pr
 - W. D. Banks and F. Luca (2005), *Colloq. Math.* **103**, 27–32 (the `1/48` bound).
 - Y.-G. Chen and Q.-Q. Zhao (2011), *Publ. Math. Debrecen* **78**, 439–442 (the `0.06` bound).
 
-## Status: PARTIAL
+## Status: DONE (no hypotheses)
 
-The upstream conclusion is proved from one named hypothesis, `SigmaDvdAlmostAll q` for
+`chen_zhao_untouchable_lower_density` is proved with the upstream statement verbatim, Mathlib only,
+standard axioms. The counting argument is first proved from `SigmaDvdAlmostAll q` for
 `q ∈ {3, 5, 7, 11}` (almost every `n` has `q ∣ σ(n)`), as
-`chen_zhao_untouchable_lower_density_of_sigmaDvdAlmostAll`. The hypothesis is a classical fact
-(an `n` with a prime `p ≡ -1 (mod q)` to the first power has `q ∣ σ(n)`, and
-`Σ_{p ≡ -1 (q)} 1/p = ∞`), but Mathlib v4.35.0 has Dirichlet's theorem only as
-`Σ_{p ≡ a (q)} log p / p = ∞`. Everything else is proved, Mathlib only, standard axioms.
+`chen_zhao_untouchable_lower_density_of_sigmaDvdAlmostAll`; that hypothesis is then discharged for
+every `q ≥ 1` (`sigmaDvdAlmostAll`):
+
+* `not_summable_prime_inv_residueClass`: `Σ_{p ≡ a (q)} 1/p = ∞` for invertible `a`, derived from
+  Mathlib's `LSeries_residueClass_lower_bound` (`Σ_{n ≡ a} Λ(n)/n^x ≥ φ(q)⁻¹/(x-1) - C`) by cutting
+  a tail of size `< φ(q)⁻¹/2` and using `log p ≤ p^(x-1)/(x-1)`.
+* `dvd_sigma_of_exact`: if a prime `p ≡ -1 (mod q)` divides `n` exactly then `q ∣ p + 1 ∣ σ(n)`.
+* `sieve_count`: the `n < X` divisible exactly by no prime of a finite set `S` number at most
+  `X ∏_{p ∈ S} (1 - (p-1)/p²) + ∏ p²` (Chinese remainder theorem, `crt_list`), and the product is
+  at most `exp(-Σ_{p ∈ S} 1/(2p))`, which is arbitrarily small.
 
 ## Proof outline (own route; the Chen–Zhao paper was not accessible)
 
@@ -824,10 +832,10 @@ theorem class_count (d : ℕ) (hd : d % 2 = 0) (x : ℝ) (hx : 0 < x) (X : ℕ) 
 
 /-! ### Where a preimage of a target can lie -/
 
-/-- **Named hypothesis.** Almost every `n` has `q ∣ σ(n)`: the `n < X` with `q ∤ σ(n)` number
-`o(X)`. This holds for every `q ≥ 1` (an `n` with some prime `p ≡ -1 (mod q)` to the first power
-has `q ∣ p + 1 ∣ σ(n)`, and `Σ_{p ≡ -1 (q)} 1/p = ∞` by Dirichlet), but Mathlib v4.35.0 has
-Dirichlet's theorem only in the form `Σ_{p ≡ a (q)} log p / p = ∞`. -/
+/-- Almost every `n` has `q ∣ σ(n)`: the `n < X` with `q ∤ σ(n)` number `o(X)`. Used as a
+hypothesis by the counting argument below and proved for every `q ≥ 1` in `sigmaDvdAlmostAll`
+(an `n` with some prime `p ≡ -1 (mod q)` to the first power has `q ∣ p + 1 ∣ σ(n)`, and
+`Σ_{p ≡ -1 (q)} 1/p = ∞` by Dirichlet). -/
 def SigmaDvdAlmostAll (q : ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ X ≥ N,
     (((range X).filter (fun n => ¬ q ∣ σ 1 n)).card : ℝ) ≤ ε * X
@@ -1203,5 +1211,331 @@ theorem chen_zhao_untouchable_lower_density_of_sigmaDvdAlmostAll
     have hb0 : (0 : ℝ) < b := by exact_mod_cast (show 0 < b by omega)
     rw [le_div_iff₀ hb0]
     exact hN b (by omega)
+
+/-! ### Discharging `SigmaDvdAlmostAll`: Dirichlet for `Σ 1/p`, then a sieve -/
+
+open ArithmeticFunction.vonMangoldt in
+/-- **Dirichlet, `Σ 1/p` form.** The primes in an invertible residue class have divergent
+reciprocal sum. Derived from Mathlib's lower bound `Σ_{n ≡ a} Λ(n)/n^x ≥ φ(q)⁻¹/(x-1) - C`: if
+`Σ 1/p` converged, a tail of size `< φ(q)⁻¹/2` together with `log p ≤ p^(x-1)/(x-1)` would bound the
+same series by `C' + (φ(q)⁻¹/2)/(x-1)`, which fails as `x → 1⁺`. -/
+theorem not_summable_prime_inv_residueClass {q : ℕ} [NeZero q] {a : ZMod q} (ha : IsUnit a) :
+    ¬ Summable (fun n : ℕ => if n.Prime ∧ (n : ZMod q) = a then (1 : ℝ) / n else 0) := by
+  intro hf
+  set f : ℕ → ℝ := fun n => if n.Prime ∧ (n : ZMod q) = a then (1 : ℝ) / n else 0 with hfdef
+  have hf0 : ∀ n, 0 ≤ f n := fun n => by simp only [hfdef]; split_ifs <;> positivity
+  have hφ : (0 : ℝ) < (q.totient : ℝ)⁻¹ :=
+    inv_pos.mpr (by exact_mod_cast q.totient.pos_of_neZero)
+  obtain ⟨P, hP⟩ : ∃ P : ℕ, ∑' k, f (k + P) < (q.totient : ℝ)⁻¹ / 2 :=
+    ((tendsto_sum_nat_add f).eventually (gt_mem_nhds (half_pos hφ))).exists
+  set t := ∑' k, f (k + P) with ht
+  have ht0 : 0 ≤ t := tsum_nonneg fun k => hf0 _
+  set g : ℕ → ℝ := fun n => if P ≤ n then f n else 0 with hg
+  have hg0 : ∀ n, 0 ≤ g n := fun n => by simp only [hg]; split_ifs <;> simp [hf0]
+  have hgs : Summable g :=
+    hf.of_nonneg_of_le hg0 (fun n => by simp only [hg]; split_ifs <;> simp [hf0])
+  have hgt : ∑' n, g n = t := by
+    have h := hgs.sum_add_tsum_nat_add P
+    rw [Finset.sum_eq_zero (fun i hi => by
+      simp only [hg]; rw [ite_eq_right (by simp only [mem_range] at hi; omega)])] at h
+    rw [← h, zero_add, ht]
+    congr 1; ext k; simp only [hg]; rw [ite_eq_left (by omega)]
+  set h : ℕ → ℝ := fun n => if n < P then (if n.Prime then residueClass a n else 0) / n else 0
+    with hh
+  have hh0 : ∀ n, 0 ≤ h n := fun n => by
+    simp only [hh]; split_ifs <;> positivity [residueClass_nonneg a n]
+  have hhs : Summable h := summable_of_ne_finset_zero (s := range P) (fun n hn => by
+    simp only [hh]; rw [ite_eq_right (by simpa using hn)])
+  set np : ℕ → ℝ := fun n => (if n.Prime then 0 else residueClass a n) / n with hnp
+  have hnp0 : ∀ n, 0 ≤ np n := fun n => by
+    simp only [hnp]; split_ifs <;> positivity [residueClass_nonneg a n]
+  have hnps : Summable np := summable_residueClass_non_primes_div a
+  obtain ⟨C, hC⟩ := LSeries_residueClass_lower_bound ha
+  have key : ∀ x : ℝ, x ∈ Set.Ioc 1 2 →
+      (q.totient : ℝ)⁻¹ / (x - 1) - C ≤ ∑' n, np n + ∑' n, h n + t / (x - 1) := by
+    intro x hx
+    have hx1 : 0 < x - 1 := sub_pos.mpr hx.1
+    have hls : Summable fun n : ℕ => residueClass a n / (n : ℝ) ^ x :=
+      LSeries.summable_real_of_abscissaOfAbsConv_lt <|
+        (abscissaOfAbsConv_residueClass_le_one a).trans_lt <| by exact_mod_cast hx.1
+    have hle : ∀ n : ℕ, 1 ≤ n → residueClass a n / (n : ℝ) ^ x ≤ residueClass a n / n := by
+      intro n hn
+      have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+      refine div_le_div_of_nonneg_left (residueClass_nonneg a _) (by linarith) ?_
+      conv_lhs => rw [← Real.rpow_one (n : ℝ)]
+      exact Real.rpow_le_rpow_of_exponent_le hn' hx.1.le
+    have hpt : ∀ n : ℕ, residueClass a n / (n : ℝ) ^ x ≤ np n + h n + g n / (x - 1) := by
+      intro n
+      have hg1 : 0 ≤ g n / (x - 1) := div_nonneg (hg0 n) hx1.le
+      rcases Nat.eq_zero_or_pos n with rfl | hn
+      · simp only [residueClass_apply_zero, zero_div]
+        linarith [hnp0 0, hh0 0]
+      by_cases hpr : n.Prime
+      · have hnp' : np n = 0 := by simp only [hnp, ite_eq_left hpr, zero_div]
+        by_cases hnP : n < P
+        · have : h n = residueClass a n / n := by simp only [hh, ite_eq_left hnP, ite_eq_left hpr]
+          linarith [hle n hn]
+        · by_cases hcl : (n : ZMod q) = a
+          · have hrc : residueClass a n = Real.log n := by
+              simp only [residueClass, Set.indicator_apply, Set.mem_ofPred_eq, ite_eq_left hcl,
+                ArithmeticFunction.vonMangoldt_apply_prime hpr]
+            have hgn : g n = 1 / n := by
+              simp only [hg, hfdef, ite_eq_left (show P ≤ n by omega),
+                ite_eq_left (And.intro hpr hcl)]
+            rw [hrc, hgn]
+            have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
+            have hlog := Real.log_le_rpow_div hn0.le hx1
+            have hsplit : (n : ℝ) ^ x = n * (n : ℝ) ^ (x - 1) := by
+              rw [← Real.rpow_one_add' hn0.le (by linarith)]; congr 1; ring
+            have hpow : 0 < (n : ℝ) ^ (x - 1) := Real.rpow_pos_of_pos hn0 _
+            have hh' : h n = 0 := by simp only [hh, ite_eq_right hnP]
+            rw [hnp', hh', zero_add, zero_add, hsplit, div_le_iff₀ (by positivity)]
+            have : 1 / (n : ℝ) / (x - 1) * (n * (n : ℝ) ^ (x - 1)) =
+                (n : ℝ) ^ (x - 1) / (x - 1) := by field_simp
+            linarith
+          · have hrc : residueClass a n = 0 := by
+              simp only [residueClass, Set.indicator_apply, Set.mem_ofPred_eq, ite_eq_right hcl]
+            rw [hrc, zero_div]
+            linarith [hh0 n]
+      · have hh' : h n = 0 := by simp only [hh]; split_ifs <;> simp
+        have : np n = residueClass a n / n := by simp only [hnp, ite_eq_right hpr]
+        linarith [hle n hn]
+    calc (q.totient : ℝ)⁻¹ / (x - 1) - C ≤ ∑' n, residueClass a n / (n : ℝ) ^ x := hC hx
+      _ ≤ ∑' n, (np n + h n + g n / (x - 1)) :=
+          hls.tsum_le_tsum hpt ((hnps.add hhs).add (hgs.div_const _))
+      _ = ∑' n, np n + ∑' n, h n + t / (x - 1) := by
+          rw [(hnps.add hhs).tsum_add (hgs.div_const _), hnps.tsum_add hhs, tsum_div_const, hgt]
+  set d := (q.totient : ℝ)⁻¹ - t with hd
+  have hd0 : 0 < d := by linarith
+  set K := ∑' n, np n + ∑' n, h n + C with hK
+  set e := min 1 (d / (2 * (|K| + 1))) with he
+  have hK1 : 0 < 2 * (|K| + 1) := by positivity
+  have he0 : 0 < e := lt_min one_pos (div_pos hd0 hK1)
+  have he1 : e ≤ 1 := min_le_left _ _
+  have he2 : e ≤ d / (2 * (|K| + 1)) := min_le_right _ _
+  have hk := key (1 + e) ⟨by linarith, by linarith⟩
+  rw [show 1 + e - 1 = e by ring] at hk
+  have hde : d / e ≤ K := by
+    rw [hd, sub_div]; linarith
+  have hde2 : 2 * (|K| + 1) ≤ d / e := by
+    rw [le_div_iff₀ he0]; rw [le_div_iff₀ hK1] at he2; linarith
+  linarith [le_abs_self K]
+
+/-- Partial sums of `1/p` over primes in an invertible residue class are unbounded. -/
+theorem exists_prime_inv_sum_ge {q : ℕ} [NeZero q] {a : ZMod q} (ha : IsUnit a) (T : ℝ) :
+    ∃ N : ℕ, T ≤ ∑ p ∈ (range N).filter (fun p : ℕ => p.Prime ∧ (p : ZMod q) = a), (1 : ℝ) / p := by
+  have hf0 : ∀ n : ℕ, 0 ≤ (if n.Prime ∧ (n : ZMod q) = a then (1 : ℝ) / n else 0) := fun n => by
+    split_ifs <;> positivity
+  have h := (not_summable_iff_tendsto_nat_atTop_of_nonneg hf0).mp
+    (not_summable_prime_inv_residueClass ha)
+  obtain ⟨N, hN⟩ := (h.eventually_ge_atTop T).exists
+  exact ⟨N, by rw [Finset.sum_filter]; exact hN⟩
+
+/-- A prime `p` dividing `n` exactly contributes the factor `p + 1` to `σ(n)`. -/
+theorem dvd_sigma_of_exact {q p n : ℕ} (hp : p.Prime) (hpn : p ∣ n) (hp2 : ¬ p ^ 2 ∣ n)
+    (hq : q ∣ p + 1) : q ∣ σ 1 n := by
+  obtain ⟨m, rfl⟩ := hpn
+  have hpm : ¬ p ∣ m := by
+    rintro ⟨k, rfl⟩; exact hp2 ⟨k, by ring⟩
+  have hcop : Nat.Coprime p m := (Nat.Prime.coprime_iff_not_dvd hp).mpr hpm
+  rw [ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hcop]
+  have hs : σ 1 p = p + 1 := by
+    have h := ArithmeticFunction.sigma_one_apply_prime_pow (i := 1) hp
+    rw [pow_one] at h
+    rw [h, Finset.sum_range_succ, Finset.sum_range_one]; ring
+  rw [hs]
+  exact Dvd.dvd.mul_right hq _
+
+/-- Exact divisibility by `p` is read off modulo any multiple of `p²`. -/
+theorem exact_mod_iff {p ρ L : ℕ} (h : p ^ 2 ∣ L) :
+    (p ∣ ρ % L ∧ ¬ p ^ 2 ∣ ρ % L) ↔ (p ∣ ρ ∧ ¬ p ^ 2 ∣ ρ) := by
+  have h1 : p ∣ L := (dvd_pow_self p two_ne_zero).trans h
+  rw [Nat.dvd_mod_iff h1, Nat.dvd_mod_iff h]
+
+/-- Among `0 ≤ j < p²`, exactly `p² - p + 1` are not exactly divisible by `p`. -/
+theorem local_count {p : ℕ} (hp : p.Prime) :
+    ∑ j ∈ range (p ^ 2), (if ¬ (p ∣ j ∧ ¬ p ^ 2 ∣ j) then (1 : ℝ) else 0) =
+      (p : ℝ) ^ 2 - p + 1 := by
+  rw [Finset.sum_boole]
+  have hsplit := Finset.card_filter_add_card_filter_not (s := range (p ^ 2))
+    (fun j => p ∣ j ∧ ¬ p ^ 2 ∣ j)
+  have hp1 := hp.one_lt
+  have hbad : ((range (p ^ 2)).filter (fun j => p ∣ j ∧ ¬ p ^ 2 ∣ j)).card = p - 1 := by
+    have hsq : (p ^ 2 - 1).succ = p ^ 2 := by
+      have : 1 ≤ p ^ 2 := Nat.one_le_pow _ _ hp.pos
+      omega
+    have e : (range (p ^ 2)).filter (fun j => p ∣ j ∧ ¬ p ^ 2 ∣ j) =
+        (range (p ^ 2 - 1).succ).filter (fun k => k ≠ 0 ∧ p ∣ k) := by
+      rw [hsq]; ext j; simp only [mem_filter, mem_range]
+      constructor
+      · rintro ⟨hj, h1, h2⟩
+        exact ⟨hj, fun h0 => h2 (h0 ▸ dvd_zero _), h1⟩
+      · rintro ⟨hj, h0, h1⟩
+        exact ⟨hj, h1, fun h2 => h0 (Nat.eq_zero_of_dvd_of_lt h2 hj)⟩
+    rw [e, Nat.card_multiples']
+    obtain ⟨r, rfl⟩ : ∃ r, p = r + 1 := ⟨p - 1, by omega⟩
+    have h2 : (r + 1) ^ 2 = r * (r + 2) + 1 := by ring
+    rw [h2, Nat.add_sub_cancel, Nat.add_sub_cancel]
+    apply Nat.div_eq_of_lt_le <;> nlinarith
+  rw [hbad] at hsplit
+  have hR : ((p - 1 : ℕ) : ℝ) + (((range (p ^ 2)).filter
+      (fun j => ¬ (p ∣ j ∧ ¬ p ^ 2 ∣ j))).card : ℝ) = (p : ℝ) ^ 2 := by
+    rw [card_range] at hsplit; exact_mod_cast hsplit
+  rw [Nat.cast_sub hp.one_le, Nat.cast_one] at hR
+  linarith
+
+/-- **Sieve.** The `n < X` with no prime of `S` dividing them exactly number at most
+`X ∏_{p ∈ S} (1 - (p-1)/p²) + ∏_{p ∈ S} p²`. -/
+theorem sieve_count (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) (X : ℕ) :
+    (((range X).filter (fun n => ∀ p ∈ S, ¬ (p ∣ n ∧ ¬ p ^ 2 ∣ n))).card : ℝ) ≤
+      X * ∏ p ∈ S, (((p : ℝ) ^ 2 - p + 1) / (p : ℝ) ^ 2) + ∏ p ∈ S, (p : ℝ) ^ 2 := by
+  classical
+  obtain ⟨M, hM⟩ : ∃ M, M = ∏ p ∈ S, p ^ 2 := ⟨_, rfl⟩
+  have hMpos : 0 < M := hM ▸ Finset.prod_pos fun p hp => pow_pos (hS p hp).pos 2
+  have hMR : (M : ℝ) = ∏ p ∈ S, (p : ℝ) ^ 2 := by rw [hM]; push_cast; rfl
+  set G : ℕ → Prop := fun n => ∀ p ∈ S, ¬ (p ∣ n ∧ ¬ p ^ 2 ∣ n) with hG
+  have hper : ∀ n, G (n % M) ↔ G n := by
+    intro n
+    have : ∀ p ∈ S, ((p ∣ n % M ∧ ¬ p ^ 2 ∣ n % M) ↔ (p ∣ n ∧ ¬ p ^ 2 ∣ n)) := fun p hp =>
+      exact_mod_iff (hM ▸ Finset.dvd_prod_of_mem _ hp)
+    simp only [hG]
+    exact ⟨fun h p hp hc => h p hp ((this p hp).mpr hc),
+      fun h p hp hc => h p hp ((this p hp).mp hc)⟩
+  -- the count over one period, by CRT
+  have hcnt : (((range M).filter G).card : ℝ) = ∏ p ∈ S, ((p : ℝ) ^ 2 - p + 1) := by
+    have hpw : (S.toList.map (fun p => p ^ 2)).Pairwise Nat.Coprime := by
+      rw [List.pairwise_map]
+      exact (S.nodup_toList).pairwise_of_forall_ne fun a ha b hb hab =>
+        Nat.Coprime.pow 2 2 ((Nat.coprime_primes (hS a (by simpa using ha))
+          (hS b (by simpa using hb))).mpr hab)
+    have hc := crt_list S.toList (fun p => p ^ 2) hpw
+      (fun p j => if ¬ (p ∣ j ∧ ¬ p ^ 2 ∣ j) then (1 : ℝ) else 0)
+    simp only [Finset.prod_map_toList] at hc
+    rw [← hM] at hc
+    simp only [Finset.prod_boole] at hc
+    rw [Finset.sum_boole] at hc
+    rw [Finset.prod_congr rfl (fun p hp => local_count (hS p hp))] at hc
+    rw [← hc]
+    congr 2
+    ext ρ
+    simp only [mem_filter, mem_range, hG]
+    constructor
+    · rintro ⟨h1, h2⟩
+      exact ⟨h1, fun p hp hc => h2 p hp ((exact_mod_iff dvd_rfl).mp hc)⟩
+    · rintro ⟨h1, h2⟩
+      exact ⟨h1, fun p hp hc => h2 p hp ((exact_mod_iff dvd_rfl).mpr hc)⟩
+  -- every n < X lies in a residue class of a good residue
+  have hsub : (range X).filter G ⊆ ((range M).filter G).biUnion
+      (fun ρ => (range X).filter (fun n => n % M = ρ ∧ (n : ℝ) < X)) := by
+    intro n hn
+    rw [mem_filter, mem_range] at hn
+    rw [mem_biUnion]
+    refine ⟨n % M, ?_, ?_⟩
+    · rw [mem_filter, mem_range]
+      exact ⟨Nat.mod_lt _ hMpos, (hper n).mpr hn.2⟩
+    · rw [mem_filter, mem_range]
+      exact ⟨hn.1, rfl, by exact_mod_cast hn.1⟩
+  have hc1 := (card_le_card hsub).trans card_biUnion_le
+  have hc2 : ((∑ ρ ∈ (range M).filter G,
+      ((range X).filter (fun n => n % M = ρ ∧ (n : ℝ) < X)).card : ℕ) : ℝ) ≤
+      ∑ ρ ∈ (range M).filter G, ((X : ℝ) / M + 1) := by
+    push_cast
+    exact sum_le_sum fun ρ _ => card_mod_lt M ρ X hMpos X (Nat.cast_nonneg _)
+  rw [sum_const, nsmul_eq_mul, hcnt] at hc2
+  have hc1R : (((range X).filter G).card : ℝ) ≤ ((∑ ρ ∈ (range M).filter G,
+      ((range X).filter (fun n => n % M = ρ ∧ (n : ℝ) < X)).card : ℕ) : ℝ) := by
+    exact_mod_cast hc1
+  have hc3 := hc1R.trans hc2
+  have hMR0 : (0 : ℝ) < M := by exact_mod_cast hMpos
+  have hle : ∏ p ∈ S, ((p : ℝ) ^ 2 - p + 1) ≤ ∏ p ∈ S, (p : ℝ) ^ 2 := by
+    apply Finset.prod_le_prod₀
+    · intro p hp
+      have : (1 : ℝ) ≤ p := by exact_mod_cast (hS p hp).one_le
+      nlinarith
+    · intro p hp
+      have : (1 : ℝ) ≤ p := by exact_mod_cast (hS p hp).one_le
+      linarith
+  have hdiv : ∏ p ∈ S, (((p : ℝ) ^ 2 - p + 1) / (p : ℝ) ^ 2) =
+      (∏ p ∈ S, ((p : ℝ) ^ 2 - p + 1)) / (M : ℝ) := by
+    rw [Finset.prod_div_distrib, ← hMR]
+  rw [hdiv, ← hMR]
+  have : (∏ p ∈ S, ((p : ℝ) ^ 2 - p + 1)) * ((X : ℝ) / (M : ℝ) + 1) =
+      X * ((∏ p ∈ S, ((p : ℝ) ^ 2 - p + 1)) / (M : ℝ)) + ∏ p ∈ S, ((p : ℝ) ^ 2 - p + 1) := by
+    field_simp
+  rw [← hMR] at hle
+  linarith
+
+/-- **`SigmaDvdAlmostAll q` holds for every `q ≥ 1`.** Primes `p ≡ -1 (mod q)` have `Σ 1/p = ∞`;
+an `n` divisible exactly by one of them has `q ∣ p + 1 ∣ σ(n)`, and the sieve shows the remaining
+`n` have density at most `∏ (1 - (p-1)/p²) ≤ exp(-Σ 1/(2p))`, which is arbitrarily small. -/
+theorem sigmaDvdAlmostAll {q : ℕ} (hq : 0 < q) : SigmaDvdAlmostAll q := by
+  have : NeZero q := ⟨hq.ne'⟩
+  intro ε hε
+  obtain ⟨N0, hN0⟩ := exists_prime_inv_sum_ge (q := q) (a := -1) isUnit_one.neg (4 / ε)
+  set S := (range N0).filter (fun p : ℕ => p.Prime ∧ (p : ZMod q) = -1) with hSdef
+  have hSp : ∀ p ∈ S, p.Prime := fun p hp => (mem_filter.mp hp).2.1
+  have hSq : ∀ p ∈ S, q ∣ p + 1 := by
+    intro p hp
+    have h := (mem_filter.mp hp).2.2
+    rw [← ZMod.natCast_eq_zero_iff]; push_cast; rw [h]; ring
+  set M : ℝ := ∏ p ∈ S, (p : ℝ) ^ 2 with hMdef
+  have hM0 : 0 ≤ M := by positivity
+  set s := ∑ p ∈ S, (1 : ℝ) / p with hs
+  have hprod : ∏ p ∈ S, (((p : ℝ) ^ 2 - p + 1) / (p : ℝ) ^ 2) ≤ ε / 2 := by
+    have h1 : ∀ p ∈ S, ((p : ℝ) ^ 2 - p + 1) / (p : ℝ) ^ 2 ≤
+        Real.exp (-(1 / 2) * (1 / p)) := by
+      intro p hp
+      have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast (hSp p hp).two_le
+      have hpos : (0 : ℝ) < p := by linarith
+      calc ((p : ℝ) ^ 2 - p + 1) / (p : ℝ) ^ 2 ≤ -(1 / 2) * (1 / p) + 1 := by
+            rw [div_le_iff₀ (by positivity)]
+            have : (-(1 / 2) * (1 / (p : ℝ)) + 1) * (p : ℝ) ^ 2 = (p : ℝ) ^ 2 - p / 2 := by
+              field_simp; ring
+            rw [this]; linarith
+        _ ≤ Real.exp (-(1 / 2) * (1 / p)) := Real.add_one_le_exp _
+    have h0 : ∀ p ∈ S, 0 ≤ ((p : ℝ) ^ 2 - p + 1) / (p : ℝ) ^ 2 := by
+      intro p hp
+      have : (1 : ℝ) ≤ p := by exact_mod_cast (hSp p hp).one_le
+      apply div_nonneg _ (by positivity)
+      nlinarith
+    calc ∏ p ∈ S, (((p : ℝ) ^ 2 - p + 1) / (p : ℝ) ^ 2)
+        ≤ ∏ p ∈ S, Real.exp (-(1 / 2) * (1 / p)) := Finset.prod_le_prod₀ h0 h1
+      _ = Real.exp (-(s / 2)) := by
+          rw [← Real.exp_sum, ← Finset.mul_sum, ← hs]; ring_nf
+      _ ≤ ε / 2 := by
+          rw [Real.exp_neg]
+          have hs4 : 4 / ε ≤ s := hN0
+          have he := Real.add_one_le_exp (s / 2)
+          have hpos : 0 < 2 / ε := by positivity
+          have h2 : 2 / ε ≤ Real.exp (s / 2) := by
+            have : 2 / ε = (4 / ε) / 2 := by ring
+            linarith
+          calc (Real.exp (s / 2))⁻¹ ≤ (2 / ε)⁻¹ := inv_anti₀ hpos h2
+            _ = ε / 2 := by rw [inv_div]
+  refine ⟨⌈2 * M / ε⌉₊, fun X hX => ?_⟩
+  have hX' : 2 * M / ε ≤ X := Nat.ceil_le.mp hX
+  have hsub : (range X).filter (fun n => ¬ q ∣ σ 1 n) ⊆
+      (range X).filter (fun n => ∀ p ∈ S, ¬ (p ∣ n ∧ ¬ p ^ 2 ∣ n)) := by
+    intro n hn
+    rw [mem_filter] at hn ⊢
+    exact ⟨hn.1, fun p hp hpn => hn.2 (dvd_sigma_of_exact (hSp p hp) hpn.1 hpn.2 (hSq p hp))⟩
+  have hc := sieve_count S hSp X
+  have hc' : (((range X).filter (fun n => ¬ q ∣ σ 1 n)).card : ℝ) ≤
+      X * ∏ p ∈ S, (((p : ℝ) ^ 2 - p + 1) / (p : ℝ) ^ 2) + M :=
+    le_trans (by exact_mod_cast card_le_card hsub) hc
+  have h1 : (X : ℝ) * ∏ p ∈ S, (((p : ℝ) ^ 2 - p + 1) / (p : ℝ) ^ 2) ≤ X * (ε / 2) :=
+    mul_le_mul_of_nonneg_left hprod (Nat.cast_nonneg _)
+  have h2 : M ≤ ε * X / 2 := by
+    rw [div_le_iff₀ hε] at hX'; linarith
+  linarith
+
+/-- **Erdős (1973); Chen–Zhao (2011):** untouchable integers have lower asymptotic density at
+least `0.06`. The upstream statement `chen_zhao_untouchable_lower_density`, verbatim, with no
+hypotheses. -/
+theorem chen_zhao_untouchable_lower_density :
+    (6 / 100 : ℝ) ≤ Set.lowerDensity {m : ℕ | m.IsUntouchable} :=
+  chen_zhao_untouchable_lower_density_of_sigmaDvdAlmostAll (sigmaDvdAlmostAll (by norm_num))
+    (sigmaDvdAlmostAll (by norm_num)) (sigmaDvdAlmostAll (by norm_num))
+    (sigmaDvdAlmostAll (by norm_num))
 
 end UntouchableNumber
