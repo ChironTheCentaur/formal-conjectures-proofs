@@ -709,6 +709,106 @@ theorem bohr_upper {r : ℕ} (a : Fin r → ℤ) (N : ℕ) {δ : ℝ}
 
 end BohrUpper
 
+/-! ### Rank-two relation count (input to Tao, Prop. 3.3) -/
+
+section RankTwo
+
+/-- With `u h₁ + w h₂ = 1`, every relation `m₀ h₁ + m₁ h₂ = 0` is `k • (h₂, -h₁)` with
+`k = w m₀ - u m₁`. -/
+lemma coprime_relation {h₁ h₂ u w m₀ m₁ : ℤ} (hc : u * h₁ + w * h₂ = 1)
+    (h : m₀ * h₁ + m₁ * h₂ = 0) :
+    m₀ = (w * m₀ - u * m₁) * h₂ ∧ m₁ = -((w * m₀ - u * m₁) * h₁) := by
+  constructor
+  · linear_combination (-m₀) * hc + u * h
+  · linear_combination w * h - m₁ * hc
+
+/-- **Rank-two relation count.** For `a = h₁ g`, `b = h₂ g` with `g ≠ 0` and `h₁, h₂` coprime,
+the relations `m₀ a + m₁ b = 0` with `|mᵢ| ≤ N` are the multiples `k (h₂, -h₁)` with
+`|k| max(|h₁|, |h₂|) ≤ N`, so there are at most `2N / max(|h₁|, |h₂|) + 1` of them. -/
+theorem relCount_rank_two {g h₁ h₂ : ℤ} (hg : g ≠ 0) (hc : IsCoprime h₁ h₂) (N : ℕ) :
+    (relCount ![h₁ * g, h₂ * g] N : ℝ) ≤ 2 * N / (max |h₁| |h₂| : ℤ) + 1 := by
+  obtain ⟨u, w, huw⟩ := hc
+  set M : ℤ := max |h₁| |h₂| with hMdef
+  have hM : 0 < M := by
+    by_contra hle
+    push Not at hle
+    have h1 : h₁ = 0 := abs_nonpos_iff.1 (le_trans (le_max_left _ _) hle)
+    have h2 : h₂ = 0 := abs_nonpos_iff.1 (le_trans (le_max_right _ _) hle)
+    rw [h1, h2] at huw; simp at huw
+  set q : ℤ := (N : ℤ) / M with hqdef
+  have hq0 : 0 ≤ q := Int.ediv_nonneg (by positivity) hM.le
+  have hcard : relCount ![h₁ * g, h₂ * g] N ≤ (Finset.Icc (-q) q).card := by
+    unfold relCount
+    refine Finset.card_le_card_of_injOn (fun m => w * m 0 - u * m 1) ?_ ?_
+    · intro m hm
+      simp only [Finset.coe_filter, Fintype.mem_piFinset, Finset.mem_Icc,
+        Set.mem_ofPred_eq] at hm
+      obtain ⟨hbox, hsum⟩ := hm
+      simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_fin_one] at hsum
+      have hrel : m 0 * h₁ + m 1 * h₂ = 0 := by
+        have : (m 0 * h₁ + m 1 * h₂) * g = 0 := by linear_combination hsum
+        exact (mul_eq_zero.1 this).resolve_right hg
+      obtain ⟨e0, e1⟩ := coprime_relation huw hrel
+      set k := w * m 0 - u * m 1
+      have hb0 : |m 0| ≤ N := abs_le.2 (hbox 0)
+      have hb1 : |m 1| ≤ N := abs_le.2 (hbox 1)
+      have hk2 : |k| * |h₂| ≤ N := by rw [← abs_mul, ← e0]; exact hb0
+      have hk1 : |k| * |h₁| ≤ N := by rw [← abs_mul, ← abs_neg, ← e1]; exact hb1
+      have hkM : |k| * M ≤ N := by
+        rcases max_choice |h₁| |h₂| with h | h
+        · rw [hMdef, h]; exact hk1
+        · rw [hMdef, h]; exact hk2
+      have hkq : |k| ≤ q := (Int.le_ediv_iff_mul_le hM).2 hkM
+      simp only [Finset.coe_Icc, Set.mem_Icc]
+      exact ⟨by linarith [neg_abs_le k], le_trans (le_abs_self k) hkq⟩
+    · intro m hm m' hm' hk
+      simp only [Finset.coe_filter, Fintype.mem_piFinset, Finset.mem_Icc,
+        Set.mem_ofPred_eq] at hm hm'
+      have rel : ∀ x : Fin 2 → ℤ, (∑ j, x j * ![h₁ * g, h₂ * g] j = 0) →
+          x 0 * h₁ + x 1 * h₂ = 0 := by
+        intro x hx
+        simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.cons_val_fin_one] at hx
+        have : (x 0 * h₁ + x 1 * h₂) * g = 0 := by linear_combination hx
+        exact (mul_eq_zero.1 this).resolve_right hg
+      obtain ⟨a0, a1⟩ := coprime_relation huw (rel m hm.2)
+      obtain ⟨b0, b1⟩ := coprime_relation huw (rel m' hm'.2)
+      simp only at hk
+      funext j
+      fin_cases j
+      · simp only [Fin.zero_eta, Fin.isValue]; rw [a0, b0, hk]
+      · simp only [Fin.mk_one, Fin.isValue]; rw [a1, b1, hk]
+  rw [Int.card_Icc] at hcard
+  have hc2 : (relCount ![h₁ * g, h₂ * g] N : ℤ) ≤ 2 * q + 1 := by
+    have : (q + 1 - -q).toNat = 2 * q + 1 := by omega
+    have h := (Int.ofNat_le.2 hcard)
+    rw [Int.ofNat_toNat] at h
+    omega
+  have hqM : q * M ≤ N := Int.ediv_mul_le _ hM.ne'
+  have hMr : (0 : ℝ) < M := by exact_mod_cast hM
+  have hqr : (q : ℝ) ≤ N / M := by
+    rw [le_div_iff₀ hMr]; exact_mod_cast hqM
+  have : (relCount ![h₁ * g, h₂ * g] N : ℝ) ≤ 2 * q + 1 := by exact_mod_cast hc2
+  calc _ ≤ 2 * (q : ℝ) + 1 := this
+    _ ≤ 2 * ((N : ℝ) / M) + 1 := by linarith
+    _ = 2 * N / (M : ℝ) + 1 := by ring
+
+/-- **Rank-two Bohr upper bound with height** (Tao, Lemma 2.2 upper, rank 2, in the form used for
+Prop. 3.3): for `a = h₁ g`, `b = h₂ g` with `h₁, h₂` coprime and `δ ≤ 1/(8(N+1))`,
+`m(B(a, b; δ)) ≤ (4/(N+1))² (2N / max(|h₁|, |h₂|) + 1)`. -/
+theorem bohr_upper_rank_two_height {g h₁ h₂ : ℤ} (hg : g ≠ 0) (hc : IsCoprime h₁ h₂) (N : ℕ)
+    {δ : ℝ} (hδ : δ ≤ 1 / (8 * ((N : ℝ) + 1))) :
+    (volume : Measure T).real (bohr (h₁ * g) δ ∩ bohr (h₂ * g) δ) ≤
+      (4 / ((N : ℝ) + 1)) ^ 2 * (2 * N / (max |h₁| |h₂| : ℤ) + 1) := by
+  have hI : (⋂ j, bohr (![h₁ * g, h₂ * g] j) δ) = bohr (h₁ * g) δ ∩ bohr (h₂ * g) δ := by
+    ext t; simp [Set.mem_iInter, Fin.forall_fin_two]
+  have h := bohr_upper ![h₁ * g, h₂ * g] N hδ
+  rw [hI] at h
+  refine h.trans (mul_le_mul_of_nonneg_left (relCount_rank_two hg hc N) (by positivity))
+
+end RankTwo
+
 /-! ### Pigeonhole: a pair `i, j` with a large rank-three mass -/
 
 section Pigeonhole
