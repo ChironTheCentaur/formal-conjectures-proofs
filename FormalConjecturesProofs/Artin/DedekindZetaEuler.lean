@@ -15,6 +15,7 @@ limitations under the License.
 -/
 module
 
+public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Complex.PhragmenLindelof
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.NumberTheory.EulerProduct.ExpLog
