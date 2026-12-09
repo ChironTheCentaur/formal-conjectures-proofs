@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lonely Runner Conjecture: Tao (2017) Logarithmic Improvement (Unconditional)"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of Terence Tao's
+    logarithmic lower bound on the gap of loneliness,
+    `LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017`, matching
+    `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean`
+    @ `6fbb54f24ccc2e64dcfaffc28c58950e377110d2`) verbatim with zero unproved hypotheses.
+
+    Definitions and theorem statement:
+    - `LonelyRunnerConjecture.deltaTuple v` is `sup { δ : ℝ | ∃ t : ℝ/ℤ, ∀ i, δ ≤ dist (v i • t) 0 }`
+      for an `n`-tuple `v : Fin n → ℤ` of velocities.
+    - `LonelyRunnerConjecture.deltaGap n` is `inf { deltaTuple v | v : Fin n ↪ ℤ, ∀ i, v i ≠ 0 }`,
+      the `n`-th gap of loneliness `δ_n`.
+    - `LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017` asserts unconditionally
+      that there exists an absolute constant `c > 0` such that for all sufficiently large `n`,
+      `deltaGap n ≥ 1 / (2 * n) + c * log n / (n^2 * (log (log n))^2)`.
+      (The open Lonely Runner Conjecture itself, `δ_n ≥ 1 / (n + 1)`, is not claimed.)
+
+    Proof structure (four Mathlib-only modules totaling ~4,176 lines, proving explicit `c = 10⁻³⁰`):
+    1. `FormalConjecturesProofs.LonelyRunnerTao2017FC`: coverage, rank-one Bohr volumes,
+       Proposition 1.1 (`δ_n ≥ 1/(2n)`), second/third-moment Hölder inequality, Fourier/Dirichlet
+       kernel rank-`r` Bohr upper bounds (Lemma 2.2), dyadic pigeonhole, Propositions 3.3 and 3.4
+       (commensurable and incommensurable cases), union-excess and overlap bounds.
+    2. `FormalConjecturesProofs.LonelyRunnerMertens`: self-contained elementary Mertens upper
+       estimates (`∑_{y < p ≤ z} 1/p` and `∏_{y < p ≤ z} (1 - 1/p)⁻¹`).
+    3. `FormalConjecturesProofs.LonelyRunnerSieve`: Brun-type medium-prime upper sieve on
+       `(⌊log n⌋¹⁰, ⌊√n⌋]`.
+    4. `FormalConjecturesProofs.LonelyRunnerTaoCore`: discharges `TaoCore (1 / 10^30)` via the
+       `K₁`/`K₂` major-arc and sifted-keys split and assembles the unconditional upstream theorem.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11J71"
+    - "11K60"
+    - "11N36"
+
+sources:
+  - title: "Some remarks on the lonely runner conjecture"
+    authors: ["Terence Tao"]
+    type: "paper"
+    location: "Contrib. Discrete Math. 13 (2018), no. 2; arXiv:1701.02048"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Unconditionally formalizes Tao's logarithmic lower bound on the gap of loneliness
+      (Theorem 1.2 in arXiv:1701.02048v4, Section 3; labeled Theorem 1.3 in the upstream
+      `formal-conjectures` docstring). Other results in Tao's paper (reduction to bounded
+      velocities and small-speed cases) are not formalized in this bundle.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/6fbb54f24ccc2e64dcfaffc28c58950e377110d2/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Reproduces `LonelyRunnerConjecture.deltaTuple`, `LonelyRunnerConjecture.deltaGap`, and
+      `LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017` verbatim.
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proof of
+    `LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017` using only Mathlib and
+    standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+    The full open Lonely Runner Conjecture (`δ_n ≥ 1 / (n + 1)`) is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude"]
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Multi-session modular clean-room proof across `LonelyRunnerTao2017FC`,
+        `LonelyRunnerMertens`, `LonelyRunnerSieve`, and `LonelyRunnerTaoCore` using only Mathlib.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski; locally checked that theorem types, universe
+    parameters, and auxiliary definition declarations match between Challenge and Solution, with
+    separate `#print axioms` verification.
+
+fidelity:
+  divergences: >-
+    None for the compared statement: `deltaTuple`, `deltaGap`, and
+    `lonely_runner_conjecture.variants.tao_2017` match
+    `FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean` verbatim (with category/AMS
+    attributes dropped). The proof establishes the existential constant explicitly at `c = 10⁻³⁰`.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Skyler Niedzielski"]
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, and 0 warnings in
+    Solution; locally checked standalone `Challenge.lean` compilation and exact kernel equality of
+    theorem types, universe parameters, and auxiliary definitions between Challenge and Solution,
+    and separately verified `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "LonelyRunnerConjecture"
+  statements:
+    - source: "Tao (2017/2018, arXiv:1701.02048v4 Thm 1.2 / upstream Thm 1.3): there exists `c > 0` such that `δ_n ≥ 1/(2n) + c log n / (n^2 (log log n)^2)` for all sufficiently large `n`."
+      lean: "lonely_runner_conjecture.variants.tao_2017"
+      module: "FormalConjecturesProofs.LonelyRunnerTaoCore"
+      status: "proved"
+      note: "Unconditional proof discharging `TaoCore (1 / 10^30)` via elementary Mertens estimates and a medium-prime Brun-type sieve."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

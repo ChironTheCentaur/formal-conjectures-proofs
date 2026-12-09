@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.LonelyRunnerTao2017Unconditional.Challenge",
+  "solution_module": "Palomar.LonelyRunnerTao2017Unconditional.Solution",
+  "theorem_names": [
+    "LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
