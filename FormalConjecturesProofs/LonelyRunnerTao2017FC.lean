@@ -18,7 +18,7 @@ module
 public import Mathlib
 
 /-!
-# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-5)
+# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-6)
 
 Definitions `deltaTuple`, `deltaGap` and the statement of
 `lonely_runner_conjecture.variants.tao_2017` are copied verbatim from
@@ -53,6 +53,12 @@ upstream docstring calls it Theorem 1.3.
   `0 < s ≤ 8 C A₁` and `|x|, |y| ≤ 2N`. The third coordinates of rank-three relations number
   at least `μ₃ / (16 μ₂)` (each fiber is a translate of rank-two relations at scale `2N`, and
   `μ(P(a; 2N)) ≤ 4^r μ(P(a; N))`), so two of them in `[-N, N]` are close.
+* `lowest_terms`, `thirdCoords_card_le`, `prop34_comm`, `card_small_relation`,
+  `card_small_rational` (session 6): Tao's Proposition 3.4, reduction to lowest terms
+  `a' vₖ = n' v₀` ((3.20), (3.25)), its commensurable case in the form `|n'| ≪ A₁ (|hᵢ| + |hⱼ|)`
+  for every `k` satisfying the Prop. 3.3 hypothesis, and the two exceptional-set counts
+  (`≤ A (2B+1)²` and `≤ A (2B+1)` indices with small relations, using distinct velocities).
+  The incommensurable cases `H > 10 n` remain.
 * `tao_2017_of_taoCore`: the verbatim upstream statement from one named hypothesis, `TaoCore`
   (the arithmetic part of Section 3: Props 3.3-3.4, major arcs and the sieve bound).
 
@@ -1381,6 +1387,230 @@ theorem prop33_of_pair {n : ℕ} (v : Fin n → ℤ) (hv : ∀ i, v i ≠ 0) {δ
   exact prop33 (v i) (v j) (v k) hδ N l hN1 (by nlinarith) hk
 
 end Prop33
+
+section Prop34
+
+/-- **Lowest terms** (Tao (3.20), (3.25)): from `s c = n₀ g` with `s > 0` get `a c = n g` with
+`0 < a ≤ s`, `a, n` coprime and `|n| ≤ |n₀|`. -/
+theorem lowest_terms {s c g : ℤ} (hs : 0 < s) (n₀ : ℤ) (h : s * c = n₀ * g) :
+    ∃ a n : ℤ, 0 < a ∧ a ≤ s ∧ IsCoprime a n ∧ |n| ≤ |n₀| ∧ a * c = n * g := by
+  have hd : 0 < Int.gcd s n₀ := Int.gcd_pos_of_ne_zero_left n₀ hs.ne'
+  have hdz : (0 : ℤ) < (Int.gcd s n₀ : ℤ) := by exact_mod_cast hd
+  obtain ⟨a, ha⟩ := Int.gcd_dvd_left s n₀
+  obtain ⟨m, hm⟩ := Int.gcd_dvd_right s n₀
+  set d : ℤ := (Int.gcd s n₀ : ℤ) with hddef
+  have hcop : IsCoprime (s / d) (n₀ / d) :=
+    Int.isCoprime_iff_gcd_eq_one.2 (Int.gcd_ediv_gcd_ediv_gcd hd)
+  have hsa : s / d = a := by rw [ha]; exact Int.mul_ediv_cancel_left _ hdz.ne'
+  have hnm : n₀ / d = m := by rw [hm]; exact Int.mul_ediv_cancel_left _ hdz.ne'
+  rw [hsa, hnm] at hcop
+  have ha0 : 0 < a := by
+    rcases lt_or_ge 0 a with h' | h'
+    · exact h'
+    · nlinarith
+  refine ⟨a, m, ha0, ?_, hcop, ?_, ?_⟩
+  · nlinarith
+  · rw [hm, abs_mul, abs_of_pos hdz]; nlinarith [abs_nonneg m]
+  · have : d * (a * c - m * g) = 0 := by
+      rw [ha, hm] at h; linear_combination h
+    have := (mul_eq_zero.1 this).resolve_left hdz.ne'
+    linarith
+
+/-- **Commensurable count** (Tao, Prop. 3.4, commensurable case): if `a c = n g` with `a > 0`,
+`n ≠ 0` coprime, the third coordinates `m` of relations `m₀ h₁ g + m₁ h₂ g + m c = 0` in `[-N, N]³`
+are multiples `a t` with `|t| |n| ≤ N (|h₁| + |h₂|)`, so there are at most
+`2 ⌊N (|h₁| + |h₂|) / |n|⌋ + 1` of them. -/
+theorem thirdCoords_card_le {g h₁ h₂ c a n : ℤ} (hg : g ≠ 0) (ha : 0 < a) (hn : n ≠ 0)
+    (hcop : IsCoprime a n) (hrel : a * c = n * g) (N : ℕ) :
+    ((thirdCoords (h₁ * g) (h₂ * g) c N).card : ℤ) ≤ 2 * ((N * (|h₁| + |h₂|)) / |n|) + 1 := by
+  set q : ℤ := (N * (|h₁| + |h₂|)) / |n| with hqdef
+  have hnpos : 0 < |n| := abs_pos.2 hn
+  have hq0 : 0 ≤ q := Int.ediv_nonneg (by positivity) hnpos.le
+  have hcard : (thirdCoords (h₁ * g) (h₂ * g) c N).card ≤ (Finset.Icc (-q) q).card := by
+    refine Finset.card_le_card_of_injOn (fun m => m / a) ?_ ?_
+    · intro m hm
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hm)
+      have hxS := Finset.mem_filter.1 hx
+      simp only [Fintype.mem_piFinset, Finset.mem_Icc] at hxS
+      simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at hxS
+      have b0 := hxS.1 0; have b1 := hxS.1 1
+      have key : (x 2 * n + a * (x 0 * h₁ + x 1 * h₂)) * g = 0 := by
+        linear_combination a * hxS.2 - x 2 * hrel
+      have key' : x 2 * n = -(a * (x 0 * h₁ + x 1 * h₂)) := by
+        have := (mul_eq_zero.1 key).resolve_right hg; linarith
+      have hdvd : a ∣ x 2 := hcop.dvd_of_dvd_mul_right ⟨-(x 0 * h₁ + x 1 * h₂), by
+        rw [key']; ring⟩
+      obtain ⟨t, ht⟩ := hdvd
+      have htq : t / 1 = x 2 / a := by rw [ht, Int.mul_ediv_cancel_left _ ha.ne']; simp
+      have hteq : t * n = -(x 0 * h₁ + x 1 * h₂) := by
+        have : a * (t * n + (x 0 * h₁ + x 1 * h₂)) = 0 := by rw [ht] at key'; linear_combination key'
+        have := (mul_eq_zero.1 this).resolve_left ha.ne'; linarith
+      have habs : |t| * |n| ≤ N * (|h₁| + |h₂|) := by
+        rw [← abs_mul, hteq, abs_neg]
+        calc |x 0 * h₁ + x 1 * h₂| ≤ |x 0| * |h₁| + |x 1| * |h₂| := by
+              rw [← abs_mul, ← abs_mul]; exact abs_add_le _ _
+          _ ≤ N * |h₁| + N * |h₂| := by
+              gcongr
+              · exact abs_le.2 b0
+              · exact abs_le.2 b1
+          _ = N * (|h₁| + |h₂|) := by ring
+      have htq' : |t| ≤ q := (Int.le_ediv_iff_mul_le hnpos).2 habs
+      simp only [Finset.coe_Icc, Set.mem_Icc]
+      rw [← htq, Int.ediv_one]
+      exact ⟨by linarith [neg_abs_le t], le_trans (le_abs_self t) htq'⟩
+    · intro m hm m' hm' h
+      have dv : ∀ m ∈ (thirdCoords (h₁ * g) (h₂ * g) c N : Set ℤ), a ∣ m := by
+        intro m hm
+        obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hm)
+        have hxS := Finset.mem_filter.1 hx
+        simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at hxS
+        have key : (x 2 * n + a * (x 0 * h₁ + x 1 * h₂)) * g = 0 := by
+          linear_combination a * hxS.2 - x 2 * hrel
+        have key' : x 2 * n = -(a * (x 0 * h₁ + x 1 * h₂)) := by
+          have := (mul_eq_zero.1 key).resolve_right hg; linarith
+        exact hcop.dvd_of_dvd_mul_right ⟨-(x 0 * h₁ + x 1 * h₂), by rw [key']; ring⟩
+      simp only at h
+      rw [← Int.ediv_mul_cancel (dv m hm), ← Int.ediv_mul_cancel (dv m' hm'), h]
+  rw [Int.card_Icc] at hcard
+  have := Int.ofNat_le.2 hcard
+  rw [Int.ofNat_toNat] at this
+  omega
+
+/-- **Tao's Proposition 3.4, commensurable form.** Under the hypothesis of `prop33` for
+`a = h₁ g`, `b = h₂ g`, there is a reduced relation `a' c = n' g` with `0 < a' ≤ 8 · 2621440 · 2^l`
+(`a' ≪ A₁`, (3.18)), `a', n'` coprime, and `|n'| ≤ 8 · 2621440 · 2^l · (|h₁| + |h₂|)`
+(`|n'| ≪ A₁ H`). For `H ≤ 10 n` this is (3.19). No exceptional `k` are removed. -/
+theorem prop34_comm {g h₁ h₂ c : ℤ} (hg : g ≠ 0) {δ : ℝ} (hδ : 0 < δ) (N l : ℕ)
+    (hN : 8 * ((N : ℝ) + 1) * δ ≤ 1) (hK : 32 * (2621440 * 2 ^ l * δ) < 1)
+    (h : (relCount ![h₁ * g, h₂ * g] N : ℝ) ≤
+      2621440 * 2 ^ l * δ * relCount ![h₁ * g, h₂ * g, c] N) :
+    ∃ a n : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧ IsCoprime a n ∧ a * c = n * g ∧
+      (|n| : ℝ) ≤ 8 * 2621440 * 2 ^ l * (|h₁| + |h₂|) := by
+  obtain ⟨s, hs0, hsD, x, y, -, -, hxy⟩ := prop33 _ _ c hδ N l hN hK h
+  obtain ⟨a, n, ha0, has, hcop, -, hrel⟩ :=
+    lowest_terms (g := g) hs0 (x * h₁ + y * h₂) (by rw [hxy]; ring)
+  refine ⟨a, n, ha0, has.trans hsD, hcop, hrel, ?_⟩
+  rcases eq_or_ne n 0 with hn | hn
+  · rw [hn]; simp only [abs_zero, Int.cast_zero]; positivity
+  set K : ℝ := 2621440 * 2 ^ l * δ with hKdef
+  have hKpos : 0 < K := by positivity
+  set T : ℕ := (thirdCoords (h₁ * g) (h₂ * g) c N).card
+  set H : ℤ := |h₁| + |h₂|
+  -- lower bound: 1 ≤ 16 K T
+  have h3 := relCount_three_le (h₁ * g) (h₂ * g) c N
+  have hd := relCount_double ![h₁ * g, h₂ * g] N
+  have hμ2 : (1 : ℝ) ≤ relCount ![h₁ * g, h₂ * g] N := by exact_mod_cast one_le_relCount _ _
+  have h3r : (relCount ![h₁ * g, h₂ * g, c] N : ℝ) ≤
+      16 * relCount ![h₁ * g, h₂ * g] N * T := by
+    have : relCount ![h₁ * g, h₂ * g, c] N ≤ 16 * relCount ![h₁ * g, h₂ * g] N * T :=
+      h3.trans (Nat.mul_le_mul_right _ (by simpa using hd))
+    exact_mod_cast this
+  have hlow : 1 ≤ 16 * K * T := by
+    have : (relCount ![h₁ * g, h₂ * g] N : ℝ) * 1 ≤ relCount ![h₁ * g, h₂ * g] N * (16 * K * T) := by
+      nlinarith
+    exact le_of_mul_le_mul_left this (by linarith)
+  -- upper bound: T ≤ 2 N H / |n| + 1
+  have hup := thirdCoords_card_le hg ha0 hn hcop hrel N (h₁ := h₁) (h₂ := h₂)
+  have hnpos : (0 : ℝ) < |(n : ℝ)| := by rw [abs_pos]; exact_mod_cast hn
+  have hq : (((N * H) / |n| : ℤ) : ℝ) ≤ (N : ℝ) * H / |(n : ℝ)| := by
+    rw [le_div_iff₀ hnpos]
+    have := Int.ediv_mul_le (N * H) (abs_ne_zero.2 hn)
+    have : ((N * H / |n| * |n| : ℤ) : ℝ) ≤ ((N * H : ℤ) : ℝ) := by exact_mod_cast this
+    push_cast at this; exact this
+  have hTr : (T : ℝ) ≤ 2 * ((N : ℝ) * H / |(n : ℝ)|) + 1 := by
+    have : (T : ℝ) ≤ 2 * (((N * H) / |n| : ℤ) : ℝ) + 1 := by exact_mod_cast hup
+    linarith
+  have hH0 : (0 : ℝ) ≤ H := by positivity
+  -- combine
+  have h1 : 1 ≤ 16 * K * (2 * ((N : ℝ) * H / |(n : ℝ)|) + 1) :=
+    hlow.trans (mul_le_mul_of_nonneg_left hTr (by positivity))
+  have h2 : (1 : ℝ) / 2 ≤ 32 * K * ((N : ℝ) * H / |(n : ℝ)|) := by nlinarith
+  have h3' : |(n : ℝ)| ≤ 64 * K * N * H := by
+    rw [mul_div_assoc', le_div_iff₀ hnpos] at h2; nlinarith
+  have hNd : (N : ℝ) * δ ≤ 1 / 8 := by nlinarith
+  have : 64 * K * N * H = 64 * (2621440 * 2 ^ l) * ((N : ℝ) * δ) * H := by rw [hKdef]; ring
+  rw [this] at h3'
+  have hpow : (0 : ℝ) ≤ 2621440 * 2 ^ l := by positivity
+  calc |(n : ℝ)| ≤ 64 * (2621440 * 2 ^ l) * ((N : ℝ) * δ) * H := h3'
+    _ ≤ 64 * (2621440 * 2 ^ l) * (1 / 8) * H := by gcongr
+    _ = 8 * 2621440 * 2 ^ l * (|h₁| + |h₂| : ℤ) := by ring
+    _ = _ := by simp
+
+open Classical in
+/-- **Exceptional set count I** (Tao, proof of Prop. 3.4, first step): for distinct velocities,
+at most `A (2B+1)²` indices `k` have a relation `s vₖ = x a + y b` with `0 < s ≤ A`,
+`|x|, |y| ≤ B`. -/
+theorem card_small_relation {n : ℕ} (v : Fin n → ℤ) (hv : Function.Injective v) (a b : ℤ)
+    (A B : ℕ) :
+    (Finset.univ.filter fun k => ∃ s x y : ℤ, 0 < s ∧ s ≤ A ∧ |x| ≤ B ∧ |y| ≤ B ∧
+      s * v k = x * a + y * b).card ≤ A * (2 * B + 1) ^ 2 := by
+  set P := Finset.Icc (1 : ℤ) A ×ˢ (Finset.Icc (-(B : ℤ)) B ×ˢ Finset.Icc (-(B : ℤ)) B)
+  have hsub : (Finset.univ.filter fun k => ∃ s x y : ℤ, 0 < s ∧ s ≤ A ∧ |x| ≤ B ∧ |y| ≤ B ∧
+      s * v k = x * a + y * b) ⊆ P.biUnion fun p =>
+        Finset.univ.filter fun k => p.1 * v k = p.2.1 * a + p.2.2 * b := by
+    intro k hk
+    obtain ⟨s, x, y, hs0, hsA, hx, hy, he⟩ := (Finset.mem_filter.1 hk).2
+    refine Finset.mem_biUnion.2 ⟨(s, x, y), ?_, Finset.mem_filter.2 ⟨Finset.mem_univ _, he⟩⟩
+    simp only [P, Finset.mem_product, Finset.mem_Icc]
+    exact ⟨⟨hs0, hsA⟩, abs_le.1 hx, abs_le.1 hy⟩
+  refine (Finset.card_le_card hsub).trans (Finset.card_biUnion_le.trans ?_)
+  have hone : ∀ p ∈ P, (Finset.univ.filter fun k => p.1 * v k = p.2.1 * a + p.2.2 * b).card ≤ 1 := by
+    intro p hp
+    refine Finset.card_le_one.2 fun k hk k' hk' => hv ?_
+    have e := (Finset.mem_filter.1 hk).2
+    have e' := (Finset.mem_filter.1 hk').2
+    have hp1 : p.1 ≠ 0 := by
+      simp only [P, Finset.mem_product, Finset.mem_Icc] at hp; omega
+    have : p.1 * (v k - v k') = 0 := by linear_combination e - e'
+    have := (mul_eq_zero.1 this).resolve_left hp1
+    linarith
+  calc ∑ p ∈ P, (Finset.univ.filter fun k => p.1 * v k = p.2.1 * a + p.2.2 * b).card
+      ≤ ∑ _p ∈ P, 1 := Finset.sum_le_sum hone
+    _ = P.card := by simp
+    _ = A * (2 * B + 1) ^ 2 := by
+      simp only [P, Finset.card_product, Int.card_Icc]
+      have e1 : ((A : ℤ) + 1 - 1).toNat = A := by omega
+      have e2 : ((B : ℤ) + 1 - -(B : ℤ)).toNat = 2 * B + 1 := by omega
+      rw [e1, e2]; ring
+
+open Classical in
+/-- **Exceptional set count II** (Tao, (3.26)): for distinct velocities, at most `A (2B+1)`
+indices `k` have `a vₖ = n g` with `0 < a ≤ A`, `|n| ≤ B`. -/
+theorem card_small_rational {n : ℕ} (v : Fin n → ℤ) (hv : Function.Injective v) (g : ℤ)
+    (A B : ℕ) :
+    (Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ A ∧ |m| ≤ B ∧
+      a * v k = m * g).card ≤ A * (2 * B + 1) := by
+  set P := Finset.Icc (1 : ℤ) A ×ˢ Finset.Icc (-(B : ℤ)) B
+  have hsub : (Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ A ∧ |m| ≤ B ∧
+      a * v k = m * g) ⊆ P.biUnion fun p => Finset.univ.filter fun k => p.1 * v k = p.2 * g := by
+    intro k hk
+    obtain ⟨a, m, ha0, haA, hm, he⟩ := (Finset.mem_filter.1 hk).2
+    refine Finset.mem_biUnion.2 ⟨(a, m), ?_, Finset.mem_filter.2 ⟨Finset.mem_univ _, he⟩⟩
+    simp only [P, Finset.mem_product, Finset.mem_Icc]
+    exact ⟨⟨ha0, haA⟩, abs_le.1 hm⟩
+  refine (Finset.card_le_card hsub).trans (Finset.card_biUnion_le.trans ?_)
+  have hone : ∀ p ∈ P, (Finset.univ.filter fun k => p.1 * v k = p.2 * g).card ≤ 1 := by
+    intro p hp
+    refine Finset.card_le_one.2 fun k hk k' hk' => hv ?_
+    have e := (Finset.mem_filter.1 hk).2
+    have e' := (Finset.mem_filter.1 hk').2
+    have hp1 : p.1 ≠ 0 := by
+      simp only [P, Finset.mem_product, Finset.mem_Icc] at hp; omega
+    have : p.1 * (v k - v k') = 0 := by linear_combination e - e'
+    have := (mul_eq_zero.1 this).resolve_left hp1
+    linarith
+  calc ∑ p ∈ P, (Finset.univ.filter fun k => p.1 * v k = p.2 * g).card
+      ≤ ∑ _p ∈ P, 1 := Finset.sum_le_sum hone
+    _ = P.card := by simp
+    _ = A * (2 * B + 1) := by
+      simp only [P, Finset.card_product, Int.card_Icc]
+      have e1 : ((A : ℤ) + 1 - 1).toNat = A := by omega
+      have e2 : ((B : ℤ) + 1 - -(B : ℤ)).toNat = 2 * B + 1 := by omega
+      rw [e1, e2]
+
+end Prop34
 
 /-! ### The named hypothesis and the main theorem -/
 
