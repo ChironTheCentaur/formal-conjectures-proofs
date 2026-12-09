@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lower Asymptotic Density of Untouchable Numbers (≥ 0.06)"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of the Chen–Zhao (2011)
+    lower asymptotic density bound `0.06` for untouchable numbers, matching
+    `UntouchableNumber.chen_zhao_untouchable_lower_density` from
+    `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/UntouchableNumber.lean` @
+    `5df6107b116f`) verbatim with zero unproved hypotheses.
+
+    Definitions and theorem statement: For a natural number `m : ℕ`, `Nat.IsUntouchable m` holds
+    when no natural number `n : ℕ` satisfies `∑ d ∈ n.properDivisors, d = m` (i.e. `m` is not in
+    the range of the aliquot sum `s(n) = σ(n) - n`; both `n = 0` and `n = 1` have proper-divisor
+    sum `0`, so `0` is automatically excluded from `IsUntouchable`). For `S : Set ℕ`,
+    `Set.lowerDensity S` is the lower natural asymptotic density relative to `ℕ`, defined as
+    `Filter.atTop.liminf (fun b : ℕ => ((S ∩ Set.univ) ∩ Set.Iio b).ncard /
+    (Set.univ ∩ Set.Iio b).ncard)`. The compared theorem
+    `UntouchableNumber.chen_zhao_untouchable_lower_density` proves unconditionally that
+    `(6 / 100 : ℝ) ≤ Set.lowerDensity {m : ℕ | m.IsUntouchable}`.
+
+    Proof method (clean-room Mathlib-only route): First proves `SigmaDvdAlmostAll q` for every
+    `q ≥ 1` (almost all integers `n < X` satisfy `q ∣ σ(n)`), derived from Mathlib's
+    `LSeries_residueClass_lower_bound` showing `∑_{p ≡ a (mod q)} 1/p = ∞` for invertible `a`, the
+    divisibility `p ∥ n ∧ p ≡ -1 (mod q) ⇒ q ∣ σ(n)`, and a Chinese remainder sieve over finite
+    sets of primes. Next, targeting even integers `m < x` in residue classes `r (mod 4620)`
+    (`4620 = 4·3·5·7·11`), every preimage `n` with `s(n) = m` is either rare (`o(x)` — odd squares,
+    `4 ∤ σ(odd part)`, or `q ∤ σ(n)` for some `q ∈ {3, 5, 7, 11}`) or satisfies `4620 ∣ σ(n)` and
+    hence `n ≡ -r (mod 4620)`. Grouping surviving preimages modulo
+    `L' = 2^8 3^4 5^3 7^2 11^2 13^2 ∏_{17 ≤ p ≤ 199} p`, bounding `n < x · ρ / (1 - ρ)` with
+    `ρ = D / σ(D)` (`D = gcd(n, L')`), factoring the moment averages `A_k(d)` by CRT into 46 local
+    prime-power averages, and checking the finite rational inequality via pure kernel `decide +kernel`
+    certifies at least `0.06025 x - o(x)` untouchable integers below `x`, yielding lower density
+    `≥ 0.06`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A25"
+    - "11B05"
+    - "11N37"
+
+sources:
+  - title: "Nonaliquot numbers"
+    authors:
+      - "Yong-Gao Chen"
+      - "Qing-Qing Zhao"
+    type: "paper"
+    location: "Publ. Math. Debrecen 78 (2011), 439–442"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes that untouchable (nonaliquot) integers have lower asymptotic density at least
+      0.06. Formalized here via a clean-room Mathlib-only CRT local-average + Dirichlet-series
+      sieve certifying ≥ 0.06025.
+  - title: "Über die Zahlen der Form σ(n) - n und n - φ(n)"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Elem. Math. 28 (1973), 83–86"
+    relationship: "builds-on"
+    author_endorsement: "not-contacted"
+    note: "Proved positive lower asymptotic density of untouchable integers."
+  - title: "On untouchable numbers"
+    authors:
+      - "William D. Banks"
+      - "Florian Luca"
+    type: "paper"
+    location: "Colloq. Math. 103 (2005), 27–32"
+    relationship: "builds-on"
+    author_endorsement: "not-contacted"
+    note: "Modulus-12 precursor yielding lower density ≥ 1/48."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/UntouchableNumber.lean"
+    relationship: "builds-on"
+    note: "Reproduces `UntouchableNumber.chen_zhao_untouchable_lower_density` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional Lean 4.35.0 proof of
+    `UntouchableNumber.chen_zhao_untouchable_lower_density` (`6 / 100 ≤ Set.lowerDensity {m : ℕ |
+    m.IsUntouchable}`) using only Mathlib, pure kernel arithmetic (`decide +kernel`, zero
+    `native_decide`), and standard axioms (`propext`, `Classical.choice`, `Quot.sound`). See also
+    `Palomar/UntouchableNumberLowerDensity/README.md`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Clean-room proof in `FormalConjecturesProofs/UntouchableDensityFC.lean` (1,541 lines) built
+        on `FormalConjecturesProofs/Erdos418CototientFC.lean` (same repository/authorship), with
+        Dirichlet prime-reciprocal divergence via Mathlib's `LSeries_residueClass_lower_bound` and
+        CRT-factored local averages verified by pure kernel `decide +kernel`.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski, audited with `#print axioms`, planted-sorry
+    control, statement-diff verification, and kernel ConstantInfo alignment.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `5df6107b116f`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, 0 warnings, and
+    `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "UntouchableNumber"
+  statements:
+    - source: >-
+        Chen–Zhao (2011): Unconditionally, the set of untouchable natural numbers (those `m : ℕ`
+        not equal to the proper-divisor sum `∑_{d ∣ n, d < n} d` of any `n : ℕ`) has lower natural
+        asymptotic density in `ℕ` at least `6 / 100 = 0.06`.
+      lean: "UntouchableNumber.chen_zhao_untouchable_lower_density"
+      module: "FormalConjecturesProofs.UntouchableDensityFC"
+      status: "proved"
+      note: >-
+        Unconditional (zero hypotheses); exact match to
+        `FormalConjectures/Wikipedia/UntouchableNumber.lean` @ `5df6107b116f`.
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

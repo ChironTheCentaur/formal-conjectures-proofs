@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.UntouchableNumberLowerDensity.Challenge",
+  "solution_module": "Palomar.UntouchableNumberLowerDensity.Solution",
+  "theorem_names": [
+    "UntouchableNumber.chen_zhao_untouchable_lower_density"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
