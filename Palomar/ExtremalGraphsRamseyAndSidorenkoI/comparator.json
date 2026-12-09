@@ -1,0 +1,43 @@
+{
+  "challenge_module": "Palomar.ExtremalGraphsRamseyAndSidorenkoI.Challenge",
+  "solution_module": "Palomar.ExtremalGraphsRamseyAndSidorenkoI.Solution",
+  "theorem_names": [
+    "Erdos1092.f_asymptotic_2",
+    "Erdos1092.f_asymptotic_general",
+    "Erdos997.erdos_997.variants.lacunary",
+    "Erdos997.erdos_997.variants.irrational",
+    "Erdos763.erdos_763.variants.montgomery_vaughan",
+    "Erdos763.erdos_763.variants.erdos_fuchs",
+    "Erdos803.erdos_803.variants.alon",
+    "Erdos803.erdos_803.variants.janzer_sudakov",
+    "SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite",
+    "SidorenkoConjecture.sidorenko_conjecture.variants.even_cycle",
+    "SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy",
+    "SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon",
+    "SidorenkoConjecture.sidorenko_tree_graphon",
+    "SidorenkoConjecture.sidorenko_even_cycle_graphon",
+    "Erdos1129.erdos_1129.variants.three_nodes",
+    "Erdos1129.erdos_1129.variants.four_nodes",
+    "Erdos1129.erdos_1129.variants.chebyshev_upper_bound",
+    "Erdos1129.erdos_1129.variants.free_nodes_not_unique",
+    "Erdos626.erdos_626.variants.kostochka",
+    "Erdos626.erdos_626.variants.h_lower",
+    "Erdos626.erdos_626.variants.h_upper_odd",
+    "SteinerSystems.steiner_system_5_8_24",
+    "Green32.green_32.variants.sh20_general",
+    "Green32.green_32.variants.sh20_sqrt",
+    "Green32.green_32.variants.finite_field",
+    "Erdos351.erdos_351.variants.X",
+    "Erdos351.erdos_351.variants.X_sq",
+    "RamseyNumbers.ramsey_number_three_six",
+    "RamseyNumbers.ramsey_number_six_six_lower_bound",
+    "Erdos990.erdos_990.variants.hayman",
+    "Erdos990.erdos_990.variants.counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

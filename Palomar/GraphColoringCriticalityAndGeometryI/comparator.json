@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Palomar.GraphColoringCriticalityAndGeometryI.Challenge",
+  "solution_module": "Palomar.GraphColoringCriticalityAndGeometryI.Solution",
+  "theorem_names": [
+    "Erdos629.erdos_629.variants.property_b",
+    "Erdos629.erdos_629.variants.ert_bounds",
+    "Erdos629.erdos_629.variants.hmt_recursion",
+    "Erdos629.erdos_629.variants.radhakrishnan_srinivasan",
+    "Erdos629.erdos_629.variants.n_three",
+    "Erdos876.erdos_876.variants.density_zero",
+    "Erdos876.erdos_876.variants.recip_sum_lt",
+    "Erdos876.erdos_876.variants.recip_sum_bounds",
+    "Erdos876.erdos_876.variants.dem_ratio",
+    "Erdos876.erdos_876.variants.dem_polynomial",
+    "Erdos917.erdos_917.parts.i",
+    "Erdos917.erdos_917.variants.lower_construction",
+    "Erdos917.erdos_917.variants.not_asymptotic",
+    "Erdos917.erdos_917.parts.iii",
+    "Erdos917.erdos_917.variants.stiebitz_upper",
+    "Green70.green_70.variants.empty_pentagon",
+    "Green70.green_70.variants.five_visible",
+    "Erdos1041.exists_connected_component_contains_two_roots",
+    "Erdos1010.erdos_1010.variants.erdos",
+    "SimpleGraph.theorem1",
+    "SimpleGraph.theorem2",
+    "Erdos170.erdos170.existing_bounds",
+    "Erdos188.erdos_188.variants.nonempty",
+    "Erdos188.erdos_188.variants.estimate",
+    "Erdos263.erdos_263.variants.sub_doubly_exponential"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

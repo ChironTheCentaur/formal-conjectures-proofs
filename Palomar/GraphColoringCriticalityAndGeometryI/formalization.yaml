@@ -1,0 +1,399 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: List Chromatic Number, Critical Graphs, Golomb Rulers, and Discrete Geometry
+  description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 25 checked statements from
+    `google-deepmind/formal-conjectures` across 2 thematic sub-bundles (ListChromaticSubsetSumFreeAndCriticalGraphs,
+    GeometryGraphsRulersAndSeries). The umbrella modules `Palomar.GraphColoringCriticalityAndGeometryI.Challenge`
+    and `Palomar.GraphColoringCriticalityAndGeometryI.Solution` re-export the corresponding sub-bundle
+    Challenge and Solution modules verbatim. All compared theorems are proved unconditionally using only
+    Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit
+    hypothesis is stated verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language
+    summaries: [ListChromaticSubsetSumFreeAndCriticalGraphs — Bipartite List Chromatic Numbers, Subset-Sum-Free
+    Sequences, and Edges in Critical Graphs (15 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations
+    of fifteen solved theorems across hypergraph and list coloring, additive subset-sum-free sequences,
+    and extremal color-critical graphs, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim: (1) Erdős #629 (`Erdos629.erdos_629.variants.property_b`, `ert_bounds`, `hmt_recursion`,
+    `radhakrishnan_srinivasan`, `n_three`): Erdős–Rubin–Taylor''s (1980) Property B equivalence `m(k)
+    ≤ n(k) ≤ 2 m(k)` and bounds `2^(k-1) < n(k) < k^2 2^(k+2)`, Hanson–MacGillivray–Toft''s (1996) recursion
+    `n(k) ≤ k n(k-2) + 2^k` and exact determination `n(3) = 14`, and Radhakrishnan–Srinivasan''s (2000)
+    `Ω(2^k √(k / log k))` lower bound via a purely discrete Cherkashin–Kozik (2015) random greedy coloring;
+    (2) Erdős #876 (`Erdos876.erdos_876.variants.density_zero`, `recip_sum_lt`, `recip_sum_bounds`, `dem_ratio`,
+    `dem_polynomial`): Erdős''s (1962) density-zero and `< 103` reciprocal-sum theorems, Levine–O''Sullivan''s
+    (1977) `< 4` upper bound (proved to `≤ 3.98` via disjoint-translate bounds and a 1D layer-cake integral)
+    paired with Abbott''s (1987) `> 2.064` lower bound (proved via a two-layer arithmetic-progression
+    extension), and Deshouillers–Erdős–Melfi''s (1999) `a_{k+1}/a_k → 1` and `a_k ≤ C (k+1)^(3+δ)` constructions
+    via golden-ratio Fibonacci discrepancy; and (3) Erdős #917 (`Erdos917.erdos_917.parts.i`, `variants.lower_construction`,
+    `variants.not_asymptotic`, `parts.iii`, `variants.stiebitz_upper`): Toft''s (1970) quadratic edge
+    density for all `k ≥ 4`, Toft/Stiebitz''s dense `k`-critical constructions attaining `δ_k ∈ {0, 1/7,
+    24/69}` and refuting Erdős''s asymptotic for `3 ∤ k`, and Stiebitz''s (1987) upper bound `f_k(n) <
+    ex(n; K_{k-1})` via regularity-free Kővári–Sós–Turán, Erdős–Stone stability, and Simonovits max-cut
+    refinement. [GeometryGraphsRulersAndSeries — Empty Pentagons, Polynomial Lemniscates, Triangle Supersaturation,
+    Triangle-Free Degree Sequences, Perfect Rulers, Euclidean Ramsey APs, and Ahmes Series (10 theorems)]
+    Standalone Lean 4 / Mathlib clean-room formalizations of ten solved theorems across discrete and Euclidean
+    geometry, extremal graph theory, complex polynomial lemniscates, additive difference bases, and irrationality
+    sequences, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim: (1) Green #70: Abel–Ballinger–Bose–Collette–Dujmović–Hurtado–Kominers–Langerman–Pór–Wood
+    (2011) generalised empty-pentagon theorem (`Green70.green_70.variants.empty_pentagon`) and five-mutually-visible
+    points theorem (`Green70.green_70.variants.five_visible`), proved via purely algebraic `ccw` planar
+    geometry, Erdős–Szekeres cup–cap, a 4-zone empty-pentagon engine, and arc-sector counting; (2) Erdős
+    #1041: Erdős–Herzog–Piranian (1958) Component Lemma (`Erdos1041.exists_connected_component_contains_two_roots`),
+    proved via Vandermonde Hadamard inequality and logarithmic-derivative contour-integral local constancy
+    on the open unit disk; (3) Erdős #1010: Erdős''s (1962) triangle supersaturation bound `t * ⌊n/2⌋`
+    triangles for `e(G) = ⌊n²/4⌋ + t` with `t < c n` (`Erdos1010.erdos_1010.variants.erdos`, explicit
+    `c = 1/1000`), proved directly via Moon–Moser minimum-degree bounds and a maximum-cut internal-degree
+    dichotomy; (4) Erdős–Fajtlowicz–Staton (1991): characterization of connected triangle-free graphs
+    with degree-sequence multiplicity 2 (`SimpleGraph.theorem1`: bipartite, `δ = 1`, compact degree sequence
+    via Mantel/Turán equality across `N mod 4`) and induced embedding of every connected triangle-free
+    graph into a triangle-free graph with multiplicity 3 (`SimpleGraph.theorem2`); (5) Erdős #170: Erdős–Gál
+    (1948) / Rédei–Rényi (1949) existence of `lim F(N)/√N` for perfect rulers via Singer difference bases
+    and Kronecker density of `4^a 9^b`, together with Leech''s (1956) cosine lower bound and Wichmann''s
+    (1963) `√3` upper bound (`Erdos170.erdos170.existing_bounds`); (6) Erdős #188: Juhász''s (1979) lower
+    bound `M ≥ 5` (explicit 6-vertex unit-circle/equilateral obstruction) and Erdős–Graham–Montgomery–Rothschild–Spencer–Straus''s
+    (1975) upper bound `M ≤ 10^7` (explicit `k = 6,000,000` via hexagonal macro-cells and 110-angle cone
+    tilings) for unit-distance/unit-AP plane colorings (`Erdos188.erdos_188.variants.nonempty`, `Erdos188.erdos_188.variants.estimate`);
+    and (7) Erdős #263: Kovač–Tao''s (2024) sub-doubly-exponential non-irrationality criterion (`Erdos263.erdos_263.variants.sub_doubly_exponential`)
+    via greedy Kakeya interval covering.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - math.MG
+  - math.CV
+  msc2020:
+  - 05C15
+  - 05C35
+  - 05C65
+  - 11B75
+  - 52C10
+  - 05C07
+  - 30C15
+  - 11B13
+  - 11J72
+sources:
+- title: Choosability in graphs; Choosability of bipartite graphs; Improved bounds and algorithms for
+    hypergraph 2-coloring
+  authors:
+  - Paul Erdős
+  - Arthur L. Rubin
+  - Herbert Taylor
+  - Denis Hanson
+  - Gary MacGillivray
+  - Bjarne Toft
+  - Jaikumar Radhakrishnan
+  - Aravind Srinivasan
+  type: paper
+  location: Congress. Numer. 26 (1980), 125-157; Ars Combin. (1996), 183-192; RSA (2000), 4-32; Erdős
+    Problem 629
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `property_b`, `ert_bounds`, `hmt_recursion`, `radhakrishnan_srinivasan`, and `n_three`.
+- title: Some remarks on number theory III; An upper estimate for the reciprocal sum of a sum-free sequence;
+    On sum-free sequences; On a question about sum-free sequences
+  authors:
+  - Paul Erdős
+  - Eugene Levine
+  - Joseph O'Sullivan
+  - Harvey L. Abbott
+  - Jean-Marc Deshouillers
+  - Giuseppe Melfi
+  type: paper
+  location: Mat. Lapok 13 (1962); Acta Arith. 34 (1977), 9-24; Acta Arith. 48 (1987), 93-96; Discrete
+    Math. 200 (1999), 49-54; Erdős Problem 876
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `density_zero`, `recip_sum_lt`, `recip_sum_bounds`, `dem_ratio`, and `dem_polynomial`.
+- title: On the maximal number of edges of critical k-chromatic graphs; Subgraphs of colour-critical graphs
+  authors:
+  - Bjarne Toft
+  - Michael Stiebitz
+  type: paper
+  location: Studia Sci. Math. Hungar. 5 (1970), 461-470; Combinatorica 7 (1987), 303-312; Erdős Problem
+    917
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `parts.i`, `lower_construction`, `not_asymptotic`, `parts.iii`, and `stiebitz_upper`.
+- title: Every large point set contains many collinear points or an empty pentagon
+  authors:
+  - Zachary Abel
+  - Brad Ballinger
+  - Prosenjit Bose
+  - Sébastien Collette
+  - Vida Dujmović
+  - Ferran Hurtado
+  - Scott Duke Kominers
+  - Stefan Langerman
+  - Attila Pór
+  - David R. Wood
+  type: paper
+  location: Graphs Combin. 27 (2011), 47-60; also B. Green, 100 Open Problems (2024), Problem 70
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Green70.green_70.variants.empty_pentagon` and `Green70.green_70.variants.five_visible`.
+- title: Metric properties of polynomials
+  authors:
+  - Paul Erdős
+  - Fritz Herzog
+  - George Piranian
+  type: paper
+  location: J. Analyse Math. 6 (1958), 125-148; also Erdős Problem 1041
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves the Component Lemma (`Erdos1041.exists_connected_component_contains_two_roots`).
+- title: On a theorem of Rademacher-Turán
+  authors:
+  - Paul Erdős
+  type: paper
+  location: Illinois J. Math. 6 (1962), 122-127; also Erdős Problem 1010
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves triangle supersaturation for `t < c n` (`Erdos1010.erdos_1010.variants.erdos`).
+- title: Degree sequences in triangle-free graphs
+  authors:
+  - Paul Erdős
+  - Siemion Fajtlowicz
+  - William Staton
+  type: paper
+  location: Discrete Math. 92 (1991), 85-88
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `SimpleGraph.theorem1` and `SimpleGraph.theorem2`.
+- title: On the representation of 1, 2, ..., n by differences (and Wichmann 1963, Erdős–Gál 1948)
+  authors:
+  - John Leech
+  - Brian Wichmann
+  - Paul Erdős
+  - István S. Gál
+  type: paper
+  location: J. London Math. Soc. 31 (1956), 160-169; J. London Math. Soc. 38 (1963), 465-466; Erdős Problem
+    170
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves existence and bounds for `lim F(N)/√N` (`Erdos170.erdos170.existing_bounds`).
+- title: Euclidean Ramsey theorems II and A note on Euclidean Ramsey theory
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  - Peter Montgomery
+  - Bruce L. Rothschild
+  - Joel Spencer
+  - Ernst G. Straus
+  - Rozália Juhász
+  type: paper
+  location: Colloq. Math. Soc. János Bolyai 10 (1975), 529-557; J. Combin. Theory Ser. A 27 (1979), 152-160;
+    Erdős Problem 188
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos188.erdos_188.variants.nonempty` and `Erdos188.erdos_188.variants.estimate`.
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - Vjekoslav Kovač
+  - Terence Tao
+  type: paper
+  location: arXiv:2406.17593 (2024); also Erdős Problem 263
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos263.erdos_263.variants.sub_doubly_exponential`.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/629.lean
+  relationship: builds-on
+  note: Reproduces list-coloring and hypergraph chromatic definitions and all five solved variants verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/876.lean
+  relationship: builds-on
+  note: Reproduces `Set.HasDensity`, `subsetSums`, `IsSubsetSumFree`, `maxRecipSum`, and all five solved
+    variants verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/917.lean
+  relationship: builds-on
+  note: Reproduces critical-graph definitions, `f`, `conjecturedValue`, `delta`, and all five unlinked
+    solved targets verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/GreensOpenProblems/70.lean
+  relationship: builds-on
+  note: Reproduces `Green70.{HasCollinear, Visible, HasMutuallyVisible, HasEmptyPentagon}` and both variants
+    verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1041.lean
+  relationship: builds-on
+  note: Reproduces `Erdos1041.exists_connected_component_contains_two_roots` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1010.lean
+  relationship: builds-on
+  note: Reproduces `Erdos1010.erdos_1010.variants.erdos` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Paper/DegreeSequencesTriangleFree.lean
+  relationship: builds-on
+  note: Reproduces `IsCompactSequenceOn`, `degreeSequence`, `degreeSequenceMultiplicity`, `HasCompactdegreeSequence`,
+    `theorem1`, and `theorem2` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/170.lean
+  relationship: builds-on
+  note: Reproduces `PerfectRuler`, `PerfectRulersLengthN`, `TrivialRuler`, `F`, `lower_bound`, `upper_bound`,
+    and `erdos170.existing_bounds` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/188.lean
+  relationship: builds-on
+  note: Reproduces `Set.IsAPOfLengthWith`, `Erdos188.s`, and both variants verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/263.lean
+  relationship: builds-on
+  note: Reproduces `Erdos263.IsIrrationalitySequence` and `erdos_263.variants.sub_doubly_exponential`
+    verbatim.
+formalization:
+  scope: Complete, sorry-free Lean 4.35.0 proofs of all 25 compared theorems across 10 `FormalConjecturesProofs`
+    modules (via 2 sub-bundles), using only Mathlib and standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`) with zero `native_decide`. See also `Palomar/GraphColoringCriticalityAndGeometryI/README.md`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+    - Gemini
+    framework: Clean-room Lean 4 proving workflow
+    prompting_notes: 'Consolidated from 2 verified sub-bundles on `ChironTheCentaur/formal-conjectures-proofs`:
+      ListChromaticSubsetSumFreeAndCriticalGraphs, GeometryGraphsRulersAndSeries.'
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski; locally verified that theorem types, universe
+    parameters, and auxiliary definition/inductive declarations match between Challenge and Solution,
+    with separate `#print axioms` verification.
+fidelity:
+  divergences: None known relative to `google-deepmind/formal-conjectures`.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: All 25 theorems compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, and
+    0 warnings in Solution; locally checked that theorem types, universe parameters, and auxiliary definition/inductive
+    declarations match between Challenge and Solution, and separately verified `#print axioms` strictly
+    within `[propext, Classical.choice, Quot.sound]`.
+alignment:
+  namespace: ''
+  statements:
+  - source: 'Erdős–Rubin–Taylor (1980): m(k) <= n(k) <= 2 m(k) (Erdős #629)'
+    lean: Erdos629.erdos_629.variants.property_b
+    module: FormalConjecturesProofs.Erdos629ListChromaticFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős–Rubin–Taylor (1980): 2^(k-1) < n(k) < k^2 2^(k+2) (Erdős #629)'
+    lean: Erdos629.erdos_629.variants.ert_bounds
+    module: FormalConjecturesProofs.Erdos629ListChromaticFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Hanson–MacGillivray–Toft (1996): n(k) <= k n(k-2) + 2^k (Erdős #629)'
+    lean: Erdos629.erdos_629.variants.hmt_recursion
+    module: FormalConjecturesProofs.Erdos629ListChromaticFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Radhakrishnan–Srinivasan (2000): Omega(2^k sqrt(k / log k)) lower bound (Erdős #629)'
+    lean: Erdos629.erdos_629.variants.radhakrishnan_srinivasan
+    module: FormalConjecturesProofs.Erdos629ListChromaticFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Hanson–MacGillivray–Toft (1996): n(3) = 14 (Erdős #629)'
+    lean: Erdos629.erdos_629.variants.n_three
+    module: FormalConjecturesProofs.Erdos629ListChromaticFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/629.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős (1962, Thm. I): subset-sum-free sets have density 0 (Erdős #876)'
+    lean: Erdos876.erdos_876.variants.density_zero
+    module: FormalConjecturesProofs.Erdos876SubsetSumFreeFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős (1962, Thm. II): reciprocal sum < 103 (Erdős #876)'
+    lean: Erdos876.erdos_876.variants.recip_sum_lt
+    module: FormalConjecturesProofs.Erdos876SubsetSumFreeFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Levine–O''Sullivan (1977) & Abbott (1987): 2.064 < maxRecipSum < 4 (Erdős #876)'
+    lean: Erdos876.erdos_876.variants.recip_sum_bounds
+    module: FormalConjecturesProofs.Erdos876SubsetSumFreeFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Deshouillers–Erdős–Melfi (1999, Thm. 3): a_(k+1)/a_k -> 1 (Erdős #876)'
+    lean: Erdos876.erdos_876.variants.dem_ratio
+    module: FormalConjecturesProofs.Erdos876SubsetSumFreeFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Deshouillers–Erdős–Melfi (1999, Thm. 4): a_k <= C (k+1)^(3+delta) (Erdős #876)'
+    lean: Erdos876.erdos_876.variants.dem_polynomial
+    module: FormalConjecturesProofs.Erdos876SubsetSumFreeFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/876.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Toft (1970): f_k(n) >>_k n^2 for k >= 4 (Erdős #917)'
+    lean: Erdos917.erdos_917.parts.i
+    module: FormalConjecturesProofs.Erdos917CriticalEdgesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Toft (1970) / Stiebitz (1987): dense k-critical constructions with delta_k (Erdős #917)'
+    lean: Erdos917.erdos_917.variants.lower_construction
+    module: FormalConjecturesProofs.Erdos917CriticalEdgesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Stiebitz (1987): refutation of asymptotic for 3 not dividing k (Erdős #917)'
+    lean: Erdos917.erdos_917.variants.not_asymptotic
+    module: FormalConjecturesProofs.Erdos917CriticalEdgesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Stiebitz (1987): negative answer to Erdős #917 part (iii)'
+    lean: Erdos917.erdos_917.parts.iii
+    module: FormalConjecturesProofs.Erdos917CriticalEdgesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Stiebitz (1987): f_k(n) < ex(n; K_(k-1)) for large n (Erdős #917)'
+    lean: Erdos917.erdos_917.variants.stiebitz_upper
+    module: FormalConjecturesProofs.Erdos917CriticalEdgesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/917.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Abel et al. (2011): generalised empty-pentagon theorem (Green #70)'
+    lean: Green70.green_70.variants.empty_pentagon
+    module: FormalConjecturesProofs.Green70EmptyPentagonFC
+    status: proved
+    note: Exact match to `FormalConjectures/GreensOpenProblems/70.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Abel et al. (2011): five mutually visible points or k collinear (Green #70)'
+    lean: Green70.green_70.variants.five_visible
+    module: FormalConjecturesProofs.Green70EmptyPentagonFC
+    status: proved
+    note: Exact match to `FormalConjectures/GreensOpenProblems/70.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős–Herzog–Piranian (1958): Component Lemma for polynomial lemniscates (Erdős #1041)'
+    lean: Erdos1041.exists_connected_component_contains_two_roots
+    module: FormalConjecturesProofs.Erdos1041LemniscateFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1041.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős (1962): triangle supersaturation t * ⌊n/2⌋ for t < c n (Erdős #1010)'
+    lean: Erdos1010.erdos_1010.variants.erdos
+    module: FormalConjecturesProofs.Erdos1010SupersatFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1010.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős–Fajtlowicz–Staton (1991): triangle-free graphs with f = 2 are bipartite, δ = 1, compact'
+    lean: SimpleGraph.theorem1
+    module: FormalConjecturesProofs.DegreeSequencesTriangleFreeFC
+    status: proved
+    note: Exact match to `FormalConjectures/Paper/DegreeSequencesTriangleFree.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős–Fajtlowicz–Staton (1991): every connected triangle-free graph embeds in one with f
+      = 3'
+    lean: SimpleGraph.theorem2
+    module: FormalConjecturesProofs.DegreeSequencesTriangleFreeFC
+    status: proved
+    note: Exact match to `FormalConjectures/Paper/DegreeSequencesTriangleFree.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős–Gál (1948), Leech (1956), Wichmann (1963): existence and bounds for lim F(N)/√N (Erdős
+      #170)'
+    lean: Erdos170.erdos170.existing_bounds
+    module: FormalConjecturesProofs.Erdos170RulersFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/170.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'EGMRSS (1975): finite M for unit-distance / unit-AP plane coloring (Erdős #188)'
+    lean: Erdos188.erdos_188.variants.nonempty
+    module: FormalConjecturesProofs.Erdos188EuclideanRamseyFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/188.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Juhász (1979) & EGMRSS (1975): bounds 5 ≤ M ≤ 10^7 (Erdős #188)'
+    lean: Erdos188.erdos_188.variants.estimate
+    module: FormalConjecturesProofs.Erdos188EuclideanRamseyFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/188.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Kovač–Tao (2024): sub-doubly-exponential non-irrationality criterion (Erdős #263)'
+    lean: Erdos263.erdos_263.variants.sub_doubly_exponential
+    module: FormalConjecturesProofs.Erdos263SubDoublyExpFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/263.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+acknowledgements: Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

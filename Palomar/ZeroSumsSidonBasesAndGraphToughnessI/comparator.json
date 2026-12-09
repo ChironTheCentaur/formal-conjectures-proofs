@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Challenge",
+  "solution_module": "Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Solution",
+  "theorem_names": [
+    "Erdos772.erdos_772.variants.alon_erdos",
+    "Erdos772.erdos_772.variants.upper_bound",
+    "Erdos806.erdos_806.variants.alon_bukh_sudakov",
+    "Erdos806.erdos_806.variants.erdos_newman",
+    "Erdos1064.erdos_1064",
+    "Erdos1064.erdos_1064.variants.general_function",
+    "Erdos436.erdos_436.parts.i",
+    "Erdos436.erdos_436.variants.two_two",
+    "Erdos436.erdos_436.variants.three_two",
+    "Erdos436.erdos_436.variants.even_three",
+    "Erdos436.erdos_436.variants.ge_four",
+    "Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga",
+    "Mathoverflow210811.generalized_kriesell_conjecture_false",
+    "Erdos748.erdos_748.variants.green_sapozhenko",
+    "Erdos748.erdos_748.variants.asymptotic",
+    "Erdos480.erdos_480.variants.chung_graham",
+    "Erdos480.erdos_480.variants.chung_graham_best_possible",
+    "Green5.green_5.variants.gowers_sl_two",
+    "Erdos455.erdos_455.variants.liminf",
+    "Erdos489.erdos_489.variants.squarefree",
+    "Erdos145.erdos_145.variants.le_two",
+    "Erdos541.erdos_541.variants.general_moduli",
+    "Erdos541.erdos_541.variants.large_primes",
+    "Green27.green_27.variants.previous_lower",
+    "Green27.green_27.variants.previous_upper",
+    "Erdos373.erdos_373.variants.of_lower_bound",
+    "Erdos373.erdos_373.variants.of_limit",
+    "Erdos263.erdos_263.parts.ii"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

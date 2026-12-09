@@ -1,0 +1,467 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Zero-Sum Sequences, Sidon Bases, Power Residues, and Minimally Tough Graphs
+  description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 28 checked statements from
+    `google-deepmind/formal-conjectures` across 3 thematic sub-bundles (SidonSubsetsSmallBasesTotientsAndPowerResidues,
+    MinimallyToughGraphsCameronErdosAndChungGraham, NumberTheoryZeroSumsAndGroups). The umbrella modules
+    `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Challenge` and `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Solution`
+    re-export the corresponding sub-bundle Challenge and Solution modules verbatim. All compared theorems
+    are proved unconditionally using only Mathlib and standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`), except where an explicit hypothesis is stated verbatim in the theorem signature and
+    alignment entry. Per-sub-bundle plain-language summaries: [SidonSubsetsSmallBasesTotientsAndPowerResidues
+    — Sidon Subsets, Small Additive Bases, Euler Totient Inequalities, and Consecutive Power Residues
+    (11 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of eleven solved theorems across
+    additive combinatorics, arithmetic functions, and algebraic number theory, matching `google-deepmind/formal-conjectures`
+    at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #772 (`Erdos772.erdos_772.variants.alon_erdos`,
+    `upper_bound`): Alon–Erdős (1985) `H_k(n) ≫_k n^(2/3)` via the 3-uniform hypergraph / independent-set
+    method and Erdős (1984) `H_k(n) ≪ n^(2/3)` for all `k ≥ 4`; (2) Erdős #806 (`Erdos806.erdos_806.variants.alon_bukh_sudakov`,
+    `erdos_newman`): Alon–Bukh–Sudakov (2009) small additive basis upper bound `|B| ≪ (log log n / log
+    n) √n` for `|A| ≤ √n` and Erdős–Newman (1977) matching lower bound `|B| ≫ (log log n / log n) √n`;
+    (3) Erdős #1064 (`Erdos1064.erdos_1064`, `erdos_1064.variants.general_function`): Luca–Pomerance (2002)
+    density-1 proof that `φ(n) > φ(n - φ(n)) + f(n)` for every `f(n) = o(n)`; and (4) Erdős #436 (`Erdos436.erdos_436.parts.i`,
+    `two_two`, `three_two`, `even_three`, `ge_four`): Hildebrand''s (1991) finiteness `Λ(k, 2) < ∞` for
+    all `k ≥ 2`, Lehmer–Lehmer''s (1962) `Λ(2, 2) = 9` and `Λ(k, 3) = ∞` for even `k`, Dunton''s (1965)
+    `Λ(3, 2) = 77`, and Graham''s (1964) `Λ(k, l) = ∞` for `l ≥ 4` via Bauer''s theorem (Dedekind zeta
+    residue) and Kummer–Bauer power residue characters. [MinimallyToughGraphsCameronErdosAndChungGraham
+    — Minimally Tough Graphs, the Cameron-Erdős Conjecture, and Chung-Graham Sequence Irregularities (6
+    theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of six solved theorems across graph
+    toughness, additive combinatorics, and irregularities of distribution of real sequences, matching
+    `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) MathOverflow #210811 (`Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga`,
+    `generalized_kriesell_conjecture_false`): Katona–Soltész–Varga (2018, Thm. 1.7) upper bound `deg(v)
+    ≤ n/3 + 1` for minimally 1-tough graphs (including a clean-room proof of Ore''s Hamiltonian-connectedness
+    theorem) and Zheng–Sun''s (2024) refutation of the generalized Kriesell conjecture via the 10-vertex
+    4-regular minimally `4/3`-tough blow-up `C_5[bar K_2]`; (2) Erdős #748 (`Erdos748.erdos_748.variants.green_sapozhenko`,
+    `asymptotic`): complete elementary proof of the Cameron–Erdős conjecture `f(n) ≪ 2^(n/2)` and the
+    stronger parity asymptotics `f(2m)/2^m → c_0 > 0`, `f(2m+1)/2^((2m+1)/2) → c_1 > 0` via Freiman difference-set
+    diameter bounds, Schur arithmetic removal (from Mathlib''s triangle removal lemma), 1-round hypergraph
+    containers, geometric near-half tail decay, and exact profile bijections; and (3) Erdős #480 (`Erdos480.erdos_480.variants.chung_graham`,
+    `chung_graham_best_possible`): Chung–Graham''s (1981/1984) sharp constant `1 / (1 + ∑_(k ≥ 1) 1 /
+    F_(2k))` for `inf_n liminf_m n |x_(m+n) - x_m|`, proved via Cassini-identity Fibonacci-block span
+    induction and the even-Fibonacci digit expansion with Galois norm / Pell descent in `ℤ[φ]`. [NumberTheoryZeroSumsAndGroups
+    — Quasirandom SL2(Fp), Convex Primes, Squarefree Gaps, Graham Zero-Sums, Unique Sums, Factorial Products,
+    and Irrationality Sequences (11 theorems)] Standalone Lean 4 / Mathlib formalizations of eleven solved
+    theorems across quasirandom finite groups, elementary and additive number theory, zero-sum combinatorics,
+    and irrationality sequences, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim: (1) Green #5: Gowers''s (2008) product-free subset upper bound |S| ≤ C · |SL₂(𝔽_p)|^(8/9)
+    with explicit uniform constant C = 2 across all primes p (`Green5.green_5.variants.gowers_sl_two`),
+    proved via the Frobenius quasirandomness inequality on Cayley bipartite graphs and Schur-lemma character
+    bounds on SL₂(𝔽_p); (2) Erdős #455: Richter''s (1976) convex-prime-sequence bound liminf q_n / n²
+    > 0.352 (`Erdos455.erdos_455.variants.liminf`), proved via explicit 2/3/5/7-residue block counting
+    yielding liminf q_n / n² ≥ 43/100; (3) Erdős #489 & #145: Erdős''s (1951) existence of the α-th moment
+    limit lim (1/x) ∑_{s_n ≤ x} (s_{n+1} - s_n)^α for all α ∈ [0, 2] (`Erdos145.erdos_145.variants.le_two`)
+    and the squared-gap limit for squarefree numbers (`Erdos489.erdos_489.variants.squarefree`), proved
+    via CRT pattern densities, tail-prime sieve bounds, and dominated convergence; (4) Erdős #541: Gao–Hamidoune–Wang''s
+    (2010) unconditional resolution of Graham''s unique-length zero-sum conjecture for every modulus p
+    : ℕ (`Erdos541.erdos_541.variants.general_moduli`) and the Erdős–Szemerédi (1976) large-prime corollary
+    (`Erdos541.erdos_541.variants.large_primes`); (5) Green #27: Straus''s (1976) Hadamard-determinant
+    lower bound log p ≪ m(p) (`Green27.green_27.variants.previous_lower`, with explicit constant log 3)
+    and Bedert''s (2023) 3-representation grid upper bound m(p) ≪ √p (`Green27.green_27.variants.previous_upper`,
+    with explicit constant 6); (6) Erdős #373: Erdős''s (1976) conditional finiteness of nontrivial factorial-product
+    equations n! = a₁! ⋯ a_k! assuming P(n(n-1)) > 4 log n eventually (`Erdos373.erdos_373.variants.of_lower_bound`)
+    or P(n(n+1))/log n → ∞ (`Erdos373.erdos_373.variants.of_limit`), proved via Legendre''s formula, Stirling/factorial
+    bounds, and Bertrand''s postulate; and (7) Erdős #263 (part ii): refutation of the conjecture that
+    every strictly increasing irrationality sequence satisfies a_n^(1/n) → ∞ (`Erdos263.erdos_263.parts.ii`),
+    via an explicit block-constructed strictly increasing irrationality sequence with liminf a_n^(1/n)
+    ≤ 2.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  - math.GR
+  msc2020:
+  - 11B34
+  - 11A15
+  - 11A25
+  - 11B13
+  - 05C42
+  - 11B75
+  - 11K38
+  - 11N36
+  - 11J72
+  - 20D60
+  - 11A41
+sources:
+- title: An application of graph theory to additive number theory; Extremal problems in number theory,
+    combinatorics and geometry
+  authors:
+  - Noga Alon
+  - Paul Erdős
+  type: paper
+  location: European J. Combin. 6 (1985), 201-203; Proc. ICM Warsaw (1984), 51-70; Erdős Problem 772
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `erdos_772.variants.alon_erdos` and `erdos_772.variants.upper_bound`.
+- title: Discrete Kakeya-type problems and small bases; Bases for sets of integers
+  authors:
+  - Noga Alon
+  - Boris Bukh
+  - Benny Sudakov
+  - Paul Erdős
+  - Donald J. Newman
+  type: paper
+  location: Israel J. Math. 174 (2009), 285-301; J. Number Theory 9 (1977), 420-425; Erdős Problem 806
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `erdos_806.variants.alon_bukh_sudakov` and `erdos_806.variants.erdos_newman`.
+- title: On some problems of Mąkowski–Schinzel and Erdős concerning the arithmetical functions φ and σ
+  authors:
+  - Florian Luca
+  - Carl Pomerance
+  type: paper
+  location: Colloq. Math. 92 (2002), 111-130; Erdős Problem 1064
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `erdos_1064` and `erdos_1064.variants.general_function`.
+- title: On runs of residues; Bounds for pairs of cubic residues; On quadruples of consecutive kth power
+    residues; On consecutive kth power residues II
+  authors:
+  - D. H. Lehmer
+  - Emma Lehmer
+  - M. Dunton
+  - Ronald L. Graham
+  - Adolf Hildebrand
+  type: paper
+  location: Proc. AMS 13 (1962), 102-106; Proc. AMS 15 (1964), 196-197; Proc. AMS 16 (1965), 330-332;
+    Michigan Math. J. 38 (1991), 241-253; Erdős Problem 436
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `erdos_436.parts.i`, `two_two`, `three_two`, `even_three`, and `ge_four`.
+- title: Properties of minimally t-tough graphs; Disproof of a conjecture on minimally t-tough graphs
+  authors:
+  - Gyula Y. Katona
+  - Dániel Soltész
+  - Kitti Varga
+  - Wei Zheng
+  - Lei Sun
+  type: paper
+  location: Discrete Math. 341 (2018), 221-231; Discrete Math. 347 (2024), 113982; MathOverflow 210811
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `kriesell_conjecture.variants.katona_soltesz_varga` and `generalized_kriesell_conjecture_false`.
+- title: The Cameron–Erdős conjecture
+  authors:
+  - Ben Green
+  - A. A. Sapozhenko
+  type: paper
+  location: Bull. London Math. Soc. 36 (2004), 769-778; Dokl. Akad. Nauk (2003), 749-752; Erdős Problem
+    748
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `erdos_748.variants.green_sapozhenko` and `erdos_748.variants.asymptotic`.
+- title: On irregularities of distribution of real sequences
+  authors:
+  - F. R. K. Chung
+  - R. L. Graham
+  type: paper
+  location: Proc. Natl. Acad. Sci. USA 78 (1981), 4001; J. London Math. Soc. (1984); Erdős Problem 480
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `erdos_480.variants.chung_graham` and `erdos_480.variants.chung_graham_best_possible`.
+- title: Quasirandom groups
+  authors:
+  - William Timothy Gowers
+  type: paper
+  location: Combin. Probab. Comput. 17 (2008), no. 3, 363-387; also B. Green, 100 Open Problems (2024),
+    Problem 5
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves the O(n^(8/9)) upper bound on product-free subsets of SL₂(𝔽_p) (`Green5.green_5.variants.gowers_sl_two`).
+- title: Über die Monotonie von Differenzenfolgen
+  authors:
+  - Bernd Richter
+  type: paper
+  location: Acta Arith. 30 (1976), 225-227; also Erdős Problem 455
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves liminf q_n / n² > 0.352 for convex prime sequences (`Erdos455.erdos_455.variants.liminf`).
+- title: Some problems and results in elementary number theory
+  authors:
+  - Paul Erdős
+  type: paper
+  location: Publ. Math. Debrecen 2 (1951), 103-109; also Erdős Problems 145 and 489
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Establishes the α-th moment limit of consecutive squarefree gaps for 0 ≤ α ≤ 2 (`Erdos145.erdos_145.variants.le_two`,
+    `Erdos489.erdos_489.variants.squarefree`).
+- title: 'Distinct length modular zero-sum subsequences: a proof of Graham''s conjecture'
+  authors:
+  - Weidong Gao
+  - Yahya Ould Hamidoune
+  - Guoqing Wang
+  type: paper
+  location: J. Number Theory 130 (2010), 1425-1431; also Erdős–Szemerédi (1976), Publ. Math. Debrecen
+    23, 123-127
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Resolves Graham's unique-length zero-sum problem for all moduli p (`Erdos541.erdos_541.variants.general_moduli`)
+    and large primes (`Erdos541.erdos_541.variants.large_primes`).
+- title: Differences of residues (mod p) and On unique sums in Abelian groups
+  authors:
+  - Ernst G. Straus
+  - Benjamin Bedert
+  type: paper
+  location: J. Number Theory 8 (1976), 40-42; Combinatorica 44 (2024), 269-298; also Green Problem 27
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves Straus's log p ≪ m(p) lower bound (`Green27.green_27.variants.previous_lower`) and Bedert's
+    m(p) ≪ √p upper bound (`Green27.green_27.variants.previous_upper`).
+- title: Problems and results on number theoretic properties of consecutive integers and related questions
+  authors:
+  - Paul Erdős
+  type: paper
+  location: Proc. Fifth Manitoba Conf. Numer. Math. (1976), 25-44; also Erdős Problem 373
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves conditional finiteness of nontrivial n! = a₁! ⋯ a_k! under P(n(n-1)) > 4 log n (`Erdos373.erdos_373.variants.of_lower_bound`)
+    and P(n(n+1))/log n → ∞ (`Erdos373.erdos_373.variants.of_limit`).
+- title: Irrationality sequences with sub-superexponential growth (Erdős Problem 263, part ii)
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  - Liam Price
+  type: paper
+  location: Erdős–Graham (1980), Old and New Problems and Results in Combinatorial Number Theory, p. 62;
+    erdosproblems.com/263
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Constructs a strictly increasing irrationality sequence with liminf a_n^(1/n) ≤ 2, refuting a_n^(1/n)
+    → ∞ (`Erdos263.erdos_263.parts.ii`).
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/772.lean
+  relationship: builds-on
+  note: Reproduces `Erdos772.H`, `AdditiveCombinatorics.sumRep`, `IsSidon`, and two solved variants verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/806.lean
+  relationship: builds-on
+  note: 'Reproduces both unlinked solved variants of Erdős #806 verbatim.'
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1064.lean
+  relationship: builds-on
+  note: 'Reproduces `Set.HasDensity` and both unlinked solved theorems of Erdős #1064 verbatim.'
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/436.lean
+  relationship: builds-on
+  note: 'Reproduces `IsPowerResidue`, `r`, `runLimsup`, and five solved theorems of Erdős #436 verbatim.'
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Mathoverflow/210811.lean
+  relationship: builds-on
+  note: Reproduces `numComponents`, `IsTough`, `HasToughness`, `IsMinimallyTough`, and both solved theorems
+    verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/748.lean
+  relationship: builds-on
+  note: Reproduces `IsSumFree`, `Erdos748.f`, and both Green–Sapozhenko theorems verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/480.lean
+  relationship: builds-on
+  note: Reproduces both Chung–Graham theorems verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/GreensOpenProblems/5.lean
+  relationship: builds-on
+  note: Reproduces `IsProductFree` and `Green5.green_5.variants.gowers_sl_two` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/455.lean
+  relationship: builds-on
+  note: Reproduces `Erdos455.erdos_455.variants.liminf` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/489.lean
+  relationship: builds-on
+  note: Reproduces `Erdos489.sievedSet`, `Erdos489.GapSumSq`, and `Erdos489.erdos_489.variants.squarefree`
+    verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/145.lean
+  relationship: builds-on
+  note: Reproduces `Nat.squarefree_infinite`, `Erdos145.s`, `Erdos145.A`, and `Erdos145.erdos_145.variants.le_two`
+    verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/541.lean
+  relationship: builds-on
+  note: Reproduces `Erdos541.erdos_541.variants.general_moduli` and `large_primes` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/GreensOpenProblems/27.lean
+  relationship: builds-on
+  note: Reproduces `allUniqueSums`, `HasNoUniqueRepresentation`, `Green27.m`, `Green27.primesAtTop`, and
+    both previous bounds verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/373.lean
+  relationship: builds-on
+  note: Reproduces `Erdos373.S` and both conditional finiteness variants verbatim (using `Nat.maxPrimeFac`
+    from Mathlib).
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/263.lean
+  relationship: builds-on
+  note: Reproduces `Erdos263.IsIrrationalitySequence` and `Erdos263.erdos_263.parts.ii` verbatim.
+formalization:
+  scope: Complete, sorry-free Lean 4.35.0 proofs of all 28 compared theorems across 14 `FormalConjecturesProofs`
+    modules (via 3 sub-bundles), using only Mathlib and standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`) with zero `native_decide`. See also `Palomar/ZeroSumsSidonBasesAndGraphToughnessI/README.md`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+    - Gemini
+    framework: Clean-room Lean 4 proving workflow
+    prompting_notes: 'Consolidated from 3 verified sub-bundles on `ChironTheCentaur/formal-conjectures-proofs`:
+      SidonSubsetsSmallBasesTotientsAndPowerResidues, MinimallyToughGraphsCameronErdosAndChungGraham,
+      NumberTheoryZeroSumsAndGroups.'
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski; locally verified that theorem types, universe
+    parameters, and auxiliary definition/inductive declarations match between Challenge and Solution,
+    with separate `#print axioms` verification.
+fidelity:
+  divergences: None known relative to `google-deepmind/formal-conjectures`.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: All 28 theorems compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, and
+    0 warnings in Solution; locally checked that theorem types, universe parameters, and auxiliary definition/inductive
+    declarations match between Challenge and Solution, and separately verified `#print axioms` strictly
+    within `[propext, Classical.choice, Quot.sound]`.
+alignment:
+  namespace: ''
+  statements:
+  - source: 'Alon–Erdős (1985): H_k(n) >>_k n^(2/3) (Erdős #772)'
+    lean: Erdos772.erdos_772.variants.alon_erdos
+    module: FormalConjecturesProofs.Erdos772SidonSubsetsFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/772.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős (1984): H_k(n) << n^(2/3) for k >= 4 (Erdős #772)'
+    lean: Erdos772.erdos_772.variants.upper_bound
+    module: FormalConjecturesProofs.Erdos772SidonSubsetsFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/772.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Alon–Bukh–Sudakov (2009): small additive basis |B| << (log log n / log n) sqrt(n) (Erdős
+      #806)'
+    lean: Erdos806.erdos_806.variants.alon_bukh_sudakov
+    module: FormalConjecturesProofs.Erdos806SmallBasesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/806.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős–Newman (1977): lower bound |B| >> (log log n / log n) sqrt(n) (Erdős #806)'
+    lean: Erdos806.erdos_806.variants.erdos_newman
+    module: FormalConjecturesProofs.Erdos806SmallBasesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/806.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Luca–Pomerance (2002): phi(n) > phi(n - phi(n)) has density 1 (Erdős #1064)'
+    lean: Erdos1064.erdos_1064
+    module: FormalConjecturesProofs.Erdos1064TotientInequalityFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1064.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Luca–Pomerance (2002): phi(n) > phi(n - phi(n)) + f(n) has density 1 for f(n) = o(n) (Erdős
+      #1064)'
+    lean: Erdos1064.erdos_1064.variants.general_function
+    module: FormalConjecturesProofs.Erdos1064TotientInequalityFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1064.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Hildebrand (1991): Lambda(k, 2) < infinity for all k >= 2 (Erdős #436)'
+    lean: Erdos436.erdos_436.parts.i
+    module: FormalConjecturesProofs.Erdos436PowerResidueRunsFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Lehmer–Lehmer (1962): Lambda(2, 2) = 9 (Erdős #436)'
+    lean: Erdos436.erdos_436.variants.two_two
+    module: FormalConjecturesProofs.Erdos436PowerResidueRunsFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Dunton (1965): Lambda(3, 2) = 77 (Erdős #436)'
+    lean: Erdos436.erdos_436.variants.three_two
+    module: FormalConjecturesProofs.Erdos436PowerResidueRunsFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Lehmer–Lehmer (1962): Lambda(k, 3) = infinity for even k >= 2 (Erdős #436)'
+    lean: Erdos436.erdos_436.variants.even_three
+    module: FormalConjecturesProofs.Erdos436PowerResidueRunsFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Graham (1964): Lambda(k, l) = infinity for k >= 2 and l >= 4 (Erdős #436)'
+    lean: Erdos436.erdos_436.variants.ge_four
+    module: FormalConjecturesProofs.Erdos436PowerResidueRunsFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Katona–Soltész–Varga (2018, Thm. 1.7): minimally 1-tough graph has vertex of degree <= n/3
+      + 1'
+    lean: Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga
+    module: FormalConjecturesProofs.Mathoverflow210811MinimallyToughFC
+    status: proved
+    note: Exact match to `FormalConjectures/Mathoverflow/210811.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Zheng–Sun (2024): generalized Kriesell conjecture is false'
+    lean: Mathoverflow210811.generalized_kriesell_conjecture_false
+    module: FormalConjecturesProofs.Mathoverflow210811MinimallyToughFC
+    status: proved
+    note: Exact match to `FormalConjectures/Mathoverflow/210811.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Green (2004) / Sapozhenko (2003): f(n) << 2^(n/2) (Cameron–Erdős, Erdős #748)'
+    lean: Erdos748.erdos_748.variants.green_sapozhenko
+    module: FormalConjecturesProofs.Erdos748CameronErdosFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/748.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Green (2004) / Sapozhenko (2003): parity asymptotics f(2m)/2^m -> c_0, f(2m+1)/2^((2m+1)/2)
+      -> c_1 (Erdős #748)'
+    lean: Erdos748.erdos_748.variants.asymptotic
+    module: FormalConjecturesProofs.Erdos748CameronErdosFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/748.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Chung–Graham (1981/1984): inf_n liminf_m n |x_(m+n) - x_m| <= 1/c (Erdős #480)'
+    lean: Erdos480.erdos_480.variants.chung_graham
+    module: FormalConjecturesProofs.Erdos480ChungGrahamFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/480.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Chung–Graham (1981/1984): constant 1/c is best possible (Erdős #480)'
+    lean: Erdos480.erdos_480.variants.chung_graham_best_possible
+    module: FormalConjecturesProofs.Erdos480ChungGrahamFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/480.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Gowers (2008): O(n^(8/9)) upper bound on product-free subsets of SL₂(𝔽_p) (Green #5)'
+    lean: Green5.green_5.variants.gowers_sl_two
+    module: FormalConjecturesProofs.Green5GowersCleanFC
+    status: proved
+    note: Exact match to `FormalConjectures/GreensOpenProblems/5.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Richter (1976): liminf q_n / n² > 0.352 for convex prime sequences (Erdős #455)'
+    lean: Erdos455.erdos_455.variants.liminf
+    module: FormalConjecturesProofs.Erdos455ConvexPrimesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/455.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős (1951): existence of squared-gap moment limit for squarefree numbers (Erdős #489)'
+    lean: Erdos489.erdos_489.variants.squarefree
+    module: FormalConjecturesProofs.Erdos489SquarefreeGapsFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/489.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős (1951): existence of α-th moment limit for squarefree gaps for 0 ≤ α ≤ 2 (Erdős #145)'
+    lean: Erdos145.erdos_145.variants.le_two
+    module: FormalConjecturesProofs.Erdos489SquarefreeGapsFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/145.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Gao–Hamidoune–Wang (2010): Graham''s unique-length zero-sum conjecture for all moduli (Erdős
+      #541)'
+    lean: Erdos541.erdos_541.variants.general_moduli
+    module: FormalConjecturesProofs.Erdos541ZeroSumFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/541.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős–Szemerédi (1976): Graham''s unique-length zero-sum theorem for large primes (Erdős
+      #541)'
+    lean: Erdos541.erdos_541.variants.large_primes
+    module: FormalConjecturesProofs.Erdos541ZeroSumFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/541.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Straus (1976): log p ≪ m(p) lower bound for unique-sum-free sets (Green #27)'
+    lean: Green27.green_27.variants.previous_lower
+    module: FormalConjecturesProofs.Green27UniqueSumsFC
+    status: proved
+    note: Exact match to `FormalConjectures/GreensOpenProblems/27.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Bedert (2023): m(p) ≪ √p upper bound for unique-sum-free sets (Green #27)'
+    lean: Green27.green_27.variants.previous_upper
+    module: FormalConjecturesProofs.Green27UniqueSumsFC
+    status: proved
+    note: Exact match to `FormalConjectures/GreensOpenProblems/27.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős (1976): finiteness of nontrivial n! = ∏ a_i! assuming P(n(n-1)) > 4 log n (Erdős #373)'
+    lean: Erdos373.erdos_373.variants.of_lower_bound
+    module: FormalConjecturesProofs.Erdos373FactorialProdFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/373.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős (1976): finiteness of nontrivial n! = ∏ a_i! assuming P(n(n+1))/log n → ∞ (Erdős #373)'
+    lean: Erdos373.erdos_373.variants.of_limit
+    module: FormalConjecturesProofs.Erdos373FactorialProdFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/373.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős #263 (part ii): strictly increasing irrationality sequence without a_n^(1/n) → ∞'
+    lean: Erdos263.erdos_263.parts.ii
+    module: FormalConjecturesProofs.Erdos263IrrationalitySeqFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/263.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+acknowledgements: Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

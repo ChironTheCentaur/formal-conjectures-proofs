@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Palomar.AnalyticSieveDominationAndGeometryI.Challenge",
+  "solution_module": "Palomar.AnalyticSieveDominationAndGeometryI.Solution",
+  "theorem_names": [
+    "Erdos247.erdos_247.variants.strong_condition",
+    "Erdos418.erdos_418.variants.soln",
+    "Erdos418.erdos_418.variants.sigma",
+    "Erdos267.erdos_267.variants.fibonacci_inverse_sum",
+    "Erdos121.erdos_121.variants.two",
+    "Erdos244.erdos_244.variants.Romanoff",
+    "Erdos1204.erdos_1204.variants.A_lower",
+    "Erdos934.erdos_934.variants.h_one",
+    "Erdos934.erdos_934.variants.upper",
+    "Erdos934.erdos_934.variants.ccjk_conjecture_false",
+    "Erdos934.erdos_934.variants.kmp_liminf",
+    "Erdos934.erdos_934.variants.lower_liminf",
+    "Erdos934.erdos_934.variants.lower_large_t",
+    "Arxiv2107_00295.independentDominationEven",
+    "Arxiv2107_00295.independentDominationOdd",
+    "Erdos975.erdos_975.variants.n2_plus_1_strong",
+    "Erdos975.erdos_975.variants.n2_plus_1",
+    "Erdos756.erdos_756.variants.bhowmick_general",
+    "Erdos756.erdos_756",
+    "Erdos304.erdos_304.variants.upper_1950",
+    "Erdos304.erdos_304.variants.upper_1985",
+    "Erdos670.erdos_670.variants.dim_one",
+    "Erdos670.erdos_670.variants.uniform_in_dim",
+    "Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow",
+    "Equidistribution.isAccumulationPoint_three_halves_pow_infinite",
+    "Arxiv2607_03582.volume_lpSum_le",
+    "Arxiv2607_03582.volume_lpSum_eq_of_isParallelogramAtOrigin"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Palomar.InducedSubgraphsGeometryAndAnalysisI.Challenge",
+  "solution_module": "Palomar.InducedSubgraphsGeometryAndAnalysisI.Solution",
+  "theorem_names": [
+    "Erdos1036.erdos_1036.variants.erdos_hajnal",
+    "Erdos1036.erdos_1036.variants.alon_hajnal",
+    "Erdos707.erdos_707.variants.counterexample_prime",
+    "Erdos707.erdos_707.variants.counterexample_mian_chowla",
+    "Erdos707.erdos_707.variants.counterexample_hall",
+    "Erdos707.erdos_707.variants.prime_power",
+    "Erdos707.erdos_707.variants.prime",
+    "Bugeaud53.problem_10_53",
+    "Bugeaud53.problem_10_53.variants.all_bases",
+    "Bugeaud53.problem_10_53.variants.uncountable",
+    "Bugeaud53.problem_10_53.variants.temur",
+    "Erdos131.erdos_131.variants.elrss",
+    "Erdos131.erdos_131",
+    "Erdos1198.erdos_1198.variants.hindman",
+    "Erdos1032.erdos_1032.variants.simonovits_toft",
+    "Erdos1182.erdos_1182.variants.chvatal",
+    "Erdos1182.erdos_1182.variants.F_ge_pred",
+    "Erdos1084.erdos_1084.variants.upper_d2",
+    "Erdos1195.erdos_1195.variants.exists_set",
+    "Erdos1087.erdos_1087.variants.lower",
+    "Erdos1087.erdos_1087.variants.upper",
+    "Erdos1133.erdos_1133",
+    "Erdos1133.erdos_1133.variants.weaker",
+    "Erdos805.erdos_805.variants.alon_sudakov",
+    "Erdos805.erdos_805.variants.alon_bucic_sudakov"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

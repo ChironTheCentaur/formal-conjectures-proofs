@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Palomar.DensityRamseyQuantumAndCyclesI.Challenge",
+  "solution_module": "Palomar.DensityRamseyQuantumAndCyclesI.Solution",
+  "theorem_names": [
+    "Erdos1136.erdos_1136.variants.multiples_of_three",
+    "Erdos1136.erdos_1136.variants.mueller",
+    "Erdos1136.erdos_1136.variants.upper_bound",
+    "Erdos590.erdos_590.variants.two",
+    "Erdos590.erdos_590.variants.ge_three_false",
+    "Erdos420.erdos_420.variants.log_frequently_lt_two",
+    "Erdos420.erdos_420.variants.rankin_frequently_lt_two",
+    "Erdos1119.erdos_1119.variants.erdos_wetzel",
+    "Erdos1119.erdos_1119.variants.erdos_wetzel_ch",
+    "Erdos1022.erdos_1022.variants.lt_two",
+    "Erdos939.erdos_939.variants.infinite_of_six_le",
+    "Erdos939.erdos_939.variants.finite",
+    "Erdos939.erdos_939.variants.seven",
+    "Erdos939.erdos_939.variants.eight",
+    "Erdos939.erdos_939.variants.triples",
+    "OpenQuantumProblem4.catalytic_majorization_positive",
+    "OpenQuantumProblem4.catalytic_majorization",
+    "OpenQuantumProblem4.catalytic_majorization.variants.approximate",
+    "OpenQuantumProblem4.catalytic_majorization.variants.approximate_majorizing",
+    "Erdos877.erdos_877.variants.cameron_erdos",
+    "Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown",
+    "LovaszConjecture.lovasz_conjecture.variants.babai",
+    "Arxiv2606_03696.bondy_conjecture.variants.one",
+    "Arxiv2606_03696.bondy_conjecture.variants.two",
+    "Erdos78.erdos_78.variants.nonconstructive",
+    "Erdos1013.erdos_1013.variants.graver_yackel",
+    "Erdos1034.erdos_1034.variants.lower_bound",
+    "Erdos1034.erdos_1034.variants.upper_bound",
+    "Erdos1034.erdos_1034.variants.k4_free"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
