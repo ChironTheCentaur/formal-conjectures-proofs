@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.Cramer1936PrimeGapsRH.Challenge",
+  "solution_module": "Palomar.Cramer1936PrimeGapsRH.Solution",
+  "theorem_names": [
+    "CramerConjecture.cramer_conjecture.variants.conditional_rh",
+    "Erdos233.erdos_233.variants.upper_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

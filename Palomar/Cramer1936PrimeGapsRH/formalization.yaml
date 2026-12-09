@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Cramér (1936) Prime Gap and Mean-Square Prime Gap Bounds under the Riemann Hypothesis"
+  description: >-
+    Complete, sorry-free Lean 4.35.0 / Mathlib formalization of Cramér's (1936) two classical
+    RH-conditional theorems on consecutive prime gaps, matching both
+    `CramerConjecture.cramer_conjecture.variants.conditional_rh`
+    (`FormalConjectures/Wikipedia/CramerConjecture.lean`) and
+    `Erdos233.erdos_233.variants.upper_bound` (`FormalConjectures/ErdosProblems/233.lean`) from
+    `google-deepmind/formal-conjectures` verbatim with zero unproved seams.
+
+    Common definitions and hypothesis: Write `p_n = Nat.nth Nat.Prime n` for the 0-indexed `n`-th
+    prime (`p_0 = 2`, `p_1 = 3`, ...) and `primeGap n = (n + 1).nth Nat.Prime - n.nth Nat.Prime`
+    for the `n`-th consecutive prime gap `g_n = p_{n+1} - p_n`. Both compared theorems assume
+    Mathlib's `RiemannHypothesis` (every nontrivial zero `s` of `riemannZeta` — i.e., `riemannZeta
+    s = 0`, `s ≠ 1`, and `s ≠ -2(n+1)` — satisfies `s.re = 1/2`), and neither claims an
+    unconditional prime-gap bound.
+
+    Plain-language account of the two compared theorems:
+    (1) `CramerConjecture.cramer_conjecture.variants.conditional_rh`: Assuming `RiemannHypothesis`,
+    the consecutive prime gaps satisfy the big-O bound
+    `(fun n : ℕ => (primeGap n : ℝ)) =O[Filter.atTop] (fun n : ℕ => Real.sqrt (Nat.nth Nat.Prime n)
+    * Real.log (Nat.nth Nat.Prime n))`, i.e. `p_{n+1} - p_n = O(√p_n log p_n)` as `n → ∞`.
+    (2) `Erdos233.erdos_233.variants.upper_bound`: Assuming `RiemannHypothesis`, the sum of squares
+    of the first `N` prime gaps satisfies
+    `(fun N => ((∑ n ∈ Finset.range N, (primeGap n) ^ 2) : ℝ)) =O[Filter.atTop] (fun N => N *
+    (Real.log N) ^ 4)`, i.e. `∑_{n < N} (p_{n+1} - p_n)^2 = O(N (log N)^4)` as `N → ∞`.
+
+    Proof method (Selberg 1943 smoothed explicit formula + Layer A dyadic assembly): A pointwise
+    error bound on `ψ(x) - x` does not suffice (at `h = 1/X` it loses `log` powers). Instead,
+    Layer B (`Cramer1936Variance.*`, 9 modules) proves Selberg's short-interval `L²` variance bound
+    `∫_X^{2X} (ψ(x + hx) - ψ(x) - hx)² dx ≤ C h X² (log X)²` (`X ≥ 4`, `1/X ≤ h ≤ 1/2`) directly
+    from Mathlib's `RiemannHypothesis`: (a) Cesàro `ψ₂` relative second-difference smoothing and
+    absolutely convergent Perron integral; (b) polynomial growth of `(s - 1)ζ(s)`, Jensen's local
+    zero-count bound `O(log(|T| + 5))` per unit height, and Landau's `ζ'/ζ` partial-fraction lemma;
+    (c) residue-theorem contour shift from `Re s = 2` to `Re s = 1/4` across unit tiles under RH;
+    and (d) Selberg triangle-kernel `L²` mean-square bounds on the zero sum and contour tail.
+    Layer A (`Cramer1936GapsLayerA.lean`) then deduces both `g_n = O(√p_n log p_n)` and
+    `∑_{n < N} g_n² = O(N (log N)⁴)` from the variance bound via prime-power remainder control,
+    dyadic layer-cake summation, and Chebyshev's bound `p_N ≤ 24 N log N`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N05"
+    - "11M26"
+
+sources:
+  - title: "On the order of magnitude of the difference between consecutive prime numbers"
+    authors:
+      - "Harald Cramér"
+    type: "paper"
+    location: "Acta Arith. 2 (1936), no. 1, 23–46"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves `p_{n+1} - p_n = O(√p_n log p_n)` and `∑_{n < N} (p_{n+1} - p_n)² = O(N (log N)⁴)`
+      conditional on the Riemann hypothesis.
+  - title: "On the normal density of primes in small intervals, and the difference between consecutive primes"
+    authors:
+      - "Atle Selberg"
+    type: "paper"
+    location: "Arch. Math. Naturvid. 47 (1943), no. 6, 87–105"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Short-interval `L²` variance bound `∫_X^{2X} (ψ(x + hx) - ψ(x) - hx)² dx ≪ h X² (log X)²`
+      under RH, used in Layer B to deduce both Cramér theorems cleanly.
+  - title: "On the distribution of primes in short intervals"
+    authors:
+      - "Bahman Saffari"
+      - "Robert C. Vaughan"
+    type: "paper"
+    location: "Ann. Inst. Fourier (Grenoble) 27 (1977), no. 2, 1–30"
+    relationship: "builds-on"
+    author_endorsement: "not-contacted"
+    note: "Multiplicative-interval form of Selberg's short-interval variance."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/CramerConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `CramerConjecture.cramer_conjecture.variants.conditional_rh` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/233.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos233.erdos_233.variants.upper_bound` verbatim."
+
+formalization:
+  scope: >-
+    Complete, sorry-free Lean 4.35.0 proof of both RH-conditional Cramér prime-gap theorems
+    (`CramerConjecture.cramer_conjecture.variants.conditional_rh` and
+    `Erdos233.erdos_233.variants.upper_bound`) directly from Mathlib's `RiemannHypothesis`, via a
+    clean-room Selberg short-interval `L²` variance proof (`Cramer1936Variance.*`) and dyadic gap
+    assembly (`Cramer1936GapsLayerA.lean`), using only standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`) and zero `native_decide`. See also
+    `Palomar/Cramer1936PrimeGapsRH/README.md`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Two-layer clean-room formalization across 10 Lean modules (`Cramer1936GapsLayerA.lean`,
+        `Cramer1936Variance.lean`, and `Cramer1936Variance/{ZetaReg,LocalZeros,Rect,Perron,Kernel,
+        Explicit,Selberg,Assembly}.lean`, 5,320 lines total).
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski, audited with `#print axioms`, hygiene checks,
+    and kernel ConstantInfo alignment.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, 0 warnings, and
+    `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "CramerConjecture"
+  statements:
+    - source: >-
+        Cramér (1936): Assuming Mathlib's `RiemannHypothesis`, consecutive prime gaps
+        `g_n = p_{n+1} - p_n` (`p_n = Nat.nth Nat.Prime n`) satisfy
+        `g_n = O(√p_n log p_n)` as `n → ∞`.
+      lean: "CramerConjecture.cramer_conjecture.variants.conditional_rh"
+      module: "Palomar.Cramer1936PrimeGapsRH.Solution"
+      status: "proved"
+      note: >-
+        Conditional on `hRH : RiemannHypothesis`; delegates directly to
+        `Cramer1936.cramer_conditional_rh`. Exact match to
+        `FormalConjectures/Wikipedia/CramerConjecture.lean`.
+    - source: >-
+        Cramér (1936) / Erdős Problem 233: Assuming Mathlib's `RiemannHypothesis`, the sum of
+        squares of the first `N` consecutive prime gaps satisfies
+        `∑_{n < N} (p_{n+1} - p_n)² = O(N (log N)⁴)` as `N → ∞`.
+      lean: "Erdos233.erdos_233.variants.upper_bound"
+      module: "Palomar.Cramer1936PrimeGapsRH.Solution"
+      status: "proved"
+      note: >-
+        Conditional on `h : RiemannHypothesis`; delegates directly to
+        `Cramer1936.erdos_233_upper_bound`. Exact match to
+        `FormalConjectures/ErdosProblems/233.lean`.
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
