@@ -6,10 +6,10 @@ project:
   description: >-
     Standalone Lean 4 / Mathlib clean-room formalization of `Green87.green_87.variants.exists_tendsto`
     from `google-deepmind/formal-conjectures` (`FormalConjectures/GreensOpenProblems/87.lean`) at
-    commit `28503fd490f4419ab2301b0503d9223ed764ef8a`: for every natural number `k`, the proportion `i(n, k)` of permutations of
-    `Fin n` preserving some `k`-element subset converges to a limit `p(k)` as `n → ∞`
-    (Britnell–Wildon 2015, Section 2), proved via exact short-cycle inclusion-exclusion weights and
-    dominated convergence (`Tannery`).
+    commit `28503fd490f4419ab2301b0503d9223ed764ef8a`: for every natural number `k`, the proportion
+    `i(n, k)` of permutations of `Fin n` preserving some `k`-element subset converges to a limit
+    `p(k)` as `n → ∞` (Britnell–Wildon 2015, Section 2), proved via exact short-cycle
+    inclusion-exclusion weights and dominated convergence (`Tannery`).
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -62,8 +62,9 @@ automation:
   spend_usd: "subscription-based"
   notes: >-
     Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
-    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
-    independent `nanoda_bin` verification.
+    search and Lean formalization; locally checked matching theorem type, universe parameters, and
+    auxiliary definition bodies (`Green87.FixesSet`, `Green87.i`) between Challenge and Solution,
+    with separate `#print axioms` audit and independent `nanoda_bin` kernel replay.
 
 fidelity:
   divergences: >-
@@ -74,10 +75,14 @@ review:
   reviewers:
     - "Skyler Niedzielski"
   notes: >-
-    Every declaration (public and private) in `Palomar.Green87FixedSetConvergence.Challenge` was checked for exact
-    kernel ConstantInfo match against `Palomar.Green87FixedSetConvergence.Solution`, compiled cleanly under
-    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
-    `nanoda_bin`.
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false` (0 errors, 0 warnings in
+    Solution). Local comparison verified that the theorem type and universe parameters of
+    `Green87.green_87.variants.exists_tendsto`, as well as the types and definition bodies of its
+    auxiliary definitions (`Green87.FixesSet`, `Green87.i`), match between
+    `Palomar.Green87FixedSetConvergence.Challenge` and
+    `Palomar.Green87FixedSetConvergence.Solution`. Separately verified `#print axioms` strictly
+    within `[propext, Classical.choice, Quot.sound]` and independently replayed the Solution
+    export with `nanoda_bin`.
 
 alignment:
   namespace: "Green87"
