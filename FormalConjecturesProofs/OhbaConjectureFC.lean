@@ -215,7 +215,8 @@ theorem no_common (H : Bad n S p L k) {x y : V} (hx : x ∈ S) (hy : y ∈ S) (h
   have hk := H.k_pos
   have hAcard : 2 ≤ A.card := by
     have : ({x, y} : Finset V) ⊆ A := by
-      intro z hz; simp only [mem_insert, mem_singleton] at hz; rcases hz with rfl | rfl <;> assumption
+      intro z hz; simp only [mem_insert, mem_singleton] at hz
+      rcases hz with rfl | rfl <;> assumption
     have h2 := card_le_card this
     rwa [card_pair hxy] at h2
   have hAS : A ⊆ S := filter_subset _ _
@@ -254,7 +255,8 @@ theorem exists_colour_matching (H : Bad n S p L k) :
   by_contra hcon
   push Not at hcon
   -- a minimal violator
-  obtain ⟨T, hT, hTmin⟩ := (C.powerset.filter (fun s => (s.biUnion t).card < s.card)).exists_min_image
+  obtain ⟨T, hT, hTmin⟩ :=
+    (C.powerset.filter (fun s => (s.biUnion t).card < s.card)).exists_min_image
     card (by
       obtain ⟨s, hs, hs'⟩ := hcon
       exact ⟨s, mem_filter.2 ⟨mem_powerset.2 hs, hs'⟩⟩)
@@ -1005,7 +1007,8 @@ theorem nearAcc_exists (H : Bad n S p L k) {F : Finset ℕ} (hFC : F ⊆ S.biUni
   by_contra hno
   push Not at hno
   -- phase 1: lexicographically maximal
-  obtain ⟨V1, hV1, hV1max⟩ := (S.powerset.filter (fun V1 => ∃ f1, P1 S p L F V1 f1)).exists_max_image
+  obtain ⟨V1, hV1, hV1max⟩ :=
+    (S.powerset.filter (fun V1 => ∃ f1, P1 S p L F V1 f1)).exists_max_image
     (mu S p) ⟨∅, mem_filter.2 ⟨empty_mem_powerset S, ⟨fun _ => 0, ⟨empty_subset _, by simp,
       by simp, by simp [Prp]⟩⟩⟩⟩
   obtain ⟨-, f1, h1⟩ := mem_filter.1 hV1
@@ -1780,10 +1783,244 @@ theorem freq_lt_nsp (H : Bad n S p L k) (hM : Maxl S p L) :
 
 end Bad
 
+namespace Bad
+
+variable {n : ℕ} {S : Finset V} {p : V → ℕ} {L : V → Finset ℕ} {k : ℕ}
+
+/-- **NRW Corollary 4.7.** Parts with two or more vertices have at least three. -/
+theorem nsp_three (H : Bad n S p L k) :
+    ∀ P ∈ nsp p S, 3 ≤ (S.filter (fun v => p v = P)).card := by
+  classical
+  intro P hP
+  obtain ⟨x, hx, rfl⟩ := mem_image.1 hP
+  rw [mem_sdiff] at hx
+  have hxs : ¬ ∀ y ∈ S, p y = p x → y = x := fun h => hx.2 (mem_filter.2 ⟨hx.1, h⟩)
+  push Not at hxs
+  obtain ⟨y, hy, hpy, hyx⟩ := hxs
+  have h2 : 2 ≤ (S.filter (fun v => p v = p x)).card := by
+    have := card_le_card (show ({x, y} : Finset V) ⊆ S.filter (fun v => p v = p x) by
+      intro z hz; simp only [mem_insert, mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact mem_filter.2 ⟨hx.1, rfl⟩
+      · exact mem_filter.2 ⟨hy, hpy⟩)
+    rwa [card_pair (Ne.symm hyx)] at this
+  by_contra hlt
+  have h2' : (S.filter (fun v => p v = p x)).card = 2 := by omega
+  have hd := H.disjoint_of_pair hx.1 hy (Ne.symm hyx) hpy.symm h2'
+  have hC2k := (H.disjoint_lists hx.1 hy hd).1
+  have hSk := H.card_eq
+  have hγ := H.gamma_le_sing
+  obtain ⟨x0, hx0⟩ : (sing p S).Nonempty := card_pos.1 (by omega)
+  have hx0S : x0 ∈ S := (mem_filter.1 hx0).1
+  have hfreq : L x0 ⊆ (S.biUnion L).filter (Freq S p L k) := fun c hc => by
+    refine mem_filter.2 ⟨lists_sub x0 hx0S hc, Or.inr ?_⟩
+    have : 1 ≤ ((sing p S).filter (fun v => c ∈ L v)).card :=
+      card_pos.2 ⟨x0, mem_filter.2 ⟨hx0, hc⟩⟩
+    omega
+  have := card_le_card hfreq
+  have := H.lists x0 hx0S
+  have := H.freq_lt
+  omega
+
+/-- **NRW Corollary 4.8.** `|sing| + 3b ≤ |S|`. -/
+theorem sing_add_three_nsp (H : Bad n S p L k) :
+    (sing p S).card + 3 * (nsp p S).card ≤ S.card := by
+  have hsub : sing p S ⊆ S := filter_subset _ _
+  have hsplit := card_sdiff_add_card_eq_card hsub
+  have h3 := mul_parts_le p (S \ sing p S) 3 fun P hP => by
+    refine (H.nsp_three P hP).trans (le_of_eq ?_)
+    congr 1; ext v; simp only [mem_filter, mem_sdiff]
+    constructor
+    · rintro ⟨hv, hpv⟩
+      refine ⟨⟨hv, fun hvs => ?_⟩, hpv⟩
+      obtain ⟨x, hx, hpx⟩ := mem_image.1 hP
+      rw [mem_sdiff] at hx
+      have := (mem_filter.1 hvs).2 x hx.1 (hpx.trans hpv.symm)
+      exact hx.2 (this ▸ hvs)
+    · rintro ⟨⟨hv, -⟩, hpv⟩; exact ⟨hv, hpv⟩
+  rw [← nsp] at h3
+  omega
+
+/-- **NRW Proposition 4.9.** For a colour `c` missing from some singleton's list, a set `X` of
+singletons with `|X| ≥ |sing| - γ + 1` whose lists together have at most `2k - deg c` colours. -/
+theorem exists_X (H : Bad n S p L k) (hM : Maxl S p L) {c : ℕ} (hcC : c ∈ S.biUnion L)
+    (hc : ¬ ∀ x ∈ sing p S, c ∈ L x) :
+    ∃ X ⊆ sing p S, (sing p S).card + 1 ≤ X.card + (S.card - (S.biUnion L).card) ∧
+      (X.biUnion L).card + deg S L c + 1 ≤ S.card := by
+  classical
+  push Not at hc
+  obtain ⟨x, hx, hcx⟩ := hc
+  obtain ⟨f, hf⟩ := H.near_of_add hM hx hcC hcx
+  obtain ⟨g, hS, hoff, T, hT, hlt, hmax⟩ := H.nearAcc_data hf
+  obtain ⟨m, hminj, hm⟩ := match_outside hT hmax
+  obtain ⟨c0, hc0T, hc0N, v, hv, hgv, hc0v⟩ := exists_off hT hlt
+  have hc0 : c0 = c := hgv ▸ hoff v hv (hgv ▸ hc0v)
+  subst hc0
+  set N := T.biUnion (com S L g) with hN
+  -- each class of `T` has a vertex missing `c0`
+  have hw : ∀ d ∈ T, ∃ w ∈ S, g w = d ∧ c0 ∉ L w := by
+    intro d hd
+    have hnot : c0 ∉ com S L g d := fun h => hc0N (mem_biUnion.2 ⟨d, hd, h⟩)
+    rw [com, mem_filter, not_and] at hnot
+    have := hnot hcC
+    push Not at this
+    exact this
+  have : Nonempty V := ⟨v⟩
+  choose! w hwS hwg hwc using hw
+  have hinj : Set.InjOn w ↑T := fun d hd d' hd' h => by
+    rw [← hwg d hd, ← hwg d' hd', h]
+  have hTmiss : T.card ≤ (S.filter (fun u => c0 ∉ L u)).card := by
+    rw [← card_image_of_injOn hinj]
+    refine card_le_card fun u hu => ?_
+    obtain ⟨d, hd, rfl⟩ := mem_image.1 hu
+    exact mem_filter.2 ⟨hwS d hd, hwc d hd⟩
+  have hdeg := card_filter_add_card_filter_not (s := S) (fun u => c0 ∈ L u)
+  set X := (sing p S).filter (fun y => g y ∈ T) with hX
+  refine ⟨X, filter_subset _ _, ?_, ?_⟩
+  · by_contra hlt'
+    push Not at hlt'
+    have hY := card_filter_add_card_filter_not (s := sing p S) (fun y => g y ∈ T)
+    exact H.claim24 hS m hminj hm (X := (sing p S).filter (fun y => g y ∉ T)) (filter_subset _ _)
+      (fun y hy => (mem_filter.1 hy).2) (by rw [← hX] at hY; omega)
+  · have hXN : X.biUnion L ⊆ N := by
+      intro d hd
+      obtain ⟨y, hy, hdy⟩ := mem_biUnion.1 hd
+      have hy' := mem_filter.1 hy
+      exact mem_biUnion.2 ⟨g y, hy'.2, mem_filter.2 ⟨lists_sub y (mem_filter.1 hy'.1).1 hdy,
+        fun u hu hgu => (sing_alone hS.prp hy'.1 u hu hgu) ▸ hdy⟩⟩
+    have := card_le_card hXN
+    unfold deg
+    omega
+
+end Bad
+
+
+/-- The final arithmetic of NRW Propositions 4.12 and 4.13, with `a = k + 1 - b` and
+`β = k - deg c*`. -/
+theorem ohba_arith (K B G Z Dd X s Y : ℤ) (h1 : s + B = K) (h2 : 1 ≤ G) (h2' : G ≤ s)
+    (h3 : s + 3 * B ≤ 2 * K + 1) (h4 : Z + 1 ≤ B) (h4' : 0 ≤ Z) (h5 : Dd ≤ K) (h5' : 0 ≤ Dd)
+    (h6 : K * (2 * K + 1) ≤ Dd * (2 * K + 1 - G - Z) + (2 * K + 1 - B) * Z)
+    (h7 : s + 1 ≤ X + G) (h8 : Y + Z + Dd + 1 ≤ 2 * K + 1) (h9 : X * (K - Z) ≤ (G - 1) * Y) :
+    False := by
+  -- a = K + 1 - B, β = K - Dd
+  set a := K + 1 - B with ha
+  set β := K - Dd with hβ
+  have hK : 0 < K := by linarith
+  have hβ0 : 0 ≤ β := by linarith
+  -- S3: β (2K+1-G-Z) ≤ a Z - K G
+  have S3 : β * (2 * K + 1 - G - Z) ≤ a * Z - K * G := by nlinarith
+  have S3' : β * (2 * K + 2 - G - B) ≤ β * (2 * K + 1 - G - Z) := by nlinarith
+  have S4 : a * Z ≤ a * (B - 1) := by nlinarith
+  have S5 : 2 * (B - 1) ≤ K - 1 := by linarith
+  have S6 : 2 * β * (2 * K + 2 - G - B) ≤ K * (a - 2 * G) - a := by nlinarith
+  have S7 : 2 * β * K ≤ 2 * β * (2 * K + 2 - G - B) := by nlinarith
+  have S8 : 2 * β < a - 2 * G := by
+    by_contra hc
+    push Not at hc
+    nlinarith
+  -- final
+  have hW : a ≤ K - Z := by linarith
+  have hXa : a - G ≤ X := by linarith
+  have hYb : Y ≤ K + β - Z := by linarith
+  have F1 : (a - G) * (K - Z) ≤ (G - 1) * (K + β - Z) := by
+    have := mul_le_mul_of_nonneg_left hYb (by linarith : (0:ℤ) ≤ G - 1)
+    have := mul_le_mul_of_nonneg_right hXa (by linarith : (0:ℤ) ≤ K - Z)
+    linarith
+  have F2 : (a - 2 * G + 1) * (K - Z) ≤ (G - 1) * β := by
+    have e1 : (a - 2 * G + 1) * (K - Z) = (a - G) * (K - Z) - (G - 1) * (K - Z) := by ring
+    have e2 : (G - 1) * (K + β - Z) = (G - 1) * (K - Z) + (G - 1) * β := by ring
+    linarith
+  have F3 : (a - 2 * G + 1) * a ≤ (a - 2 * G + 1) * (K - Z) := by nlinarith
+  have F4 : 2 * ((G - 1) * β) ≤ (G - 1) * (a - 2 * G - 1) := by nlinarith
+  have F5 : (G - 1) * (a - 2 * G - 1) < 2 * ((a - 2 * G + 1) * a) := by nlinarith
+  linarith
+
 /-- **Main step.** There is no minimal counterexample. -/
 theorem Bad.false {n : ℕ} {S : Finset V} {p : V → ℕ} {L : V → Finset ℕ} {k : ℕ}
     (H : Bad n S p L k) : False := by
-  sorry
+  classical
+  obtain ⟨L', H', hM⟩ := H.exists_maxl
+  set C := S.biUnion L' with hC
+  set Fq := C.filter (Freq S p L' k) with hFq
+  have hz : Fq.card < (nsp p S).card := H'.freq_lt_nsp hM
+  have hsb : (sing p S).card + (nsp p S).card = k := by
+    rw [← H'.parts]; exact card_sing_add_nsp
+  have hγ1 : C.card < S.card := H'.card_cols_lt
+  have hγs : S.card - C.card ≤ (sing p S).card := H'.gamma_le_sing
+  have h3 := H'.sing_add_three_nsp
+  have hSk := H'.card_eq
+  have hk := H'.k_pos
+  have hFqC : Fq ⊆ C := filter_subset _ _
+  have hFqc := card_le_card hFqC
+  -- a non-frequent colour of maximum degree
+  have hne : (C \ Fq).Nonempty := by
+    rw [← card_pos, card_sdiff_of_subset hFqC]; omega
+  obtain ⟨cs, hcs, hcsmax⟩ := (C \ Fq).exists_max_image (deg S L') hne
+  have hcsC : cs ∈ C := (mem_sdiff.1 hcs).1
+  have hcsF : ¬ Freq S p L' k cs := fun h => (mem_sdiff.1 hcs).2 (mem_filter.2 ⟨hcsC, h⟩)
+  have hdk : deg S L' cs ≤ k := by
+    by_contra h; push Not at h; exact hcsF (Or.inl h)
+  have I1 := H'.deg_count hFqC (a := deg S L' cs) fun c hc => hcsmax c hc
+  rw [card_sdiff_of_subset hFqC] at I1
+  -- NRW Proposition 4.9 for `cs`
+  have hnot : ¬ ∀ x ∈ sing p S, cs ∈ L' x := fun h => hcsF (H'.freq_of_sing h)
+  obtain ⟨X, hXs, hXc0, hXL⟩ := H'.exists_X hM hcsC hnot
+  have hXc : (sing p S).card + 1 ≤ X.card + (S.card - C.card) := hXc0
+  have hFqsing : ∀ c ∈ Fq, ∀ x ∈ sing p S, c ∈ L' x := fun c hc =>
+    H'.freq_mem_sing hM (mem_filter.1 hc).1 (mem_filter.1 hc).2
+  obtain ⟨x0, hx0⟩ : X.Nonempty := card_pos.1 (by omega)
+  have hFqX : Fq ⊆ X.biUnion L' := fun c hc =>
+    mem_biUnion.2 ⟨x0, hx0, hFqsing c hc x0 (hXs hx0)⟩
+  set Y := X.biUnion L' \ Fq with hY
+  have hYc : Y.card + Fq.card = (X.biUnion L').card := card_sdiff_add_card_eq_card hFqX
+  have hXS : ∀ x ∈ X, x ∈ S := fun x hx => (mem_filter.1 (hXs hx)).1
+  -- counting the incidences between `X` and `Y`
+  have hlow : X.card * (k - Fq.card) ≤ ∑ x ∈ X, (L' x ∩ Y).card := by
+    rw [← smul_eq_mul, ← sum_const]
+    refine sum_le_sum fun x hx => ?_
+    have heq : L' x ∩ Y = L' x \ Fq := by
+      ext c; simp only [hY, mem_inter, mem_sdiff, mem_biUnion]
+      constructor
+      · rintro ⟨h1, -, h2⟩; exact ⟨h1, h2⟩
+      · rintro ⟨h1, h2⟩; exact ⟨h1, ⟨x, hx, h1⟩, h2⟩
+    rw [heq, card_sdiff_of_subset fun c hc => hFqsing c hc x (hXs hx)]
+    have := H'.lists x (hXS x hx)
+    omega
+  have hhigh : ∑ x ∈ X, (L' x ∩ Y).card ≤ (S.card - C.card - 1) * Y.card := by
+    rw [sum_card_inter_eq, mul_comm, ← smul_eq_mul, ← sum_const]
+    refine sum_le_sum fun c hc => ?_
+    have hcC : c ∈ C := biUnion_subset_biUnion_of_subset_left L' (fun x hx => hXS x hx)
+      (mem_sdiff.1 hc).1
+    have hcnF : ¬ Freq S p L' k c := fun h => (mem_sdiff.1 hc).2 (mem_filter.2 ⟨hcC, h⟩)
+    have hlt : ((sing p S).filter (fun v => c ∈ L' v)).card < S.card - C.card := by
+      by_contra h; push Not at h; exact hcnF (Or.inr h)
+    have := card_le_card (filter_subset_filter (fun v => c ∈ L' v) hXs)
+    omega
+  have hfin := hlow.trans hhigh
+  -- the final arithmetic
+  obtain ⟨g, hg⟩ : ∃ g, S.card = C.card + g := ⟨S.card - C.card, by omega⟩
+  rw [hg, Nat.add_sub_cancel_left] at hfin hγs hXc
+  have hz' : Fq.card ≤ k := by omega
+  have hb : (nsp p S).card ≤ S.card := by omega
+  refine ohba_arith k (nsp p S).card g Fq.card (deg S L' cs) X.card (sing p S).card Y.card
+    (by omega) (by omega) (by exact_mod_cast hγs) (by omega) (by omega) (by positivity)
+    (by exact_mod_cast hdk)
+    (by positivity) ?_ (by omega) (by omega) ?_
+  · have e1 : ((C.card - Fq.card : ℕ) : ℤ) = 2 * k + 1 - g - Fq.card := by
+      rw [Nat.cast_sub hFqc]; omega
+    have e2 : ((S.card - (nsp p S).card : ℕ) : ℤ) = 2 * k + 1 - (nsp p S).card := by
+      rw [Nat.cast_sub hb]; omega
+    have := (Nat.cast_le (α := ℤ)).2 I1
+    push_cast at this
+    rw [e1, e2, hSk] at this
+    push_cast at this
+    linarith
+  · have e1 : ((k - Fq.card : ℕ) : ℤ) = k - Fq.card := by rw [Nat.cast_sub hz']
+    have e2 : ((g - 1 : ℕ) : ℤ) = g - 1 := by rw [Nat.cast_sub (by omega)]; simp
+    have := (Nat.cast_le (α := ℤ)).2 hfin
+    push_cast at this
+    rw [e1, e2] at this
+    linarith
 
 theorem ohbaLE : ∀ n, OhbaLE V n := by
   intro n
