@@ -117,8 +117,9 @@ automation:
         Explicit,Selberg,Assembly}.lean`, 5,320 lines total).
   spend_usd: "subscription-based"
   notes: >-
-    Directed and maintained by Skyler Niedzielski, audited with `#print axioms`, hygiene checks,
-    and kernel ConstantInfo alignment.
+    Directed and maintained by Skyler Niedzielski; locally checked that theorem types, universe
+    parameters, and auxiliary definition bodies match between Challenge and Solution, with
+    separate `#print axioms` verification.
 
 fidelity:
   divergences: >-
