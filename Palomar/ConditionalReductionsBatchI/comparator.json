@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.ConditionalReductionsBatchI.Challenge",
+  "solution_module": "Palomar.ConditionalReductionsBatchI.Solution",
+  "theorem_names": [
+    "LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017_of_taoCore",
+    "ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares",
+    "Arxiv2001_02665.kotzig_conjecture_large_of_rainbowTreeLarge",
+    "Arxiv2001_02665.ringel_conjecture_large_of_rainbowTreeLarge",
+    "Mills.irrational_of_shortIntervalPrimes_mahler"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
