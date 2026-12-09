@@ -107,8 +107,9 @@ automation:
         CRT-factored local averages verified by pure kernel `decide +kernel`.
   spend_usd: "subscription-based"
   notes: >-
-    Directed and maintained by Skyler Niedzielski, audited with `#print axioms`, planted-sorry
-    control, statement-diff verification, and kernel ConstantInfo alignment.
+    Directed and maintained by Skyler Niedzielski; locally checked that theorem types, universe
+    parameters, and auxiliary definition bodies match between Challenge and Solution, with
+    separate `#print axioms` verification.
 
 fidelity:
   divergences: >-
