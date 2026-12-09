@@ -786,6 +786,9 @@ def Freq (S : Finset V) (p : V → ℕ) (L : V → Finset ℕ) (k : ℕ) (c : �
   k + 1 ≤ (S.filter (fun v => c ∈ L v)).card ∨
     S.card - (S.biUnion L).card ≤ ((sing p S).filter (fun v => c ∈ L v)).card
 
+instance (S : Finset V) (p : V → ℕ) (L : V → Finset ℕ) (k : ℕ) :
+    DecidablePred (Freq S p L k) := fun _ => by unfold Freq; infer_instance
+
 /-- NRW Definition 2.2 (relative to a set `Fr` of allowed off-list colours). -/
 def NearAcc (S : Finset V) (p : V → ℕ) (L : V → Finset ℕ) (Fr : ℕ → Prop) (f : V → ℕ) :
     Prop :=
@@ -1437,6 +1440,343 @@ theorem nearAcc_exists (H : Bad n S p L k) {F : Finset ℕ} (hFC : F ⊆ S.biUni
         exact absurd hw'w.symm (hιc w (hV3'm w hw h)).2
       · simp only [h', ite_false] at hw'w
         exact hιinj (hV3'm w' hw' h') (hV3'm w hw h) hw'w
+
+end Bad
+
+/-! ### NRW Section 4 -/
+
+/-- Labels of the parts with at least two vertices. -/
+def nsp (p : V → ℕ) (S : Finset V) : Finset ℕ := (S \ sing p S).image p
+
+/-- The degree of a colour: the number of lists containing it. -/
+def deg (S : Finset V) (L : V → Finset ℕ) (c : ℕ) : ℕ := (S.filter (fun v => c ∈ L v)).card
+
+theorem card_sing_add_nsp {S : Finset V} {p : V → ℕ} :
+    (sing p S).card + (nsp p S).card = (S.image p).card := by
+  have hdisj : Disjoint ((sing p S).image p) (nsp p S) := by
+    rw [disjoint_left]
+    intro b hb hb'
+    obtain ⟨x, hx, rfl⟩ := mem_image.1 hb
+    obtain ⟨y, hy, hpy⟩ := mem_image.1 hb'
+    rw [mem_sdiff] at hy
+    have hxs := mem_filter.1 hx
+    exact hy.2 (hxs.2 y hy.1 hpy ▸ hx)
+  have hunion : (sing p S).image p ∪ nsp p S = S.image p := by
+    rw [nsp, ← image_union, union_sdiff_of_subset (show sing p S ⊆ S from filter_subset _ _)]
+  rw [← hunion, card_union_of_disjoint hdisj, card_image_of_injOn sing_injOn]
+
+namespace Bad
+
+variable {n : ℕ} {S : Finset V} {p : V → ℕ} {L : V → Finset ℕ} {k : ℕ}
+
+/-- **NRW Lemmas 2.3 + 3.1.** There are fewer than `k` frequent colours. -/
+theorem freq_lt (H : Bad n S p L k) :
+    ((S.biUnion L).filter (Freq S p L k)).card < k := by
+  classical
+  by_contra hle
+  push Not at hle
+  obtain ⟨F, hF, hFk⟩ := exists_subset_card_eq hle
+  obtain ⟨f, hf⟩ := H.nearAcc_exists (hF.trans (filter_subset _ _)) hFk
+  exact H.nearAcc_false (fun c hc => (mem_filter.1 (hF hc)).2) hf
+
+/-- Every colour misses a vertex in each part with two or more vertices. -/
+theorem nsp_le_miss (H : Bad n S p L k) (c : ℕ) :
+    (nsp p S).card ≤ (S.filter (fun v => c ∉ L v)).card := by
+  classical
+  have hmiss : ∀ P ∈ nsp p S, ∃ v ∈ S, p v = P ∧ c ∉ L v := by
+    intro P hP
+    obtain ⟨x, hx, rfl⟩ := mem_image.1 hP
+    rw [mem_sdiff] at hx
+    have hxs : ¬ ∀ y ∈ S, p y = p x → y = x := fun h => hx.2 (mem_filter.2 ⟨hx.1, h⟩)
+    push Not at hxs
+    obtain ⟨y, hy, hpy, hyx⟩ := hxs
+    have := H.no_common hx.1 hy (Ne.symm hyx) hpy.symm c
+    push Not at this
+    obtain ⟨v, hv, hpv, hcv⟩ := this
+    exact ⟨v, hv, hpv, hcv⟩
+  have : Nonempty V := ⟨H.nonempty.choose⟩
+  choose! w hwS hwp hwc using hmiss
+  have hinj : Set.InjOn w ↑(nsp p S) := fun P hP Q hQ h => by
+    rw [← hwp P hP, ← hwp Q hQ, h]
+  rw [← card_image_of_injOn hinj]
+  refine card_le_card fun v hv => ?_
+  obtain ⟨P, hP, rfl⟩ := mem_image.1 hv
+  exact mem_filter.2 ⟨hwS P hP, hwc P hP⟩
+
+/-- Double counting the lists: if every colour outside `D` has degree at most `a`, then
+`k|S| ≤ a|C ∖ D| + (|S| - b)|D|`. -/
+theorem deg_count (H : Bad n S p L k) {D : Finset ℕ} (hD : D ⊆ S.biUnion L) {a : ℕ}
+    (ha : ∀ c ∈ S.biUnion L \ D, deg S L c ≤ a) :
+    k * S.card ≤ a * (S.biUnion L \ D).card + (S.card - (nsp p S).card) * D.card := by
+  have h1 : k * S.card ≤ ∑ v ∈ S, (L v ∩ S.biUnion L).card := by
+    rw [mul_comm, ← smul_eq_mul, ← sum_const]
+    refine sum_le_sum fun v hv => ?_
+    rw [inter_eq_left.2 (lists_sub v hv)]; exact H.lists v hv
+  rw [sum_card_inter_eq, ← sum_sdiff hD] at h1
+  have h2 : ∑ c ∈ S.biUnion L \ D, (S.filter (fun v => c ∈ L v)).card ≤
+      a * (S.biUnion L \ D).card := by
+    rw [mul_comm, ← smul_eq_mul, ← sum_const]; exact sum_le_sum ha
+  have h3 : ∑ c ∈ D, (S.filter (fun v => c ∈ L v)).card ≤
+      (S.card - (nsp p S).card) * D.card := by
+    rw [mul_comm, ← smul_eq_mul, ← sum_const]
+    refine sum_le_sum fun c _ => ?_
+    have := H.nsp_le_miss c
+    have := card_filter_add_card_filter_not (s := S) (fun v => c ∈ L v)
+    omega
+  omega
+
+/-- **NRW Proposition 4.3** (for any minimal counterexample): at least `γ` singletons. -/
+theorem gamma_le_sing (H : Bad n S p L k) :
+    S.card - (S.biUnion L).card ≤ (sing p S).card := by
+  classical
+  set C := S.biUnion L with hC
+  set F' := C.filter (fun c => k + 1 ≤ deg S L c) with hF'
+  have hF'C : F' ⊆ C := filter_subset _ _
+  have hF'lt : F'.card < k := by
+    refine lt_of_le_of_lt (card_le_card (t := C.filter (Freq S p L k)) fun c hc => ?_) H.freq_lt
+    exact mem_filter.2 ⟨(mem_filter.1 hc).1, Or.inl (mem_filter.1 hc).2⟩
+  have hcount := H.deg_count hF'C (a := k) fun c hc => by
+    have := mem_sdiff.1 hc
+    by_contra hlt; push Not at hlt
+    exact this.2 (mem_filter.2 ⟨this.1, hlt⟩)
+  have hsb := card_sing_add_nsp (S := S) (p := p)
+  rw [H.parts] at hsb
+  have hSk := H.card_eq
+  have hCS := H.card_cols_lt
+  rw [card_sdiff_of_subset hF'C] at hcount
+  by_contra hlt
+  push Not at hlt
+  -- `kγ ≤ (k + 1 - b)|F'|` and `k + 1 - b ≤ γ` force `|F'| ≥ k`
+  have hF'C' := card_le_card hF'C
+  have key : k * (S.card - C.card) ≤ (k + 1 - (nsp p S).card) * F'.card := by
+    have e1 : k * (C.card - F'.card) = k * C.card - k * F'.card := Nat.mul_sub k _ _
+    have e2 : k * (S.card - C.card) = k * S.card - k * C.card := Nat.mul_sub k _ _
+    have e3 : (k + 1 - (nsp p S).card) * F'.card =
+        (S.card - (nsp p S).card) * F'.card - k * F'.card := by
+      rw [← Nat.sub_mul]; congr 1; omega
+    have : k * F'.card ≤ k * C.card := Nat.mul_le_mul_left _ hF'C'
+    have : k * F'.card ≤ (S.card - (nsp p S).card) * F'.card :=
+      Nat.mul_le_mul_right _ (by omega)
+    omega
+  have h4 : (k + 1 - (nsp p S).card) * F'.card ≤ (S.card - C.card) * F'.card :=
+    Nat.mul_le_mul_right _ (by omega)
+  have h5 : k * (S.card - C.card) ≤ (S.card - C.card) * F'.card := key.trans h4
+  have h6 : 0 < S.card - C.card := by omega
+  rw [mul_comm] at h5
+  have := Nat.le_of_mul_le_mul_left h5 h6
+  omega
+
+end Bad
+
+/-- NRW Section 4: the list assignment is maximal (adding any colour makes it colourable). -/
+def Maxl (S : Finset V) (p : V → ℕ) (L : V → Finset ℕ) : Prop :=
+  ∀ v ∈ S, ∀ c ∈ S.biUnion L, c ∉ L v → Good p (Function.update L v (insert c (L v))) S
+
+namespace Bad
+
+variable {n : ℕ} {S : Finset V} {p : V → ℕ} {L : V → Finset ℕ} {k : ℕ}
+
+theorem exists_maxl (H : Bad n S p L k) : ∃ L', Bad n S p L' k ∧ Maxl S p L' := by
+  classical
+  set C := S.biUnion L with hC
+  have main : ∀ m (L' : V → Finset ℕ), Bad n S p L' k → (∀ v ∈ S, L' v ⊆ C) →
+      C ⊆ S.biUnion L' → S.card * C.card - ∑ v ∈ S, (L' v).card ≤ m →
+      ∃ L'', Bad n S p L'' k ∧ Maxl S p L'' := by
+    intro m
+    induction m with
+    | zero =>
+      intro L' H' hsub hsup hm
+      refine ⟨L', H', fun v hv c hc hcv => ?_⟩
+      exfalso
+      have hlt : (L' v).card < C.card :=
+        card_lt_card ⟨hsub v hv, fun h => hcv (h (biUnion_subset.2 hsub hc))⟩
+      have : ∑ w ∈ S, (L' w).card < S.card * C.card := by
+        rw [← smul_eq_mul, ← sum_const]
+        exact sum_lt_sum (fun w hw => card_le_card (hsub w hw)) ⟨v, hv, hlt⟩
+      omega
+    | succ m ih =>
+      intro L' H' hsub hsup hm
+      by_cases hM : Maxl S p L'
+      · exact ⟨L', H', hM⟩
+      simp only [Maxl, not_forall] at hM
+      obtain ⟨v, hv, c, hc, hcv, hng⟩ := hM
+      set L'' := Function.update L' v (insert c (L' v)) with hL''
+      have hL''v : L'' v = insert c (L' v) := by simp [hL'']
+      have hL''w : ∀ w, w ≠ v → L'' w = L' w := fun w hw => by simp [hL'', hw]
+      have hsub' : ∀ w, L' w ⊆ L'' w := fun w => by
+        by_cases hw : w = v
+        · subst hw; rw [hL''v]; exact subset_insert _ _
+        · rw [hL''w w hw]
+      have hcC : c ∈ C := biUnion_subset.2 hsub hc
+      refine ih L'' ⟨H'.ih, H'.card_le, H'.parts, H'.small,
+        fun w hw => (H'.lists w hw).trans (card_le_card (hsub' w)), hng⟩ (fun w hw => ?_)
+        (hsup.trans (biUnion_mono fun w _ => hsub' w)) ?_
+      · by_cases hwv : w = v
+        · subst hwv; rw [hL''v]; exact insert_subset hcC (hsub w hw)
+        · rw [hL''w w hwv]; exact hsub w hw
+      · have hsum : ∑ w ∈ S, (L'' w).card = ∑ w ∈ S, (L' w).card + 1 := by
+          rw [← add_sum_erase _ _ hv, ← add_sum_erase _ _ hv, hL''v, card_insert_of_notMem hcv,
+            sum_congr rfl fun w hw => by rw [hL''w w (ne_of_mem_erase hw)]]
+          ring
+        omega
+  exact main _ L H (fun v hv => lists_sub v hv) subset_rfl le_rfl
+
+/-- Adding a colour to a singleton's list yields a near-acceptable colouring. -/
+theorem near_of_add (H : Bad n S p L k) (hM : Maxl S p L) {x : V} (hx : x ∈ sing p S) {c : ℕ}
+    (hcC : c ∈ S.biUnion L) (hcx : c ∉ L x) : ∃ f, NearAcc S p L (· = c) f := by
+  have hxS : x ∈ S := (mem_filter.1 hx).1
+  obtain ⟨col, hcol, hcolp⟩ := hM x hxS c hcC hcx
+  have hother : ∀ v, v ≠ x → Function.update L x (insert c (L x)) v = L v := fun v hv => by
+    simp [hv]
+  have hcolx : col x = c := by
+    have := hcol x hxS
+    rw [Function.update_self, mem_insert] at this
+    rcases this with h | h
+    · exact h
+    · exfalso
+      refine H.bad ⟨col, fun v hv => ?_, hcolp⟩
+      by_cases hvx : v = x
+      · subst hvx; exact h
+      · have := hcol v hv; rwa [hother v hvx] at this
+  refine ⟨col, ⟨fun v hv => ?_, hcolp, fun v hv => ?_⟩⟩
+  · by_cases hvx : v = x
+    · subst hvx; rw [hcolx]; exact hcC
+    · have := hcol v hv; rw [hother v hvx] at this; exact lists_sub v hv this
+  · by_cases hvx : v = x
+    · subst hvx; right; exact ⟨hcolx, fun w hw hwv => sing_alone hcolp hx w hw hwv⟩
+    · left; have := hcol v hv; rwa [hother v hvx] at this
+
+/-- **NRW Lemma 4.1.** A frequent colour is on every singleton's list. -/
+theorem freq_mem_sing (H : Bad n S p L k) (hM : Maxl S p L) {c : ℕ} (hcC : c ∈ S.biUnion L)
+    (hc : Freq S p L k c) : ∀ x ∈ sing p S, c ∈ L x := by
+  intro x hx
+  by_contra hcx
+  obtain ⟨f, hf⟩ := H.near_of_add hM hx hcC hcx
+  exact H.nearAcc_false (fun c' (hc' : c' = c) => hc' ▸ hc) hf
+
+/-- **NRW Corollary 4.5** (easy half). A colour on every singleton's list is frequent. -/
+theorem freq_of_sing (H : Bad n S p L k) {c : ℕ} (h : ∀ x ∈ sing p S, c ∈ L x) :
+    Freq S p L k c := by
+  right
+  rw [filter_true_of_mem h]
+  exact H.gamma_le_sing
+
+/-- **NRW Lemma 4.6.** Fewer frequent colours than parts with two or more vertices. -/
+theorem freq_lt_nsp (H : Bad n S p L k) (hM : Maxl S p L) :
+    ((S.biUnion L).filter (Freq S p L k)).card < (nsp p S).card := by
+  classical
+  have hsb := card_sing_add_nsp (S := S) (p := p)
+  rw [H.parts] at hsb
+  set C := S.biUnion L with hC
+  set Sg := sing p S with hSg
+  by_contra hle
+  push Not at hle
+  obtain ⟨Ab, hAb, hAbc⟩ := exists_subset_card_eq hle
+  have hAbC : Ab ⊆ C := hAb.trans (filter_subset _ _)
+  have hAbsing : ∀ c ∈ Ab, ∀ x ∈ Sg, c ∈ L x := fun c hc =>
+    H.freq_mem_sing hM (hAbC hc) (mem_filter.1 (hAb hc)).2
+  rcases Sg.eq_empty_or_nonempty with hSge | ⟨x0, hx0⟩
+  · -- no singletons: `b = k` frequent colours already
+    rw [hSge, card_empty] at hsb
+    have : (C.filter (Freq S p L k)).card < k := H.freq_lt
+    omega
+  have hSgS : Sg ⊆ S := filter_subset _ _
+  -- private colours for the singletons, outside `Ab`
+  obtain ⟨c, hcL, hcinj⟩ := exists_injOn_choice Sg (fun x => L x \ Ab) fun x hx => by
+    have h1 := H.lists x (hSgS hx)
+    have h2 := card_le_card (show L x ∩ Ab ⊆ Ab from inter_subset_right)
+    have h3 := card_sdiff_add_card_inter (L x) Ab
+    omega
+  set Ak := Ab ∪ Sg.image c with hAk
+  have hdisj : Disjoint Ab (Sg.image c) := by
+    rw [disjoint_right]; intro d hd hdA
+    obtain ⟨x, hx, rfl⟩ := mem_image.1 hd
+    exact (mem_sdiff.1 (hcL x hx)).2 hdA
+  have hAkcard : Ak.card = k := by
+    rw [hAk, card_union_of_disjoint hdisj, card_image_of_injOn hcinj, hAbc]; omega
+  have hAksub : ∀ x ∈ Sg, Ak ⊆ L x ∪ C := fun x hx d hd => by
+    rcases mem_union.1 hd with hd | hd
+    · exact mem_union_left _ (hAbsing d hd x hx)
+    · exact mem_union_right _ (by
+        obtain ⟨y, hy, rfl⟩ := mem_image.1 hd
+        exact lists_sub y (hSgS hy) (mem_sdiff.1 (hcL y hy)).1)
+  set L' : V → Finset ℕ := fun v => if v ∈ Sg then Ak else L v with hL'
+  -- `L'` is colourable
+  have hgood' : Good p L' S := by
+    by_contra hbad'
+    have H' : Bad n S p L' k := ⟨H.ih, H.card_le, H.parts, H.small, fun v hv => by
+      by_cases hvs : v ∈ Sg
+      · simp only [hL', hvs, ite_true]; omega
+      · simp only [hL', hvs, ite_false]; exact H.lists v hv, hbad'⟩
+    have hAkC' : Ak ⊆ S.biUnion L' := fun d hd =>
+      mem_biUnion.2 ⟨x0, hSgS hx0, by simp only [hL', hx0, ite_true]; exact hd⟩
+    have hfreq : ∀ d ∈ Ak, Freq S p L' k d := fun d hd => H'.freq_of_sing fun x hx => by
+      simp only [hL', show x ∈ Sg from hx, ite_true]; exact hd
+    have := H'.freq_lt
+    have := card_le_card (show Ak ⊆ (S.biUnion L').filter (Freq S p L' k) from
+      fun d hd => mem_filter.2 ⟨hAkC' hd, hfreq d hd⟩)
+    omega
+  obtain ⟨col', hcol', hcolp'⟩ := hgood'
+  -- recolour the singletons injectively inside `D = col'(Sg)`
+  set D := Sg.image col' with hD
+  have hcol'inj : Set.InjOn col' ↑Sg := fun x hx y hy h => by
+    by_contra hxy
+    exact hcolp' x (hSgS hx) y (hSgS hy) (fun hp => hxy ((mem_filter.1 hy).2 x (hSgS hx) hp)) h
+  have hDcard : D.card = Sg.card := card_image_of_injOn hcol'inj
+  have hDAk : D ⊆ Ak := fun d hd => by
+    obtain ⟨x, hx, rfl⟩ := mem_image.1 hd
+    have := hcol' x (hSgS hx); simpa [hL', show x ∈ Sg from hx] using this
+  set S' := Sg.filter (fun x => c x ∈ D) with hS'
+  have hS'img : S'.image c = D \ Ab := by
+    ext d; simp only [mem_image, mem_sdiff, hS', mem_filter]
+    constructor
+    · rintro ⟨x, ⟨hx, hcx⟩, rfl⟩; exact ⟨hcx, (mem_sdiff.1 (hcL x hx)).2⟩
+    · rintro ⟨hdD, hdA⟩
+      rcases mem_union.1 (hDAk hdD) with h | h
+      · exact absurd h hdA
+      · obtain ⟨x, hx, rfl⟩ := mem_image.1 h; exact ⟨x, ⟨hx, hdD⟩, rfl⟩
+  have hS'card : S'.card = (D \ Ab).card := by
+    rw [← hS'img, card_image_of_injOn (hcinj.mono (coe_subset.2 (filter_subset _ _)))]
+  have hrest : (Sg \ S').card ≤ (D ∩ Ab).card := by
+    have h1 := card_sdiff_add_card_inter D Ab
+    rw [card_sdiff_of_subset (show S' ⊆ Sg from filter_subset _ _)]
+    omega
+  obtain ⟨π, hπ, hπinj⟩ := exists_injOn_choice (Sg \ S') (fun _ => D ∩ Ab) fun _ _ => hrest
+  set σ : V → ℕ := fun x => if x ∈ S' then c x else π x with hσ
+  have hσD : ∀ x ∈ Sg, σ x ∈ D := fun x hx => by
+    by_cases h : x ∈ S'
+    · simp only [hσ, h, ite_true]; exact (mem_filter.1 h).2
+    · simp only [hσ, h, ite_false]; exact (mem_inter.1 (hπ x (mem_sdiff.2 ⟨hx, h⟩))).1
+  have hσinj : Set.InjOn σ ↑Sg := by
+    intro x hx y hy hxy
+    by_cases hxS : x ∈ S' <;> by_cases hyS : y ∈ S' <;> simp only [hσ, hxS, hyS, ite_true,
+      ite_false] at hxy
+    · exact hcinj hx hy hxy
+    · exact absurd (hxy ▸ (mem_inter.1 (hπ y (mem_sdiff.2 ⟨hy, hyS⟩))).2)
+        (mem_sdiff.1 (hcL x hx)).2
+    · exact absurd (hxy.symm ▸ (mem_inter.1 (hπ x (mem_sdiff.2 ⟨hx, hxS⟩))).2)
+        (mem_sdiff.1 (hcL y hy)).2
+    · exact hπinj (mem_sdiff.2 ⟨hx, hxS⟩) (mem_sdiff.2 ⟨hy, hyS⟩) hxy
+  refine H.bad ⟨fun v => if v ∈ Sg then σ v else col' v, fun v hv => ?_, fun u hu v hv huv => ?_⟩
+  · by_cases hvs : v ∈ Sg
+    · simp only [hvs, ite_true]
+      by_cases h : v ∈ S'
+      · simp only [hσ, h, ite_true]; exact (mem_sdiff.1 (hcL v hvs)).1
+      · simp only [hσ, h, ite_false]
+        exact hAbsing _ (mem_inter.1 (hπ v (mem_sdiff.2 ⟨hvs, h⟩))).2 v hvs
+    · simp only [hvs, ite_false]
+      have := hcol' v hv; simpa [hL', hvs] using this
+  · -- a non-singleton's colour is not in `D`
+    have hnotD : ∀ w ∈ S, w ∉ Sg → col' w ∉ D := fun w hw hws hwD => by
+      obtain ⟨x, hx, hxw⟩ := mem_image.1 hwD
+      refine hcolp' x (hSgS hx) w hw (fun hp => hws ?_) hxw
+      have := (mem_filter.1 hx).2 w hw hp.symm
+      rw [this]; exact hx
+    by_cases hus : u ∈ Sg <;> by_cases hvs : v ∈ Sg <;> simp only [hus, hvs, ite_true, ite_false]
+    · exact fun h => huv (by rw [hσinj hus hvs h])
+    · exact fun h => hnotD v hv hvs (h ▸ hσD u hus)
+    · exact fun h => hnotD u hu hus (h.symm ▸ hσD v hvs)
+    · exact hcolp' u hu v hv huv
 
 end Bad
 
