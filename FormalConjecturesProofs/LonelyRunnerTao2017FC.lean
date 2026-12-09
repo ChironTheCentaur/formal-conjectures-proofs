@@ -2154,6 +2154,297 @@ lemma eventually_small (c : ℝ) (hc : 0 < c) :
   rw [le_div_iff₀ (by positivity)] at hlog'
   nlinarith [mul_le_mul_of_nonneg_left hsq hnpos.le]
 
+/-! ### Side conditions and Props 3.3-3.4 in final form (session 8)
+
+The hypotheses `32·2621440·2^L·δ < 1`, `512(2621440·2^L)²δ ≤ 1` and the exception threshold `B₁` of
+`prop34_of_pair` hold for all large `n` once `2^L` is the least power of two above `5000 e n`; then
+`2^L ≪ log n` and the exceptions are at most half of the main term. -/
+
+/-- The gcd decomposition used in (3.16): `a = h₁ g`, `b = h₂ g` with `h₁, h₂` coprime. -/
+theorem exists_coprime_decomp {a b : ℤ} (ha : a ≠ 0) :
+    ∃ g h₁ h₂ : ℤ, g ≠ 0 ∧ IsCoprime h₁ h₂ ∧ a = h₁ * g ∧ b = h₂ * g := by
+  have hpos : 0 < Int.gcd a b := Int.gcd_pos_of_ne_zero_left b ha
+  obtain ⟨g, h₁, h₂, hg, hc, h1, h2⟩ := Int.exists_gcd_one' hpos
+  exact ⟨g, h₁, h₂, by exact_mod_cast hg.ne', Int.isCoprime_iff_gcd_eq_one.2 hc, h1, h2⟩
+
+/-- `M (log n)⁶ ≤ n` for all large `n`. -/
+theorem eventually_log_pow_six_le (M : ℝ) (hM : 0 ≤ M) :
+    ∀ᶠ n : ℕ in atTop, M * (Real.log n) ^ 6 ≤ n := by
+  have hr : (0 : ℝ) < ((6 : ℕ) : ℝ)⁻¹ := by norm_num
+  have h := (isLittleO_log_rpow_atTop hr).def (show (0 : ℝ) < 1 / (M + 1) by positivity)
+  have h' := tendsto_natCast_atTop_atTop.eventually (h.and (eventually_ge_atTop (1 : ℝ)))
+  filter_upwards [h'] with n ⟨hn, hn1⟩
+  have hx0 : (0 : ℝ) ≤ n := by linarith
+  have hlog0 : 0 ≤ Real.log n := Real.log_nonneg hn1
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hlog0,
+    abs_of_nonneg (Real.rpow_nonneg hx0 _)] at hn
+  have h6 : (Real.log n) ^ 6 ≤ (1 / (M + 1)) ^ 6 * n := by
+    calc (Real.log n) ^ 6 ≤ (1 / (M + 1) * (n : ℝ) ^ (((6 : ℕ) : ℝ)⁻¹)) ^ 6 :=
+          pow_le_pow_left₀ hlog0 hn 6
+      _ = (1 / (M + 1)) ^ 6 * n := by
+          rw [mul_pow, Real.rpow_inv_natCast_pow hx0 (by norm_num)]
+  have hq0 : 0 ≤ 1 / (M + 1) := by positivity
+  have hq1 : 1 / (M + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
+  have hM1 : (1 / (M + 1)) ^ 6 ≤ 1 / (M + 1) := pow_le_of_le_one hq0 hq1 (by norm_num)
+  have hMq : M * (1 / (M + 1)) ≤ 1 := by
+    rw [mul_one_div, div_le_one (by positivity)]; linarith
+  calc M * (Real.log n) ^ 6 ≤ M * ((1 / (M + 1)) * n) := by
+        gcongr; exact h6.trans (by gcongr)
+    _ = (M * (1 / (M + 1))) * n := by ring
+    _ ≤ n := by nlinarith
+
+/-- Choice of the dyadic range: the least `L` with `5000 e n ≤ 2^L` has `2^L ≤ 10000 e n + 1`. -/
+theorem exists_dyadic_range {x : ℝ} (hx : 0 ≤ x) :
+    ∃ L : ℕ, x ≤ 2 ^ L ∧ (2 : ℝ) ^ L ≤ 2 * x + 1 := by
+  classical
+  have hex : ∃ L : ℕ, x ≤ 2 ^ L := by
+    obtain ⟨L, hL⟩ := pow_unbounded_of_one_lt x (by norm_num : (1 : ℝ) < 2)
+    exact ⟨L, hL.le⟩
+  refine ⟨Nat.find hex, Nat.find_spec hex, ?_⟩
+  rcases Nat.eq_zero_or_pos (Nat.find hex) with h0 | hpos
+  · rw [h0]; norm_num; linarith
+  · have hmin := Nat.find_min hex (Nat.sub_lt hpos one_pos)
+    push Not at hmin
+    have : (2 : ℝ) ^ Nat.find hex = 2 * 2 ^ (Nat.find hex - 1) := by
+      rw [← pow_succ']; congr 1; omega
+    rw [this]; linarith
+
+set_option maxHeartbeats 1000000 in
+/-- **Side conditions for the assembly of Props 3.3-3.4.** For all large `n` and every
+`δ ∈ (1/(2n), taoBound c n)`, with `e = 2nδ - 1`, there are a dyadic range `L` (with
+`2^L ≤ 20000 c log n + 1`, i.e. `2^L ≪ A`) and an exception threshold `B₁` meeting every
+hypothesis of `prop34_of_pair`, and the exceptional count `8·2621440·2^l·(2B₁+1)²` is at most
+half of the main term `2^l/(5000e)/(2(L+1))` for every `l`. -/
+theorem side_conditions {c : ℝ} (hc : 0 < c) :
+    ∀ᶠ n : ℕ in atTop, ∀ δ : ℝ, 1 / (2 * (n : ℝ)) < δ → δ < taoBound c n →
+      ∃ L B₁ : ℕ, (n : ℝ) ≤ 2 ^ L / (5000 * (2 * n * δ - 1)) ∧
+        32 * (2621440 * 2 ^ L * δ) < 1 ∧
+        512 * ((2621440 : ℝ) * 2 ^ L) ^ 2 ≤ B₁ ∧
+        512 * ((2621440 : ℝ) * 2 ^ L) ^ 2 * δ ≤ 1 ∧
+        (2 : ℝ) ^ L ≤ 20000 * c * Real.log n + 1 ∧
+        ∀ l : ℕ, 8 * 2621440 * 2 ^ l * (2 * (B₁ : ℝ) + 1) ^ 2 ≤
+          (2 : ℝ) ^ l / (5000 * (2 * n * δ - 1)) / (2 * (L + 1)) / 2 := by
+  set c' : ℝ := 20000 * c + 1 with hc'
+  have hc'1 : 1 ≤ c' := by rw [hc']; linarith
+  set M : ℝ := 10 ^ 44 * (c + 1) * c' ^ 6 with hM
+  have hM0 : 0 ≤ M := by positivity
+  have hee : ∀ᶠ n : ℕ in atTop, Real.exp (Real.exp 1) ≤ n :=
+    tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop _)
+  filter_upwards [eventually_log_pow_six_le M hM0, hee, eventually_ge_atTop 1]
+    with n hMn hexp hn1 δ hδlo hδhi
+  have hnpos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have hlogn : Real.exp 1 ≤ Real.log n := by
+    rw [Real.le_log_iff_exp_le hnpos]; exact hexp
+  set x := Real.log (n : ℝ) with hxdef
+  have hx1 : 1 ≤ x := le_trans (by
+    have := Real.add_one_le_exp (1 : ℝ); linarith) hlogn
+  have hll : 1 ≤ Real.log x := by
+    rw [Real.le_log_iff_exp_le (by linarith)]; exact hlogn
+  set e : ℝ := 2 * n * δ - 1 with he
+  have he0 : 0 < e := by
+    rw [he]; have := (div_lt_iff₀ (by positivity)).1 hδlo; linarith
+  -- `e ≤ 2 c x / n`
+  have hecx : e * n ≤ 2 * c * x := by
+    have h1 : δ < 1 / (2 * n) + c * x / (n ^ 2 * (Real.log x) ^ 2) := hδhi
+    have hsq : 1 ≤ (Real.log x) ^ 2 := by nlinarith
+    have h2 : c * x / (n ^ 2 * (Real.log x) ^ 2) ≤ c * x / n ^ 2 := by
+      apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+      nlinarith [sq_nonneg (n : ℝ)]
+    have h6 : 2 * (n : ℝ) * δ < 2 * n * (1 / (2 * n) + c * x / n ^ 2) :=
+      mul_lt_mul_of_pos_left (by linarith) (by positivity)
+    have h7 : 2 * (n : ℝ) * (1 / (2 * n) + c * x / n ^ 2) = 1 + 2 * c * x / n := by
+      field_simp
+    have h5 : e < 2 * c * x / n := by
+      rw [he]; linarith
+    rw [lt_div_iff₀ hnpos] at h5; linarith
+  have hx6 : x ≤ x ^ 6 := by
+    calc x = x ^ 1 := (pow_one x).symm
+      _ ≤ x ^ 6 := pow_le_pow_right₀ hx1 (by norm_num)
+  have hcx : 2 * c * x ≤ n := by
+    have : 2 * c * x ≤ M * x ^ 6 := by
+      have hcM : 2 * c ≤ M := by
+        have : (1 : ℝ) ≤ c' ^ 6 := one_le_pow₀ hc'1
+        rw [hM]; nlinarith
+      calc 2 * c * x ≤ M * x := by gcongr
+        _ ≤ M * x ^ 6 := by gcongr
+    linarith
+  have hδn : δ * n ≤ 1 := by
+    have : 2 * n * δ = e + 1 := by rw [he]; ring
+    nlinarith
+  obtain ⟨L, hL1, hL2⟩ := exists_dyadic_range (show 0 ≤ 5000 * e * n by positivity)
+  set Y : ℝ := 2 ^ L with hY
+  have hY1 : 1 ≤ Y := one_le_pow₀ (by norm_num)
+  have hYc : Y ≤ c' * x := by
+    have : Y ≤ 20000 * c * x + 1 := by nlinarith
+    rw [hc']; nlinarith
+  set B₁ : ℕ := ⌈512 * ((2621440 : ℝ) * Y) ^ 2⌉₊ with hB
+  have hB1 : 512 * ((2621440 : ℝ) * Y) ^ 2 ≤ B₁ := Nat.le_ceil _
+  have hB2 : (B₁ : ℝ) < 512 * ((2621440 : ℝ) * Y) ^ 2 + 1 := Nat.ceil_lt_add_one (by positivity)
+  clear_value B₁ Y e x M c'
+  refine ⟨L, B₁, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals try rw [← hY]
+  rotate_left 2
+  · exact hB1
+  rotate_right 2
+  · rw [le_div_iff₀ (by positivity)]; linarith
+  · -- `32 K Y δ < 1`
+    have hY' : Y * δ * n ≤ c' * x := by
+      calc Y * δ * n = Y * (δ * n) := by ring
+        _ ≤ Y * 1 := by gcongr
+        _ ≤ c' * x := by linarith
+    have hbig : 2 * (32 * 2621440) * (c' * x) ≤ M * x ^ 6 := by
+      have h1 : c' * x ≤ c' ^ 6 * x ^ 6 := by
+        gcongr
+        · calc c' = c' ^ 1 := (pow_one c').symm
+            _ ≤ c' ^ 6 := pow_le_pow_right₀ hc'1 (by norm_num)
+      have h2 : (2 * (32 * 2621440) : ℝ) ≤ 10 ^ 44 * (c + 1) := by nlinarith
+      calc 2 * (32 * 2621440) * (c' * x) ≤ 10 ^ 44 * (c + 1) * (c' ^ 6 * x ^ 6) := by
+            gcongr
+        _ = M * x ^ 6 := by rw [hM]; ring
+    have : 32 * (2621440 * Y * δ) * n < n := by nlinarith
+    nlinarith
+  · -- `512 K² Y² δ ≤ 1`
+    have hYsq : Y ^ 2 * δ * n ≤ c' ^ 2 * x ^ 2 := by
+      have h1 : Y ^ 2 ≤ (c' * x) ^ 2 := pow_le_pow_left₀ (by linarith) hYc 2
+      calc Y ^ 2 * δ * n = Y ^ 2 * (δ * n) := by ring
+        _ ≤ Y ^ 2 * 1 := by gcongr
+        _ ≤ c' ^ 2 * x ^ 2 := by nlinarith
+    have hbig : 512 * (2621440 : ℝ) ^ 2 * (c' ^ 2 * x ^ 2) ≤ M * x ^ 6 := by
+      have h1 : c' ^ 2 * x ^ 2 ≤ c' ^ 6 * x ^ 6 :=
+        mul_le_mul (pow_le_pow_right₀ hc'1 (by norm_num)) (pow_le_pow_right₀ hx1 (by norm_num))
+          (by positivity) (by positivity)
+      have h2 : (512 * (2621440 : ℝ) ^ 2) ≤ 10 ^ 44 * (c + 1) := by nlinarith
+      calc 512 * (2621440 : ℝ) ^ 2 * (c' ^ 2 * x ^ 2) ≤ 10 ^ 44 * (c + 1) * (c' ^ 6 * x ^ 6) :=
+            mul_le_mul h2 h1 (by positivity) (by positivity)
+        _ = M * x ^ 6 := by rw [hM]; ring
+    have h4 : 512 * ((2621440 : ℝ) * Y) ^ 2 * δ * n ≤ 1 * n := by
+      calc 512 * ((2621440 : ℝ) * Y) ^ 2 * δ * n = 512 * (2621440 : ℝ) ^ 2 * (Y ^ 2 * δ * n) := by
+            ring
+        _ ≤ 512 * (2621440 : ℝ) ^ 2 * (c' ^ 2 * x ^ 2) := by gcongr
+        _ ≤ M * x ^ 6 := hbig
+        _ ≤ 1 * n := by linarith
+    exact le_of_mul_le_mul_right h4 hnpos
+  · show Y ≤ 20000 * c * x + 1
+    linarith
+  · intro l
+    have hl0 : (0 : ℝ) < 2 ^ l := by positivity
+    have hLY : ((L : ℝ) + 1) ≤ Y := by
+      have : L + 1 ≤ 2 ^ L := Nat.lt_two_pow_self
+      rw [hY]; exact_mod_cast this
+    have hK2 : (1 : ℝ) ≤ (2621440 : ℝ) ^ 2 * Y ^ 2 :=
+      one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ hY1)
+    have hB3 : 2 * (B₁ : ℝ) + 1 ≤ 1027 * ((2621440 : ℝ) ^ 2 * Y ^ 2) := by
+      have : ((2621440 : ℝ) * Y) ^ 2 = (2621440 : ℝ) ^ 2 * Y ^ 2 := mul_pow _ _ _
+      rw [this] at hB2; linarith
+    have hB4 : (2 * (B₁ : ℝ) + 1) ^ 2 ≤ 1027 ^ 2 * (2621440 : ℝ) ^ 4 * Y ^ 4 := by
+      have := pow_le_pow_left₀ (by positivity) hB3 2
+      calc (2 * (B₁ : ℝ) + 1) ^ 2 ≤ (1027 * ((2621440 : ℝ) ^ 2 * Y ^ 2)) ^ 2 := this
+        _ = 1027 ^ 2 * (2621440 : ℝ) ^ 4 * Y ^ 4 := by ring
+    -- the key inequality, `l`-free
+    have hY5 : Y ^ 5 ≤ c' ^ 5 * x ^ 5 := by
+      have := pow_le_pow_left₀ (by linarith) hYc 5
+      calc Y ^ 5 ≤ (c' * x) ^ 5 := this
+        _ = c' ^ 5 * x ^ 5 := by ring
+    have hkey : 8 * 2621440 * (2 * (B₁ : ℝ) + 1) ^ 2 * (2 * ((L : ℝ) + 1)) * (5000 * e) * 2
+        ≤ 1 := by
+      have s1 : 8 * 2621440 * (2 * (B₁ : ℝ) + 1) ^ 2 * (2 * ((L : ℝ) + 1)) * (5000 * e) * 2 ≤
+          8 * 2621440 * (1027 ^ 2 * (2621440 : ℝ) ^ 4 * Y ^ 4) * (2 * Y) * (5000 * e) * 2 := by
+        gcongr
+      have s2 : 8 * 2621440 * (1027 ^ 2 * (2621440 : ℝ) ^ 4 * Y ^ 4) * (2 * Y) * (5000 * e) * 2
+          = (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * Y ^ 5 * e := by ring
+      have s3 : (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * Y ^ 5 * e * n ≤
+          (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * (c' ^ 5 * x ^ 5) * (2 * c * x) := by
+        have : Y ^ 5 * (e * n) ≤ (c' ^ 5 * x ^ 5) * (2 * c * x) :=
+          mul_le_mul hY5 hecx (by positivity) (by positivity)
+        calc (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * Y ^ 5 * e * n
+            = (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * (Y ^ 5 * (e * n)) := by ring
+          _ ≤ (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * ((c' ^ 5 * x ^ 5) * (2 * c * x)) := by
+            gcongr
+          _ = _ := by ring
+      have s4 : (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * (c' ^ 5 * x ^ 5) * (2 * c * x) ≤
+          M * x ^ 6 := by
+        have hcc : c' ^ 5 * c ≤ (c + 1) * c' ^ 6 := by
+          have : c' ^ 5 * c ≤ c' ^ 5 * (c + 1) :=
+            mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+          have h6 : c' ^ 5 * (c + 1) ≤ c' ^ 6 * (c + 1) :=
+            mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hc'1 (by norm_num)) (by positivity)
+          linarith
+        have hnum : (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * 2 ≤ 10 ^ 44 := by norm_num
+        calc (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * (c' ^ 5 * x ^ 5) * (2 * c * x)
+            = ((160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * 2) * (c' ^ 5 * c) * x ^ 6 := by ring
+          _ ≤ 10 ^ 44 * ((c + 1) * c' ^ 6) * x ^ 6 := by gcongr
+          _ = M * x ^ 6 := by rw [hM]; ring
+      have s5 : (160000 * 1027 ^ 2 * (2621440 : ℝ) ^ 5) * Y ^ 5 * e * n ≤ 1 * n :=
+        (s3.trans s4).trans (by rw [one_mul]; exact hMn)
+      have s6 := le_of_mul_le_mul_right s5 hnpos
+      exact (s1.trans_eq s2).trans s6
+    have hL0 : (0 : ℝ) < (L : ℝ) + 1 := Nat.cast_add_one_pos L
+    have hden : (0 : ℝ) < 5000 * e * (2 * ((L : ℝ) + 1) * 2) :=
+      mul_pos (mul_pos (by norm_num) he0) (by linarith only [hL0])
+    rw [div_div, div_div, le_div_iff₀ hden]
+    calc 8 * 2621440 * 2 ^ l * (2 * (B₁ : ℝ) + 1) ^ 2 * (5000 * e * (2 * (↑L + 1) * 2))
+        = 2 ^ l * (8 * 2621440 * (2 * (B₁ : ℝ) + 1) ^ 2 * (2 * ((L : ℝ) + 1)) * (5000 * e) * 2) := by
+          ring
+      _ ≤ 2 ^ l * 1 := by gcongr
+      _ = 2 ^ l := mul_one _
+
+open Classical in
+/-- **Props 3.3-3.4 in final form** ((3.28)-(3.30)), with every side condition discharged. For all
+large `n`, distinct nonzero velocities, `δ ∈ (1/(2n), taoBound c n)` and a pair `(i, j)` with large
+rank-three mass (the output of `pigeonhole_pair`), there are `g ≠ 0` (Tao's `v₀`, with `vᵢ, vⱼ ∈ ℤ g`),
+a dyadic range `2^L ≤ 20000 c log n + 1` and `l ≤ L` such that at least
+`2^l / (5000 e) / (2(L+1)) / 2` indices `k` satisfy `a' vₖ = n' g` with `0 < a' ≤ 8·2621440·2^l`,
+`a'` coprime to `n'`, and `|n'| ≤ 48·2621440·2^l·n`. -/
+theorem prop34_final {c : ℝ} (hc : 0 < c) :
+    ∀ᶠ n : ℕ in atTop, ∀ v : Fin n → ℤ, Function.Injective v → (∀ i, v i ≠ 0) →
+      ∀ δ : ℝ, 1 / (2 * (n : ℝ)) < δ → δ < taoBound c n →
+      ∀ i j, m2 v δ i j ≤ 5000 * (2 * n * δ - 1) * ∑ k, m3 v δ i j k →
+      ∃ g : ℤ, g ≠ 0 ∧ (∃ h : ℤ, v i = h * g) ∧ (∃ h : ℤ, v j = h * g) ∧
+        ∃ L : ℕ, (2 : ℝ) ^ L ≤ 20000 * c * Real.log n + 1 ∧ ∃ l ≤ L,
+        (2 : ℝ) ^ l / (5000 * (2 * n * δ - 1)) / (2 * (L + 1)) / 2 ≤
+        ((Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+            IsCoprime a m ∧ a * v k = m * g ∧
+            (|m| : ℝ) ≤ 48 * 2621440 * 2 ^ l * n).card : ℝ) := by
+  filter_upwards [side_conditions hc, eventually_ge_atTop 1] with n hside hn1 v hinj hv δ hδlo hδhi
+    i j hij
+  have hnpos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have hδ : 0 < δ := lt_of_le_of_lt (by positivity) hδlo
+  have he : 0 < 2 * n * δ - 1 := by
+    have := (div_lt_iff₀ (by positivity)).1 hδlo; linarith
+  obtain ⟨L, B₁, hL, hδL, hB₁, hδB, hLc, hexc⟩ := hside δ hδlo hδhi
+  obtain ⟨g, h₁, h₂, hg, hcop, hi, hj⟩ := exists_coprime_decomp (b := v j) (hv i)
+  obtain ⟨N, hN1, -, l, hl, hcount⟩ :=
+    prop34_of_pair v hv hinj hδ he i j hg hcop hi hj hij L B₁ hL hδL hB₁ hδB
+  refine ⟨g, hg, ⟨h₁, hi⟩, ⟨h₂, hj⟩, L, hLc, l, Nat.lt_succ_iff.1 (Finset.mem_range.1 hl), ?_⟩
+  have hN4 : 4 * (N : ℝ) ≤ n := by
+    have h1 : 8 * ((N : ℝ) + 1) * (1 / (2 * n)) < 1 :=
+      lt_of_lt_of_le (mul_lt_mul_of_pos_left hδlo (by positivity)) hN1
+    have h2 : 8 * ((N : ℝ) + 1) * (1 / (2 * n)) = 4 * (N + 1) / n := by field_simp; ring
+    rw [h2, div_lt_one hnpos] at h1; linarith
+  have hmono : (Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+        IsCoprime a m ∧ a * v k = m * g ∧ (|m| : ℝ) ≤ 192 * (2621440 * 2 ^ l) * N) ⊆
+      (Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+        IsCoprime a m ∧ a * v k = m * g ∧ (|m| : ℝ) ≤ 48 * 2621440 * 2 ^ l * n) := by
+    intro k hk
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk ⊢
+    obtain ⟨a, m, h1, h2, h3, h4, h5⟩ := hk
+    refine ⟨a, m, h1, h2, h3, h4, h5.trans ?_⟩
+    have : (0 : ℝ) ≤ 2621440 * 2 ^ l := by positivity
+    nlinarith
+  have hc2 := Finset.card_le_card hmono
+  have hc2r : ((Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+        IsCoprime a m ∧ a * v k = m * g ∧ (|m| : ℝ) ≤ 192 * (2621440 * 2 ^ l) * N).card : ℝ) ≤
+      ((Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+        IsCoprime a m ∧ a * v k = m * g ∧ (|m| : ℝ) ≤ 48 * 2621440 * 2 ^ l * n).card : ℝ) := by
+    exact_mod_cast hc2
+  have hx := hexc l
+  set main := (2 : ℝ) ^ l / (5000 * (2 * n * δ - 1)) / (2 * (L + 1))
+  set c1 := ((Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+        IsCoprime a m ∧ a * v k = m * g ∧ (|m| : ℝ) ≤ 192 * (2621440 * 2 ^ l) * N).card : ℝ)
+  set c2 := ((Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
+        IsCoprime a m ∧ a * v k = m * g ∧ (|m| : ℝ) ≤ 48 * 2621440 * 2 ^ l * n).card : ℝ)
+  linarith only [hx, hcount, hc2r]
+
 /-- Every tuple of distinct nonzero velocities has `deltaTuple v ≥ taoBound c n`, given
 `TaoCore c`. -/
 theorem deltaTuple_ge_taoBound {c : ℝ} (hc : 0 < c) (hcore : TaoCore c) :
