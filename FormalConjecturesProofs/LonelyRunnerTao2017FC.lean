@@ -18,7 +18,7 @@ module
 public import Mathlib
 
 /-!
-# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-2)
+# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-4)
 
 Definitions `deltaTuple`, `deltaGap` and the statement of
 `lonely_runner_conjecture.variants.tao_2017` are copied verbatim from
@@ -41,9 +41,14 @@ upstream docstring calls it Theorem 1.3.
 * `bohr_upper` (session 2): for `δ ≤ 1/(8(N+1))`,
   `m(B(a₁, …, a_r; δ)) ≤ (4/(N+1))^r · #{m ∈ [-N, N]^r : ∑ mⱼ aⱼ = 0}` (Tao, Lemma 2.2, upper
   direction, via the Dirichlet kernel and orthogonality of `fourier` on `ℝ/ℤ`).
-* `tao_2017_of_core`: the verbatim upstream statement from two named hypotheses,
-  `BohrLowerRankTwo` (rank-two Bohr set lower bound, Tao Corollary 2.3) and `TaoCore` (the
-  arithmetic part of Section 3: Props 3.3-3.4, major arcs and the sieve bound).
+* `relCount_rank_two`, `bohr_upper_rank_two_height` (session 3): the rank-two relation count
+  `≤ 2N / max(|h₁|, |h₂|) + 1` for coprime `h₁, h₂`, and the matching Bohr upper bound.
+* `dyadic_pigeonhole`, `m2_ge_relCount`, `m3_le_relCount`, `dyadic_step`, `dyadic_step_mult`
+  (session 4): Tao's dyadic step (3.10)-(3.12). A pair with large rank-three mass has, for some
+  dyadic `A₁`, `≫ A₁ n / (A log A)` indices `k` with
+  `μ(P(vᵢ, vⱼ; N)) ≤ C A₁ δ μ(P(vᵢ, vⱼ, vₖ; N))` at the scale `N ≍ 1/δ`.
+* `tao_2017_of_taoCore`: the verbatim upstream statement from one named hypothesis, `TaoCore`
+  (the arithmetic part of Section 3: Props 3.3-3.4, major arcs and the sieve bound).
 
 See `HANDOFF` in the project folder for the remaining rungs.
 -/
@@ -872,6 +877,250 @@ theorem pigeonhole_pair (hn : 2 ≤ n) (hv : ∀ i, v i ≠ 0) (hlo : 1 / (2 * (
   linarith
 
 end Pigeonhole
+
+/-! ### Dyadic step (Tao (3.10)-(3.12), rung R3) -/
+
+section DyadicStep
+
+/-- The dyadic class `2^{-(l+1)} < x ≤ 2^{-l}` of `x ∈ (2^{-(L+1)}, 1]`. -/
+lemma exists_dyadic_class {x : ℝ} (hx1 : x ≤ 1) {L : ℕ} (hL : (2:ℝ)⁻¹ ^ (L + 1) < x) :
+    ∃ l ∈ Finset.range (L + 1), (2:ℝ)⁻¹ ^ (l + 1) < x ∧ x ≤ (2:ℝ)⁻¹ ^ l := by
+  classical
+  have hex : ∃ l, (2:ℝ)⁻¹ ^ (l + 1) < x := ⟨L, hL⟩
+  refine ⟨Nat.find hex, Finset.mem_range.2 (Nat.lt_succ_of_le (Nat.find_min' hex hL)),
+    Nat.find_spec hex, ?_⟩
+  rcases Nat.eq_zero_or_pos (Nat.find hex) with h | h
+  · rw [h]; simpa using hx1
+  · have := Nat.find_min hex (Nat.sub_lt h one_pos)
+    have e : Nat.find hex - 1 + 1 = Nat.find hex := by omega
+    rw [not_lt, e] at this
+    exact this
+
+/-- **Dyadic pigeonhole** (Tao (3.10)-(3.11)). If `0 ≤ rₖ ≤ 1`, `∑ₖ rₖ ≥ S > 0` and
+`#s ≤ 2^L S`, then some dyadic class `2^{-(l+1)} < rₖ ≤ 2^{-l}` with `l ≤ L` has at least
+`2^l S / (2(L+1))` members. -/
+theorem dyadic_pigeonhole {ι : Type*} (s : Finset ι) (r : ι → ℝ) (hr0 : ∀ k ∈ s, 0 ≤ r k)
+    (hr1 : ∀ k ∈ s, r k ≤ 1) {S : ℝ} (hS : 0 < S) (hsum : S ≤ ∑ k ∈ s, r k) (L : ℕ)
+    (hL : (s.card : ℝ) ≤ 2 ^ L * S) :
+    ∃ l ∈ Finset.range (L + 1), (2:ℝ) ^ l * S / (2 * (L + 1)) ≤
+      ((s.filter fun k => (2:ℝ)⁻¹ ^ (l + 1) < r k ∧ r k ≤ (2:ℝ)⁻¹ ^ l).card : ℝ) := by
+  classical
+  by_contra hcon
+  push Not at hcon
+  set C : ℕ → Finset ι := fun l => s.filter fun k => (2:ℝ)⁻¹ ^ (l + 1) < r k ∧ r k ≤ (2:ℝ)⁻¹ ^ l
+  set D : Finset ι := s.filter fun k => r k ≤ (2:ℝ)⁻¹ ^ (L + 1)
+  have hL1 : (0:ℝ) < 2 * (L + 1) := by positivity
+  -- each class carries little mass
+  have hCl : ∀ l ∈ Finset.range (L + 1), ∑ k ∈ C l, r k < S / (2 * (L + 1)) := fun l hl => by
+    have h1 : ∑ k ∈ C l, r k ≤ ∑ k ∈ C l, (2:ℝ)⁻¹ ^ l :=
+      Finset.sum_le_sum fun k hk => (Finset.mem_filter.1 hk).2.2
+    rw [Finset.sum_const, nsmul_eq_mul] at h1
+    have h2 := hcon l hl
+    have hp : (0:ℝ) < (2:ℝ)⁻¹ ^ l := by positivity
+    have h3 : (2:ℝ)⁻¹ ^ l * ((2:ℝ) ^ l * S / (2 * (L + 1))) = S / (2 * (L + 1)) := by
+      rw [← mul_div_assoc, ← mul_assoc, ← mul_pow]; norm_num
+    calc ∑ k ∈ C l, r k ≤ ((C l).card : ℝ) * (2:ℝ)⁻¹ ^ l := h1
+      _ < ((2:ℝ) ^ l * S / (2 * (L + 1))) * (2:ℝ)⁻¹ ^ l := mul_lt_mul_of_pos_right h2 hp
+      _ = S / (2 * (L + 1)) := by rw [mul_comm]; exact h3
+  have hD : ∑ k ∈ D, r k ≤ S / 2 := by
+    have h1 : ∑ k ∈ D, r k ≤ ∑ k ∈ D, (2:ℝ)⁻¹ ^ (L + 1) :=
+      Finset.sum_le_sum fun k hk => (Finset.mem_filter.1 hk).2
+    rw [Finset.sum_const, nsmul_eq_mul] at h1
+    have hcard : (D.card : ℝ) ≤ s.card := by exact_mod_cast Finset.card_filter_le _ _
+    have h3 : (2:ℝ)⁻¹ ^ (L + 1) * (2 ^ L * S) = S / 2 := by
+      rw [pow_succ, mul_comm ((2:ℝ)⁻¹ ^ L), mul_assoc, ← mul_assoc ((2:ℝ)⁻¹ ^ L), ← mul_pow]
+      norm_num; ring
+    have hp : (0:ℝ) < (2:ℝ)⁻¹ ^ (L + 1) := by positivity
+    nlinarith
+  -- every term is covered by a class or by `D`
+  have hpt : ∀ k ∈ s, r k ≤ ∑ l ∈ Finset.range (L + 1), Set.indicator (C l : Set ι) r k + Set.indicator (D : Set ι) r k :=
+    fun k hk => by
+    have hnn : ∀ l ∈ Finset.range (L + 1), 0 ≤ Set.indicator (C l : Set ι) r k := fun l _ =>
+      Set.indicator_nonneg (fun k hk => hr0 k (Finset.mem_filter.1 hk).1) _
+    have hDnn : 0 ≤ Set.indicator (D : Set ι) r k :=
+      Set.indicator_nonneg (fun k hk => hr0 k (Finset.mem_filter.1 hk).1) _
+    by_cases hsm : r k ≤ (2:ℝ)⁻¹ ^ (L + 1)
+    · have : Set.indicator (D : Set ι) r k = r k := Set.indicator_of_mem (Finset.mem_coe.2 (Finset.mem_filter.2 ⟨hk, hsm⟩)) _
+      linarith [Finset.sum_nonneg hnn]
+    · push Not at hsm
+      obtain ⟨l, hl, hlo, hhi⟩ := exists_dyadic_class (hr1 k hk) hsm
+      have : Set.indicator (C l : Set ι) r k = r k := Set.indicator_of_mem (Finset.mem_coe.2 (Finset.mem_filter.2 ⟨hk, hlo, hhi⟩)) _
+      have := Finset.single_le_sum hnn hl
+      linarith
+  have htot : ∑ k ∈ s, r k ≤ ∑ l ∈ Finset.range (L + 1), ∑ k ∈ C l, r k + ∑ k ∈ D, r k := by
+    refine (Finset.sum_le_sum hpt).trans (le_of_eq ?_)
+    rw [Finset.sum_add_distrib, Finset.sum_comm]
+    congr 1
+    · refine Finset.sum_congr rfl fun l _ => ?_
+      rw [Finset.sum_indicator_subset _ (Finset.filter_subset _ _)]
+    · rw [Finset.sum_indicator_subset _ (Finset.filter_subset _ _)]
+  have hsumC : ∑ l ∈ Finset.range (L + 1), ∑ k ∈ C l, r k < S / 2 := by
+    calc _ < ∑ l ∈ Finset.range (L + 1), S / (2 * (L + 1)) :=
+          Finset.sum_lt_sum_of_nonempty ⟨0, by simp⟩ hCl
+      _ = S / 2 := by
+          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; field_simp
+  linarith
+
+lemma m3_le_m2 {n : ℕ} (v : Fin n → ℤ) (δ : ℝ) (i j k : Fin n) : m3 v δ i j k ≤ m2 v δ i j :=
+  measureReal_mono inter_subset_left
+
+lemma m3_nonneg {n : ℕ} (v : Fin n → ℤ) (δ : ℝ) (i j k : Fin n) : 0 ≤ m3 v δ i j k :=
+  measureReal_nonneg
+
+/-- **Rank-two Bohr lower bound in multiplicity form** (Tao, Lemma 2.2, lower direction, rank
+two): for `a ≠ 0` and `8(N+1)δ ≤ 1`, `δ² μ(P(a, b; N)) ≤ 5 m(B(a, b; δ))`, where
+`μ = relCount`. Write `a = h₁ g`, `b = h₂ g` with `g = gcd(a, b)`; then combine
+`relCount_rank_two` with `bohr_lower_rank_two` and `bohr_lower_rank_two_height`. -/
+theorem m2_ge_relCount {a b : ℤ} (ha : a ≠ 0) {δ : ℝ} (hδ : 0 < δ)
+    (hδ1 : δ ≤ 1 / 2) (N : ℕ) (hN : 8 * ((N : ℝ) + 1) * δ ≤ 1) :
+    δ ^ 2 * relCount ![a, b] N ≤ 5 * (volume : Measure T).real (bohr a δ ∩ bohr b δ) := by
+  set g : ℤ := (Int.gcd a b : ℤ) with hg_def
+  have hgpos : 0 < Int.gcd a b := Int.gcd_pos_of_ne_zero_left b ha
+  have hg : g ≠ 0 := by rw [hg_def]; exact_mod_cast hgpos.ne'
+  set h₁ := a / g
+  set h₂ := b / g
+  have ha' : a = h₁ * g := (Int.ediv_mul_cancel (Int.gcd_dvd_left a b)).symm
+  have hb' : b = h₂ * g := (Int.ediv_mul_cancel (Int.gcd_dvd_right a b)).symm
+  have hc : IsCoprime h₁ h₂ :=
+    Int.isCoprime_iff_gcd_eq_one.2 (Int.gcd_div_gcd_div_gcd hgpos)
+  have hh₁ : h₁ ≠ 0 := by rintro h; rw [h, zero_mul] at ha'; exact ha ha'
+  set M : ℤ := max |h₁| |h₂|
+  have hM1 : (1 : ℝ) ≤ M := by
+    have : 1 ≤ |h₁| := Int.one_le_abs hh₁
+    exact_mod_cast this.trans (le_max_left _ _)
+  have hMpos : (0 : ℝ) < M := by linarith
+  have hab1 : |(h₁ : ℝ)| ≤ M := by
+    have : |h₁| ≤ M := le_max_left _ _
+    rw [← Int.cast_abs]; exact_mod_cast this
+  have hab2 : |(h₂ : ℝ)| ≤ M := by
+    have : |h₂| ≤ M := le_max_right _ _
+    rw [← Int.cast_abs]; exact_mod_cast this
+  have hrel := relCount_rank_two hg hc N
+  rw [ha', hb']
+  set m := (volume : Measure T).real (bohr (h₁ * g) δ ∩ bohr (h₂ * g) δ)
+  have hlo1 : δ ^ 2 / 4 ≤ m := bohr_lower_rank_two _ _ hδ (by linarith)
+  have hlo2 : 2 * δ / M ≤ m :=
+    bohr_lower_rank_two_height hg hMpos hab1 hab2 hδ.le
+      ((div_le_self hδ.le hM1).trans hδ1)
+  have hNδ : (N : ℝ) * δ ≤ 1 / 8 := by nlinarith
+  have key : δ ^ 2 * (2 * N / M + 1) ≤ (1 / 8) * (2 * δ / M) + δ ^ 2 := by
+    have : δ ^ 2 * (2 * N / M) ≤ (1 / 8) * (2 * δ / M) := by
+      rw [show δ ^ 2 * (2 * N / M) = 2 * δ / M * (N * δ) by ring,
+        mul_comm (1 / 8 : ℝ)]
+      exact mul_le_mul_of_nonneg_left hNδ (by positivity)
+    nlinarith
+  calc δ ^ 2 * (relCount ![h₁ * g, h₂ * g] N : ℝ) ≤ δ ^ 2 * (2 * N / M + 1) :=
+        mul_le_mul_of_nonneg_left hrel (by positivity)
+    _ ≤ 5 * m := by nlinarith
+
+/-- Rank-three Bohr upper bound for the triple `vᵢ, vⱼ, vₖ`. -/
+theorem m3_le_relCount {n : ℕ} (v : Fin n → ℤ) {δ : ℝ} (i j k : Fin n) (N : ℕ)
+    (hδ : δ ≤ 1 / (8 * ((N : ℝ) + 1))) :
+    m3 v δ i j k ≤ (4 / ((N : ℝ) + 1)) ^ 3 * relCount ![v i, v j, v k] N := by
+  have hI : (⋂ l, bohr (![v i, v j, v k] l) δ) = bohr (v i) δ ∩ bohr (v j) δ ∩ bohr (v k) δ := by
+    ext t; simp [Set.mem_iInter, Fin.forall_fin_succ, and_assoc]
+  have h := bohr_upper ![v i, v j, v k] N hδ
+  rw [hI] at h
+  exact h
+
+/-- A scale `N` with `N + 1 ≍ 1/(8δ)`. -/
+lemma exists_scale {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 16) :
+    ∃ N : ℕ, 8 * ((N : ℝ) + 1) * δ ≤ 1 ∧ 1 ≤ 16 * ((N : ℝ) + 1) * δ := by
+  set x : ℝ := 1 / (8 * δ)
+  have hx2 : 2 ≤ x := by rw [le_div_iff₀ (by positivity)]; linarith
+  have hfl : 2 ≤ ⌊x⌋₊ := Nat.le_floor (by exact_mod_cast hx2)
+  refine ⟨⌊x⌋₊ - 1, ?_, ?_⟩
+  · have hc : ((⌊x⌋₊ - 1 : ℕ) : ℝ) + 1 = ⌊x⌋₊ := by
+      rw [Nat.cast_sub (by omega)]; push_cast; ring
+    rw [hc]
+    have := Nat.floor_le (show 0 ≤ x by linarith)
+    have h8 : 8 * x * δ = 1 := by simp only [x]; field_simp
+    nlinarith
+  · have hc : ((⌊x⌋₊ - 1 : ℕ) : ℝ) + 1 = ⌊x⌋₊ := by
+      rw [Nat.cast_sub (by omega)]; push_cast; ring
+    rw [hc]
+    have h1 := Nat.lt_floor_add_one x
+    have h2 : (2 : ℝ) ≤ ⌊x⌋₊ := by exact_mod_cast hfl
+    have h8 : 8 * x * δ = 1 := by simp only [x]; field_simp
+    nlinarith
+
+/-- **Dyadic step** (Tao (3.10)-(3.12)). Let `i, j` carry rank-three mass
+`m2 ≤ 5000 e ∑ₖ m3` (the output of `pigeonhole_pair`, `e = 2nδ - 1`), and let `n ≤ 2^L/(5000 e)`.
+Then for some dyadic `A₁ = 2^l`, `l ≤ L`, at least `A₁ / (5000 e) / (2(L+1))` indices `k` satisfy
+`δ² μ(P(vᵢ, vⱼ; N)) ≤ 10 A₁ (4/(N+1))³ μ(P(vᵢ, vⱼ, vₖ; N))`. -/
+theorem dyadic_step {n : ℕ} (v : Fin n → ℤ) (hv : ∀ i, v i ≠ 0) {δ e : ℝ} (hδ : 0 < δ)
+    (hδ1 : δ ≤ 1 / 2) (he : 0 < e) (i j : Fin n)
+    (hij : m2 v δ i j ≤ 5000 * e * ∑ k, m3 v δ i j k) (L : ℕ)
+    (hL : (n : ℝ) ≤ 2 ^ L / (5000 * e)) (N : ℕ) (hN : 8 * ((N : ℝ) + 1) * δ ≤ 1) :
+    ∃ l ∈ Finset.range (L + 1), (2 : ℝ) ^ l / (5000 * e) / (2 * (L + 1)) ≤
+      ((Finset.univ.filter fun k => δ ^ 2 * relCount ![v i, v j] N ≤
+          10 * 2 ^ l * ((4 / ((N : ℝ) + 1)) ^ 3 * relCount ![v i, v j, v k] N)).card : ℝ) := by
+  have hm2 : δ ^ 2 / 4 ≤ m2 v δ i j := bohr_lower_rank_two _ _ hδ (by linarith)
+  have hm2pos : 0 < m2 v δ i j := lt_of_lt_of_le (by positivity) hm2
+  set S : ℝ := 1 / (5000 * e)
+  have hS : 0 < S := by positivity
+  set r : Fin n → ℝ := fun k => m3 v δ i j k / m2 v δ i j
+  have hsum : S ≤ ∑ k ∈ Finset.univ, r k := by
+    simp only [r, ← Finset.sum_div, S]
+    rw [div_le_div_iff₀ (by positivity) hm2pos]; linarith
+  have hL' : ((Finset.univ : Finset (Fin n)).card : ℝ) ≤ 2 ^ L * S := by
+    simp only [Finset.card_univ, Fintype.card_fin, S]; rwa [mul_one_div]
+  obtain ⟨l, hl, hcount⟩ := dyadic_pigeonhole Finset.univ r
+    (fun k _ => div_nonneg (m3_nonneg v δ i j k) hm2pos.le)
+    (fun k _ => (div_le_one hm2pos).2 (m3_le_m2 v δ i j k)) hS hsum L hL'
+  refine ⟨l, hl, ?_⟩
+  have hδN : δ ≤ 1 / (8 * ((N : ℝ) + 1)) := by
+    rw [le_div_iff₀ (by positivity)]; linarith
+  refine le_trans (le_of_eq (by simp only [S]; ring)) (hcount.trans ?_)
+  refine Nat.cast_le.2 (Finset.card_le_card fun k hk => ?_)
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk ⊢
+  have hlo := hk.1
+  simp only [r] at hlo
+  rw [lt_div_iff₀ hm2pos] at hlo
+  have hrel := m2_ge_relCount (b := v j) (hv i) hδ hδ1 N hN
+  have hup := m3_le_relCount v i j k N hδN
+  have hp : (2 : ℝ) ^ l * (2 : ℝ)⁻¹ ^ (l + 1) = 1 / 2 := by
+    rw [pow_succ, ← mul_assoc, ← mul_pow]; norm_num
+  have h2l : (0 : ℝ) < 2 ^ l := by positivity
+  calc δ ^ 2 * (relCount ![v i, v j] N : ℝ) ≤ 5 * m2 v δ i j := hrel
+    _ = 10 * 2 ^ l * ((2 : ℝ)⁻¹ ^ (l + 1) * m2 v δ i j) := by
+        rw [show 10 * 2 ^ l * ((2 : ℝ)⁻¹ ^ (l + 1) * m2 v δ i j) =
+          10 * ((2 : ℝ) ^ l * (2 : ℝ)⁻¹ ^ (l + 1)) * m2 v δ i j by ring, hp]; ring
+    _ ≤ 10 * 2 ^ l * m3 v δ i j k := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity); linarith
+    _ ≤ _ := mul_le_mul_of_nonneg_left hup (by positivity)
+
+
+/-- **Dyadic step in multiplicity form** (Tao (3.12)): at the scale `N + 1 ≍ 1/(8δ)`, a pair
+`i, j` with large rank-three mass has, for some dyadic `A₁ = 2^l ≤ 2^L`, at least
+`A₁ / (5000 e) / (2(L+1))` indices `k` with `μ(P(vᵢ, vⱼ; N)) ≤ 2621440 A₁ δ μ(P(vᵢ, vⱼ, vₖ; N))`. -/
+theorem dyadic_step_mult {n : ℕ} (v : Fin n → ℤ) (hv : ∀ i, v i ≠ 0) {δ e : ℝ} (hδ : 0 < δ)
+    (hδ16 : δ ≤ 1 / 16) (he : 0 < e) (i j : Fin n)
+    (hij : m2 v δ i j ≤ 5000 * e * ∑ k, m3 v δ i j k) (L : ℕ)
+    (hL : (n : ℝ) ≤ 2 ^ L / (5000 * e)) :
+    ∃ N : ℕ, 8 * ((N : ℝ) + 1) * δ ≤ 1 ∧ 1 ≤ 16 * ((N : ℝ) + 1) * δ ∧
+      ∃ l ∈ Finset.range (L + 1), (2 : ℝ) ^ l / (5000 * e) / (2 * (L + 1)) ≤
+        ((Finset.univ.filter fun k => (relCount ![v i, v j] N : ℝ) ≤
+            2621440 * 2 ^ l * δ * relCount ![v i, v j, v k] N).card : ℝ) := by
+  obtain ⟨N, hN1, hN2⟩ := exists_scale hδ hδ16
+  refine ⟨N, hN1, hN2, ?_⟩
+  obtain ⟨l, hl, hc⟩ := dyadic_step v hv hδ (by linarith) he i j hij L hL N hN1
+  refine ⟨l, hl, hc.trans (Nat.cast_le.2 (Finset.card_le_card fun k hk => ?_))⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk ⊢
+  have hNp : (0 : ℝ) < N + 1 := by positivity
+  have h4 : 4 / ((N : ℝ) + 1) ≤ 64 * δ := by
+    rw [div_le_iff₀ hNp]; nlinarith
+  have h43 : (4 / ((N : ℝ) + 1)) ^ 3 ≤ (64 * δ) ^ 3 :=
+    pow_le_pow_left₀ (by positivity) h4 3
+  have hμ : (0 : ℝ) ≤ relCount ![v i, v j, v k] N := Nat.cast_nonneg _
+  have h2l : (0 : ℝ) < 2 ^ l := by positivity
+  have hk' : δ ^ 2 * relCount ![v i, v j] N ≤
+      δ ^ 2 * (2621440 * 2 ^ l * δ * relCount ![v i, v j, v k] N) := by
+    refine hk.trans (le_of_le_of_eq (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_right h43 hμ) (by positivity)) (by ring))
+  exact le_of_mul_le_mul_left hk' (by positivity)
+
+end DyadicStep
 
 /-! ### The named hypothesis and the main theorem -/
 
