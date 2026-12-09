@@ -18,7 +18,7 @@ module
 public import Mathlib
 
 /-!
-# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-7)
+# Lonely runner conjecture, Tao (2017) variant (PARTIAL, sessions 1-9)
 
 Definitions `deltaTuple`, `deltaGap` and the statement of
 `lonely_runner_conjecture.variants.tao_2017` are copied verbatim from
@@ -65,6 +65,14 @@ upstream docstring calls it Theorem 1.3.
   `2N/B < j < (H - 2N)/B` (`B` the size of the Prop. 3.3 coefficients), so there are
   `≤ 48 N²/|n'| + O(A₁ N / B)` of them. Outside `≤ A₁ (2B₁+1)²` exceptions (`B₁ ≫ A₁²`),
   every `k` then has `a' vₖ = n' v₀`, `a' ≪ A₁`, `|n'| ≪ A₁ N` (Tao (3.18)-(3.20)).
+* `union_excess`, `card_paired_le`, `m2_ge_of_rational`, `majorArc`, `majorArc_subset`,
+  `measureReal_majorArc`, `majorArc_subset_pair`, `m2_ge_of_common_factor`,
+  `card_le_partnered_add` (session 9): the sieve-free half of Tao's final union-bound step
+  ((3.31)-(3.37)). Under coverage `∑_{k ∈ S} m(B_k ∩ ⋃_{l ≠ k} B_l) ≤ 2(2nδ - 1)`; two indices
+  with `a vₖ = a' v_l` (repeated numerators, Tao's `K₁`) overlap in measure `≥ 2δ/A`; two indices
+  whose lowest-terms numerators share a factor `p` (Tao's `K₂`) overlap in a major arc of measure
+  `2(p - 1)η`; and all but `#P` of the indices with a factor in `P` have such a partner.
+  (Disjointness of arcs for different primes is not needed: one arc per index suffices.)
 * `tao_2017_of_taoCore`: the verbatim upstream statement from one named hypothesis, `TaoCore`
   (the arithmetic part of Section 3: Props 3.3-3.4, major arcs and the sieve bound).
 
@@ -2444,6 +2452,309 @@ theorem prop34_final {c : ℝ} (hc : 0 < c) :
   set c2 := ((Finset.univ.filter fun k => ∃ a m : ℤ, 0 < a ∧ a ≤ 8 * 2621440 * 2 ^ l ∧
         IsCoprime a m ∧ a * v k = m * g ∧ (|m| : ℝ) ≤ 48 * 2621440 * 2 ^ l * n).card : ℝ)
   linarith only [hx, hcount, hc2r]
+
+/-! ### R6: the union-bound improvement (Tao (3.31) to the end of Section 3) -/
+
+section UnionBound
+
+/-- Pointwise form of Tao (3.32)-(3.33): under coverage, the points of `B_k` covered by some
+other `B_l` (`l ∈ S`) are counted at most `2 (F - 1)` times, `F` the multiplicity. -/
+lemma excess_pointwise {n : ℕ} (v : Fin n → ℤ) (δ : ℝ) (S : Finset (Fin n)) (t : T)
+    (hcov : ∃ i, t ∈ bohr (v i) δ) :
+    ∑ k ∈ S, (bohr (v k) δ ∩ ⋃ l ∈ S.erase k, bohr (v l) δ).indicator (1 : T → ℝ) t
+      ≤ 2 * (mult v δ t - 1) := by
+  classical
+  set s := ∑ k ∈ S, (bohr (v k) δ).indicator (1 : T → ℝ) t with hs
+  have hle : ∑ k ∈ S, (bohr (v k) δ ∩ ⋃ l ∈ S.erase k, bohr (v l) δ).indicator (1 : T → ℝ) t
+      ≤ s :=
+    Finset.sum_le_sum fun k _ =>
+      Set.indicator_le_indicator_of_subset Set.inter_subset_left (fun _ => zero_le_one) t
+  have hsm : s ≤ mult v δ t := by
+    rw [mult]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S)
+      fun i _ _ => ind_nonneg _ t
+  have hm1 : 1 ≤ mult v δ t := by
+    obtain ⟨i, hi⟩ := hcov
+    calc (1 : ℝ) = (bohr (v i) δ).indicator 1 t := by simp [hi]
+      _ ≤ mult v δ t := by
+        rw [mult]
+        exact Finset.single_le_sum (f := fun j => (bohr (v j) δ).indicator (1 : T → ℝ) t)
+          (fun j _ => ind_nonneg _ t) (Finset.mem_univ i)
+  by_cases h : ∃ k ∈ S, ∃ l ∈ S, l ≠ k ∧ t ∈ bohr (v k) δ ∧ t ∈ bohr (v l) δ
+  · obtain ⟨k, hk, l, hl, hlk, htk, htl⟩ := h
+    have h2 : 2 ≤ s := by
+      have hsub : ({k, l} : Finset (Fin n)) ⊆ S := by
+        intro x hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rcases hx with rfl | rfl <;> assumption
+      have := Finset.sum_le_sum_of_subset_of_nonneg hsub
+        (f := fun k => (bohr (v k) δ).indicator (1 : T → ℝ) t) fun i _ _ => ind_nonneg _ t
+      rw [Finset.sum_pair hlk.symm] at this
+      simp only [Set.indicator_of_mem htk, Set.indicator_of_mem htl, Pi.one_apply] at this
+      linarith
+    linarith
+  · push Not at h
+    have h0 : ∑ k ∈ S, (bohr (v k) δ ∩ ⋃ l ∈ S.erase k, bohr (v l) δ).indicator (1 : T → ℝ) t
+        = 0 := by
+      refine Finset.sum_eq_zero fun k hk => Set.indicator_of_notMem ?_ _
+      rintro ⟨htk, htU⟩
+      simp only [Set.mem_iUnion, Finset.mem_erase] at htU
+      obtain ⟨l, ⟨hlk, hl⟩, htl⟩ := htU
+      exact h k hk l hl hlk htk htl
+    rw [h0]; linarith
+
+/-- **Union excess** (Tao (3.33)-(3.34)). If the Bohr sets `B(vᵢ; δ)` cover the circle, then for
+every set `S` of indices, `∑_{k ∈ S} m(B_k ∩ ⋃_{l ∈ S, l ≠ k} B_l) ≤ 2 (2nδ - 1)`. -/
+theorem union_excess {n : ℕ} (v : Fin n → ℤ) (hv : ∀ i, v i ≠ 0) {δ : ℝ} (h0 : 0 ≤ δ)
+    (h1 : δ ≤ 1 / 2) (hcov : ∀ t : T, ∃ i, t ∈ bohr (v i) δ) (S : Finset (Fin n)) :
+    ∑ k ∈ S, (volume : Measure T).real (bohr (v k) δ ∩ ⋃ l ∈ S.erase k, bohr (v l) δ)
+      ≤ 2 * (2 * n * δ - 1) := by
+  have hm : ∀ k, MeasurableSet (bohr (v k) δ ∩ ⋃ l ∈ S.erase k, bohr (v l) δ) := fun k =>
+    (measurableSet_bohr _ _).inter
+      (Finset.measurableSet_biUnion _ fun l _ => measurableSet_bohr _ _)
+  have hmult : Integrable (mult v δ) (volume : Measure T) := by
+    unfold mult
+    exact integrable_finsetSum _ fun i _ => integrable_ind _ (measurableSet_bohr _ _)
+  calc ∑ k ∈ S, (volume : Measure T).real (bohr (v k) δ ∩ ⋃ l ∈ S.erase k, bohr (v l) δ)
+      = ∫ t, ∑ k ∈ S,
+          (bohr (v k) δ ∩ ⋃ l ∈ S.erase k, bohr (v l) δ).indicator (1 : T → ℝ) t := by
+        rw [integral_finsetSum _ fun k _ => integrable_ind _ (hm k)]
+        exact Finset.sum_congr rfl fun k _ => (integral_indicator_one (hm k)).symm
+    _ ≤ ∫ t, 2 * (mult v δ t - 1) :=
+        integral_mono (integrable_finsetSum _ fun k _ => integrable_ind _ (hm k))
+          ((hmult.sub (integrable_const 1)).const_mul 2)
+          fun t => excess_pointwise v δ S t (hcov t)
+    _ = 2 * (2 * n * δ - 1) := by
+        rw [integral_const_mul, integral_sub hmult (integrable_const 1),
+          integral_mult v δ hv h0 h1]
+        simp
+
+/-- **Paired indices** (the form in which both halves of Tao's union bound use (3.34)). If every
+`k ∈ S` has a partner `l ∈ S`, `l ≠ k`, with `m(B_k ∩ B_l) ≥ μ`, then `#S · μ ≤ 2 (2nδ - 1)`. -/
+theorem card_paired_le {n : ℕ} (v : Fin n → ℤ) (hv : ∀ i, v i ≠ 0) {δ μ : ℝ} (h0 : 0 ≤ δ)
+    (h1 : δ ≤ 1 / 2) (hcov : ∀ t : T, ∃ i, t ∈ bohr (v i) δ) (S : Finset (Fin n))
+    (hS : ∀ k ∈ S, ∃ l ∈ S, l ≠ k ∧
+      μ ≤ (volume : Measure T).real (bohr (v k) δ ∩ bohr (v l) δ)) :
+    (S.card : ℝ) * μ ≤ 2 * (2 * n * δ - 1) := by
+  refine le_trans ?_ (union_excess v hv h0 h1 hcov S)
+  rw [← nsmul_eq_mul, ← Finset.sum_const]
+  refine Finset.sum_le_sum fun k hk => ?_
+  obtain ⟨l, hl, hlk, hμ⟩ := hS k hk
+  refine hμ.trans (measureReal_mono ?_ (measure_ne_top _ _))
+  refine Set.inter_subset_inter_right _ fun t ht => ?_
+  exact Set.mem_iUnion₂.2 ⟨l, Finset.mem_erase.2 ⟨hlk, hl⟩, ht⟩
+
+/-- **Repeated numerators** (Tao's set `K₁`, (3.35)-(3.36)). If `a vₖ = a' v_l` with
+`0 < a, a' ≤ A`, then `vₖ, v_l` are multiples `h₁ w, h₂ w` of one frequency with `|h₁| ≤ a'`,
+`|h₂| ≤ a`, so `m(B_k ∩ B_l) ≥ 2δ/A`. -/
+theorem m2_ge_of_rational {vk vl a a' : ℤ} (hvk : vk ≠ 0) (ha : 0 < a) (ha' : 0 < a')
+    (h : a * vk = a' * vl) {A δ : ℝ} (hA : (a : ℝ) ≤ A) (hA' : (a' : ℝ) ≤ A) (hδ : 0 ≤ δ)
+    (hδA : δ / A ≤ 1 / 2) :
+    2 * δ / A ≤ (volume : Measure T).real (bohr vk δ ∩ bohr vl δ) := by
+  obtain ⟨w, h₁, h₂, hw, hcop, hk, hl⟩ := exists_coprime_decomp (b := vl) hvk
+  have he : a * h₁ = a' * h₂ := by
+    have : (a * h₁) * w = (a' * h₂) * w := by rw [mul_assoc, mul_assoc, ← hk, ← hl, h]
+    exact mul_right_cancel₀ hw this
+  have hd1 : h₁ ∣ a' := hcop.dvd_of_dvd_mul_right ⟨a, by rw [← he]; ring⟩
+  have hd2 : h₂ ∣ a := hcop.symm.dvd_of_dvd_mul_right ⟨a', by rw [he]; ring⟩
+  have hb1 : |h₁| ≤ a' := Int.le_of_dvd ha' ((abs_dvd _ _).2 hd1)
+  have hb2 : |h₂| ≤ a := Int.le_of_dvd ha ((abs_dvd _ _).2 hd2)
+  have hA0 : 0 < A := lt_of_lt_of_le (by exact_mod_cast ha) hA
+  have hr1 : |(h₁ : ℝ)| ≤ A := by
+    rw [← Int.cast_abs]; exact le_trans (by exact_mod_cast hb1) hA'
+  have hr2 : |(h₂ : ℝ)| ≤ A := by
+    rw [← Int.cast_abs]; exact le_trans (by exact_mod_cast hb2) hA
+  rw [hk, hl]
+  exact bohr_lower_rank_two_height hw hA0 hr1 hr2 hδ hδA
+
+lemma bohr_mono (a : ℤ) {δ δ' : ℝ} (h : δ ≤ δ') : bohr a δ ⊆ bohr a δ' :=
+  fun _ ht => le_trans ht h
+
+/-- Tao's major arc `B_{p}(G; η) = {t : ‖G t - c/p‖ ≤ η for some 0 < c < p}`. -/
+def majorArc (G : ℤ) (p : ℕ) (η : ℝ) : Set T :=
+  ⋃ c ∈ Finset.Ioo 0 p, (fun t : T => G • t) ⁻¹' Metric.closedBall ((((c : ℝ) / p : ℝ)) : T) η
+
+lemma zsmul_frac_eq_zero (u : ℤ) {p : ℕ} (hp : 0 < p) (c : ℕ) :
+    ((u * p : ℤ) • ((((c : ℝ) / p : ℝ)) : T)) = 0 := by
+  rw [← AddCircle.coe_zsmul, AddCircle.coe_eq_zero_iff]
+  refine ⟨u * c, ?_⟩
+  have : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
+  simp only [zsmul_eq_mul]
+  push_cast
+  field_simp
+
+/-- **Major arcs lie in the Bohr sets** (Tao, after (3.37)): if `v = u p G`, then
+`B_p(G; η) ⊆ B(v; |u| p η)`. -/
+theorem majorArc_subset {G u v : ℤ} {p : ℕ} (hp : 0 < p) {η : ℝ} (hv : v = u * (p * G)) :
+    majorArc G p η ⊆ bohr v (|(u : ℝ)| * p * η) := by
+  intro t ht
+  simp only [majorArc, Set.mem_iUnion, Set.mem_preimage, Metric.mem_closedBall] at ht
+  obtain ⟨c, -, hc⟩ := ht
+  set y : T := ((((c : ℝ) / p : ℝ)) : T)
+  have hy : ((u * p : ℤ) • y) = 0 := zsmul_frac_eq_zero u hp c
+  have hvt : (v • t : T) = (u * p : ℤ) • (G • t) := by rw [hv, ← mul_assoc, smul_smul]
+  show dist (v • t : T) 0 ≤ _
+  calc dist (v • t : T) 0 = dist ((u * p : ℤ) • (G • t - y)) 0 := by
+        rw [hvt, smul_sub, hy, sub_zero]
+    _ ≤ |(((u * p : ℤ)) : ℝ)| * dist (G • t - y) 0 := dist_zsmul_le _ _
+    _ = |(u : ℝ)| * p * dist (G • t) y := by
+        rw [dist_zero_right, ← dist_eq_norm]; push_cast; rw [abs_mul, Nat.abs_cast]
+    _ ≤ |(u : ℝ)| * p * η := by gcongr
+
+lemma norm_frac_ge {p : ℕ} (hp : 0 < p) {k : ℤ} (hk : ¬ (p : ℤ) ∣ k) :
+    1 / (p : ℝ) ≤ ‖((((k : ℝ) / p : ℝ)) : T)‖ := by
+  rw [UnitAddCircle.norm_eq]
+  have hp' : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
+  set m := round ((k : ℝ) / p)
+  have : (k : ℝ) / p - m = ((k - m * p : ℤ) : ℝ) / p := by push_cast; field_simp
+  rw [this, abs_div, Nat.abs_cast]
+  have hne : k - m * p ≠ 0 := fun h => hk ⟨m, by linarith⟩
+  have h1 : (1 : ℝ) ≤ |((k - m * p : ℤ) : ℝ)| := by
+    rw [← Int.cast_abs]; exact_mod_cast Int.one_le_abs hne
+  gcongr
+
+/-- **Measure of a major arc**: `m(B_p(G; η)) = 2 (p - 1) η` for `G ≠ 0` and `2ηp < 1`
+(the `p - 1` balls around `c/p` are pairwise disjoint). -/
+theorem measureReal_majorArc {G : ℤ} (hG : G ≠ 0) {p : ℕ} (hp : 0 < p) {η : ℝ} (hη : 0 ≤ η)
+    (hηp : 2 * η * p < 1) :
+    (volume : Measure T).real (majorArc G p η) = 2 * ((p : ℝ) - 1) * η := by
+  have hpre : majorArc G p η = (fun t : T => G • t) ⁻¹'
+      ⋃ c ∈ Finset.Ioo 0 p, Metric.closedBall ((((c : ℝ) / p : ℝ)) : T) η := by
+    simp only [majorArc, Set.preimage_iUnion]
+  have hmeas : MeasurableSet
+      (⋃ c ∈ Finset.Ioo 0 p, Metric.closedBall ((((c : ℝ) / p : ℝ)) : T) η) :=
+    Finset.measurableSet_biUnion _ fun c _ => Metric.isClosed_closedBall.measurableSet
+  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp
+  have hdisj : Set.PairwiseDisjoint (↑(Finset.Ioo 0 p) : Set ℕ)
+      fun c => Metric.closedBall ((((c : ℝ) / p : ℝ)) : T) η := by
+    intro c hc c' hc' hne
+    rw [Function.onFun, Set.disjoint_left]
+    intro z hz hz'
+    rw [Metric.mem_closedBall] at hz hz'
+    simp only [Finset.coe_Ioo, Set.mem_Ioo] at hc hc'
+    have hk : ¬ (p : ℤ) ∣ ((c : ℤ) - c') := by
+      intro hd
+      have : (c : ℤ) - c' = 0 :=
+        Int.eq_zero_of_abs_lt_dvd hd (by rw [abs_lt]; constructor <;> omega)
+      exact hne (by omega)
+    have hlo := norm_frac_ge hp hk
+    have hd : ‖((((((c : ℤ) - c' : ℤ) : ℝ) / p : ℝ)) : T)‖ ≤ 2 * η := by
+      have : ((((((c : ℤ) - c' : ℤ) : ℝ) / p : ℝ)) : T) =
+          ((((c : ℝ) / p : ℝ)) : T) - ((((c' : ℝ) / p : ℝ)) : T) := by
+        rw [← AddCircle.coe_sub]; congr 1; push_cast; ring
+      rw [this, ← dist_eq_norm]
+      calc _ ≤ dist ((((c : ℝ) / p : ℝ)) : T) z + dist z ((((c' : ℝ) / p : ℝ)) : T) :=
+            dist_triangle _ _ _
+        _ ≤ η + η := add_le_add (by rw [dist_comm]; exact hz) hz'
+        _ = 2 * η := by ring
+    have : 1 / (p : ℝ) ≤ 2 * η := hlo.trans hd
+    rw [div_le_iff₀ (by linarith)] at this
+    linarith
+  rw [measureReal_def, hpre,
+    (Measure.measurePreserving_zsmul (volume : Measure T) hG).measure_preimage
+      hmeas.nullMeasurableSet,
+    measure_biUnion_finset hdisj fun c _ => Metric.isClosed_closedBall.measurableSet]
+  simp_rw [AddCircle.volume_closedBall]
+  have h2η : 2 * η ≤ 1 := by nlinarith
+  rw [Finset.sum_const, Nat.card_Ioo, ENNReal.toReal_nsmul, min_eq_right h2η,
+    ENNReal.toReal_ofReal (by linarith), nsmul_eq_mul, Nat.sub_zero, Nat.cast_sub (by omega)]
+  push_cast; ring
+
+/-- **Major arcs inside a pair of Bohr sets** (Tao, (3.37)). If `a vₖ = m g`, `a' v_l = m' g`
+in lowest terms and a prime-or-not `p` divides both numerators, there is `G ≠ 0` (Tao's `g/b`,
+`b = lcm(a, a')`) with `B_p(G; η) ⊆ B(vₖ; |m| a' η) ∩ B(v_l; |m'| a η)`. -/
+theorem majorArc_subset_pair {g vk vl a a' m m' : ℤ} (hg : g ≠ 0) (ha : 0 < a) (ha' : 0 < a')
+    (hc : IsCoprime a m) (hc' : IsCoprime a' m') (hk : a * vk = m * g) (hl : a' * vl = m' * g)
+    {p : ℕ} (hp : 0 < p) (hpm : (p : ℤ) ∣ m) (hpm' : (p : ℤ) ∣ m') (η : ℝ) (hη : 0 ≤ η) :
+    ∃ G : ℤ, G ≠ 0 ∧
+      majorArc G p η ⊆ bohr vk (|(m : ℝ)| * a' * η) ∩ bohr vl (|(m' : ℝ)| * a * η) := by
+  have hag : a ∣ g := hc.dvd_of_dvd_mul_left ⟨vk, by rw [← hk]⟩
+  have hag' : a' ∣ g := hc'.dvd_of_dvd_mul_left ⟨vl, by rw [← hl]⟩
+  obtain ⟨G, hG⟩ := lcm_dvd hag hag'
+  obtain ⟨r, hr⟩ := dvd_lcm_left a a'
+  obtain ⟨r', hr'⟩ := dvd_lcm_right a a'
+  have hb : lcm a a' ∣ a * a' := lcm_dvd (dvd_mul_right a a') (dvd_mul_left a' a)
+  have hG0 : G ≠ 0 := by rintro rfl; simp at hG; exact hg hG
+  have hrd : r ∣ a' := by
+    obtain ⟨s, hs⟩ := hb
+    exact ⟨s, mul_left_cancel₀ ha.ne' (by rw [hs, hr]; ring)⟩
+  have hrd' : r' ∣ a := by
+    obtain ⟨s, hs⟩ := hb
+    exact ⟨s, mul_left_cancel₀ ha'.ne' (by rw [mul_comm a' a, hs, hr']; ring)⟩
+  have hrb : |r| ≤ a' := Int.le_of_dvd ha' ((abs_dvd _ _).2 hrd)
+  have hrb' : |r'| ≤ a := Int.le_of_dvd ha ((abs_dvd _ _).2 hrd')
+  obtain ⟨q, hq⟩ := hpm
+  obtain ⟨q', hq'⟩ := hpm'
+  have hvk : vk = (q * r) * (p * G) := by
+    refine mul_left_cancel₀ ha.ne' ?_
+    rw [hk, hG, hr, hq]; ring
+  have hvl : vl = (q' * r') * (p * G) := by
+    refine mul_left_cancel₀ ha'.ne' ?_
+    rw [hl, hG, hr', hq']; ring
+  refine ⟨G, hG0, fun t ht => ⟨?_, ?_⟩⟩
+  · refine bohr_mono _ ?_ (majorArc_subset hp hvk ht)
+    have : |((q * r : ℤ) : ℝ)| * p = |(m : ℝ)| * |(r : ℝ)| := by
+      rw [hq]; push_cast; simp only [abs_mul, Nat.abs_cast]; ring
+    rw [this, mul_assoc, mul_assoc]
+    gcongr
+    rw [← Int.cast_abs]; exact_mod_cast hrb
+  · refine bohr_mono _ ?_ (majorArc_subset hp hvl ht)
+    have : |((q' * r' : ℤ) : ℝ)| * p = |(m' : ℝ)| * |(r' : ℝ)| := by
+      rw [hq']; push_cast; simp only [abs_mul, Nat.abs_cast]; ring
+    rw [this, mul_assoc, mul_assoc]
+    gcongr
+    rw [← Int.cast_abs]; exact_mod_cast hrb'
+
+/-- **Shared factor ⇒ large overlap** (Tao's set `K₂`, (3.37)). In the setting of
+`majorArc_subset_pair`, if `|m| a' η ≤ δ`, `|m'| a η ≤ δ` and `2ηp < 1`, then
+`m(B(vₖ; δ) ∩ B(v_l; δ)) ≥ 2 (p - 1) η`. -/
+theorem m2_ge_of_common_factor {g vk vl a a' m m' : ℤ} (hg : g ≠ 0) (ha : 0 < a)
+    (ha' : 0 < a') (hc : IsCoprime a m) (hc' : IsCoprime a' m') (hk : a * vk = m * g)
+    (hl : a' * vl = m' * g) {p : ℕ} (hp : 0 < p) (hpm : (p : ℤ) ∣ m) (hpm' : (p : ℤ) ∣ m')
+    {η δ : ℝ} (hη : 0 ≤ η) (hηp : 2 * η * p < 1) (hk' : |(m : ℝ)| * a' * η ≤ δ)
+    (hl' : |(m' : ℝ)| * a * η ≤ δ) :
+    2 * ((p : ℝ) - 1) * η ≤ (volume : Measure T).real (bohr vk δ ∩ bohr vl δ) := by
+  obtain ⟨G, hG, hsub⟩ := majorArc_subset_pair hg ha ha' hc hc' hk hl hp hpm hpm' η hη
+  rw [← measureReal_majorArc hG hp hη hηp]
+  refine measureReal_mono (hsub.trans (Set.inter_subset_inter (bohr_mono _ hk')
+    (bohr_mono _ hl'))) (measure_ne_top _ _)
+
+/-- **Unpartnered indices are few** (Tao's `-1` terms after (3.37)). Among the indices whose key
+has a factor `p ∈ P`, all but at most `#P` share such a factor with another index of `S`. -/
+theorem card_le_partnered_add {ι : Type*} [DecidableEq ι] (S : Finset ι) (P : Finset ℕ)
+    (key : ι → ℤ) :
+    (S.filter fun k => ∃ p ∈ P, (p : ℤ) ∣ key k).card ≤
+      (S.filter fun k => ∃ p ∈ P, (p : ℤ) ∣ key k ∧ ∃ l ∈ S, l ≠ k ∧ (p : ℤ) ∣ key l).card
+        + P.card := by
+  classical
+  set A := S.filter fun k => ∃ p ∈ P, (p : ℤ) ∣ key k
+  set U := S.filter fun k => ∃ p ∈ P, (p : ℤ) ∣ key k ∧ ∃ l ∈ S, l ≠ k ∧ (p : ℤ) ∣ key l
+  have hsplit : A ⊆ U ∪ (A \ U) := by
+    intro x hx; by_cases h : x ∈ U
+    · exact Finset.mem_union_left _ h
+    · exact Finset.mem_union_right _ (Finset.mem_sdiff.2 ⟨hx, h⟩)
+  have hcard : (A \ U).card ≤ P.card := by
+    let f : ι → ℕ := fun k => if h : ∃ p ∈ P, (p : ℤ) ∣ key k then h.choose else 0
+    have hf : ∀ k ∈ A, f k ∈ P ∧ (f k : ℤ) ∣ key k := by
+      intro k hk
+      have h : ∃ p ∈ P, (p : ℤ) ∣ key k := (Finset.mem_filter.1 hk).2
+      simp only [f, h, ↓reduceDIte]
+      exact h.choose_spec
+    refine Finset.card_le_card_of_injOn f (fun k hk => (hf k (Finset.mem_sdiff.1 hk).1).1) ?_
+    intro k hk k' hk' hkk
+    simp only [Finset.coe_sdiff, Set.mem_sdiff, Finset.mem_coe] at hk hk'
+    by_contra hne
+    obtain ⟨hpk, hdk⟩ := hf k hk.1
+    obtain ⟨-, hdk'⟩ := hf k' hk'.1
+    apply hk.2
+    refine Finset.mem_filter.2 ⟨(Finset.mem_filter.1 hk.1).1, f k, hpk, hdk, k',
+      (Finset.mem_filter.1 hk'.1).1, Ne.symm hne, ?_⟩
+    rw [hkk]; exact hdk'
+  calc A.card ≤ (U ∪ (A \ U)).card := Finset.card_le_card hsplit
+    _ ≤ U.card + (A \ U).card := Finset.card_union_le _ _
+    _ ≤ U.card + P.card := by omega
+
+end UnionBound
 
 /-- Every tuple of distinct nonzero velocities has `deltaTuple v ≥ taoBound c n`, given
 `TaoCore c`. -/
