@@ -5,14 +5,54 @@ project:
   name: "Hooley's Theorem on Artin's Primitive Root Conjecture under ERH"
   description: >-
     Complete, sorry-free Lean 4.35.0 / Mathlib formalization of all four ERH-conditional density
-    theorems for Artin's conjecture on primitive roots in `google-deepmind/formal-conjectures`
+    theorems for Artin's conjecture on primitive roots from `google-deepmind/formal-conjectures`
     (`FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @
-    `18f6ef9d92b92f79bfa97afddfd781152d51db89`). Proves the unconditional analytic continuation and
-    functional equation of the Dedekind zeta function of every number field `K` (via multidimensional
-    Gaussian lattice Poisson summation and Hecke theta functions), a zero-Hadamard
-    Borel–Carathéodory + 2nd-order Cesàro Perron effective explicit formula for `ψ_K(x)` under
-    verbatim `ERH.ExtendedRiemannHypothesis`, Kummer field degrees, conductors, discriminants,
-    complete prime splitting, Selberg-sieve Brun–Titchmarsh, and Hooley's four-range sieve assembly.
+    `18f6ef9d92b92f79bfa97afddfd781152d51db89`), with zero unproved seams.
+
+    Common definitions and hypothesis: For an integer `a : ℤ`, let `S a` be the set of primes `p`
+    such that `a` is a primitive root modulo `p` (i.e., `orderOf (a : ZMod p) = p - 1`). All four
+    theorems measure asymptotic density *relative to the set of all primes*:
+    `(S a).HasDensity α {p | p.Prime}` means `((S a ∩ {p | p.Prime}) ∩ Iio b).ncard /
+    ({p | p.Prime} ∩ Iio b).ncard → α` as `b → ∞`. All four theorems share the common ERH
+    hypothesis `HooleyHypothesis a`, which assumes `ERH.ExtendedRiemannHypothesis K` for the
+    Kummer splitting field `K = SplittingField (X ^ k - C (a : ℚ))` = `ℚ(ζ_k, a^(1/k))` over `ℚ`
+    for every squarefree natural number `k` (meaning every zero `s` with `0 < s.re < 1` of any
+    analytic continuation `Z : ℂ → ℂ` of `NumberField.dedekindZeta K` holomorphic on `ℂ \ {1}`
+    satisfies `s.re = 1 / 2`). Unconditional analytic continuation of `ζ_K(s)` to `ℂ \ {1}` is
+    proved for every `[NumberField K]`, ensuring `HooleyHypothesis a` is non-vacuous.
+
+    Plain-language account of all four compared theorems, their domains, exclusions, and correction
+    factors (where Artin's constant is `A = ∏_{p prime} (1 - 1 / (p * (p - 1)))`):
+    (1) `conditional_artin_primitive_roots.parts.i` (Positive relative prime density): for every
+    integer `a : ℤ` that is *not a perfect square* (`¬IsSquare a`) and *not equal to `-1`*
+    (`a ≠ -1`), assuming `HooleyHypothesis a`, there exists `x > 0` such that `S a` has relative
+    prime density `x`. (Exclusions of squares and `-1` are necessary because `S a ⊆ {2, 3}` has
+    relative prime density `0` in those cases.)
+    (2) `conditional_artin_primitive_roots.parts.ii` (Exact density = Artin's constant): for
+    integers `a, a_0, b : ℤ` with `a = a_0 * b ^ 2` where `a` is *not a perfect power*
+    (`∀ n : ℤ, ∀ m : ℕ, m ≠ 1 → a ≠ n ^ m`, excluding `0`, `±1`, squares, and all higher powers),
+    `a_0` is squarefree, and `a_0 ≢ 1 (mod 4)`, assuming `HooleyHypothesis a`, the relative prime
+    density of `S a` equals Artin's constant `A` with no power-correction or entanglement factors.
+    (3) `conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one`
+    (Exact density for odd powers with `b₀ ≢ 1 (mod 4)`): for natural numbers `a, m, b : ℕ` with
+    `a = b ^ m` where the base `b` is *free of proper powers* (`∀ u v : ℕ, 1 < u → b ≠ v ^ u`, so
+    `m` is the maximal power exponent of `a` and fixes the set of primes dividing `m`), `1 < m`,
+    `m` is odd, and the squarefree part `b₀ = b.squarefreePart` satisfies `b₀ ≢ 1 (mod 4)`,
+    assuming `HooleyHypothesis (a : ℤ)`, the relative prime density of `S (a : ℤ)` equals
+    `A * powCorrectionFactor m`, multiplying Artin's constant `A` by the odd-power correction
+    factor `powCorrectionFactor m = ∏_{p ∣ m} p(p - 2) / (p^2 - p - 1)` only (no entanglement
+    factor, because `b₀ ≢ 1 (mod 4)` avoids `ℚ(√b₀) ⊆ ℚ(ζ_{b₀})`).
+    (4) `conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one`
+    (Exact density for odd powers with `b₀ ≡ 1 (mod 4)`): for natural numbers `a, m, b : ℕ` with
+    `a = b ^ m` where the base `b` is *free of proper powers* (`∀ u v : ℕ, 1 < u → b ≠ v ^ u`, so
+    `m` is maximal), `1 < m`, `m` is odd, and `b₀ = b.squarefreePart` satisfies `b₀ ≡ 1 (mod 4)`,
+    assuming `HooleyHypothesis (a : ℤ)`, the relative prime density of `S (a : ℤ)` equals
+    `A * powCorrectionFactor m * entanglementFactor b m`, multiplying Artin's constant `A` by
+    *both* the odd-power correction factor `powCorrectionFactor m = ∏_{p ∣ m} p(p - 2) /
+    (p^2 - p - 1)` and the quadratic entanglement factor
+    `entanglementFactor b m = 1 - (∏_{p ∣ gcd(b₀, m)} 1 / (2 - p)) *
+    (∏_{p ∣ b₀, p ∤ m} 1 / (1 + p - p^2))`, accounting for the cyclotomic-quadratic intersection
+    `ℚ(√b₀) ⊆ ℚ(ζ_{b₀})` when `b₀ ≡ 1 (mod 4)`.
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -36,8 +76,9 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Proves positive prime density and the exact Artin constant / odd-power / entanglement
-      density formulas under `HooleyHypothesis a`.
+      Proves positive relative prime density for non-square `a ≠ -1`, exact density `A` for
+      non-power `a = a₀ b²` with `a₀ ≢ 1 (mod 4)`, and the exact power/entanglement density
+      formulas under `HooleyHypothesis a` (ERH for `ℚ(ζ_k, a^(1/k))`, `k` squarefree).
   - title: "Character sums for primitive root densities"
     authors:
       - "Hendrik W. Lenstra, Jr."
@@ -48,8 +89,9 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Matches the exact odd-power correction factor and quadratic entanglement factor in the two
-      power-variant density theorems.
+      Matches the exact odd-power correction factor `powCorrectionFactor m` (Eq. 1.2) and quadratic
+      entanglement factor `entanglementFactor b m` (Eq. 1.4) when `a = b^m` with `b` free of proper
+      powers and `m > 1` odd.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/18f6ef9d92b92f79bfa97afddfd781152d51db89/FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean"
@@ -64,10 +106,19 @@ related_formalizations:
 formalization:
   scope: >-
     Complete, sorry-free Lean 4.35.0 proof of all four `conditional_artin_primitive_roots.*`
-    density theorems purely from verbatim `HooleyHypothesis a`, including unconditional
-    analytic continuation and functional equation of `ζ_K(s)` for every `[NumberField K]`
-    (making `ERH.ExtendedRiemannHypothesis` non-vacuous), using only standard axioms
-    (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+    relative-prime-density theorems purely from `HooleyHypothesis a` (ERH for the Kummer splitting
+    fields `ℚ(ζ_k, a^(1/k))` of `X^k - a` over `ℚ` for all squarefree `k : ℕ`): (1) positive
+    relative prime density for integers `a` excluding perfect squares and `-1`; (2) exact density
+    `ArtinConstant` for non-power integers `a = a₀ b²` with squarefree `a₀ ≢ 1 (mod 4)` (no
+    correction factors); (3) exact density `ArtinConstant * powCorrectionFactor m` for natural
+    numbers `a = b^m` with `b` free of proper powers, odd `m > 1`, and `b.squarefreePart ≢ 1
+    (mod 4)`; and (4) exact density `ArtinConstant * powCorrectionFactor m * entanglementFactor b m`
+    for natural numbers `a = b^m` with `b` free of proper powers, odd `m > 1`, and
+    `b.squarefreePart ≡ 1 (mod 4)`. Includes unconditional analytic continuation and functional
+    equation of `ζ_K(s)` for every `[NumberField K]` (making `ERH.ExtendedRiemannHypothesis`
+    non-vacuous), using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero
+    `native_decide`. See also `Palomar/ArtinPrimitiveRootsERH/README.md` for the full theorem-by-theorem
+    plain-language account.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -109,26 +160,57 @@ review:
 alignment:
   namespace: "ArtinPrimitiveRootsConjecture"
   statements:
-    - source: "Hooley (1967): positive density of primes with primitive root `a` under ERH"
+    - source: >-
+        Hooley (1967): For any integer `a` that is not a perfect square and `a ≠ -1`, assuming ERH
+        for the Kummer splitting fields `ℚ(ζ_k, a^(1/k))` (`k` squarefree), `S(a)` has positive
+        asymptotic density relative to the set of primes.
       lean: "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.i"
       module: "FormalConjecturesProofs.ArtinPrimitiveRootsERHFC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`."
-    - source: "Hooley (1967): density equals Artin's constant for non-power `a` with `a₀ ≢ 1 (mod 4)`"
+      note: >-
+        Domain `a : ℤ`; exclusions `¬IsSquare a` and `a ≠ -1` (since squares and `-1` give
+        `S a ⊆ {2, 3}`, relative prime density `0`); conclusion `∃ x > 0, (S a).HasDensity x
+        {p | p.Prime}`. Exact match to `FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean`
+        @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`.
+    - source: >-
+        Hooley (1967): For integers `a = a₀ b²` where `a` is not a perfect power (`∀ n m, m ≠ 1 →
+        a ≠ n^m`), `a₀` is squarefree, and `a₀ ≢ 1 (mod 4)`, assuming ERH for `ℚ(ζ_k, a^(1/k))`
+        (`k` squarefree), `S(a)` has relative prime density equal to Artin's constant `A` (no
+        correction factors).
       lean: "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii"
       module: "FormalConjecturesProofs.ArtinPrimitiveRootsERHFC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`."
-    - source: "Hooley (1967) / LMS (2014): density for odd power `a = b^m` with `b₀ ≢ 1 (mod 4)`"
+      note: >-
+        Domain `a a_0 b : ℤ` with `a = a_0 * b^2`, `∀ n m, m ≠ 1 → a ≠ n^m`, `Squarefree a_0`,
+        `¬a_0 ≡ 1 [ZMOD 4]`; relative prime density equals pure `ArtinConstant = ∏_p (1 - 1/(p(p-1)))`
+        with neither power-correction nor entanglement factor. Exact match to upstream @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`.
+    - source: >-
+        Hooley (1967) / LMS (2014, Eq. 1.2): For natural numbers `a = b^m` where `b` is free of
+        proper powers (`∀ u v, 1 < u → b ≠ v^u`, so `m` is maximal), `m > 1` is odd, and
+        `b₀ = b.squarefreePart ≢ 1 (mod 4)`, assuming ERH for `ℚ(ζ_k, a^(1/k))` (`k` squarefree),
+        `S(a)` has relative prime density `A * ∏_{p ∣ m} p(p - 2) / (p^2 - p - 1)`.
       lean: "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one"
       module: "FormalConjecturesProofs.ArtinPrimitiveRootsERHFC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`."
-    - source: "Hooley (1967) / LMS (2014): density for odd power `a = b^m` with `b₀ ≡ 1 (mod 4)`"
+      note: >-
+        Domain `a m b : ℕ` with `a = b^m`, `∀ u v, 1 < u → b ≠ v^u` (pinning down the maximal
+        exponent `m` and hence the exact primes `p ∣ m` in the correction product), `1 < m`,
+        `Odd m`, `¬ b.squarefreePart ≡ 1 [MOD 4]`; multiplies `ArtinConstant` by `powCorrectionFactor m`
+        only (no entanglement factor since `b₀ ≢ 1 (mod 4)`). Exact match to upstream @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`.
+    - source: >-
+        Hooley (1967) / LMS (2014, Eqs. 1.2 & 1.4): For natural numbers `a = b^m` where `b` is free
+        of proper powers (`∀ u v, 1 < u → b ≠ v^u`, so `m` is maximal), `m > 1` is odd, and
+        `b₀ = b.squarefreePart ≡ 1 (mod 4)`, assuming ERH for `ℚ(ζ_k, a^(1/k))` (`k` squarefree),
+        `S(a)` has relative prime density `A * powCorrectionFactor m * entanglementFactor b m`.
       lean: "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one"
       module: "FormalConjecturesProofs.ArtinPrimitiveRootsERHFC"
       status: "proved"
-      note: "Exact match to `FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`."
+      note: >-
+        Domain `a m b : ℕ` with `a = b^m`, `∀ u v, 1 < u → b ≠ v^u` (ensuring `m` is maximal),
+        `1 < m`, `Odd m`, `b.squarefreePart ≡ 1 [MOD 4]`; multiplies `ArtinConstant` by both
+        `powCorrectionFactor m = ∏_{p ∣ m} p(p-2)/(p^2-p-1)` and `entanglementFactor b m =
+        1 - (∏_{p ∣ gcd(b₀, m)} 1/(2-p)) * (∏_{p ∣ b₀, p ∤ m} 1/(1+p-p^2))`, accounting for
+        `ℚ(√b₀) ⊆ ℚ(ζ_{b₀})`. Exact match to upstream @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`.
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
