@@ -130,6 +130,31 @@ theorem localSeries_zeta_mul {q : ℕ} (hq : q.Prime) :
     ext k; simp [natCoe_apply, zeta_apply, hq.ne_zero]
   rw [this]; simpa using geom_mul 1
 
+theorem charFun_LSeries {N : ℕ} (χ : DirichletCharacter ℂ N) (s : ℂ) :
+    LSeries (⇑(charFun χ)) s = LSeries (fun n => χ n) s :=
+  LSeries_congr (fun hn => charFun_apply χ hn) s
+
+theorem charFun_LSeriesSummable {N : ℕ} (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : 1 < s.re) :
+    LSeriesSummable (⇑(charFun χ)) s :=
+  (LSeriesSummable_congr s (fun hn => charFun_apply χ hn)).mpr
+    (DirichletCharacter.LSeriesSummable_of_one_lt_re χ hs)
+
+open ArithmeticFunction in
+theorem LSeries_prod_charFun {N : ℕ} [NeZero N] {s : ℂ} (hs : 1 < s.re) (T : Finset (DirichletCharacter ℂ N)) :
+    LSeriesSummable (⇑(∏ χ ∈ T, charFun χ)) s ∧
+      LSeries (⇑(∏ χ ∈ T, charFun χ)) s = ∏ χ ∈ T, χ.LFunction s := by
+  classical
+  induction T using Finset.induction_on with
+  | empty =>
+    have h1 : (⇑(1 : ArithmeticFunction ℂ)) = LSeries.delta := one_eq_delta
+    rw [prod_empty, prod_empty, h1, LSeries_delta, Pi.one_apply]
+    refine ⟨(hasSum_single 1 fun n hn => ?_).summable, rfl⟩
+    simp [LSeries.term_delta, hn]
+  | insert χ T hχ ih =>
+    rw [prod_insert hχ, prod_insert hχ, LSeries_mul' (charFun_LSeriesSummable χ hs) ih.1, ih.2,
+      charFun_LSeries, DirichletCharacter.LFunction_eq_LSeries χ hs]
+    exact ⟨LSeriesSummable_mul (charFun_LSeriesSummable χ hs) ih.1, rfl⟩
+
 /-! ## Characters mod `p` evaluated at a unit -/
 
 theorem prod_one_sub_root_mul_X {f : ℕ} (hf : 0 < f) :
@@ -526,23 +551,129 @@ theorem localSeries_idealCount_mul_prod {q : ℕ} (hq : q.Prime) :
 
 variable (p : ℕ) [hp : Fact p.Prime] [IsCyclotomicExtension {p} ℚ K]
 
+theorem prod_primesOver_of_ne {q : ℕ} (hq : q.Prime) (hqp : q ≠ p) :
+    ∏ P ∈ IsDedekindDomain.primesOverFinset (span {(q : ℤ)}) (𝓞 K), (1 - X ^ P.inertiaDeg ℤ : ℂ⟦X⟧) =
+      (1 - X ^ orderOf (q : ZMod p)) ^ ((p - 1) / orderOf (q : ZMod p)) := by
+  have : Fact q.Prime := ⟨hq⟩
+  have := span_isMaximal hq
+  have hnd : ¬ q ∣ p := fun h => hqp ((Nat.prime_dvd_prime_iff_eq hq hp.out).mp h)
+  have hf : ∀ P ∈ IsDedekindDomain.primesOverFinset (span {(q : ℤ)}) (𝓞 K),
+      P.inertiaDeg ℤ = orderOf (q : ZMod p) := by
+    intro P hP
+    rw [IsDedekindDomain.mem_primesOverFinset_iff (span_ne_bot hq)] at hP
+    have := hP.1
+    have := hP.2
+    exact IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd q K P hnd
+  rw [prod_congr rfl (fun P hP => by rw [hf P hP]), prod_const]
+  congr 1
+  have : IsGalois ℚ K := IsCyclotomicExtension.isGalois {p} ℚ K
+  have h_main := ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn (span {(q : ℤ)}) (𝓞 K)
+    Gal(K/ℚ)
+  rw [IsCyclotomicExtension.Rat.ramificationIdxIn_eq_of_not_dvd q K hnd,
+    IsCyclotomicExtension.Rat.inertiaDegIn_eq_of_not_dvd q K hnd, one_mul,
+    IsGaloisGroup.card_eq_finrank Gal(K/ℚ) ℚ K, IsCyclotomicExtension.Rat.finrank p K,
+    Nat.totient_prime hp.out, ← IsDedekindDomain.coe_primesOverFinset (span_ne_bot hq),
+    Set.ncard_coe_finset] at h_main
+  have hpos : 0 < orderOf (q : ZMod p) := by
+    have hcop : q.Coprime p := (Nat.coprime_primes hq hp.out).mpr hqp
+    rw [← ZMod.coe_unitOfCoprime q hcop, orderOf_units]
+    exact orderOf_pos _
+  exact (Nat.div_eq_of_eq_mul_left hpos h_main.symm).symm
+
+theorem prod_primesOver_self :
+    ∏ P ∈ IsDedekindDomain.primesOverFinset (span {(p : ℤ)}) (𝓞 K), (1 - X ^ P.inertiaDeg ℤ : ℂ⟦X⟧) =
+      1 - X := by
+  have := span_isMaximal hp.out
+  have hf : ∀ P ∈ IsDedekindDomain.primesOverFinset (span {(p : ℤ)}) (𝓞 K),
+      P.inertiaDeg ℤ = 1 := by
+    intro P hP
+    rw [IsDedekindDomain.mem_primesOverFinset_iff (span_ne_bot hp.out)] at hP
+    have := hP.1
+    have := hP.2
+    exact IsCyclotomicExtension.Rat.inertiaDeg_eq_of_prime p K P
+  rw [prod_congr rfl (fun P hP => by rw [hf P hP]), prod_const, pow_one]
+  have h := IsCyclotomicExtension.Rat.ncard_primesOver_of_prime p K
+  rw [← IsDedekindDomain.coe_primesOverFinset (span_ne_bot hp.out), Set.ncard_coe_finset] at h
+  rw [h, pow_one]
+
 /-- The local identity at every prime `q`, in arithmetic-function form:
 `idealCount K = ζ * ∏_{χ ≠ 1} χ`. -/
 theorem idealCount_eq_zeta_mul_prod :
     idealCount K = (ζ : ArithmeticFunction ℂ) *
       ∏ χ ∈ (Finset.univ.erase (1 : DirichletCharacter ℂ p)), charFun χ := by
-  sorry
+  classical
+  have hR : ((ζ : ArithmeticFunction ℂ) *
+      ∏ χ ∈ (Finset.univ.erase (1 : DirichletCharacter ℂ p)), charFun χ).IsMultiplicative :=
+    isMultiplicative_zeta.natCast.mul
+      (isMultiplicative_finsetProd _ _ fun χ _ => charFun_isMultiplicative χ)
+  refine eq_of_localSeries_eq (idealCount_isMultiplicative K) hR fun q hq => ?_
+  have cancel : ∀ {a b w : ℂ⟦X⟧}, a * w = 1 → b * w = 1 → a = b := by
+    intro a b w ha hb
+    calc a = a * (b * w) := by rw [hb, mul_one]
+      _ = b * (a * w) := by ring
+      _ = b := by rw [ha, mul_one]
+  have hI := localSeries_idealCount_mul_prod K hq
+  rw [localSeries_mul hq, localSeries_prod hq]
+  by_cases hqp : q = p
+  · subst hqp
+    rw [prod_primesOver_self K q] at hI
+    refine cancel hI ?_
+    have hχ : ∀ χ : DirichletCharacter ℂ q, localSeries q (charFun χ) = 1 := by
+      intro χ
+      have h := localSeries_charFun_mul hq χ
+      rwa [ZMod.natCast_self, MulChar.map_zero, _root_.map_zero, zero_mul, sub_zero, mul_one] at h
+    rw [prod_congr rfl (fun χ _ => hχ χ), prod_const_one, mul_one]
+    exact localSeries_zeta_mul hq
+  · have hcop : q.Coprime p := (Nat.coprime_primes hq hp.out).mpr hqp
+    set u := ZMod.unitOfCoprime q hcop
+    have hu : (u : ZMod p) = q := ZMod.coe_unitOfCoprime q hcop
+    rw [prod_primesOver_of_ne K p hq hqp, ← hu, orderOf_units, ← prod_one_sub_char_mul_X p u] at hI
+    refine cancel hI ?_
+    rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ (1 : DirichletCharacter ℂ p)),
+      MulChar.one_apply_coe, map_one, one_mul]
+    rw [show ∀ A B C' : ℂ⟦X⟧, A * B * ((1 - X) * C') = (A * (1 - X)) * (B * C') from
+      fun A B C' => by ring, ← prod_mul_distrib, localSeries_zeta_mul hq, one_mul]
+    refine prod_eq_one fun χ _ => ?_
+    rw [hu]
+    exact localSeries_charFun_mul hq χ
 
 /-- **K4.** For `K = ℚ(ζ_p)` and `Re s > 1`, `ζ_K(s) = ζ(s) · ∏_{χ ≠ 1} L(s, χ)`. -/
 theorem dedekindZeta_eq_riemannZeta_mul_prod_LFunction {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s = riemannZeta s *
       ∏ χ ∈ (Finset.univ.erase (1 : DirichletCharacter ℂ p)), χ.LFunction s := by
-  sorry
+  have hP := LSeries_prod_charFun hs (Finset.univ.erase (1 : DirichletCharacter ℂ p))
+  have hzeta : (⇑(ζ : ArithmeticFunction ℂ)) = fun n => ((ζ n : ℕ) : ℂ) :=
+    funext fun _ => natCoe_apply
+  have hz : LSeriesSummable (⇑(ζ : ArithmeticFunction ℂ)) s := by
+    rw [hzeta]; exact LSeriesSummable_zeta_iff.mpr hs
+  calc dedekindZeta K s = LSeries (⇑(idealCount K)) s := (LSeries_idealCount K s).symm
+    _ = LSeries (⇑((ζ : ArithmeticFunction ℂ) *
+          ∏ χ ∈ (Finset.univ.erase (1 : DirichletCharacter ℂ p)), charFun χ)) s := by
+        rw [idealCount_eq_zeta_mul_prod K p]
+    _ = LSeries (⇑(ζ : ArithmeticFunction ℂ)) s * LSeries (⇑(∏ χ ∈ (Finset.univ.erase
+          (1 : DirichletCharacter ℂ p)), charFun χ)) s := LSeries_mul' hz hP.1
+    _ = _ := by rw [hP.2, hzeta, LSeries_zeta_eq_riemannZeta hs]
 
 /-- **K4**, all characters: `ζ_K(s) = (1 - p^{-s})⁻¹ · ∏_χ L(s, χ)` for `Re s > 1`. -/
 theorem dedekindZeta_eq_prod_LFunction {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s = (1 - (p : ℂ) ^ (-s))⁻¹ *
       ∏ χ : DirichletCharacter ℂ p, χ.LFunction s := by
-  sorry
+  classical
+  rw [dedekindZeta_eq_riemannZeta_mul_prod_LFunction K p hs,
+    ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ (1 : DirichletCharacter ℂ p)),
+    ← mul_assoc]
+  congr 1
+  have hs1 : s ≠ 1 := by rintro rfl; simp at hs
+  have hne : (1 : ℂ) - (p : ℂ) ^ (-s) ≠ 0 := by
+    intro h
+    have h1 : ‖(p : ℂ) ^ (-s)‖ = 1 := by rw [← sub_eq_zero.mp h, norm_one]
+    rw [Complex.norm_natCast_cpow_of_pos hp.out.pos, Complex.neg_re] at h1
+    have : (p : ℝ) ^ (-s.re) < 1 :=
+      Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast hp.out.one_lt) (by linarith)
+    linarith
+  have hL := DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta (N := p) hs1
+  rw [Nat.Prime.primeFactors hp.out, Finset.prod_singleton] at hL
+  rw [show DirichletCharacter.LFunction (1 : DirichletCharacter ℂ p) s = _ from hL, ← mul_assoc,
+    inv_mul_cancel₀ hne, one_mul]
 
 end CyclotomicZetaFC
