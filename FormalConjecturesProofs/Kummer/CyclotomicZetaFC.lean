@@ -352,12 +352,175 @@ theorem idealCount_isMultiplicative : (idealCount K).IsMultiplicative := by
   rw [idealCount_apply K (mul_ne_zero hm hn), idealCount_apply K hm, idealCount_apply K hn,
     card_absNorm_mul hmn hm hn, Nat.cast_mul]
 
+section localIdeal
+
+variable {K}
+
+/-- Ideals of norm `q^k` all of whose prime divisors lie in `S`. -/
+def suppSet (q : ℕ) (S : Finset (Ideal (𝓞 K))) (k : ℕ) : Set (Ideal (𝓞 K)) :=
+  {I | absNorm I = q ^ k ∧ ∀ Q : Ideal (𝓞 K), Q.IsPrime → I ≤ Q → Q ∈ S}
+
+theorem suppSet_finite (q : ℕ) (S : Finset (Ideal (𝓞 K))) (k : ℕ) : (suppSet q S k).Finite :=
+  (finite_setOfPred_absNorm_eq (q ^ k)).subset fun _ h => h.1
+
+theorem suppSet_empty {q : ℕ} (hq : 1 < q) (k : ℕ) :
+    (suppSet q (∅ : Finset (Ideal (𝓞 K))) k).ncard = if k = 0 then 1 else 0 := by
+  have h : suppSet q (∅ : Finset (Ideal (𝓞 K))) k = if k = 0 then {⊤} else ∅ := by
+    ext I
+    simp only [suppSet, Finset.notMem_empty, imp_false, Set.mem_ofPred_eq]
+    constructor
+    · rintro ⟨hI, hQ⟩
+      have hI' : I = ⊤ := by
+        by_contra hne
+        obtain ⟨M, hM, hIM⟩ := exists_le_maximal I hne
+        exact hQ M hM.isPrime hIM
+      subst hI'
+      rw [absNorm_top] at hI
+      have hk : k = 0 := by
+        by_contra hk
+        exact (Nat.one_lt_pow hk hq).ne' hI.symm
+      simp [hk]
+    · split_ifs with hk
+      · rintro rfl
+        exact ⟨by simp [hk], fun Q hQ hle => hQ.ne_top (top_le_iff.mp hle)⟩
+      · simp
+  rw [h]
+  split_ifs <;> simp
+
+theorem suppSet_insert {q : ℕ} (hq : 1 < q) {S : Finset (Ideal (𝓞 K))} {P : Ideal (𝓞 K)}
+    (hP : P.IsMaximal) (hPS : P ∉ S) {e : ℕ} (he : absNorm P = q ^ e) (k : ℕ) :
+    (suppSet q (insert P S) k).ncard =
+      (suppSet q S k).ncard + if e ≤ k then (suppSet q (insert P S) (k - e)).ncard else 0 := by
+  classical
+  have hP0 : P ≠ ⊥ := by
+    intro h; rw [h, absNorm_bot] at he; exact (pow_pos (by omega) e).ne' he.symm
+  -- every element of the image lies under `P`
+  have hdisj : Disjoint (suppSet q S k)
+      ((P * ·) '' {J | absNorm J * q ^ e = q ^ k ∧
+        ∀ Q : Ideal (𝓞 K), Q.IsPrime → J ≤ Q → Q ∈ insert P S}) := by
+    rw [Set.disjoint_left]
+    rintro I ⟨_, hIS⟩ ⟨J, _, rfl⟩
+    exact hPS (hIS P hP.isPrime mul_le_left)
+  have hset : suppSet q (insert P S) k = suppSet q S k ∪
+      (P * ·) '' {J | absNorm J * q ^ e = q ^ k ∧
+        ∀ Q : Ideal (𝓞 K), Q.IsPrime → J ≤ Q → Q ∈ insert P S} := by
+    ext I
+    constructor
+    · rintro ⟨hI, hIS⟩
+      by_cases hIP : I ≤ P
+      · right
+        obtain ⟨J, rfl⟩ := Ideal.dvd_iff_le.mpr hIP
+        refine ⟨J, ⟨?_, fun Q hQ hJQ => hIS Q hQ (le_trans mul_le_right hJQ)⟩, rfl⟩
+        rw [← hI, map_mul, he, mul_comm]
+      · left
+        refine ⟨hI, fun Q hQ hIQ => ?_⟩
+        rcases Finset.mem_insert.mp (hIS Q hQ hIQ) with h | h
+        · exact absurd (h ▸ hIQ) hIP
+        · exact h
+    · rintro (⟨hI, hIS⟩ | ⟨J, ⟨hJ, hJS⟩, rfl⟩)
+      · exact ⟨hI, fun Q hQ hIQ => Finset.mem_insert_of_mem (hIS Q hQ hIQ)⟩
+      · refine ⟨by rw [map_mul, he, mul_comm, hJ], fun Q hQ hPJQ => ?_⟩
+        rcases hQ.mul_le.mp hPJQ with h | h
+        · rw [hP.eq_of_le hQ.ne_top h]; exact Finset.mem_insert_self _ _
+        · exact hJS Q hQ h
+  have hnorm : ∀ J : Ideal (𝓞 K), absNorm J * q ^ e = q ^ k → e ≤ k ∧ absNorm J = q ^ (k - e) := by
+    intro J hJ
+    have hek : e ≤ k := (Nat.pow_dvd_pow_iff_le_right hq).mp ⟨absNorm J, by rw [← hJ, mul_comm]⟩
+    refine ⟨hek, Nat.eq_of_mul_eq_mul_right (pow_pos (by omega : 0 < q) e) ?_⟩
+    rw [hJ, ← pow_add, Nat.sub_add_cancel hek]
+  have hU : {J : Ideal (𝓞 K) | absNorm J * q ^ e = q ^ k ∧
+      ∀ Q : Ideal (𝓞 K), Q.IsPrime → J ≤ Q → Q ∈ insert P S} =
+      if e ≤ k then suppSet q (insert P S) (k - e) else ∅ := by
+    ext J
+    split_ifs with hek
+    · constructor
+      · rintro ⟨hJ, hJS⟩; exact ⟨(hnorm J hJ).2, hJS⟩
+      · rintro ⟨hJ, hJS⟩
+        refine ⟨?_, hJS⟩
+        rw [hJ, ← pow_add, Nat.sub_add_cancel hek]
+    · simp only [Set.mem_empty_iff_false, iff_false]
+      rintro ⟨hJ, -⟩
+      exact hek (hnorm J hJ).1
+  have hinj : Function.Injective (P * · : Ideal (𝓞 K) → Ideal (𝓞 K)) :=
+    fun _ _ h => mul_left_cancel₀ hP0 h
+  rw [hset, Set.ncard_union_eq hdisj (suppSet_finite q S k)
+    ((suppSet_finite q (insert P S) (k - e)).subset ?_ |>.image _ |>.subset le_rfl),
+    Set.ncard_image_of_injective _ hinj]
+  · rw [hU]; split_ifs <;> simp
+  · rw [hU]; split_ifs
+    · exact le_rfl
+    · exact Set.empty_subset _
+
+theorem suppSeries_mul_prod {q : ℕ} (hq : 1 < q) (S : Finset (Ideal (𝓞 K)))
+    (e : Ideal (𝓞 K) → ℕ) (hS : ∀ P ∈ S, P.IsMaximal ∧ absNorm P = q ^ e P) :
+    PowerSeries.mk (fun k => ((suppSet q S k).ncard : ℂ)) * ∏ P ∈ S, (1 - X ^ e P) = 1 := by
+  classical
+  induction S using Finset.induction_on with
+  | empty =>
+    rw [Finset.prod_empty, mul_one]
+    ext k
+    simp [suppSet_empty hq, coeff_one]
+  | insert P S hPS ih =>
+    obtain ⟨hPm, hPe⟩ := hS P (Finset.mem_insert_self P S)
+    have ih' := ih fun Q hQ => hS Q (Finset.mem_insert_of_mem hQ)
+    have hstep : PowerSeries.mk (fun k => ((suppSet q (insert P S) k).ncard : ℂ)) * (1 - X ^ e P) =
+        PowerSeries.mk (fun k => ((suppSet q S k).ncard : ℂ)) := by
+      ext k
+      rw [mul_sub, mul_one, map_sub, coeff_mul_X_pow', coeff_mk, coeff_mk, coeff_mk,
+        suppSet_insert hq hPm hPS hPe k]
+      split_ifs <;> push_cast <;> ring
+    rw [Finset.prod_insert hPS, ← mul_assoc, hstep, ih']
+
+theorem span_isMaximal {q : ℕ} (hq : q.Prime) : (span {(q : ℤ)}).IsMaximal :=
+  (Ideal.span_singleton_prime (by exact_mod_cast hq.ne_zero)).mpr
+    (Nat.prime_iff_prime_int.mp hq) |>.isMaximal (by simpa using hq.ne_zero)
+
+theorem span_ne_bot {q : ℕ} (hq : q.Prime) : span {(q : ℤ)} ≠ ⊥ := by
+  simpa using hq.ne_zero
+
+theorem mem_primesOverFinset_of_le {q : ℕ} (hq : q.Prime) {I Q : Ideal (𝓞 K)} {k : ℕ}
+    (hI : absNorm I = q ^ k) (hQ : Q.IsPrime) (hIQ : I ≤ Q) :
+    Q ∈ IsDedekindDomain.primesOverFinset (span {(q : ℤ)}) (𝓞 K) := by
+  have := span_isMaximal hq
+  rw [IsDedekindDomain.mem_primesOverFinset_iff (span_ne_bot hq)]
+  refine ⟨hQ, ⟨?_⟩⟩
+  have hqQ : (q : 𝓞 K) ∈ Q := by
+    have h := hIQ (absNorm_mem I)
+    rw [hI, Nat.cast_pow] at h
+    exact hQ.mem_of_pow_mem k h
+  have hle : span {(q : ℤ)} ≤ Q.under ℤ := by
+    rw [span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_comap]
+    simpa using hqQ
+  exact (span_isMaximal hq).eq_of_le (Ideal.IsPrime.under ℤ Q).ne_top hle
+
+end localIdeal
+
 /-- The local series of `idealCount K` at a prime `q` inverts `∏_{P | q} (1 - X^{f(P|q)})`. -/
 theorem localSeries_idealCount_mul_prod {q : ℕ} (hq : q.Prime) :
     localSeries q (idealCount K) *
       ∏ P ∈ IsDedekindDomain.primesOverFinset (span {(q : ℤ)}) (𝓞 K),
         (1 - X ^ P.inertiaDeg ℤ) = 1 := by
-  sorry
+  have := span_isMaximal hq
+  have hS : ∀ P ∈ IsDedekindDomain.primesOverFinset (span {(q : ℤ)}) (𝓞 K),
+      P.IsMaximal ∧ absNorm P = q ^ P.inertiaDeg ℤ := by
+    intro P hP
+    rw [IsDedekindDomain.mem_primesOverFinset_iff (span_ne_bot hq)] at hP
+    have := hP.1
+    have := hP.2
+    exact ⟨hP.1.isMaximal (ne_bot_of_mem_primesOver (span_ne_bot hq) hP),
+      (pow_inertiaDeg q P).symm⟩
+  have hloc : localSeries q (idealCount K) = PowerSeries.mk (fun k => ((suppSet q
+      (IsDedekindDomain.primesOverFinset (span {(q : ℤ)}) (𝓞 K)) k).ncard : ℂ)) := by
+    ext k
+    rw [localSeries, coeff_mk, coeff_mk, idealCount_apply K (pow_ne_zero k hq.ne_zero)]
+    have hset : suppSet q (IsDedekindDomain.primesOverFinset (span {(q : ℤ)}) (𝓞 K)) k =
+        {I : Ideal (𝓞 K) | absNorm I = q ^ k} := by
+      ext I
+      exact ⟨fun h => h.1, fun h => ⟨h, fun Q hQ hIQ => mem_primesOverFinset_of_le hq h hQ hIQ⟩⟩
+    rw [hset, ← Nat.card_coe_set_eq]
+    rfl
+  rw [hloc]
+  exact suppSeries_mul_prod hq.one_lt _ _ hS
 
 /-! ## The cyclotomic field `ℚ(ζ_p)` -/
 
