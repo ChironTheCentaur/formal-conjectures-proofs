@@ -483,6 +483,45 @@ theorem ramificationIdx_eq_one_of_ne {q : ℕ} (hq : q.Prime) (hqp : q ≠ p) (�
   have := (NumberField.not_dvd_discr_iff_forall_liesOver K⁺ (𝓞 K⁺) hq').mp hnd 𝔭 ‹_› ‹_›
   exact Ideal.ramificationIdx_eq_one 𝔭 ℤ
 
+/-- The local factor of `ζ_{K⁺}` at a prime `q ≠ p`:
+`∏_{𝔭 | q} (1 - X^{f(𝔭)}) = (1 - X^t)^{[K⁺:ℚ]/t}` with `t` the order of `q` mod `±1`. -/
+theorem prod_primesOver_real_of_ne (hp2 : p ≠ 2) {q : ℕ} (hq : q.Prime) (hqp : q ≠ p) :
+    ∏ P ∈ IsDedekindDomain.primesOverFinset (span {(q : ℤ)}) (𝓞 K⁺),
+      (1 - X ^ P.inertiaDeg ℤ : ℂ⟦X⟧) =
+    (1 - X ^ realOrder (ZMod.unitOfCoprime q ((Nat.coprime_primes hq hp.out).mpr hqp))) ^
+      (Nat.card ((ZMod p)ˣ ⧸ pmOne p) /
+        realOrder (ZMod.unitOfCoprime q ((Nat.coprime_primes hq hp.out).mpr hqp))) := by
+  classical
+  have := span_isMaximal hq
+  set u := ZMod.unitOfCoprime q ((Nat.coprime_primes hq hp.out).mpr hqp)
+  set T := IsDedekindDomain.primesOverFinset (span {(q : ℤ)}) (𝓞 K⁺)
+  have hmem : ∀ P, P ∈ T ↔ P.IsPrime ∧ P.LiesOver (span {(q : ℤ)}) := fun P =>
+    IsDedekindDomain.mem_primesOverFinset_iff (span_ne_bot hq) (𝓞 K⁺)
+  have hf : ∀ P ∈ T, P.inertiaDeg ℤ = realOrder u := by
+    intro P hP
+    obtain ⟨h1, h2⟩ := (hmem P).mp hP
+    exact inertiaDeg_eq_realOrder K p hq hqp P
+  rw [prod_congr rfl (fun P hP => by rw [hf P hP]), prod_const]
+  congr 1
+  -- count the primes with the fundamental identity
+  have hfin : ((span {(q : ℤ)}).primesOver (𝓞 K⁺)).Finite := by
+    rw [← IsDedekindDomain.coe_primesOverFinset (span_ne_bot hq)]; exact Finset.finite_toSet _
+  letI := hfin.fintype
+  have hsum := Ideal.sum_ramification_inertia_eq_finrank (span {(q : ℤ)}) (𝓞 K⁺)
+  have hterm : ∀ P : (span {(q : ℤ)}).primesOver (𝓞 K⁺),
+      P.1.ramificationIdx ℤ * P.1.inertiaDeg ℤ = realOrder u := by
+    intro P
+    have : P.1.IsPrime := P.2.1
+    have : P.1.LiesOver (span {(q : ℤ)}) := P.2.2
+    rw [ramificationIdx_eq_one_of_ne K p hq hqp P.1, one_mul,
+      inertiaDeg_eq_realOrder K p hq hqp P.1]
+  rw [Finset.sum_congr rfl (fun P _ => hterm P), Finset.sum_const, Finset.card_univ,
+    smul_eq_mul, RingOfIntegers.rank, finrank_real_eq_card K p hp2] at hsum
+  have hcard : Fintype.card ((span {(q : ℤ)}).primesOver (𝓞 K⁺)) = #T := by
+    rw [Fintype.card_eq_nat_card, Nat.card_coe_set_eq,
+      ← IsDedekindDomain.coe_primesOverFinset (span_ne_bot hq), Set.ncard_coe_finset]
+  rw [← hsum, hcard, Nat.mul_div_cancel _ (realOrder_pos u)]
+
 end real
 
 end RealCyclotomicZetaFC
