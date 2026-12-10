@@ -6,10 +6,12 @@ project:
   description: >-
     Complete, sorry-free Lean 4.35.0 / Mathlib formalization of five RH/ERH-conditional analytic
     number theory theorems with zero unproved seams: (1) `Mills.lower_bound_of_RH` (Caldwell–Cheng
-    2005), matching `FormalConjectures/Wikipedia/Mills.lean` verbatim from Mathlib's
-    `RiemannHypothesis`; and (2–5) effective Lagarias–Odlyzko-type counting and least-prime bounds
-    for completely split rational primes in any Galois number field `K/ℚ` under
-    `ERH.ExtendedRiemannHypothesis K`.
+    2005), matching the statement in `FormalConjectures/Wikipedia/Mills.lean` verbatim from
+    Mathlib's `RiemannHypothesis`, proved in `FormalConjecturesProofs.MillsCC05RH`; and (2–5)
+    explicit, looser effective counting and least-prime bounds in the spirit of Lagarias–Odlyzko
+    (1977, Theorem 1.1 and Corollary 1.2) restricted to the completely-split (identity) conjugacy
+    class in any Galois number field `K/ℚ` under `ERH.ExtendedRiemannHypothesis K`, with integer
+    cutoffs `x ∈ ℕ`, `x ≥ 2`.
 
     Definitions and hypotheses:
     - `Mills.IsMills A` means `∀ n : ℕ+, Prime ⌊A ^ (3 ^ (n : ℕ))⌋₊`; `Mills.IsMinMills A` means
@@ -22,28 +24,43 @@ project:
       `Re s = 1/2`.
     - For a Galois number field `K/ℚ`, `ChebotarevSplitERH.splitsCompletely K p` means `p` is a
       rational prime such that every prime ideal `P` of `𝓞 K` above `p` has `e(P|p) = 1` and
-      `f(P|p) = 1`; `splitPrimeCounting K x` counts such `p ≤ x`; `splitTheta K x` sums `log p`
-      over such `p ≤ x`.
+      `f(P|p) = 1`; for `x : ℕ`, `splitPrimeCounting K x` counts such `p ≤ x`, and
+      `splitTheta K x` sums `log p` over such `p ≤ x`.
 
     Plain-language account of all 5 compared theorems:
     (1) `Mills.lower_bound_of_RH` (conditional on Mathlib's `RiemannHypothesis`): for the minimal
-    Mills constant `A` (`IsMinMills A`), `1.3063778838 < A < 1.3063778839`. Proved by bridging
+    Mills constant `A` (`IsMinMills A`), `1.3063778838 < A < 1.3063778839`. Proved in
+    `FormalConjecturesProofs.MillsCC05RH` by bridging
     `RiemannHypothesis → ERH.ExtendedRiemannHypothesis ℚ`, applying the explicit Dedekind
     Chebyshev bound to obtain a prime in `(n^3, (n+1)^3 - 2]` for all `n ≥ 10^64`, and certifying
     the Mills primes `2, 11, 1361, 2521008887, P_5, P_6` via pure kernel Lucas/Proth certificates.
     (2) `ChebotarevSplitERH.abs_splitTheta_sub_le` (conditional on `ERH K`, for Galois `K/ℚ` and
-    `x ≥ 2`): `|θ_split(K, x) - x / [K:ℚ]| ≤ 2·10^7 √x ([K:ℚ] (log x)^4 + (log x)^3 log |d_K|)`.
+    every natural number `x ∈ ℕ` with `x ≥ 2`):
+    `|θ_split(K, x) - x / [K:ℚ]| ≤ 2·10^7 √x ([K:ℚ] (log x)^4 + (log x)^3 log |d_K|)`.
     (3) `ChebotarevSplitERH.abs_splitPrimeCounting_sub_integral_le` (conditional on `ERH K`, for
-    Galois `K/ℚ` and `x ≥ 2`): `|π_split(K, x) - ∫_2^x dt / ([K:ℚ] log t)| ≤ 5·10^7 √x ([K:ℚ]
-    (log x)^4 + (log x)^3 log |d_K|)`.
+    Galois `K/ℚ` and every natural number `x ∈ ℕ` with `x ≥ 2`):
+    `|π_split(K, x) - ∫_2^x dt / ([K:ℚ] log t)| ≤ 5·10^7 √x ([K:ℚ] (log x)^4 + (log x)^3 log |d_K|)`.
     (4) `ChebotarevSplitERH.abs_splitPrimeCounting_sub_primeCounting_div_le` (conditional on both
-    `ERH K` and `ERH ℚ`, for Galois `K/ℚ` and `x ≥ 2`): `|π_split(K, x) - π(x) / [K:ℚ]| ≤
-    10^8 √x ([K:ℚ] (log x)^4 + (log x)^3 log |d_K|)`.
+    `ERH K` and `ERH ℚ`, for Galois `K/ℚ` and every natural number `x ∈ ℕ` with `x ≥ 2`):
+    `|π_split(K, x) - π(x) / [K:ℚ]| ≤ 10^8 √x ([K:ℚ] (log x)^4 + (log x)^3 log |d_K|)`.
     (5) `ChebotarevSplitERH.exists_splitsCompletely_le` (conditional on `ERH K`, for Galois
-    `K/ℚ`): there exists a prime `p` splitting completely in `K` with
+    `K/ℚ`): there exists a rational prime `p` splitting completely in `K` with
     `p ≤ 2^100 ([K:ℚ] + log |d_K|)^2 (log(|d_K| + [K:ℚ] + 2))^8`.
-    (Note: theorems 2–5 cover the identity/completely-split conjugacy class only, not arbitrary
-    conjugacy classes in the full Chebotarev density theorem.)
+
+    Relationship to Lagarias–Odlyzko (1977):
+    Lagarias–Odlyzko Theorem 1.1 (under GRH for `ζ_L` on a general Galois extension `L/F` and any
+    conjugacy class `C ⊆ Gal(L/F)`, for real `x ≥ 2`) bounds `|π_C(x, L/F) - (|C|/|G|) Li(x)|` by
+    `O((|C|/|G|) √x (log |d_L| + [L:ℚ] log x) + log |d_L|)` with unspecified absolute constants,
+    and Corollary 1.2 yields an unramified prime ideal in `C` of norm
+    `O((log |d_L|)^2 (log log |d_L|)^4)` (for `L ≠ ℚ`). Theorems (2–5) here specialize to base
+    field `ℚ` and the identity (completely-split) conjugacy class (`|C|/|G| = 1/[K:ℚ]`), where
+    only `ERH.ExtendedRiemannHypothesis K` for `ζ_K` (plus `ERH ℚ` in theorem 4 to compare against
+    `π(x)/[K:ℚ]`) is required, and prove fully explicit constants from an elementary Dedekind
+    explicit formula + Abel summation at integer cutoffs `x ∈ ℕ`, `x ≥ 2`. Consequently, the
+    error terms in (2–4) are looser by extra powers of `log x` (`(log x)^4` and `(log x)^3` instead
+    of `log x` and `1`), and the explicit least-prime cutoff in (5) (valid for all Galois `K/ℚ`,
+    including `K = ℚ`) has a looser constant `2^100`, an extra `[K:ℚ]` summand, and a
+    `(log(|d_K| + [K:ℚ] + 2))^8` factor compared to Corollary 1.2.
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -66,31 +83,43 @@ sources:
     location: "J. Integer Seq. 8 (2005), Article 05.4.1"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Proves `Mills.lower_bound_of_RH` (`A ∈ (1.3063778838, 1.3063778839)`) conditional on RH."
+    note: "Formalizes the main RH-conditional Mills constant bound `Mills.lower_bound_of_RH` (`A ∈ (1.3063778838, 1.3063778839)`)."
   - title: "Effective versions of the Chebotarev density theorem"
     authors: ["Jeffrey C. Lagarias", "Andrew M. Odlyzko"]
     type: "paper"
     location: "Algebraic Number Fields (Proc. Sympos., Univ. Durham, 1975), Academic Press (1977), 409–464"
     relationship: "builds-on"
     author_endorsement: "not-contacted"
-    note: "Formalizes the completely-split prime counting and least completely-split prime bounds under ERH."
+    note: >-
+      The four `ChebotarevSplitERH` theorems are explicit, looser variants of Theorem 1.1 and
+      Corollary 1.2 restricted to base field `ℚ`, the completely-split (identity) conjugacy class,
+      and integer cutoffs `x ∈ ℕ`, `x ≥ 2`. They assume `ERH.ExtendedRiemannHypothesis K` (and
+      additionally `ERH.ExtendedRiemannHypothesis ℚ` in theorem 4), replace Theorem 1.1's
+      unspecified `O(√x ([K:ℚ] log x + log |d_K|))` bound by explicit polylogarithmic bounds
+      `C √x ([K:ℚ] (log x)^4 + (log x)^3 log |d_K|)` (`C = 2·10^7, 5·10^7, 10^8`), and replace
+      Corollary 1.2's `O((log |d_K|)^2 (log log |d_K|)^4)` bound (`K ≠ ℚ`) by the explicit cutoff
+      `p ≤ 2^100 ([K:ℚ] + log |d_K|)^2 (log(|d_K| + [K:ℚ] + 2))^8` (valid for all Galois `K/ℚ`).
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/Mills.lean"
     relationship: "builds-on"
-    note: "Proves `Mills.lower_bound_of_RH` verbatim under Mathlib's `RiemannHypothesis`."
+    note: >-
+      Upstream source of the `Mills.IsMills`, `Mills.IsMinMills`, and `Mills.lower_bound_of_RH`
+      statement (left `by sorry` in that pinned revision, with no upstream proof). The compared
+      sorry-free proof is supplied in this repository by `FormalConjecturesProofs.MillsCC05RH`.
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/18f6ef9d92b92f79bfa97afddfd781152d51db89/FormalConjectures/Millennium/RiemannHypothesis.lean"
     relationship: "builds-on"
-    note: "Reproduces `ERH.IsDedekindZeta` and `ERH.ExtendedRiemannHypothesis` verbatim."
+    note: "Upstream source of the definitions `ERH.IsDedekindZeta` and `ERH.ExtendedRiemannHypothesis` reproduced verbatim here."
 
 formalization:
   scope: >-
     Complete, sorry-free Lean 4.35.0 proofs of `Mills.lower_bound_of_RH` (from Mathlib's
-    `RiemannHypothesis`) and four effective completely-split prime bounds in Galois number fields
-    (from `ERH.ExtendedRiemannHypothesis`), built on our unconditional Dedekind zeta analytic
-    continuation and explicit formula (`FormalConjecturesProofs.Artin.*`), using only standard
-    axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`. See also
-    `Palomar/MillsCC05AndChebotarevERH/README.md`.
+    `RiemannHypothesis`, in `FormalConjecturesProofs.MillsCC05RH`) and four explicit
+    completely-split prime bounds in Galois number fields `K/ℚ` at natural-number cutoffs `x ∈ ℕ`,
+    `x ≥ 2` (from `ERH.ExtendedRiemannHypothesis`, in `FormalConjecturesProofs.ChebotarevSplitERH`),
+    built on our unconditional Dedekind zeta analytic continuation and explicit formula
+    (`FormalConjecturesProofs.Artin.*`), using only standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`) and zero `native_decide`. See also `Palomar/MillsCC05AndChebotarevERH/README.md`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -112,9 +141,14 @@ automation:
 
 fidelity:
   divergences: >-
-    `Mills.lower_bound_of_RH` matches `FormalConjectures/Wikipedia/Mills.lean` verbatim. The four
-    `ChebotarevSplitERH` theorems formalize the completely-split conjugacy class case of effective
-    Chebotarev under ERH (not arbitrary conjugacy classes).
+    `Mills.lower_bound_of_RH` matches the statement in `FormalConjectures/Wikipedia/Mills.lean`
+    verbatim (with its proof supplied by `FormalConjecturesProofs.MillsCC05RH`). The four
+    `ChebotarevSplitERH` theorems are explicit, looser variants of Lagarias–Odlyzko (1977,
+    Theorem 1.1 and Corollary 1.2) restricted to base field `ℚ` and the completely-split
+    (identity) conjugacy class, with integer cutoffs `x ∈ ℕ`, `x ≥ 2` in theorems (2–4),
+    additional `ERH ℚ` hypothesis in theorem (4), extra logarithmic factors in the explicit error
+    terms (`(log x)^4` and `(log x)^3`), and the explicit least-prime cutoff
+    `2^100 ([K:ℚ] + log |d_K|)^2 (log(|d_K| + [K:ℚ] + 2))^8` in theorem (5).
 
 review:
   status: "self-assessed"
@@ -132,27 +166,27 @@ alignment:
       lean: "Mills.lower_bound_of_RH"
       module: "FormalConjecturesProofs.MillsCC05RH"
       status: "proved"
-      note: "Conditional on `hRH : RiemannHypothesis`; verbatim match to `FormalConjectures/Wikipedia/Mills.lean`."
-    - source: "Effective ERH Chebyshev bound for completely split primes in any Galois `K/ℚ` (`x ≥ 2`): `|θ_split(K, x) - x/[K:ℚ]| ≤ 2·10^7 √x ([K:ℚ](log x)^4 + (log x)^3 log |d_K|)`."
+      note: "Conditional on `hRH : RiemannHypothesis`; matches the `FormalConjectures/Wikipedia/Mills.lean` statement verbatim, proved in `FormalConjecturesProofs.MillsCC05RH`."
+    - source: "Explicit ERH Chebyshev bound for completely split primes in any Galois `K/ℚ` at every integer cutoff `x ∈ ℕ` with `x ≥ 2`: `|θ_split(K, x) - x/[K:ℚ]| ≤ 2·10^7 √x ([K:ℚ](log x)^4 + (log x)^3 log |d_K|)`."
       lean: "ChebotarevSplitERH.abs_splitTheta_sub_le"
       module: "FormalConjecturesProofs.ChebotarevSplitERH"
       status: "proved"
-      note: "Conditional on `ERH.ExtendedRiemannHypothesis K`; completely split primes (`e = f = 1`)."
-    - source: "Effective ERH counting bound comparing `π_split(K, x)` to `∫_2^x dt / ([K:ℚ] log t)` (`x ≥ 2`)."
+      note: "Conditional on `ERH.ExtendedRiemannHypothesis K`; integer cutoff `x : ℕ` (`2 ≤ x`); looser explicit variant of Lagarias–Odlyzko Theorem 1.1 for the completely-split class over `ℚ`."
+    - source: "Explicit ERH counting bound comparing `π_split(K, x)` to `∫_2^x dt / ([K:ℚ] log t)` at every integer cutoff `x ∈ ℕ` with `x ≥ 2`: error `≤ 5·10^7 √x ([K:ℚ](log x)^4 + (log x)^3 log |d_K|)`."
       lean: "ChebotarevSplitERH.abs_splitPrimeCounting_sub_integral_le"
       module: "FormalConjecturesProofs.ChebotarevSplitERH"
       status: "proved"
-      note: "Conditional on `ERH.ExtendedRiemannHypothesis K`."
-    - source: "Effective ERH counting bound comparing `π_split(K, x)` to `π(x) / [K:ℚ]` (`x ≥ 2`)."
+      note: "Conditional on `ERH.ExtendedRiemannHypothesis K`; integer cutoff `x : ℕ` (`2 ≤ x`); looser explicit variant of Lagarias–Odlyzko Theorem 1.1 for the completely-split class over `ℚ`."
+    - source: "Explicit ERH counting bound comparing `π_split(K, x)` to `π(x) / [K:ℚ]` at every integer cutoff `x ∈ ℕ` with `x ≥ 2`: error `≤ 10^8 √x ([K:ℚ](log x)^4 + (log x)^3 log |d_K|)`."
       lean: "ChebotarevSplitERH.abs_splitPrimeCounting_sub_primeCounting_div_le"
       module: "FormalConjecturesProofs.ChebotarevSplitERH"
       status: "proved"
-      note: "Conditional on both `ERH.ExtendedRiemannHypothesis K` and `ERH.ExtendedRiemannHypothesis ℚ`."
-    - source: "Lagarias–Odlyzko-type effective least completely split prime in any Galois `K/ℚ`: `∃ p` splitting completely with `p ≤ 2^100 ([K:ℚ] + log |d_K|)^2 (log(|d_K| + [K:ℚ] + 2))^8`."
+      note: "Conditional on both `ERH.ExtendedRiemannHypothesis K` and `ERH.ExtendedRiemannHypothesis ℚ`; integer cutoff `x : ℕ` (`2 ≤ x`)."
+    - source: "Explicit least completely split rational prime in any Galois `K/ℚ`: `∃ p` splitting completely with `p ≤ 2^100 ([K:ℚ] + log |d_K|)^2 (log(|d_K| + [K:ℚ] + 2))^8`."
       lean: "ChebotarevSplitERH.exists_splitsCompletely_le"
       module: "FormalConjecturesProofs.ChebotarevSplitERH"
       status: "proved"
-      note: "Conditional on `ERH.ExtendedRiemannHypothesis K`."
+      note: "Conditional on `ERH.ExtendedRiemannHypothesis K`; explicit, looser variant of Lagarias–Odlyzko Corollary 1.2 for the completely-split class over `ℚ` (valid for all Galois `K/ℚ`)."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
