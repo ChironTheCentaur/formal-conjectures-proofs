@@ -234,6 +234,7 @@ public import FormalConjecturesProofs
 #print axioms Erdos418.erdos_418.variants.sigma
 #print axioms Erdos267.erdos_267.variants.fibonacci_inverse_sum
 #print axioms Erdos121.erdos_121.variants.two
+#print axioms Erdos121.erdos_121.variants.three
 #print axioms Erdos244.erdos_244.variants.Romanoff
 #print axioms Erdos1204.erdos_1204.variants.A_lower
 #print axioms Erdos1198.erdos_1198.variants.hindman
