@@ -214,3 +214,186 @@ theorem absNorm_le_of_forall_pow_sub_mem (𝔭 : Ideal (𝓞 L)) [𝔭.IsMaximal
 end residue
 
 end RealCyclotomicZetaFC
+
+namespace RealCyclotomicZetaFC
+
+/-! ## Ideal side: primes of `ℚ(ζ_p)⁺` -/
+
+section real
+
+variable (K : Type*) [Field K] [NumberField K] (p : ℕ) [hp : Fact p.Prime]
+  [IsCyclotomicExtension {p} ℚ K] [IsCMField K]
+
+local notation3 "K⁺" => maximalRealSubfield K
+
+theorem complexConj_of_pow_eq_one {w : K} {n : ℕ} (hn : n ≠ 0) (h : w ^ n = 1) :
+    IsCMField.complexConj K w = w⁻¹ := by
+  let φ : K →+* ℂ := Classical.choice (inferInstance : Nonempty _)
+  apply φ.injective
+  have h1 : ‖φ w‖ = 1 := by
+    have : ‖φ w‖ ^ n = 1 := by rw [← norm_pow, ← map_pow, h, map_one, norm_one]
+    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hn).mp this
+  rw [IsCMField.complexEmbedding_complexConj, map_inv₀, Complex.inv_def, Complex.normSq_eq_norm_sq,
+    h1]
+  simp
+
+/-- On `𝓞 K`, complex conjugation sends `ζ` to `ζ ^ (p - 1)`. -/
+theorem ringOfIntegersComplexConj_zeta :
+    IsCMField.ringOfIntegersComplexConj K (IsCyclotomicExtension.zeta_spec p ℚ K).toInteger =
+      (IsCyclotomicExtension.zeta_spec p ℚ K).toInteger ^ (p - 1) := by
+  set hw := IsCyclotomicExtension.zeta_spec p ℚ K
+  rw [RingOfIntegers.ext_iff, IsCMField.coe_ringOfIntegersComplexConj]
+  push_cast
+  change IsCMField.complexConj K (IsCyclotomicExtension.zeta p ℚ K) =
+    (IsCyclotomicExtension.zeta p ℚ K) ^ (p - 1)
+  rw [complexConj_of_pow_eq_one K hp.out.ne_zero hw.pow_eq_one]
+  refine (eq_inv_of_mul_eq_one_right ?_).symm
+  rw [← pow_succ', Nat.sub_add_cancel hp.out.one_le, hw.pow_eq_one]
+
+theorem ringOfIntegersComplexConj_zeta_pow :
+    IsCMField.ringOfIntegersComplexConj K
+        ((IsCyclotomicExtension.zeta_spec p ℚ K).toInteger ^ (p - 1)) =
+      (IsCyclotomicExtension.zeta_spec p ℚ K).toInteger := by
+  rw [← ringOfIntegersComplexConj_zeta K p]
+  apply RingOfIntegers.ext
+  rw [IsCMField.coe_ringOfIntegersComplexConj, IsCMField.coe_ringOfIntegersComplexConj,
+    IsCMField.complexConj_apply_apply]
+
+/-- `ζ + ζ⁻¹` comes from `𝓞 K⁺`. -/
+theorem exists_trace_zeta : ∃ s : 𝓞 K⁺, algebraMap (𝓞 K⁺) (𝓞 K) s =
+    (IsCyclotomicExtension.zeta_spec p ℚ K).toInteger +
+      (IsCyclotomicExtension.zeta_spec p ℚ K).toInteger ^ (p - 1) := by
+  set z := (IsCyclotomicExtension.zeta_spec p ℚ K).toInteger
+  have h : IsCMField.ringOfIntegersComplexConj K (z + z ^ (p - 1)) = z + z ^ (p - 1) := by
+    rw [map_add, ringOfIntegersComplexConj_zeta_pow K p, ringOfIntegersComplexConj_zeta K p,
+      add_comm]
+  obtain ⟨s, hs⟩ := (IsCMField.ringOfIntegersComplexConj_eq_self_iff K _).mp h
+  exact ⟨s, hs⟩
+
+/-- **Inertia degree in `K⁺` of a prime `q ≠ p`**: every prime of `𝓞 K⁺` over `q` has residue
+degree the order of `q` in `(ZMod p)ˣ / {±1}`. -/
+theorem inertiaDeg_eq_realOrder {q : ℕ} (hq : q.Prime) (hqp : q ≠ p) (𝔭 : Ideal (𝓞 K⁺))
+    [𝔭.IsPrime] [𝔭.LiesOver (span {(q : ℤ)})] :
+    𝔭.inertiaDeg ℤ = realOrder (ZMod.unitOfCoprime q ((Nat.coprime_primes hq hp.out).mpr hqp)) := by
+  classical
+  have hcop : q.Coprime p := (Nat.coprime_primes hq hp.out).mpr hqp
+  set u := ZMod.unitOfCoprime q hcop with hu_def
+  have hu : (u : ZMod p) = q := ZMod.coe_unitOfCoprime q hcop
+  have := span_isMaximal hq
+  have h𝔭0 : 𝔭 ≠ ⊥ := ne_bot_of_liesOver_of_ne_bot (span_ne_bot hq) 𝔭
+  have : 𝔭.IsMaximal := Ideal.IsPrime.isMaximal ‹_› h𝔭0
+  obtain ⟨P, hPm, hPo⟩ := exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 K) 𝔭
+  have hmemP : ∀ x : 𝓞 K⁺, algebraMap (𝓞 K⁺) (𝓞 K) x ∈ P ↔ x ∈ 𝔭 := by
+    intro x
+    rw [Ideal.over_def P 𝔭]
+    rfl
+  have hq𝔭 : ((q : ℤ) : 𝓞 K⁺) ∈ 𝔭 := by
+    have h1 : (q : ℤ) ∈ 𝔭.under ℤ := by
+      rw [← Ideal.over_def 𝔭 (span {(q : ℤ)})]; exact mem_span_singleton_self _
+    simpa using h1
+  have hqP : (q : 𝓞 K) ∈ P := by
+    have := (hmemP _).mpr hq𝔭
+    simpa using this
+  let _ := Ideal.Quotient.field P
+  set κ := 𝓞 K ⧸ P
+  have hqκ : (q : κ) = 0 := by
+    rw [← map_natCast (Ideal.Quotient.mk P)]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hqP
+  have : Fact q.Prime := ⟨hq⟩
+  have : CharP κ q := (CharP.charP_iff_prime_eq_zero hq).mpr hqκ
+  set hw := IsCyclotomicExtension.zeta_spec p ℚ K
+  set z := hw.toInteger with hz_def
+  have hz : z ^ p = 1 := hw.toInteger_isPrimitiveRoot.pow_eq_one
+  set a : κ := Ideal.Quotient.mk P z with ha_def
+  have hap : a ^ p = 1 := by rw [ha_def, ← map_pow, hz, map_one]
+  have ha1 : a ≠ 1 := by
+    intro h
+    have hs := hw.toInteger_isPrimitiveRoot.geom_sum_eq_zero hp.out.one_lt
+    have := congrArg (Ideal.Quotient.mk P) hs
+    rw [map_sum, _root_.map_zero] at this
+    have h2 : ∑ i ∈ range p, a ^ i = 0 := by rw [ha_def]; simpa only [map_pow] using this
+    rw [h] at h2
+    simp only [one_pow, sum_const, card_range, nsmul_eq_mul, mul_one] at h2
+    have hdvd := (CharP.cast_eq_zero_iff κ q p).mp h2
+    exact hqp ((Nat.prime_dvd_prime_iff_eq hq hp.out).mp hdvd)
+  have hord : orderOf a = p := orderOf_eq_prime hap ha1
+  have hfin : IsOfFinOrder a := isOfFinOrder_iff_pow_eq_one.mpr ⟨p, hp.out.pos, hap⟩
+  have hpowmod : ∀ n m : ℕ, a ^ n = a ^ m ↔ n ≡ m [MOD p] := fun n m => by
+    rw [hfin.pow_eq_pow_iff_modEq, hord]
+  have hu1 : ∀ n : ℕ, u ^ n = 1 ↔ q ^ n ≡ 1 [MOD p] := fun n => by
+    rw [Units.ext_iff, Units.val_pow_eq_pow_val, hu, Units.val_one, ← Nat.cast_pow,
+      ← Nat.cast_one, ZMod.natCast_eq_natCast_iff]
+  have hu2 : ∀ n : ℕ, u ^ n = -1 ↔ q ^ n ≡ p - 1 [MOD p] := fun n => by
+    rw [Units.ext_iff, Units.val_pow_eq_pow_val, hu, Units.val_neg, Units.val_one, ← Nat.cast_pow,
+      ← ZMod.natCast_eq_natCast_iff, Nat.cast_sub hp.out.one_le, ZMod.natCast_self, zero_sub,
+      Nat.cast_one]
+  set f := 𝔭.inertiaDeg ℤ with hf_def
+  have hN : q ^ f = absNorm 𝔭 := pow_inertiaDeg q 𝔭
+  set t := realOrder u with ht_def
+  -- (a) `t ∣ f`
+  have htf : t ∣ f := by
+    obtain ⟨s, hs⟩ := exists_trace_zeta K p
+    set S : κ := Ideal.Quotient.mk P (algebraMap (𝓞 K⁺) (𝓞 K) s) with hS_def
+    have hS : S = a + a ^ (p - 1) := by rw [hS_def, hs, map_add, map_pow]
+    have hSN : S ^ (q ^ f) = S := by
+      have h1 := (hmemP _).mpr (pow_absNorm_sub_mem 𝔭 h𝔭0 s)
+      rw [← Ideal.Quotient.eq_zero_iff_mem] at h1
+      simp only [map_sub, map_pow, sub_eq_zero, ← hN] at h1
+      exact h1
+    have hap' : a ^ (p - 1) * a = 1 := by rw [← pow_succ, Nat.sub_add_cancel hp.out.one_le, hap]
+    have heq0 : a ^ 2 - S * a + 1 = 0 := by rw [hS]; linear_combination -hap'
+    set b := a ^ q ^ f with hb
+    have hF : b ^ 2 - S * b + 1 = 0 := by
+      have := congrArg (iterateFrobenius κ q f) heq0
+      rwa [map_add, map_sub, map_mul, map_pow, map_one, _root_.map_zero, iterateFrobenius_def,
+        iterateFrobenius_def, hSN] at this
+    have hprod : (b - a) * (b - a ^ (p - 1)) = 0 := by
+      rw [hS] at hF; linear_combination hF + hap'
+    rcases mul_eq_zero.mp hprod with h | h
+    · rw [sub_eq_zero, ← pow_one a, hb, pow_one, ← pow_one a] at h
+      have h' : a ^ (q ^ f) = a ^ 1 := by simpa using h
+      exact (realOrder_dvd_iff u f).mpr (Or.inl ((hu1 f).mpr ((hpowmod _ _).mp h')))
+    · rw [sub_eq_zero] at h
+      exact (realOrder_dvd_iff u f).mpr (Or.inr ((hu2 f).mpr ((hpowmod _ _).mp h)))
+  -- (b) `f ≤ t`
+  have hft : f ≤ t := by
+    have ht0 : 0 < t := realOrder_pos u
+    have hfrob : ∀ σ : 𝓞 K →+* 𝓞 K, Ideal.Quotient.mk P (σ z) = a ^ (q ^ t) →
+        ∀ x, Ideal.Quotient.mk P (σ x) = (Ideal.Quotient.mk P x) ^ (q ^ t) := by
+      intro σ hσ x
+      have hext : ((Ideal.Quotient.mk P).comp σ).toIntAlgHom =
+          ((iterateFrobenius κ q t).comp (Ideal.Quotient.mk P)).toIntAlgHom := by
+        refine AlgHom.ext_of_adjoin_eq_top (IsCyclotomicExtension.Rat.adjoin_singleton_eq_top hw)
+          fun y hy => ?_
+        rw [Set.mem_singleton_iff] at hy
+        subst hy
+        simpa [iterateFrobenius_def] using hσ
+      exact congrArg (fun φ : 𝓞 K →ₐ[ℤ] κ => φ x) hext
+    have hfix : ∀ x : 𝓞 K⁺, x ^ (q ^ t) - x ∈ 𝔭 := by
+      intro x
+      rw [← hmemP, ← Ideal.Quotient.eq_zero_iff_mem]
+      simp only [map_sub, map_pow, sub_eq_zero]
+      rcases (realOrder_dvd_iff u t).mp dvd_rfl with h1 | h1
+      · have := hfrob (RingHom.id _) (by
+          rw [RingHom.id_apply, ← ha_def]
+          have := (hpowmod (q ^ t) 1).mpr ((hu1 t).mp h1)
+          rw [pow_one] at this; exact this.symm) (algebraMap (𝓞 K⁺) (𝓞 K) x)
+        rw [RingHom.id_apply] at this
+        exact this.symm
+      · let c := IsCMField.ringOfIntegersComplexConj K
+        have := hfrob (c : 𝓞 K →+* 𝓞 K) (by
+          change Ideal.Quotient.mk P (c z) = _
+          rw [ringOfIntegersComplexConj_zeta K p, map_pow, ← ha_def]
+          exact ((hpowmod (q ^ t) (p - 1)).mpr ((hu2 t).mp h1)).symm)
+          (algebraMap (𝓞 K⁺) (𝓞 K) x)
+        change Ideal.Quotient.mk P (c (algebraMap (𝓞 K⁺) (𝓞 K) x)) = _ at this
+        rw [AlgEquiv.commutes] at this
+        exact this.symm
+    have hle := absNorm_le_of_forall_pow_sub_mem 𝔭 h𝔭0 (Nat.one_lt_pow ht0.ne' hq.one_lt) hfix
+    rw [← hN] at hle
+    exact (Nat.pow_le_pow_iff_right hq.one_lt).mp hle
+  have hf0 : 0 < f := inertiaDeg_pos _ _
+  exact le_antisymm hft (Nat.le_of_dvd hf0 htf)
+
+end real
+
+end RealCyclotomicZetaFC
