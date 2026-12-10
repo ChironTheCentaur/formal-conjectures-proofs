@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Analytic Relative Class Number Formula, Forward Kummer's Criterion, and Infinitude of Irregular Primes"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of three classical
+    theorems in algebraic number theory and cyclotomic fields, with zero custom hypotheses and
+    standard axioms only:
+
+    (1) `KummerHMinusFC.hMinusFormula` (`KummerPadicFC.HMinusFormula`, Kummer 1850; Washington
+    Theorem 4.17): for every odd prime `p`, the relative class number of the cyclotomic field
+    `K = ℚ(ζ_p)` over its maximal real subfield `K⁺ = NumberField.maximalRealSubfield K` satisfies
+    `h(K) / h(K⁺) = 2p ∏_{χ odd} ‖B_{1,χ} / 2‖`, where `χ` ranges over odd `DirichletCharacter ℂ p`
+    and `B_{1,χ} = (1/p) ∑_{a=1}^{p-1} a χ(a)`. Proved unconditionally from scratch by proving:
+    the unit index `Q = 1` (`R_K = 2^((p-3)/2) R_{K⁺}`, `UnitIndexFC`), the discriminant
+    `d_{K⁺} = p^((p-3)/2)` (`RealCyclotomicDiscrFC`), odd Dirichlet `L`-values
+    `‖L(1, χ)‖ = π ‖B_{1,χ}‖ / √p` (`OddLValuesFC`), the Dedekind zeta factorizations
+    `ζ_K(s) = ∏_χ L(s, χ)` (`CyclotomicZetaFC`) and `ζ_{K⁺}(s) = ζ(s) ∏_{χ even, χ ≠ 1} L(s, χ)`
+    (`RealCyclotomicZetaFC`), and comparing residues at `s → 1⁺` via the analytic class number
+    formula (`HMinusFC`).
+
+    (2) `KummerHMinusFC.kummerCriterionMp` (`RegularPrimes.KummerCriterionMp`, forward half of
+    Kummer's criterion): every regular prime `p` (`p.Coprime (Fintype.card (ClassGroup (𝓞 (CyclotomicField p ℚ))))`)
+    divides no numerator of `bernoulli' k` for even `k ∈ [2, p - 3]`. Proved directly from the
+    relative class number formula without class field theory (`KummerPadicFC`), by expressing
+    `∏_{χ odd} p B_{1,χ}` as the determinant `N` of an `m × m` negacyclic integer matrix
+    (`p = 2m + 1`) diagonalised by a Vandermonde matrix over `ℂ` and `ZMod (p^m)`, and applying
+    Faulhaber's formula together with Kummer's congruence (via Voronoi's congruence in
+    `IrregularPrimesFC`) to show `p ∣ num(B_k) ⇒ p^m ∣ N ⇒ p ∣ h(ℚ(ζ_p))`.
+
+    (3) `RegularPrimes.infinitude_of_irregularprimes` (Jensen 1915, matching
+    `FormalConjectures/Wikipedia/RegularPrimes.lean` verbatim): the set
+    `RegularPrimes.irregularPrimes` of irregular primes is infinite. Proved unconditionally by
+    combining Jensen's congruence proof that infinitely many primes divide numerators of even
+    Bernoulli numbers (`IrregularPrimesFC.bernoulliIrregularPrimes_infinite`, showing infinitely
+    many irregular primes `≡ 3 mod 4`) with `KummerHMinusFC.kummerCriterionMp`.
+
+    Scope note: only the forward implication (`→`) of Kummer's criterion is proved here; neither
+    the converse (`←`) of `RegularPrimes.isRegularPrime_iff_Bernoulli` nor the open conjecture
+    `RegularPrimes.regularprime_conjecture` is claimed.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11R18"
+    - "11R29"
+    - "11B68"
+
+sources:
+  - title: "Om talteoretiske Egenskaber ved de Bernoulliske Tal"
+    authors: ["Kaj Løchte Jensen"]
+    type: "paper"
+    location: "Nyt Tidsskrift for Matematik, Afdeling B 26 (1915), 73–83"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Formalizes the infinitude of irregular primes (`RegularPrimes.infinitude_of_irregularprimes`) unconditionally."
+  - title: "Bestimmung der Anzahl nicht äquivalenter Classen für die aus λ-ten Wurzeln der Einheit gebildeten complexen Zahlen und die idealen Factoren derselben"
+    authors: ["Ernst Eduard Kummer"]
+    type: "paper"
+    location: "J. Reine Angew. Math. 40 (1850), 93–116"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Formalizes the analytic relative class number formula (`KummerHMinusFC.hMinusFormula`) and forward Kummer's criterion (`KummerHMinusFC.kummerCriterionMp`) for `ℚ(ζ_p)`."
+  - title: "Introduction to Cyclotomic Fields"
+    authors: ["Lawrence C. Washington"]
+    type: "book"
+    location: "2nd ed., Graduate Texts in Mathematics 83, Springer-Verlag, New York (1997)"
+    relationship: "builds-on"
+    author_endorsement: "not-contacted"
+    note: "Standard modern reference for the relative class number formula (Theorem 4.17), unit index `Q = 1`, and Kummer's criterion / Jensen's theorem (Chapter 5)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/6fbb54f24ccc2e64dcfaffc28c58950e377110d2/FormalConjectures/Wikipedia/RegularPrimes.lean"
+    relationship: "builds-on"
+    note: >-
+      Upstream statement-only source of `RegularPrimes.IsRegularPrime`,
+      `RegularPrimes.irregularPrimes`, and `RegularPrimes.infinitude_of_irregularprimes` (left
+      `by sorry` in that pinned revision, with no upstream proof). The compared sorry-free proof
+      is supplied in this repository by `FormalConjecturesProofs.Kummer.HMinusFC` (re-exported in
+      `Palomar.KummerIrregularPrimes.Solution`).
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of
+    `RegularPrimes.infinitude_of_irregularprimes`, `KummerHMinusFC.kummerCriterionMp`, and
+    `KummerHMinusFC.hMinusFormula` across seven clean-room Mathlib-only modules
+    (`IrregularPrimesFC` and `Kummer.{UnitIndexFC, RealCyclotomicDiscrFC, OddLValuesFC,
+    CyclotomicZetaFC, RealCyclotomicZetaFC, KummerPadicFC, HMinusFC}`), using only standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`. See also
+    `Palomar/KummerIrregularPrimes/README.md`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude"]
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Clean-room Mathlib-only modular construction of the relative class number formula
+        (K1–K6), negacyclic-determinant p-adic proof of forward Kummer's criterion (K7), and
+        Jensen's congruence proof of the infinitude of Bernoulli-irregular primes.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski; locally verified standalone Mathlib-only
+    Challenge compilation, exact recursive `ConstantInfo ==` comparator match between Challenge
+    and Solution, and `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
+
+fidelity:
+  divergences: >-
+    `RegularPrimes.IsRegularPrime`, `RegularPrimes.irregularPrimes`, and
+    `RegularPrimes.infinitude_of_irregularprimes` match
+    `FormalConjectures/Wikipedia/RegularPrimes.lean` @ `6fbb54f24ccc2e64dcfaffc28c58950e377110d2`
+    verbatim. `KummerHMinusFC.kummerCriterionMp` proves the forward (`→`) direction of
+    `RegularPrimes.isRegularPrime_iff_Bernoulli` only; the converse (`←`) is not claimed here.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Skyler Niedzielski"]
+  notes: >-
+    All 3 theorems compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, and
+    0 warnings in Solution; standalone Mathlib-only Challenge compiled cleanly; recursive
+    `ConstantInfo ==` comparator passed with 0 mismatches; `#print axioms` verified strictly
+    within `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Jensen (1915) / Kummer: the set of irregular primes (`p` not coprime to `|Cl(ℚ(ζ_p))|`) is infinite."
+      lean: "RegularPrimes.infinitude_of_irregularprimes"
+      module: "Palomar.KummerIrregularPrimes.Solution"
+      status: "proved"
+      note: "Unconditional; matches `FormalConjectures/Wikipedia/RegularPrimes.lean` @ `6fbb54f24ccc2e64dcfaffc28c58950e377110d2` verbatim (proved via `FormalConjecturesProofs.Kummer.HMinusFC.irregularPrimes_infinite`)."
+    - source: "Kummer's criterion (forward half): every regular prime `p` divides no numerator of `B_k` for even `k ∈ [2, p - 3]`."
+      lean: "KummerHMinusFC.kummerCriterionMp"
+      module: "FormalConjecturesProofs.Kummer.HMinusFC"
+      status: "proved"
+      note: "Unconditional forward implication (`→`) of `RegularPrimes.isRegularPrime_iff_Bernoulli`; converse (`←`) not claimed."
+    - source: "Analytic relative class number formula for `ℚ(ζ_p)` (Kummer 1850; Washington Thm 4.17): for odd prime `p`, `h(ℚ(ζ_p)) / h(ℚ(ζ_p)⁺) = 2p ∏_{χ odd} ‖B_{1,χ} / 2‖`."
+      lean: "KummerHMinusFC.hMinusFormula"
+      module: "FormalConjecturesProofs.Kummer.HMinusFC"
+      status: "proved"
+      note: "Unconditional; uses `NumberField.classNumber` and `NumberField.maximalRealSubfield` from Mathlib."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

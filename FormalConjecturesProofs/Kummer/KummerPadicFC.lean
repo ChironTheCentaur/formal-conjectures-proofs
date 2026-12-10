@@ -53,6 +53,21 @@ set_option autoImplicit false
 open Finset
 
 namespace KummerPadicFC
+
+/-- The first generalised Bernoulli number `B₁χ = (1/p) ∑_{a=1}^{p-1} a χ(a)` (same body as
+`KummerOddLValues.B1` of rung K3, so the two agree by `rfl`). -/
+noncomputable def B1 {p : ℕ} (χ : DirichletCharacter ℂ p) : ℂ :=
+  (1 / (p : ℂ)) * ∑ a ∈ Finset.Ico 1 p, (a : ℂ) * χ (a : ZMod p)
+
+open scoped Classical in
+/-- **The relative class number formula** for `ℚ(ζ_p)` (Washington, Thm 4.17, with `Q = 1`,
+`w = 2p`): `h / h⁺ = 2p ∏_{χ odd} |B_{1,χ} / 2|`. Named Prop, not proved here. -/
+def HMinusFormula : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →
+    ((NumberField.classNumber (CyclotomicField p ℚ) : ℝ) /
+      (NumberField.classNumber (NumberField.maximalRealSubfield (CyclotomicField p ℚ)) : ℝ)) =
+    2 * p * ∏ χ ∈ univ.filter (fun χ : DirichletCharacter ℂ p => χ.Odd), ‖B1 χ / 2‖
+
 variable {R : Type*} [CommRing R]
 
 def negacyclic (m : ℕ) (c : ℕ → ℤ) : Matrix (Fin m) (Fin m) ℤ :=
@@ -509,11 +524,6 @@ end PAdic
 
 section Complex
 
-/-- The first generalised Bernoulli number `B₁χ = (1/p) ∑_{a=1}^{p-1} a χ(a)` (same body as
-`KummerOddLValues.B1` of rung K3, so the two agree by `rfl`). -/
-noncomputable def B1 {p : ℕ} (χ : DirichletCharacter ℂ p) : ℂ :=
-  (1 / (p : ℂ)) * ∑ a ∈ Finset.Ico 1 p, (a : ℂ) * χ (a : ZMod p)
-
 lemma p_mul_B1 {g : (ZMod p)ˣ} (hg : ∀ x, x ∈ Subgroup.zpowers g)
     (χ : DirichletCharacter ℂ p) :
     (p : ℂ) * B1 χ = ∑ i ∈ range (p - 1), (rr p g i : ℂ) * χ (g : ZMod p) ^ i := by
@@ -645,15 +655,6 @@ theorem prod_odd_eq {m : ℕ} (hm : p = 2 * m + 1) (hm1 : 1 ≤ m) {g : (ZMod p)
 end Complex
 
 /-! ### Assembly -/
-
-open scoped Classical in
-/-- **The relative class number formula** for `ℚ(ζ_p)` (Washington, Thm 4.17, with `Q = 1`,
-`w = 2p`): `h / h⁺ = 2p ∏_{χ odd} |B_{1,χ} / 2|`. Named Prop, not proved here. -/
-def HMinusFormula : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →
-    ((NumberField.classNumber (CyclotomicField p ℚ) : ℝ) /
-      (NumberField.classNumber (NumberField.maximalRealSubfield (CyclotomicField p ℚ)) : ℝ)) =
-    2 * p * ∏ χ ∈ univ.filter (fun χ : DirichletCharacter ℂ p => χ.Odd), ‖B1 χ / 2‖
 
 /-- If `p ∣ B_k` for some even `2 ≤ k ≤ p - 3` then, given the `h⁻` formula, `p ∣ h(ℚ(ζ_p))`. -/
 theorem p_dvd_classNumber (hH : HMinusFormula) {k : ℕ} (hk2 : 2 ≤ k) (hkp : k ≤ p - 3)

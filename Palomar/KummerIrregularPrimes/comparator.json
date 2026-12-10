@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.KummerIrregularPrimes.Challenge",
+  "solution_module": "Palomar.KummerIrregularPrimes.Solution",
+  "theorem_names": [
+    "RegularPrimes.infinitude_of_irregularprimes",
+    "KummerHMinusFC.kummerCriterionMp",
+    "KummerHMinusFC.hMinusFormula"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
