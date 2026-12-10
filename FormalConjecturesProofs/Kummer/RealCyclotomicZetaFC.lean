@@ -394,6 +394,95 @@ theorem inertiaDeg_eq_realOrder {q : ℕ} (hq : q.Prime) (hqp : q ≠ p) (𝔭 :
   have hf0 : 0 < f := inertiaDeg_pos _ _
   exact le_antisymm hft (Nat.le_of_dvd hf0 htf)
 
+/-- The prime `p` has a unique prime `𝔭₀` above it in `K⁺`: every prime of `𝓞 K⁺` over `p` is
+the contraction of `(ζ - 1)`. -/
+theorem eq_under_of_liesOver_self (𝔭 : Ideal (𝓞 K⁺)) [𝔭.IsPrime] [𝔭.LiesOver (span {(p : ℤ)})] :
+    𝔭 = (span {(IsCyclotomicExtension.zeta_spec p ℚ K).toInteger - 1}).under (𝓞 K⁺) := by
+  have := span_isMaximal hp.out
+  have h𝔭0 : 𝔭 ≠ ⊥ := ne_bot_of_liesOver_of_ne_bot (span_ne_bot hp.out) 𝔭
+  have : 𝔭.IsMaximal := Ideal.IsPrime.isMaximal ‹_› h𝔭0
+  obtain ⟨P, hPm, hPo⟩ := exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 K) 𝔭
+  have : P.LiesOver (span {(p : ℤ)}) := Ideal.LiesOver.trans P 𝔭 _
+  rw [Ideal.over_def P 𝔭, IsCyclotomicExtension.Rat.eq_span_zeta_sub_one_of_liesOver' p K
+    (IsCyclotomicExtension.zeta_spec p ℚ K) P]
+
+/-- Every prime of `𝓞 K⁺` over `p` has residue degree `1`. -/
+theorem inertiaDeg_of_liesOver_self (𝔭 : Ideal (𝓞 K⁺)) [𝔭.IsPrime]
+    [𝔭.LiesOver (span {(p : ℤ)})] : 𝔭.inertiaDeg ℤ = 1 := by
+  have := span_isMaximal hp.out
+  have h𝔭0 : 𝔭 ≠ ⊥ := ne_bot_of_liesOver_of_ne_bot (span_ne_bot hp.out) 𝔭
+  have : 𝔭.IsMaximal := Ideal.IsPrime.isMaximal ‹_› h𝔭0
+  obtain ⟨P, hPm, hPo⟩ := exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 K) 𝔭
+  have : P.LiesOver (span {(p : ℤ)}) := Ideal.LiesOver.trans P 𝔭 _
+  have hP0 : P ≠ ⊥ := ne_bot_of_liesOver_of_ne_bot (span_ne_bot hp.out) P
+  have hNP : absNorm P = p := by
+    rw [← pow_inertiaDeg p P, IsCyclotomicExtension.Rat.inertiaDeg_eq_of_prime p K P, pow_one]
+  have hfix : ∀ x : 𝓞 K⁺, x ^ p - x ∈ 𝔭 := by
+    intro x
+    have h := pow_absNorm_sub_mem P hP0 (algebraMap (𝓞 K⁺) (𝓞 K) x)
+    rw [hNP, ← map_pow, ← map_sub] at h
+    rw [Ideal.over_def P 𝔭]
+    exact h
+  have hle := absNorm_le_of_forall_pow_sub_mem 𝔭 h𝔭0 hp.out.one_lt hfix
+  rw [← pow_inertiaDeg p 𝔭] at hle
+  have h1 : 𝔭.inertiaDeg ℤ ≤ 1 :=
+    (Nat.pow_le_pow_iff_right hp.out.one_lt).mp (by rwa [pow_one])
+  have h0 : 0 < 𝔭.inertiaDeg ℤ := inertiaDeg_pos _ _
+  omega
+
+/-- The local factor of `ζ_{K⁺}` at `p`. -/
+theorem prod_primesOver_self_real :
+    ∏ P ∈ IsDedekindDomain.primesOverFinset (span {(p : ℤ)}) (𝓞 K⁺),
+      (1 - X ^ P.inertiaDeg ℤ : ℂ⟦X⟧) = 1 - X := by
+  classical
+  have := span_isMaximal hp.out
+  set T := IsDedekindDomain.primesOverFinset (span {(p : ℤ)}) (𝓞 K⁺)
+  have hmem : ∀ P, P ∈ T ↔ P.IsPrime ∧ P.LiesOver (span {(p : ℤ)}) := fun P =>
+    IsDedekindDomain.mem_primesOverFinset_iff (span_ne_bot hp.out) (𝓞 K⁺)
+  obtain ⟨𝔭, h𝔭m, h𝔭o⟩ := exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 K⁺)
+    (span {(p : ℤ)})
+  have hT : T = {𝔭} := by
+    ext P
+    rw [hmem, Finset.mem_singleton]
+    constructor
+    · rintro ⟨h1, h2⟩
+      rw [eq_under_of_liesOver_self K p P, eq_under_of_liesOver_self K p 𝔭]
+    · rintro rfl; exact ⟨h𝔭m.isPrime, h𝔭o⟩
+  rw [hT, Finset.prod_singleton, inertiaDeg_of_liesOver_self K p 𝔭, pow_one]
+
+/-- `[K⁺ : ℚ] = |(ZMod p)ˣ / {±1}|`. -/
+theorem finrank_real_eq_card (hp2 : p ≠ 2) :
+    Module.finrank ℚ K⁺ = Nat.card ((ZMod p)ˣ ⧸ pmOne p) := by
+  have h1 := Module.finrank_mul_finrank ℚ K⁺ K
+  rw [Algebra.IsQuadraticExtension.finrank_eq_two K⁺ K, IsCyclotomicExtension.Rat.finrank p K,
+    Nat.totient_prime hp.out] at h1
+  have h2 := Subgroup.card_eq_card_quotient_mul_card_subgroup (pmOne p)
+  have h3 : Nat.card (pmOne p) = 2 := by
+    rw [Nat.card_zpowers, ← orderOf_units, Units.val_neg, Units.val_one, orderOf_neg_one,
+      ZMod.ringChar_zmod_n, if_neg hp2]
+  rw [h3, Nat.card_eq_fintype_card, ZMod.card_units] at h2
+  omega
+
+/-- Primes `q ≠ p` are unramified in `K⁺`. -/
+theorem ramificationIdx_eq_one_of_ne {q : ℕ} (hq : q.Prime) (hqp : q ≠ p) (𝔭 : Ideal (𝓞 K⁺))
+    [𝔭.IsPrime] [𝔭.LiesOver (span {(q : ℤ)})] : 𝔭.ramificationIdx ℤ = 1 := by
+  have := span_isMaximal hq
+  have h𝔭0 : 𝔭 ≠ ⊥ := ne_bot_of_liesOver_of_ne_bot (span_ne_bot hq) 𝔭
+  have : 𝔭.IsMaximal := Ideal.IsPrime.isMaximal ‹_› h𝔭0
+  have hq' : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
+  have hnd : ¬ (q : ℤ) ∣ discr K⁺ := by
+    intro h
+    have h2 := h.trans (NumberField.discr_dvd_discr K⁺ K)
+    rw [IsCyclotomicExtension.Rat.discr_prime p K] at h2
+    have h3 : (q : ℤ) ∣ (p : ℤ) ^ (p - 2) := by
+      rcases hq'.dvd_or_dvd h2 with h4 | h4
+      · exact absurd (dvd_neg.mp (hq'.dvd_of_dvd_pow h4)) hq'.not_dvd_one
+      · exact h4
+    have h5 : q ∣ p := by exact_mod_cast hq'.dvd_of_dvd_pow h3
+    exact hqp ((Nat.prime_dvd_prime_iff_eq hq hp.out).mp h5)
+  have := (NumberField.not_dvd_discr_iff_forall_liesOver K⁺ (𝓞 K⁺) hq').mp hnd 𝔭 ‹_› ‹_›
+  exact Ideal.ramificationIdx_eq_one 𝔭 ℤ
+
 end real
 
 end RealCyclotomicZetaFC
