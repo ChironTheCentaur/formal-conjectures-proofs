@@ -234,8 +234,12 @@ public import FormalConjecturesProofs
 #print axioms Erdos418.erdos_418.variants.sigma
 #print axioms Erdos267.erdos_267.variants.fibonacci_inverse_sum
 #print axioms Erdos121.erdos_121.variants.two
+#print axioms Erdos121.erdos_121.variants.three
 #print axioms Erdos244.erdos_244.variants.Romanoff
 #print axioms Erdos1204.erdos_1204.variants.A_lower
+#print axioms Erdos1204.erdos_1204.variants.A_upper
+#print axioms Erdos1204.erdos_1204.variants.B_upper
+#print axioms Erdos1204.pntLowerHalf
 #print axioms Erdos1198.erdos_1198.variants.hindman
 #print axioms Erdos1032.erdos_1032.variants.simonovits_toft
 #print axioms Erdos1182.erdos_1182.variants.chvatal
@@ -492,3 +496,16 @@ public import FormalConjecturesProofs
 #print axioms Erdos803.erdos_803.variants.janzer_sudakov
 #print axioms Erdos131.erdos_131.variants.elrss
 #print axioms Erdos131.erdos_131
+
+-- Lonely Runner, Tao 2017 (delta_n >= 1/(2n) + c log n / (n^2 (log log n)^2))
+#print axioms LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017
+#print axioms LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017_of_taoCore
+#print axioms LonelyRunnerConjecture.Tao2017.taoCore
+
+-- Kummer: irregular primes infinite (h^- formula route)
+#print axioms IrregularPrimesFC.bernoulliIrregularPrimes_infinite
+#print axioms KummerHMinusFC.hMinusFormula
+#print axioms KummerHMinusFC.kummerCriterionMp
+#print axioms KummerHMinusFC.irregularPrimes_infinite
+#print axioms RealCyclotomicZetaFC.dedekindZeta_real_eq_prod_LFunction
+#print axioms KummerFC.indexRealUnits_eq_one
