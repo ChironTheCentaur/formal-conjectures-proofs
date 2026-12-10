@@ -492,3 +492,8 @@ public import FormalConjecturesProofs
 #print axioms Erdos803.erdos_803.variants.janzer_sudakov
 #print axioms Erdos131.erdos_131.variants.elrss
 #print axioms Erdos131.erdos_131
+
+-- Lonely Runner, Tao 2017 (delta_n >= 1/(2n) + c log n / (n^2 (log log n)^2))
+#print axioms LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017
+#print axioms LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017_of_taoCore
+#print axioms LonelyRunnerConjecture.Tao2017.taoCore
