@@ -16,15 +16,14 @@ limitations under the License.
 -/
 module
 
-public import FormalConjecturesProofs.LonelyRunnerTao2017FC
 public import FormalConjecturesProofs.ErdosUlamSdZFC
 public import FormalConjecturesProofs.RingelLargeFC
 public import FormalConjecturesProofs.MillsIrrationalFC
 
 /-!
-# Solution: Conditional Reductions for Lonely Runner (Tao 2017), Erdős–Ulam, Ringel–Kotzig, and Mills Irrationality
+# Solution: Conditional Reductions for Erdős–Ulam, Ringel–Kotzig, and Mills Irrationality
 
-Re-exports sorry-free Lean 4.35.0 proofs of all 5 explicitly conditional reduction theorems.
+Re-exports sorry-free Lean 4.35.0 proofs of all 4 explicitly conditional reduction theorems.
 -/
 
 @[expose] public section

@@ -2,23 +2,16 @@
 version: "v0.4"
 
 project:
-  name: "Conditional Reductions for Lonely Runner (Tao 2017), Erdős–Ulam, Ringel–Kotzig, and Mills Irrationality"
+  name: "Conditional Reductions for Erdős–Ulam, Ringel–Kotzig, and Mills Irrationality"
   description: >-
-    Sorry-free Lean 4.35.0 / Mathlib formalization of five **explicitly conditional reduction
+    Sorry-free Lean 4.35.0 / Mathlib formalization of four **explicitly conditional reduction
     theorems**, each proving the verbatim conclusion of a `google-deepmind/formal-conjectures` @
     `5df6107b116f` target from explicitly named, unproved mathematical hypotheses (none of the
     underlying unconditional theorems is claimed here).
 
-    Plain-language account of all 5 compared conditional reductions and their exact named
+    Plain-language account of all 4 compared conditional reductions and their exact named
     unproved hypotheses:
-    (1) `LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017_of_taoCore`: proves
-    the conclusion of Tao (2017)'s logarithmic lonely-runner bound
-    `∃ c > 0, ∀ᶠ n, δ_n ≥ 1/(2n) + c log n / (n^2 (log log n)^2)` **conditional on** a positive
-    constant `c₀ > 0` and the named unproved hypothesis `Tao2017.TaoCore c₀` (encoding the
-    arithmetic rank-three Bohr-set bound of Tao §3). The unconditional parts proved inside this
-    reduction are Bohr-set coverage, `m(B(a; δ)) = min(1, 2δ)`, the second/third-moment Hölder
-    inequality, the rank-two lower bound `m(B(a, b; δ, δ)) ≥ δ^2/4`, and the pigeonhole pair step.
-    (2) `ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares`:
+    (1) `ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares`:
     proves the Solymosi–de Zeeuw (2010) finite-exception theorem (if a planar set `S` with
     pairwise rational distances has infinitely many points on a line or circle, then all but
     finitely many points of `S` lie on a line or circle) **conditional on** the named unproved
@@ -26,13 +19,13 @@ project:
     distinct pairs `(a_i, c_i)`, only finitely many `x ∈ ℚ` make all three `(x - a_i)^2 + c_i`
     rational squares). The rational-coordinate geometry, two-point-per-pair fiber bound, and
     circle-to-line inversion reduction are proved unconditionally.
-    (3–4) `Arxiv2001_02665.kotzig_conjecture_large_of_rainbowTreeLarge` and
+    (2–3) `Arxiv2001_02665.kotzig_conjecture_large_of_rainbowTreeLarge` and
     `Arxiv2001_02665.ringel_conjecture_large_of_rainbowTreeLarge` (ASCII re-exports of
     `Arxiv.«2001.02665».*`): prove the verbatim large-`n` Kotzig and Ringel tree-decomposition
     conclusions **conditional on** the named unproved hypothesis `RainbowTreeLarge` (the
     Montgomery–Pokrovskiy–Sudakov theorem that every large `n`-edge tree has a rainbow labelling
     in `ℤ/(2n+1)`), via Kotzig's cyclic rotation argument.
-    (5) `Mills.irrational_of_shortIntervalPrimes_mahler`: proves Saito's theorem that the minimal
+    (4) `Mills.irrational_of_shortIntervalPrimes_mahler`: proves Saito's theorem that the minimal
     Mills constant `A` (`IsMinMills A`) is irrational **conditional on** two named unproved
     hypotheses: `ShortIntervalPrimes θ` for some `θ < 2/3` (every large `[x - x^θ, x]` contains a
     prime; Baker–Harman–Pintz 2001 gives `θ = 0.525`) and `MahlerRationalPowers` (Mahler 1957:
@@ -49,19 +42,11 @@ classification:
     - "math.NT"
     - "math.MG"
   msc2020:
-    - "11J71"
     - "11J72"
     - "05C70"
     - "52C10"
 
 sources:
-  - title: "Some remarks on the lonely runner conjecture"
-    authors: ["Terence Tao"]
-    type: "paper"
-    location: "Contrib. Discrete Math. 13 (2018), no. 2, 1–31 (arXiv:1701.02048)"
-    relationship: "adapts"
-    author_endorsement: "not-contacted"
-    note: "Conditional reduction from named hypothesis `TaoCore c₀`; arithmetic core remains unproved."
   - title: "On a question of Erdős and Ulam"
     authors: ["József Solymosi", "Frank de Zeeuw"]
     type: "paper"
@@ -79,15 +64,12 @@ sources:
   - title: "Irrationality of Mills' constant"
     authors: ["Kota Saito"]
     type: "paper"
-    location: "Mathematika 71 (2025)"
+    location: "Mathematika 71 (2025), e70027"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: "Conditional reduction from named hypotheses `ShortIntervalPrimes θ` (`θ < 2/3`) and `MahlerRationalPowers`."
 
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean"
-    relationship: "builds-on"
-    note: "Conditional reduction of `lonely_runner_conjecture.variants.tao_2017` from `TaoCore`."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/ErdosUlamProblem.lean"
     relationship: "builds-on"
     note: "Conditional reduction of `solymosi_de_zeeuw` from `FaltingsThreeSquares`."
@@ -100,10 +82,10 @@ related_formalizations:
 
 formalization:
   scope: >-
-    Five explicitly conditional reduction theorems proved without `sorry` in Lean 4.35.0 using
+    Four explicitly conditional reduction theorems proved without `sorry` in Lean 4.35.0 using
     only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`); each theorem
-    takes its unproved external input(s) as explicit named `Prop` hypotheses (`TaoCore`,
-    `FaltingsThreeSquares`, `RainbowTreeLarge`, `ShortIntervalPrimes`, `MahlerRationalPowers`).
+    takes its unproved external input(s) as explicit named `Prop` hypotheses (`FaltingsThreeSquares`,
+    `RainbowTreeLarge`, `ShortIntervalPrimes`, `MahlerRationalPowers`).
     See also `Palomar/ConditionalReductionsBatchI/README.md`.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -115,7 +97,7 @@ automation:
       models: ["Claude"]
       framework: "Clean-room Lean 4 proving workflow"
       prompting_notes: >-
-        Clean-room Mathlib-only formalizations of reduction layers for Lonely Runner, Erdős–Ulam,
+        Clean-room Mathlib-only formalizations of reduction layers for Erdős–Ulam,
         Ringel–Kotzig, and Mills irrationality.
   spend_usd: "subscription-based"
   notes: >-
@@ -125,8 +107,8 @@ automation:
 
 fidelity:
   divergences: >-
-    Every compared theorem adds explicit named unproved hypothesis parameter(s) (`TaoCore c₀`,
-    `FaltingsThreeSquares`, `RainbowTreeLarge`, `ShortIntervalPrimes θ` + `MahlerRationalPowers`)
+    Every compared theorem adds explicit named unproved hypothesis parameter(s)
+    (`FaltingsThreeSquares`, `RainbowTreeLarge`, `ShortIntervalPrimes θ` + `MahlerRationalPowers`)
     while preserving the upstream conclusion verbatim. None of the unconditional theorems is
     claimed here.
 
@@ -134,20 +116,15 @@ review:
   status: "self-assessed"
   reviewers: ["Skyler Niedzielski"]
   notes: >-
-    All 5 conditional reduction theorems compiled cleanly under Lean 4.35.0 with
-    `autoImplicit = false`, 0 errors, and 0 warnings in Solution; locally checked that theorem
-    types, universe parameters, and auxiliary definition declarations match between Challenge and
-    Solution, and separately verified `#print axioms` strictly within
-    `[propext, Classical.choice, Quot.sound]`.
+    All 4 conditional reduction theorems compiled cleanly under Lean 4.35.0 with
+    `autoImplicit = false`, 0 errors, and 0 warnings in Solution; locally checked standalone
+    `Challenge.lean` compilation and exact kernel equality of theorem types, universe parameters,
+    and auxiliary definitions between Challenge and Solution, and separately verified `#print axioms`
+    strictly within `[propext, Classical.choice, Quot.sound]`.
 
 alignment:
   namespace: ""
   statements:
-    - source: "Conditional reduction of Tao (2017)'s lonely-runner bound from the named unproved hypothesis `Tao2017.TaoCore c₀` (`c₀ > 0`)."
-      lean: "LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017_of_taoCore"
-      module: "FormalConjecturesProofs.LonelyRunnerTao2017FC"
-      status: "proved"
-      note: "Explicitly conditional on `hcore : TaoCore c₀`; unconditional Tao 2017 theorem not claimed."
     - source: "Conditional reduction of Solymosi–de Zeeuw (2010) from the named unproved genus-5 Faltings hypothesis `FaltingsThreeSquares`."
       lean: "ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares"
       module: "FormalConjecturesProofs.ErdosUlamSdZFC"
