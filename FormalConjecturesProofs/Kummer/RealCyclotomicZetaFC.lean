@@ -5,7 +5,42 @@ public import FormalConjecturesProofs.Kummer.CyclotomicZetaFC
 /-!
 # K5: the Dedekind zeta function of `ℚ(ζ_p)⁺` as a product of even Dirichlet L-functions
 
-(Work in progress.)
+Rung K5 of the Kummer's-criterion split for FC-P42 (`RegularPrimes.KummerCriterionMp`).
+
+For an odd prime `p`, `K = ℚ(ζ_p)` (`IsCyclotomicExtension {p} ℚ K`) and
+`K⁺ = NumberField.maximalRealSubfield K`, for `Re s > 1`:
+
+* `RealCyclotomicZetaFC.dedekindZeta_real_eq_riemannZeta_mul_prod_LFunction`:
+  `ζ_{K⁺}(s) = ζ(s) · ∏_{χ even, χ ≠ 1} L(s, χ)`;
+* `RealCyclotomicZetaFC.dedekindZeta_real_eq_prod_LFunction`:
+  `ζ_{K⁺}(s) = (1 - p^{-s})⁻¹ · ∏_{χ even} L(s, χ)`.
+
+Here `evenFinset p` is the finset of Dirichlet characters `χ : DirichletCharacter ℂ p` with
+`χ.Even` (`χ (-1) = 1`).
+
+## Route (clean-room, Mathlib only)
+
+The assembly is that of K4 (`CyclotomicZetaFC`), whose ideal-counting half holds for any number
+field: compare local series at every prime `q` of the multiplicative functions
+`idealCount K⁺` and `ζ * ∏_{χ even, χ ≠ 1} χ`. The two new local facts:
+
+1. **Characters** (`prod_even_one_sub_char_mul_X`): for a unit `u` mod `p`,
+   `∏_{χ even} (1 - χ(u) X) = (1 - X^t)^{|(ZMod p)ˣ/±1| / t}` with `t = realOrder u` the order of
+   `u` in `(ZMod p)ˣ / {±1}`. Proved for any subgroup of characters
+   (`prod_subgroup_one_sub_char_mul_X`): the values `χ(u)` form a finite subgroup of `ℂˣ` of order
+   `m`, so `χ(u^m) = 1` for every `χ` and `t ∣ m`, while all values are `t`-th roots of unity.
+2. **Primes of `K⁺`** (Mathlib has no splitting of primes in `K⁺`):
+   * `q ≠ p` (`inertiaDeg_eq_realOrder`): pick `P` of `𝓞 K` over `𝔭`; in `κ = 𝓞 K / P`
+     (characteristic `q`) the image `a` of `ζ` has order `p`.
+     (a) `t ∣ f(𝔭)`: `a` is a root of `X² - (a + a⁻¹) X + 1` whose middle coefficient comes from
+     `𝓞 K⁺`, so is fixed by `x ↦ x^{N 𝔭}`; hence `a^{N 𝔭} = a^{±1}` and `q^{f} ≡ ±1 (mod p)`.
+     (b) `f(𝔭) ≤ t`: if `q^t ≡ ε (mod p)`, `ε = ±1`, the ring maps `x ↦ x^{q^t}` and
+     `x ↦ σ_ε(x)` (`σ_{-1}` = complex conjugation) from `𝓞 K = ℤ[ζ]` to `κ` agree on `ζ`, so on
+     `𝓞 K⁺` the map `x ↦ x^{q^t}` is the identity mod `𝔭`, and `N 𝔭 ≤ q^t`.
+     `q` is unramified (`q ∤ disc K⁺ ∣ disc K = ± p^{p-2}`), so the fundamental identity gives
+     `[K⁺ : ℚ] / t` primes over `q` (`prod_primesOver_real_of_ne`).
+   * `q = p` (`prod_primesOver_self_real`): every prime of `K⁺` over `p` is the contraction of the
+     unique prime `(ζ - 1)` of `K`, and its residue degree is `1` (Fermat mod `(ζ - 1)`).
 -/
 
 set_option autoImplicit false
@@ -403,6 +438,7 @@ theorem inertiaDeg_eq_realOrder {q : ℕ} (hq : q.Prime) (hqp : q ≠ p) (𝔭 :
   have hf0 : 0 < f := inertiaDeg_pos _ _
   exact le_antisymm hft (Nat.le_of_dvd hf0 htf)
 
+omit [IsCMField K] in
 /-- The prime `p` has a unique prime `𝔭₀` above it in `K⁺`: every prime of `𝓞 K⁺` over `p` is
 the contraction of `(ζ - 1)`. -/
 theorem eq_under_of_liesOver_self (𝔭 : Ideal (𝓞 K⁺)) [𝔭.IsPrime] [𝔭.LiesOver (span {(p : ℤ)})] :
@@ -415,6 +451,7 @@ theorem eq_under_of_liesOver_self (𝔭 : Ideal (𝓞 K⁺)) [𝔭.IsPrime] [�
   rw [Ideal.over_def P 𝔭, IsCyclotomicExtension.Rat.eq_span_zeta_sub_one_of_liesOver' p K
     (IsCyclotomicExtension.zeta_spec p ℚ K) P]
 
+omit [IsCMField K] in
 /-- Every prime of `𝓞 K⁺` over `p` has residue degree `1`. -/
 theorem inertiaDeg_of_liesOver_self (𝔭 : Ideal (𝓞 K⁺)) [𝔭.IsPrime]
     [𝔭.LiesOver (span {(p : ℤ)})] : 𝔭.inertiaDeg ℤ = 1 := by
@@ -439,6 +476,7 @@ theorem inertiaDeg_of_liesOver_self (𝔭 : Ideal (𝓞 K⁺)) [𝔭.IsPrime]
   have h0 : 0 < 𝔭.inertiaDeg ℤ := inertiaDeg_pos _ _
   omega
 
+omit [IsCMField K] in
 /-- The local factor of `ζ_{K⁺}` at `p`. -/
 theorem prod_primesOver_self_real :
     ∏ P ∈ IsDedekindDomain.primesOverFinset (span {(p : ℤ)}) (𝓞 K⁺),
@@ -468,10 +506,12 @@ theorem finrank_real_eq_card (hp2 : p ≠ 2) :
   have h2 := Subgroup.card_eq_card_quotient_mul_card_subgroup (pmOne p)
   have h3 : Nat.card (pmOne p) = 2 := by
     rw [Nat.card_zpowers, ← orderOf_units, Units.val_neg, Units.val_one, orderOf_neg_one,
-      ZMod.ringChar_zmod_n, if_neg hp2]
+      ZMod.ringChar_zmod_n]
+    simp [hp2]
   rw [h3, Nat.card_eq_fintype_card, ZMod.card_units] at h2
   omega
 
+omit [IsCMField K] in
 /-- Primes `q ≠ p` are unramified in `K⁺`. -/
 theorem ramificationIdx_eq_one_of_ne {q : ℕ} (hq : q.Prime) (hqp : q ≠ p) (𝔭 : Ideal (𝓞 K⁺))
     [𝔭.IsPrime] [𝔭.LiesOver (span {(q : ℤ)})] : 𝔭.ramificationIdx ℤ = 1 := by
@@ -515,7 +555,7 @@ theorem prod_primesOver_real_of_ne (hp2 : p ≠ 2) {q : ℕ} (hq : q.Prime) (hqp
   -- count the primes with the fundamental identity
   have hfin : ((span {(q : ℤ)}).primesOver (𝓞 K⁺)).Finite := by
     rw [← IsDedekindDomain.coe_primesOverFinset (span_ne_bot hq)]; exact Finset.finite_toSet _
-  letI := hfin.fintype
+  let _ := hfin.fintype
   have hsum := Ideal.sum_ramification_inertia_eq_finrank (span {(q : ℤ)}) (𝓞 K⁺)
   have hterm : ∀ P : (span {(q : ℤ)}).primesOver (𝓞 K⁺),
       P.1.ramificationIdx ℤ * P.1.inertiaDeg ℤ = realOrder u := by
