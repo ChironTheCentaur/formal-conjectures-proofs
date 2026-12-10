@@ -1,5 +1,7 @@
 module
 
+public import FormalConjecturesProofs.PalomarSharedDefs.GraphColoringGeometryDefs
+
 public import Mathlib
 
 /-!
@@ -54,8 +56,6 @@ def F (N : ℕ) : ℕ :=
     Finset.min' (Finset.image Finset.card (PerfectRulersLengthN N))
                 (Finset.image_nonempty.mpr ⟨TrivialRuler N, trivial_ruler_is_perfect N⟩)
 
-/-- A known lower bound to the limit by Leech [Le56], which is $1.56\dots$. -/
-noncomputable abbrev lower_bound := √(sSup {2 * (1 - Real.sin θ / θ) | θ ≠ 0})
 /-- A known upper bound obtained by constructing Wichmann's Rulers [Wi63]. -/
 noncomputable abbrev upper_bound := √3
 

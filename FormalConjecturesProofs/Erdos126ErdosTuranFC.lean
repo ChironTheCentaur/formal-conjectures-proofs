@@ -1,5 +1,7 @@
 module
 
+public import FormalConjecturesProofs.PalomarSharedDefs.CombinatoricsCosetsDefs
+
 public import Mathlib.NumberTheory.Chebyshev
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -39,12 +41,6 @@ Numbers*. Amer. Math. Monthly (1934), 608-611.
 open Filter
 
 namespace Erdos126
-
-def IsMaximalAddFactorsCard (f : ℕ → ℕ) : Prop := ∀ n,
-    IsGreatest
-      { m | ∀ (A : Finset ℕ), A.card = n →
-        m ≤ (∏ ⟨a, b⟩ ∈ A.offDiag, (a + b)).primeFactors.card}
-      (f n)
 
 end Erdos126
 
@@ -270,7 +266,7 @@ theorem f_le_primeCounting {f : ℕ → ℕ} (hf : IsMaximalAddFactorsCard f) (n
   have h2 := Finset.card_le_card (primeFactors_Icc_subset n)
   have h3 : ((Finset.range (2 * n + 1)).filter Nat.Prime).card = Nat.primeCounting (2 * n) := by
     rw [Nat.primeCounting, Nat.primeCounting', Nat.count_eq_card_filter_range]
-  omega
+  exact h1.trans (h2.trans_eq h3)
 
 end Erdos126ErdosTuranFC
 

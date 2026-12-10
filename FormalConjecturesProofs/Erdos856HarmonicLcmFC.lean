@@ -15,6 +15,8 @@ limitations under the License.
 -/
 module
 
+public import FormalConjecturesProofs.Geometry2dDefs
+
 public import Mathlib
 
 set_option autoImplicit false
@@ -39,11 +41,6 @@ maximum. -/
 noncomputable def f (k N : ℕ) : ℝ :=
   sSup {s : ℝ | ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧ ¬ HasEqualLcmTuple k A ∧
     s = ∑ n ∈ A, (n : ℝ)⁻¹}
-
-/-- The exponent $c_k = \frac{k-2}{e\,((k-2)!)^{1/(k-2)}}$ of [TaZh25b, Theorem 1.2] (called $b_k$
-on the problem page, where $c_k$ denotes the upper exponent). -/
-noncomputable def tangZhangExponent (k : ℕ) : ℝ :=
-  ((k : ℝ) - 2) / (Real.exp 1 * ((Nat.factorial (k - 2) : ℕ) : ℝ) ^ (1 / ((k : ℝ) - 2)))
 
 /-! ### Section 1: Basic API for `f` and `HasEqualLcmTuple` -/
 

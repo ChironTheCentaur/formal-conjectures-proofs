@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.TwoDim
 public import Mathlib.LinearAlgebra.Orientation
@@ -24,3 +26,11 @@ variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricS
 noncomputable def triangle_area (a b c : P) : ℝ :=
   Module.Oriented.positiveOrientation.areaForm (a -ᵥ c) (b -ᵥ c) / 2
 end EuclideanGeometry
+
+namespace Erdos856
+
+/-- The exponent $c_k = \frac{k-2}{e\,((k-2)!)^{1/(k-2)}}$ of [TaZh25b, Theorem 1.2]. -/
+noncomputable def tangZhangExponent (k : ℕ) : ℝ :=
+  ((k : ℝ) - 2) / (Real.exp 1 * ((Nat.factorial (k - 2) : ℕ) : ℝ) ^ (1 / ((k : ℝ) - 2)))
+
+end Erdos856

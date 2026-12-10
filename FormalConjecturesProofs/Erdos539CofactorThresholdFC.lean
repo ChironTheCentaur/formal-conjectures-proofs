@@ -15,6 +15,8 @@ limitations under the License.
 -/
 module
 
+public import FormalConjecturesProofs.PalomarSharedDefs.CombinatoricsCosetsDefs
+
 public import Mathlib
 
 /-!
@@ -39,11 +41,6 @@ open Filter
 open scoped Asymptotics Finset
 
 namespace Erdos539
-
-/-- We say that $m$ is a cofactor lower bound for a given $n$ if, for every set $A$ of $n$
-non-negative integers, there are at least $m$ cofactors $a / (a, b)$, where $a, b\in A$.-/
-def IsCofactorLowerBound (n m : ℕ) : Prop := ∀ A : Finset ℕ, #A = n →
-  m ≤ #((A ×ˢ A).image fun (a, b) ↦ a / a.gcd b)
 
 /-- The cofactor threshold $h(n)$, for every positive $n$, is the largest cofactor lower bound
 for $n$. -/

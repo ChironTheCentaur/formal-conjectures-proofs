@@ -15,6 +15,8 @@ limitations under the License.
 -/
 module
 
+public import FormalConjecturesProofs.PalomarSharedDefs.GraphColoringGeometryDefs
+
 public import Mathlib
 public import FormalConjecturesProofs.Erdos1032SimonovitsToftFC
 
@@ -44,9 +46,6 @@ def IsKCritical {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=
 
 noncomputable def f (k n : ℕ) : ℕ :=
   sSup {m : ℕ | ∃ G : SimpleGraph (Fin n), IsKCritical G k ∧ G.edgeSet.ncard = m}
-
-noncomputable def conjecturedValue (k n : ℕ) : ℝ :=
-  1 / 2 * (1 - 1 / ((k / 3 : ℕ) : ℝ)) * (n : ℝ) ^ 2
 
 noncomputable def delta (k : ℕ) : ℝ :=
   if k % 3 = 0 then 0 else if k % 3 = 1 then 1 / 7 else 24 / 69
