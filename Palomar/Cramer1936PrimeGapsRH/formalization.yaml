@@ -74,7 +74,7 @@ sources:
     note: >-
       Short-interval `L²` variance bound `∫_X^{2X} (ψ(x + hx) - ψ(x) - hx)² dx ≪ h X² (log X)²`
       under RH, used in Layer B to deduce both Cramér theorems cleanly.
-  - title: "On the distribution of primes in short intervals"
+  - title: "On the fractional parts of x/n and related sequences. II"
     authors:
       - "Bahman Saffari"
       - "Robert C. Vaughan"
