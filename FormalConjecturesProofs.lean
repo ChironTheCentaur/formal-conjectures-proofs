@@ -260,3 +260,11 @@ public import FormalConjecturesProofs.LonelyRunnerTao2017FC
 public import FormalConjecturesProofs.LonelyRunnerMertens
 public import FormalConjecturesProofs.LonelyRunnerSieve
 public import FormalConjecturesProofs.LonelyRunnerTaoCore
+public import FormalConjecturesProofs.IrregularPrimesFC
+public import FormalConjecturesProofs.Kummer.UnitIndexFC
+public import FormalConjecturesProofs.Kummer.RealCyclotomicDiscrFC
+public import FormalConjecturesProofs.Kummer.OddLValuesFC
+public import FormalConjecturesProofs.Kummer.CyclotomicZetaFC
+public import FormalConjecturesProofs.Kummer.RealCyclotomicZetaFC
+public import FormalConjecturesProofs.Kummer.KummerPadicFC
+public import FormalConjecturesProofs.Kummer.HMinusFC

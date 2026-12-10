@@ -501,3 +501,11 @@ public import FormalConjecturesProofs
 #print axioms LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017
 #print axioms LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017_of_taoCore
 #print axioms LonelyRunnerConjecture.Tao2017.taoCore
+
+-- Kummer: irregular primes infinite (h^- formula route)
+#print axioms IrregularPrimesFC.bernoulliIrregularPrimes_infinite
+#print axioms KummerHMinusFC.hMinusFormula
+#print axioms KummerHMinusFC.kummerCriterionMp
+#print axioms KummerHMinusFC.irregularPrimes_infinite
+#print axioms RealCyclotomicZetaFC.dedekindZeta_real_eq_prod_LFunction
+#print axioms KummerFC.indexRealUnits_eq_one
