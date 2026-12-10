@@ -147,6 +147,7 @@ public import FormalConjecturesProofs.Erdos267FibInverseFC
 public import FormalConjecturesProofs.Erdos121SquareProductFC
 public import FormalConjecturesProofs.Erdos244RomanoffFC
 public import FormalConjecturesProofs.Erdos1204CoveringFC
+public import FormalConjecturesProofs.Erdos1204UpperFC
 public import FormalConjecturesProofs.Erdos1198HindmanFC
 public import FormalConjecturesProofs.Erdos1032SimonovitsToftFC
 public import FormalConjecturesProofs.Erdos1182TriangleGoodFC
