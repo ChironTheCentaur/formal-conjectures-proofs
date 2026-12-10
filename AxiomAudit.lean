@@ -237,6 +237,9 @@ public import FormalConjecturesProofs
 #print axioms Erdos121.erdos_121.variants.three
 #print axioms Erdos244.erdos_244.variants.Romanoff
 #print axioms Erdos1204.erdos_1204.variants.A_lower
+#print axioms Erdos1204.erdos_1204.variants.A_upper
+#print axioms Erdos1204.erdos_1204.variants.B_upper
+#print axioms Erdos1204.pntLowerHalf
 #print axioms Erdos1198.erdos_1198.variants.hindman
 #print axioms Erdos1032.erdos_1032.variants.simonovits_toft
 #print axioms Erdos1182.erdos_1182.variants.chvatal
