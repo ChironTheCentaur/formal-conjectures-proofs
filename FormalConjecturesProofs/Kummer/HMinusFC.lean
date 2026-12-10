@@ -5,6 +5,7 @@ public import FormalConjecturesProofs.Kummer.UnitIndexFC
 public import FormalConjecturesProofs.Kummer.RealCyclotomicDiscrFC
 public import FormalConjecturesProofs.Kummer.OddLValuesFC
 public import FormalConjecturesProofs.Kummer.CyclotomicZetaFC
+public import FormalConjecturesProofs.Kummer.RealCyclotomicZetaFC
 public import Mathlib.NumberTheory.NumberField.DedekindZeta
 
 /-!
@@ -289,6 +290,35 @@ theorem irregularPrimes_infinite_of_realZetaFactorization (hK5 : RealZetaFactori
     RegularPrimes.irregularPrimes.Infinite :=
   RegularPrimes.infinitude_of_irregularprimes_of_kummerCriterionMp
     (kummerCriterionMp_of_realZetaFactorization hK5)
+
+/-! ### Rung K5 plugged in (`RealCyclotomicZetaFC`, PR #88) -/
+
+open scoped Classical in
+/-- Rung K5 holds: `RealZetaFactorization` from
+`RealCyclotomicZetaFC.dedekindZeta_real_eq_riemannZeta_mul_prod_LFunction`. -/
+theorem realZetaFactorization : RealZetaFactorization := by
+  intro p _ hp2 s hs
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+  have : IsCyclotomicExtension {p} ℚ (CyclotomicField p ℚ) := CyclotomicField.isCyclotomicExtension p ℚ
+  rw [RealCyclotomicZetaFC.dedekindZeta_real_eq_riemannZeta_mul_prod_LFunction
+    (CyclotomicField p ℚ) p hp2 hs]
+  congr 1
+  refine prod_congr ?_ fun _ _ => rfl
+  ext χ
+  simp only [mem_erase, mem_filter, mem_univ, true_and, RealCyclotomicZetaFC.mem_evenFinset]
+  exact and_comm
+
+/-- **Rung K6, unconditional**: the relative class number formula for `ℚ(ζ_p)`. -/
+theorem hMinusFormula : KummerPadicFC.HMinusFormula :=
+  hMinusFormula_of_realZetaFactorization realZetaFactorization
+
+/-- Kummer's criterion (forward half), unconditional. -/
+theorem kummerCriterionMp : RegularPrimes.KummerCriterionMp :=
+  kummerCriterionMp_of_realZetaFactorization realZetaFactorization
+
+/-- Upstream's `infinitude_of_irregularprimes`, unconditional. -/
+theorem irregularPrimes_infinite : RegularPrimes.irregularPrimes.Infinite :=
+  irregularPrimes_infinite_of_realZetaFactorization realZetaFactorization
 
 end Assembly
 
