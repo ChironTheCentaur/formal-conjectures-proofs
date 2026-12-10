@@ -90,10 +90,6 @@ classification:
   - 11B30
   - 05C55
   - 05C15
-  - 52C10
-  - 28A75
-  - 41A05
-  - 05C35
 sources:
 - title: On the number of distinct induced subgraphs of a graph; Ramsey graphs contain many distinct induced
     subgraphs

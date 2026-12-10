@@ -84,9 +84,6 @@ classification:
   - 11B75
   - 11K38
   - 11N36
-  - 11J72
-  - 20D60
-  - 11A41
 sources:
 - title: An application of graph theory to additive number theory; Extremal problems in number theory,
     combinatorics and geometry

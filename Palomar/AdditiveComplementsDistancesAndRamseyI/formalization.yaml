@@ -85,10 +85,6 @@ classification:
   - 11A07
   - 52C10
   - 05C10
-  - 05C62
-  - 05C70
-  - 05D10
-  - 52C15
 sources:
 - title: A solution to the 1-2-3 conjecture
   authors:

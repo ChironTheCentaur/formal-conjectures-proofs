@@ -98,13 +98,6 @@ classification:
   - 11B30
   - 05C55
   - 05C35
-  - 11N05
-  - 30C15
-  - 52C10
-  - 11B75
-  - 11D68
-  - 11B65
-  - 52C15
 sources:
 - title: On the existence of two non-neighboring subgraphs in a graph
   authors:
