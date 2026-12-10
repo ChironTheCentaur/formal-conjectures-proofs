@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.OhbaAndCernyShitov.Challenge",
+  "solution_module": "Palomar.OhbaAndCernyShitov.Solution",
+  "theorem_names": [
+    "OhbaConjecture.ohba_conjecture",
+    "CernyConjecture.shitov_upper_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ohba's Conjecture (Noel–Reed–Wu) and Shitov's Upper Bound for the Černý Conjecture"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of two major
+    combinatorial theorems whose statements match `google-deepmind/formal-conjectures` @
+    `5df6107b116f` verbatim, with zero custom hypotheses and standard axioms only:
+
+    (1) `OhbaConjecture.ohba_conjecture` (Noel–Reed–Wu 2015, proved in
+    `FormalConjecturesProofs.OhbaConjectureFC`): every finite simple graph `G` on a vertex type
+    `V : Type` with `|V| ≤ 2χ(G) + 1` is `χ(G)`-choosable — i.e. for every list assignment
+    `L : V → Finset ℕ` with `|L(v)| = χ(G)` for all `v`, there exists a proper colouring
+    `c : V → ℕ` with `c(v) ∈ L(v)`. The proof follows Noel–Reed–Wu (2015) from scratch via
+    reduction to complete multipartite graphs, minimal counterexample, Hall's marriage theorem,
+    maximum-deficiency class sets, near-acceptable colourings, and maximal-list counting,
+    restructuring Lemma 3.1 via an extremal choice of the second colouring phase.
+
+    (2) `CernyConjecture.shitov_upper_bound` (Shitov 2019, proved in
+    `FormalConjecturesProofs.CernyShitovFC`): there exists `f : ℝ → ℝ` with
+    `f =o[Filter.atTop] (fun n => n ^ 3)` (witnessed explicitly by `f(x) = 3 x^2`, uniform over
+    all alphabets) such that every synchronizing finite-state deterministic automaton `M : DFA α σ`
+    with `n = Fintype.card σ` states (for arbitrary universes `α σ : Type*`) admits a synchronizing
+    word `w : List α` of length at most `(7/48 + 2·15625/1597536) n^3 + f(n)`. The proof follows
+    Shitov (2019) and Szykuła (2018) via the Pin–Frankl polynomial skew set-pair bound, Szykuła's
+    span-chain lemmas, Shitov's gap recursions for minimum corank-`i` word lengths, and an explicit
+    LP-dual certificate (`core_bound`) replacing Shitov's Proposition 7 to reduce all cases to a
+    single cubic inequality tight at Shitov's extremal point `γ = 125 n / 258`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.FL"
+  msc2020:
+    - "05C15"
+    - "68Q45"
+
+sources:
+  - title: "A proof of a conjecture of Ohba"
+    authors: ["Jonathan A. Noel", "Bruce A. Reed", "Hehui Wu"]
+    type: "paper"
+    location: "J. Graph Theory 79 (2015), no. 2, 86–102 (arXiv:1211.1999)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Complete unconditional formalization of Ohba's conjecture (`OhbaConjecture.ohba_conjecture`)
+      in `FormalConjecturesProofs.OhbaConjectureFC`; replaces Lemma 3.1's sorted greedy colouring
+      with an extremal choice of the second phase.
+  - title: "An improvement to a recent upper bound for synchronizing words of finite automata"
+    authors: ["Yaroslav Shitov"]
+    type: "paper"
+    location: "J. Autom. Lang. Comb. 24 (2019), 367–373 (arXiv:1901.06542)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Complete unconditional formalization of Shitov's `(7/48 + 2·15625/1597536) n^3 + o(n^3)`
+      bound (`CernyConjecture.shitov_upper_bound`) in `FormalConjecturesProofs.CernyShitovFC` with
+      explicit uniform error term `f(n) = 3 n^2` and an explicit LP-dual certificate replacing
+      Proposition 7.
+  - title: "Improving the Upper Bound on the Length of the Shortest Reset Words"
+    authors: ["Marek Szykuła"]
+    type: "paper"
+    location: "STACS 2018 (LIPIcs Vol. 96), 56:1–56:13 (arXiv:1702.05455)"
+    relationship: "builds-on"
+    author_endorsement: "not-contacted"
+    note: "Provides the Pin–Frankl span-chain lemmas (Lemmas 2 and 7) formalized in `CernyShitovFC` as ingredients for Shitov's bound."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/OhbaConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Upstream statement-only source of `OhbaConjecture.Choosable` and
+      `OhbaConjecture.ohba_conjecture` (left `by sorry` in that pinned revision; only the separate
+      Erdős–Rubin–Taylor special case `K_{2,...,2}` is linked to a prior Palomar entry upstream).
+      The compared sorry-free proof of full `ohba_conjecture` is supplied here by
+      `FormalConjecturesProofs.OhbaConjectureFC`.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/CernyConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Upstream statement-only source of `CernyConjecture.shitov_upper_bound` (left `by sorry` in
+      that pinned revision, with auxiliary predicates `DFA.IsSynchronizingWord` and
+      `DFA.IsSynchronizing` copied verbatim from
+      `FormalConjecturesForMathlib/Computability/DFA.lean`). The compared sorry-free proof is
+      supplied here by `FormalConjecturesProofs.CernyShitovFC`.
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of `OhbaConjecture.ohba_conjecture`
+    (`FormalConjecturesProofs.OhbaConjectureFC`) and `CernyConjecture.shitov_upper_bound`
+    (`FormalConjecturesProofs.CernyShitovFC`), depending only on Mathlib and standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`), with zero `native_decide`. See also
+    `Palomar/OhbaAndCernyShitov/README.md`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude"]
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Clean-room Mathlib-only formalizations of Noel–Reed–Wu (2015) for Ohba's conjecture and
+        Shitov (2019) / Szykuła (2018) for synchronizing words of finite automata.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski; locally verified standalone Mathlib-only
+    Challenge compilation, exact recursive `ConstantInfo ==` comparator match between Challenge
+    and Solution, and `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
+
+fidelity:
+  divergences: >-
+    None in theorem statements or auxiliary definitions: both `OhbaConjecture.ohba_conjecture`
+    (with `{V : Type}`, matching upstream `Wikipedia/OhbaConjecture.lean`) and
+    `CernyConjecture.shitov_upper_bound` (universe-polymorphic in `{α : Type*} {σ : Type*}`,
+    matching upstream `Wikipedia/CernyConjecture.lean`) together with `OhbaConjecture.Choosable`,
+    `DFA.IsSynchronizingWord`, and `DFA.IsSynchronizing` match `google-deepmind/formal-conjectures`
+    @ `5df6107b116f` verbatim. Proof-method adaptations relative to the source papers are noted in
+    `project.description` and `sources`.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Skyler Niedzielski"]
+  notes: >-
+    Both theorems compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, and
+    0 warnings in Solution; standalone Mathlib-only Challenge compiled cleanly; recursive
+    `ConstantInfo ==` comparator check passed with 0 mismatches; `#print axioms` verified strictly
+    within `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Noel–Reed–Wu (2015) / Ohba's conjecture: every finite simple graph `G` with `|V| ≤ 2χ(G) + 1` is `χ(G)`-choosable."
+      lean: "OhbaConjecture.ohba_conjecture"
+      module: "FormalConjecturesProofs.OhbaConjectureFC"
+      status: "proved"
+      note: "Unconditional; statement matches `FormalConjectures/Wikipedia/OhbaConjecture.lean` @ `5df6107b116f` verbatim (`{V : Type}`)."
+    - source: "Shitov (2019): every synchronizing `n`-state DFA admits a synchronizing word of length `≤ (7/48 + 2·15625/1597536) n^3 + o(n^3)` (with explicit uniform `f(n) = 3 n^2`)."
+      lean: "CernyConjecture.shitov_upper_bound"
+      module: "FormalConjecturesProofs.CernyShitovFC"
+      status: "proved"
+      note: "Unconditional; statement matches `FormalConjectures/Wikipedia/CernyConjecture.lean` @ `5df6107b116f` verbatim (`{α : Type*} {σ : Type*}`)."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
