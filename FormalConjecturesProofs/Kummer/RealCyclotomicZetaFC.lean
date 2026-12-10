@@ -169,3 +169,48 @@ theorem prod_even_one_sub_char_mul_X (u : (ZMod p)ˣ) :
 end characters
 
 end RealCyclotomicZetaFC
+
+namespace RealCyclotomicZetaFC
+
+/-! ## Ideal side: residue fields of a number field -/
+
+section residue
+
+variable {L : Type*} [Field L] [NumberField L]
+
+/-- Fermat in a residue field: `x ^ N(𝔭) ≡ x (mod 𝔭)`. -/
+theorem pow_absNorm_sub_mem (𝔭 : Ideal (𝓞 L)) [𝔭.IsMaximal] (h𝔭 : 𝔭 ≠ ⊥) (x : 𝓞 L) :
+    x ^ absNorm 𝔭 - x ∈ 𝔭 := by
+  have := finiteQuotientOfFreeOfNeBot 𝔭 h𝔭
+  let _ := Ideal.Quotient.field 𝔭
+  let _ := Fintype.ofFinite (𝓞 L ⧸ 𝔭)
+  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_pow, absNorm_apply, Submodule.cardQuot_apply,
+    Nat.card_eq_fintype_card, FiniteField.pow_card, sub_self]
+
+/-- If every `x` satisfies `x ^ T ≡ x (mod 𝔭)` with `T > 1`, then `N(𝔭) ≤ T`. -/
+theorem absNorm_le_of_forall_pow_sub_mem (𝔭 : Ideal (𝓞 L)) [𝔭.IsMaximal] (h𝔭 : 𝔭 ≠ ⊥) {T : ℕ}
+    (hT : 1 < T) (h : ∀ x : 𝓞 L, x ^ T - x ∈ 𝔭) : absNorm 𝔭 ≤ T := by
+  classical
+  have := finiteQuotientOfFreeOfNeBot 𝔭 h𝔭
+  let _ := Ideal.Quotient.field 𝔭
+  let _ := Fintype.ofFinite (𝓞 L ⧸ 𝔭)
+  set F := 𝓞 L ⧸ 𝔭
+  have hdeg : (Polynomial.X ^ T - Polynomial.X : Polynomial F).natDegree = T := by
+    rw [Polynomial.natDegree_sub_eq_left_of_natDegree_lt] <;> simp [hT]
+  have hne : (Polynomial.X ^ T - Polynomial.X : Polynomial F) ≠ 0 := by
+    intro h0; rw [h0, Polynomial.natDegree_zero] at hdeg; omega
+  have hroots : (univ : Finset F).val ⊆ (Polynomial.X ^ T - Polynomial.X : Polynomial F).roots := by
+    intro y _
+    rw [Polynomial.mem_roots hne, Polynomial.IsRoot.def, Polynomial.eval_sub, Polynomial.eval_pow,
+      Polynomial.eval_X, sub_eq_zero]
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
+    rw [← map_pow, ← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem]
+    exact h x
+  have := Polynomial.card_le_degree_of_subset_roots hroots
+  rw [hdeg, card_univ] at this
+  rw [absNorm_apply, Submodule.cardQuot_apply, Nat.card_eq_fintype_card]
+  exact this
+
+end residue
+
+end RealCyclotomicZetaFC
