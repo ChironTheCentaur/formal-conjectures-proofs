@@ -5,53 +5,53 @@ project:
   description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 25 checked statements from
     `google-deepmind/formal-conjectures` across 4 thematic sub-bundles (InducedSubgraphsPerfectDifferenceSetsAndSimultaneousEntropies,
     NonDividingSetsErdos131, CombinatoricsAndGeometryIV, RobustInterpolationAndLocallyRamseyGraphs). The
-    umbrella modules `Palomar.InducedSubgraphsGeometryAndAnalysisI.Challenge` and `Palomar.InducedSubgraphsGeometryAndAnalysisI.Solution`
-    re-export the corresponding sub-bundle Challenge and Solution modules verbatim. All compared theorems
-    are proved unconditionally using only Mathlib and standard axioms (`propext`, `Classical.choice`,
-    `Quot.sound`), except where an explicit hypothesis is stated verbatim in the theorem signature and
-    alignment entry. Per-sub-bundle plain-language summaries: [InducedSubgraphsPerfectDifferenceSetsAndSimultaneousEntropies
-    — Non-Isomorphic Induced Subgraphs, Forbidden Sidon Subsets of Perfect Difference Sets, and Simultaneously
-    Small Entropies (11 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of eleven solved
-    theorems across Ramsey graph theory, combinatorial number theory, and Diophantine approximation /
-    symbolic dynamics, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
-    verbatim: (1) Erdős #1036 (`Erdos1036.erdos_1036.variants.erdos_hajnal`, `alon_hajnal`): the Erdős–Hajnal
-    (1989) `2^(delta n)` lower bound on non-isomorphic induced subgraphs of graphs without large bicliques
-    and the Alon–Hajnal (1991) `exp(n (log n)^(-C log log n))` lower bound for `c`-Ramsey graphs; (2)
-    Erdős #707 (`Erdos707.erdos_707.variants.counterexample_prime`, `counterexample_mian_chowla`, `counterexample_hall`,
-    `prime_power`, `prime`): Hall''s (1947) and Alexeev–Mixon''s (2025) refutations of Sidon-set embedding
-    into perfect difference sets via Hall''s multiplier theorem and cyclic projective plane obstructions
-    for `{1, 2, 4, 8}`, `{1, 2, 4, 8, 13}`, and `{1, 3, 9, 10, 13}`; and (3) Bugeaud Problem 10.53 (`Bugeaud53.problem_10_53`,
-    `all_bases`, `uncountable`, `temur`): Temur''s (2026) explicit Gauss–Cantor construction of irrationals
-    `xi in (0, 1)` with partial quotients in `{1, 2}`, `cfEntropy xi <= (log 2)/4`, `||b^k xi|| > 154^(-2^b)`
-    for all `b >= 2, k >= 0`, and `baseEntropy b xi < log b` for every base `b >= 2`, together with uncountably
-    many such numbers via tree-splitting potential bounds and Cantor diagonalization. [NonDividingSetsErdos131
-    — Non-Dividing Sets: ELRSS Bound and Disproof of N^(1/2-o(1)) (Erdős #131) (2 theorems)] Standalone
-    Lean 4 / Mathlib clean-room formalizations of two `category research solved` theorems in `google-deepmind/formal-conjectures`
-    (`FormalConjectures/ErdosProblems/131.lean`) at commit `3c015386985e74819d9e30929dda3ed181f2d08e`:
-    (1) `Erdos131.erdos_131.variants.elrss` (Erdős–Lev–Rauzy–Sándor–Sárközy 1999): every non-dividing
-    subset `A ⊆ {1, ..., N}` satisfies `F(N) < 3 √N + 1`, proved via reduction to zero-sum-free subsets
-    of `ZMod (max A)`, Hamidoune''s symmetric atom growth bound, Kemperman-type double-counting / Abel-summation
-    increment bounds, and deterministic two-sided sequence recursion; and (2) `Erdos131.erdos_131` (main
-    Erdős Problem 131): `¬ ∃ f → 0, ∀ᶠ N, N^(1/2 - f N) < F(N)`, proved via `F(N) ≤ 10^10000 · N^(45/100)`
-    using a clean-room mutual 1D/2D induction on non-averaging sets in intervals and integer ellipses
-    combining finite Fourier lifting, 2D Gauss and 3D Hermite lattice reduction, and 2D convex geometry
-    (Radon, Helly, and floating-body parallelogram cap). [CombinatoricsAndGeometryIV — Ramsey Theory,
-    Graph Criticality, and Discrete Geometry IV (Erdős Problems #1032, #1084, #1087, #1182, #1195, #1198)
-    (8 theorems)] Standalone Lean 4 / Mathlib formalizations of eight solved theorems across Ramsey theory,
-    chromatic-critical graphs, geometric measure theory, and discrete geometry from the Erdős problem
-    collection, matching the statements in google-deepmind/formal-conjectures (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`)
-    verbatim: (1) Erdős #1198: Hindman''s (1974) finite sums theorem showing that every 2-colouring of
-    ℕ admits a strictly increasing positive sequence all of whose nonempty finite sums are monochromatic
-    (`Erdos1198.erdos_1198.variants.hindman`); (2) Erdős #1032: Simonovits''s (1972) and Toft''s (1972)
-    construction of infinitely many 4-chromatic critical graphs on n vertices with minimum degree at least
-    c · n^{1/3} (`Erdos1032.erdos_1032.variants.simonovits_toft`, proved explicitly with c = 1/6); (3)
-    Erdős #1182: Chvátal''s (1977) theorem that every tree T on n vertices is triangle-good, i.e. R(K_3,
-    T) = 2n - 1 (`Erdos1182.erdos_1182.variants.chvatal`), and the resulting lower bound F(n) ≥ n - 1
-    for all n ≥ 2 (`Erdos1182.erdos_1182.variants.F_ge_pred`); (4) Erdős #1084: Erdős''s 2D unit-disk
-    contact bound showing there exists c > 0 such that every 1-separated set of n > 0 points in ℝ² determines
-    strictly fewer than 3n - c √n unit-distance pairs (`Erdos1084.erdos_1084.variants.upper_d2`, proved
-    explicitly with c = 1/13); (5) Erdős #1195: Haight''s (1970) and Szemerédi''s (1971) existence of
-    a Lebesgue-measurable subset S ⊆ (0, ∞) of infinite measure containing no two distinct points with
+    umbrella module `Palomar.InducedSubgraphsGeometryAndAnalysisI.Challenge` imports Mathlib and states
+    all 25 compared theorems directly, while `Palomar.InducedSubgraphsGeometryAndAnalysisI.Solution` re-exports
+    the 4 sub-bundle Solution modules. All compared theorems are proved unconditionally using only Mathlib
+    and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit hypothesis
+    is stated verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language summaries:
+    [InducedSubgraphsPerfectDifferenceSetsAndSimultaneousEntropies — Non-Isomorphic Induced Subgraphs,
+    Forbidden Sidon Subsets of Perfect Difference Sets, and Simultaneously Small Entropies (11 theorems)]
+    Standalone Lean 4 / Mathlib clean-room formalizations of eleven solved theorems across Ramsey graph
+    theory, combinatorial number theory, and Diophantine approximation / symbolic dynamics, matching `google-deepmind/formal-conjectures`
+    at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #1036 (`Erdos1036.erdos_1036.variants.erdos_hajnal`,
+    `alon_hajnal`): the Erdős–Hajnal (1989) `2^(delta n)` lower bound on non-isomorphic induced subgraphs
+    of graphs without large bicliques and the Alon–Hajnal (1991) `exp(n (log n)^(-C log log n))` lower
+    bound for `c`-Ramsey graphs; (2) Erdős #707 (`Erdos707.erdos_707.variants.counterexample_prime`, `counterexample_mian_chowla`,
+    `counterexample_hall`, `prime_power`, `prime`): Hall''s (1947) and Alexeev–Mixon''s (2025) refutations
+    of Sidon-set embedding into perfect difference sets via Hall''s multiplier theorem and cyclic projective
+    plane obstructions for `{1, 2, 4, 8}`, `{1, 2, 4, 8, 13}`, and `{1, 3, 9, 10, 13}`; and (3) Bugeaud
+    Problem 10.53 (`Bugeaud53.problem_10_53`, `all_bases`, `uncountable`, `temur`): Temur''s (2026) explicit
+    Gauss–Cantor construction of irrationals `xi in (0, 1)` with partial quotients in `{1, 2}`, `cfEntropy
+    xi <= (log 2)/4`, `||b^k xi|| > 154^(-2^b)` for all `b >= 2, k >= 0`, and `baseEntropy b xi < log
+    b` for every base `b >= 2`, together with uncountably many such numbers via tree-splitting potential
+    bounds and Cantor diagonalization. [NonDividingSetsErdos131 — Non-Dividing Sets: ELRSS Bound and Disproof
+    of N^(1/2-o(1)) (Erdős #131) (2 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of
+    two `category research solved` theorems in `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/131.lean`)
+    at commit `3c015386985e74819d9e30929dda3ed181f2d08e`: (1) `Erdos131.erdos_131.variants.elrss` (Erdős–Lev–Rauzy–Sándor–Sárközy
+    1999): every non-dividing subset `A ⊆ {1, ..., N}` satisfies `F(N) < 3 √N + 1`, proved via reduction
+    to zero-sum-free subsets of `ZMod (max A)`, Hamidoune''s symmetric atom growth bound, Kemperman-type
+    double-counting / Abel-summation increment bounds, and deterministic two-sided sequence recursion;
+    and (2) `Erdos131.erdos_131` (main Erdős Problem 131): `¬ ∃ f → 0, ∀ᶠ N, N^(1/2 - f N) < F(N)`, proved
+    via `F(N) ≤ 10^10000 · N^(45/100)` using a clean-room mutual 1D/2D induction on non-averaging sets
+    in intervals and integer ellipses combining finite Fourier lifting, 2D Gauss and 3D Hermite lattice
+    reduction, and 2D convex geometry (Radon, Helly, and floating-body parallelogram cap). [CombinatoricsAndGeometryIV
+    — Ramsey Theory, Graph Criticality, and Discrete Geometry IV (Erdős Problems #1032, #1084, #1087,
+    #1182, #1195, #1198) (8 theorems)] Standalone Lean 4 / Mathlib formalizations of eight solved theorems
+    across Ramsey theory, chromatic-critical graphs, geometric measure theory, and discrete geometry from
+    the Erdős problem collection, matching the statements in google-deepmind/formal-conjectures (commit
+    `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim: (1) Erdős #1198: Hindman''s (1974) finite sums
+    theorem showing that every 2-colouring of ℕ admits a strictly increasing positive sequence all of
+    whose nonempty finite sums are monochromatic (`Erdos1198.erdos_1198.variants.hindman`); (2) Erdős
+    #1032: Simonovits''s (1972) and Toft''s (1972) construction of infinitely many 4-chromatic critical
+    graphs on n vertices with minimum degree at least c · n^{1/3} (`Erdos1032.erdos_1032.variants.simonovits_toft`,
+    proved explicitly with c = 1/6); (3) Erdős #1182: Chvátal''s (1977) theorem that every tree T on n
+    vertices is triangle-good, i.e. R(K_3, T) = 2n - 1 (`Erdos1182.erdos_1182.variants.chvatal`), and
+    the resulting lower bound F(n) ≥ n - 1 for all n ≥ 2 (`Erdos1182.erdos_1182.variants.F_ge_pred`);
+    (4) Erdős #1084: Erdős''s 2D unit-disk contact bound showing there exists c > 0 such that every 1-separated
+    set of n > 0 points in ℝ² determines strictly fewer than 3n - c √n unit-distance pairs (`Erdos1084.erdos_1084.variants.upper_d2`,
+    proved explicitly with c = 1/13); (5) Erdős #1195: Haight''s (1970) and Szemerédi''s (1971) existence
+    of a Lebesgue-measurable subset S ⊆ (0, ∞) of infinite measure containing no two distinct points with
     integer ratio (`Erdos1195.erdos_1195.variants.exists_set`); and (6) Erdős #1087: Erdős and Purdy''s
     (1971) lower and upper bounds n³ log n ≪ f(n) ≪ n^{7/2} (`Erdos1087.erdos_1087.variants.lower` and
     `upper`) on the maximum number f(n) of degenerate 4-element subsets (having a repeated pairwise distance)
@@ -91,28 +91,41 @@ classification:
   - 05C55
   - 05C15
 sources:
-- title: On the number of distinct induced subgraphs of a graph; Ramsey graphs contain many distinct induced
-    subgraphs
+- title: On the number of distinct induced subgraphs of a graph
   authors:
   - Paul Erdős
   - András Hajnal
-  - Noga Alon
   type: paper
-  location: Discrete Math. 75 (1989), 145-154; Graphs Combin. 7 (1991), 1-6; Erdős Problem 1036
+  location: Discrete Math. 75 (1989), 145-154
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_1036.variants.erdos_hajnal` and `erdos_1036.variants.alon_hajnal`.
-- title: Cyclic projective planes; Forbidden Sidon subsets of perfect difference sets
+  note: Proves `Erdos1036.erdos_1036.variants.erdos_hajnal`.
+- title: Ramsey graphs contain many distinct induced subgraphs
+  authors:
+  - Noga Alon
+  - András Hajnal
+  type: paper
+  location: Graphs Combin. 7 (1991), 1-6
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos1036.erdos_1036.variants.alon_hajnal`.
+- title: Cyclic projective planes
   authors:
   - Marshall Hall, Jr.
+  type: paper
+  location: Duke Math. J. 14 (1947), 1079-1090
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos707.erdos_707.variants.counterexample_hall`, `prime_power`, and `prime`.
+- title: Forbidden Sidon subsets of perfect difference sets
+  authors:
   - Boris Alexeev
   - Dustin G. Mixon
   type: paper
-  location: Duke Math. J. 14 (1947), 1079-1090; arXiv:2510.19804 (2025); Erdős Problem 707
+  location: arXiv:2510.19804 (2025)
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `counterexample_prime`, `counterexample_mian_chowla`, `counterexample_hall`, `prime_power`,
-    and `prime`.
+  note: Proves `Erdos707.erdos_707.variants.counterexample_prime` and `counterexample_mian_chowla`.
 - title: Simultaneously small continued fraction entropy and base b entropy
   authors:
   - Faruk Temur
@@ -122,21 +135,27 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves `problem_10_53`, `all_bases`, `uncountable`, and `temur`.
-- title: Greedy algorithm, arithmetic progressions, subset sums and divisibility; Sharp bound for the
-    Erdős–Straus non-averaging set problem
+- title: Greedy algorithm, arithmetic progressions, subset sums and divisibility
   authors:
   - Paul Erdős
   - Vsevolod Lev
   - Gérard Rauzy
   - Csaba Sándor
   - András Sárközy
+  type: paper
+  location: Discrete Math. 200 (1999), 119-135
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos131.erdos_131.variants.elrss`.
+- title: Sharp bound for the Erdős–Straus non-averaging set problem
+  authors:
   - Huy Tuan Pham
   - Dmitrii Zakharov
   type: paper
-  location: Discrete Math. 200 (1999), 119-135; arXiv:2410.14624 (2024); Erdős Problem 131
+  location: arXiv:2410.14624 (2024)
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `Erdos131.erdos_131.variants.elrss` and `Erdos131.erdos_131`.
+  note: Proves the main disproof `Erdos131.erdos_131`.
 - title: Finite sums from sequences within cells of a partition of ℕ
   authors:
   - Neil Hindman
@@ -149,10 +168,18 @@ sources:
   authors:
   - Miklós Simonovits
   type: paper
-  location: Studia Sci. Math. Hungar. 7 (1972), 67-81; independently B. Toft, ibid., 83-89
+  location: Studia Sci. Math. Hungar. 7 (1972), 67-81
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Constructs 4-chromatic critical graphs with minimum degree Ω(n^{1/3}) (`Erdos1032.erdos_1032.variants.simonovits_toft`).
+  note: Constructs 4-chromatic critical graphs with minimum degree `Ω(n^(1/3))` (`Erdos1032.erdos_1032.variants.simonovits_toft`).
+- title: Two theorems on critical 4-chromatic graphs
+  authors:
+  - Bjarne Toft
+  type: paper
+  location: Studia Sci. Math. Hungar. 7 (1972), 83-89
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Independent construction of 4-chromatic critical graphs with minimum degree `Ω(n^(1/3))` (`Erdos1032.erdos_1032.variants.simonovits_toft`).
 - title: Tree-complete graph Ramsey numbers
   authors:
   - Václav Chvátal
@@ -174,11 +201,19 @@ sources:
   authors:
   - J. A. Haight
   type: paper
-  location: Mathematika 17 (1970), 133-138; independently E. Szemerédi, Studia Sci. Math. Hungar. 6 (1971),
-    287-288
+  location: Mathematika 17 (1970), 133-138
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Establishes existence of a measurable integer-ratio-free subset of (0, ∞) of infinite measure
+  note: Establishes existence of a measurable integer-ratio-free subset of `(0, ∞)` of infinite measure
+    (`Erdos1195.erdos_1195.variants.exists_set`).
+- title: On a problem of Erdős
+  authors:
+  - Endre Szemerédi
+  type: paper
+  location: Studia Sci. Math. Hungar. 6 (1971), 287-288
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Independent construction of an integer-ratio-free measurable subset of `(0, ∞)` of infinite measure
     (`Erdos1195.erdos_1195.variants.exists_set`).
 - title: Some extremal problems in geometry
   authors:
@@ -190,28 +225,42 @@ sources:
   author_endorsement: n/a
   note: Proves n³ log n ≪ f(n) ≪ n^{7/2} for degenerate 4-subsets in ℝ² (`Erdos1087.erdos_1087.variants.lower`,
     `upper`).
-- title: 'Problems and results on the convergence and divergence properties of the Lagrange interpolation
-    polynomials; Erdős''s Robust Polynomial Interpolation Problem: the Optimal Exponential Scale'
+- title: Problems and results on the convergence and divergence properties of the Lagrange interpolation
+    polynomials
   authors:
   - Paul Erdős
-  - J.-Q. Yang
   type: paper
-  location: Mathematica (Cluj) (1967), 65-73; arXiv:2609.14769 (2026); Erdős Problem 1133
+  location: Mathematica (Cluj) 10 (1967), 65-73
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `Erdos1133.erdos_1133` and `Erdos1133.erdos_1133.variants.weaker`.
-- title: On graphs with subgraphs having large independence numbers; Large cliques and independent sets
-    all over the place
+  note: Proves `Erdos1133.erdos_1133.variants.weaker`.
+- title: 'Erdős''s Robust Polynomial Interpolation Problem: the Optimal Exponential Scale'
+  authors:
+  - J.-Q. Yang
+  type: paper
+  location: arXiv:2609.14769 (2026)
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos1133.erdos_1133`.
+- title: On graphs with subgraphs having large independence numbers
   authors:
   - Noga Alon
   - Benny Sudakov
-  - Matija Bucić
   type: paper
-  location: J. Graph Theory 56 (2007), 149-157; Proc. Amer. Math. Soc. 149 (2021), 3145-3157; Erdős Problem
-    805
+  location: J. Graph Theory 56 (2007), 149-157
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `Erdos805.erdos_805.variants.alon_sudakov` and `Erdos805.erdos_805.variants.alon_bucic_sudakov`.
+  note: Proves `Erdos805.erdos_805.variants.alon_sudakov`.
+- title: Large cliques and independent sets all over the place
+  authors:
+  - Noga Alon
+  - Matija Bucić
+  - Benny Sudakov
+  type: paper
+  location: Proc. Amer. Math. Soc. 149 (2021), 3145-3157
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos805.erdos_805.variants.alon_bucic_sudakov`.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1036.lean
   relationship: builds-on
@@ -268,16 +317,26 @@ automation:
   methods:
   - method: agent
     models:
-    - Claude
     - Gemini
-    framework: Clean-room Lean 4 proving workflow
-    prompting_notes: 'Consolidated from 4 verified sub-bundles on `ChironTheCentaur/formal-conjectures-proofs`:
-      InducedSubgraphsPerfectDifferenceSetsAndSimultaneousEntropies, NonDividingSetsErdos131, CombinatoricsAndGeometryIV,
-      RobustInterpolationAndLocallyRamseyGraphs.'
+    framework: Antigravity parallel Lean 4 proving workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/InducedSubgraphsPerfectDifferenceSetsAndSimultaneousEntropies/formalization.yaml`,
+      `Palomar/NonDividingSetsErdos131/formalization.yaml`, `Palomar/RobustInterpolationAndLocallyRamseyGraphs/formalization.yaml`.'
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity & Claude Code multi-agent Lean 4 workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/CombinatoricsAndGeometryIV/formalization.yaml`.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski; locally verified that theorem types, universe
-    parameters, and auxiliary definition/inductive declarations match between Challenge and Solution,
-    with separate `#print axioms` verification.
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean
+    4 proof authoring per the pinned sub-bundle workflow accounts (`Palomar/InducedSubgraphsPerfectDifferenceSetsAndSimultaneousEntropies/formalization.yaml`,
+    `Palomar/NonDividingSetsErdos131/formalization.yaml`, `Palomar/CombinatoricsAndGeometryIV/formalization.yaml`,
+    `Palomar/RobustInterpolationAndLocallyRamseyGraphs/formalization.yaml`). Separately, mechanical verification
+    was performed via Lean 4.35.0 compilation, recursive kernel `ConstantInfo` comparison between `Palomar.InducedSubgraphsGeometryAndAnalysisI.Challenge`
+    and `Palomar.InducedSubgraphsGeometryAndAnalysisI.Solution`, and `#print axioms` checks confirming
+    only standard axioms.
 fidelity:
   divergences: None known relative to `google-deepmind/formal-conjectures`.
 review:

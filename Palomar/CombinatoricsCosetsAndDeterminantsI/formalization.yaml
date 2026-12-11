@@ -5,79 +5,80 @@ project:
   description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 32 checked statements from
     `google-deepmind/formal-conjectures` across 4 thematic sub-bundles (AnticompleteBinomialBasisHausdorffCosetsAndCycles,
     GraphsAnalysisAndPrimes, AdditiveAndEgyptianNT, HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking).
-    The umbrella modules `Palomar.CombinatoricsCosetsAndDeterminantsI.Challenge` and `Palomar.CombinatoricsCosetsAndDeterminantsI.Solution`
-    re-export the corresponding sub-bundle Challenge and Solution modules verbatim. All compared theorems
-    are proved unconditionally using only Mathlib and standard axioms (`propext`, `Classical.choice`,
-    `Quot.sound`), except where an explicit hypothesis is stated verbatim in the theorem signature and
-    alignment entry. Per-sub-bundle plain-language summaries: [AnticompleteBinomialBasisHausdorffCosetsAndCycles
-    — Anticomplete Subgraphs, Central Binomial Primes, Minimal Additive Bases, Hausdorff Dimension, Sumset
-    Cosets, and Cycle Length Gaps (13 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations
-    of thirteen solved theorems across structural graph theory, analytic and additive number theory, fractal
-    geometry, and additive combinatorics, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
-    verbatim: (1) Erdős #1111 (`Erdos1111.erdos_1111.variants.three_three`, `el_zahar_erdos`): El-Zahar
-    and Erdős''s (1985) anticomplete 3-chromatic subgraph theorem `d(3, 3) ≤ 8` and existence of `d(t,
-    3)` for every `t ≥ 1`; (2) Erdős #377 (`Erdos377.erdos_377.variants.limit.i`, `limit.ii`, `ae`): Erdős–Graham–Ruzsa–Straus''s
-    (1975) first-moment, second-moment, and natural-density-1 normal-order theorems for the sum of reciprocals
-    of primes `p ≤ n` not dividing `C(2n, n)`, proved elementarily via Kummer digit counting, Mertens
-    estimates, and an explicit Fejér trigonometric majorant; (3) Erdős #868 (`Erdos868.erdos_868.variants.fixed_ε`):
-    Erdős and Nathanson''s (1979) existence of minimal asymptotic additive bases of order 2 whenever `r_A(n)
-    > c log n` with `c > (log (4/3))⁻¹`, proved via elementary finite powerset conditional expectations;
-    (4) Erdős #1154 (`Erdos1154.erdos_1154.variants.group`, `continuumHypothesis_field`): Erdős–Volkmann''s
-    (1966) additive subgroups of `ℝ` of arbitrary Hausdorff dimension `a ∈ [0, 1]` and Mauldin''s (2016)
-    subfields of `ℝ` of arbitrary Hausdorff dimension under CH via large-intersection `G_δ` hulls, binary-tree
-    min-cut/max-flow duality, and transfinite induction; (5) Green #51 (`Green51.green_51.lower`, `upper`):
-    linear-dimension cosets in `A + A ⊆ 𝔽₂^n` via Walsh–Fourier orthogonality, Chang''s lemma, and density
-    increment, together with the Hamming-ball `n - √n` upper-bound obstruction; and (6) Erdős #751 (`Erdos751.erdos_751.variants.bondy_vince`,
-    `parts.i`, `parts.ii`): Bondy and Vince''s (1998) cycle-length-gap theorem for graphs of minimum degree
-    at least 3 via Thomassen non-separating induced cycles and 2-cut splicing, lifted to infinite 4-chromatic
-    graphs via de Bruijn–Erdős Tychonoff compactness. [GraphsAnalysisAndPrimes — Ramsey Theory, Hypercube
-    Snakes, Cartan''s Lemma, Isosceles Sets, and Hardy–Littlewood Incompatibility (6 theorems)] Standalone
-    Lean 4 / Mathlib formalizations of six solved theorems across extremal graph theory, complex analysis,
-    discrete geometry, and prime number theory, matching the statements in google-deepmind/formal-conjectures
-    (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim: (1) Erdős #165: Shearer''s (1983) Ramsey
-    upper bound R(3, k) ≤ (1 + ε) k² / log k for all ε > 0 and sufficiently large k (`Erdos165.erdos_165.variants.upper`);
-    (2) Snake-in-the-Box: Danzer–Klee''s (1967) upper bound LongestSnakeInTheBox n ≤ 2^{n - 1} for all
-    n ≥ 1 (`SnakeInBox.snake_upper_bound`, proved via Huang''s signed hypercube operator); (3) Hardy–Littlewood
-    Conjectures: Richards''s (1974) incompatibility theorem showing that the first and second Hardy–Littlewood
-    conjectures cannot both hold (`HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture`, verified
-    via an explicit admissible 1411-tuple of even offsets with diameter 11774 and π(11775) = 1409 using
-    kernel `decide` and zero `native_decide`); (4) Erdős #509: Cartan''s (1928) lemma covering the lemniscate
-    {z ∈ ℂ : ‖f(z)‖ ≤ 1} of any monic non-constant complex polynomial f by closed discs of total radius
-    at most 2e (`Erdos509.erdos_509.variants.Cartan_bound`); (5) Erdős #503: Alweiss''s lower bound constructing
-    an isosceles subset of ℝ^n of cardinality at least C(n + 1, 2) for every n ∈ ℕ (`Erdos503.erdos_503.variants.lower_bound`);
-    and (6) Erdős #23 (`n = 5` tightness): the balanced 25-vertex blow-up C₅[5] is triangle-free and requires
-    removing at least 25 edges to become bipartite (`Erdos23.erdos_23.variants.n5_tight`). [AdditiveAndEgyptianNT
-    — Additive Number Theory and Egyptian Fractions (Erdős Problems #126, #168, #294, #295, #345) (5 theorems)]
-    Standalone Lean 4 / Mathlib formalizations of five solved theorems in additive number theory and Egyptian
-    fractions from the Erdős problem collection, matching the statements in google-deepmind/formal-conjectures
-    (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim: (1) Erdős #126: Erdős and Turán''s (1934)
-    two-sided order-of-magnitude bounds log n ≪ f(n) ≪ n / log n (`Erdos126.erdos_126.variants.IsBigO`)
-    on the greatest integer f(n) such that every n-element set A ⊆ ℕ satisfies ω(∏_{a ≠ b ∈ A} (a + b))
-    ≥ f(n); (2) Erdős #168: Graham, Spencer, and Witsenhausen''s (1977) theorem that the asymptotic density
-    limit lim_{N → ∞} F(N) / N exists (`Erdos168.erdos_168.variants.limit_exists`), where F(N) is the
-    largest cardinality of a subset of {1, ..., N} containing no triple {n, 2n, 3n}; (3) Erdős #294: Erdős
-    and Graham''s (1980) upper bound t(N) ≪ N / log N (`Erdos294.erdos_294.variants.erdos_graham_upper`)
-    on the least positive integer t(N) such that 1 has no representation as a sum of distinct unit fractions
-    with least denominator t(N) and largest denominator at most N; (4) Erdős #295: the Erdős–Straus bounds
-    showing there exist constants C > 0 and O > 0 such that eventually -C < k(N) - (e - 1) N ≤ O · N /
-    log N (`Erdos295.erdos_295.variants.erdos_straus`), where k(N) is the fewest distinct integers N ≤
-    n_1 < ... < n_k whose reciprocals sum to 1; and (5) Erdős #345: additive completeness of the positive
-    k-th powers (`Erdos345.kthPowers_isAddComplete`), proving that for every positive integer k ≥ 1, every
-    sufficiently large natural number is a sum of distinct positive k-th powers (Sprague 1948; cited via
-    Kim 2017 in upstream). [HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking — Hankel Determinants
-    Mod p, Cofactor Thresholds, Harmonic Joint Ranking, and Reciprocal Rectangle Packing (8 theorems)]
-    Standalone Lean 4 / Mathlib clean-room formalizations of eight solved theorems across combinatorial
-    number theory, analytic asymptotics, and discrete packing geometry, matching `google-deepmind/formal-conjectures`
-    at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) OEIS A228304 (`OeisA228304.conjecture_1`,
-    `conjecture_2`): anti-triangular Hankel determinant reduction in `ZMod p` via Lucas''s theorem showing
-    `det(a(i+j)) ≡ (-1)^((p-1)/2)` and `det(c(i+j)) ≡ 1 (mod p)` for every odd prime `p`; (2) Erdős #539
-    (`Erdos539.erdos_539.variants.sq_isBigO`, `isBigO_sq_cube_root`): Erdős–Szemerédi lower bound `√n
-    ≪ h(n)` via cofactor-pair injectivity and Granville–Roesler upper bound `h(n) ≪ n^(2/3)` via a two-prime
-    diagonal strip `2^x 3^(k^2 - x + s)`; (3) OEIS A206911 (`OeisA206911.conjecture_1`, `conjecture_2`):
-    proof that differences of `a(n) = n + ⌊exp(H_n) - 1⌋` lie in `{2, 3}` for all `n ≥ 1` and the ratio
-    of 3s to 2s converges to `(exp γ - 1) / (2 - exp γ) ∈ (3.5, 3.6)`; and (4) MathOverflow #34145 (`Mathoverflow34145.rectangles_pack_square_501_div_500`,
-    `rectangles_pack_square_133_div_132`): explicit binary guillotine partition of `[0, 501/500]^2` combined
-    with a telescoping greedy shelf-packing lemma for the infinite tail of `1/(n+1) × 1/(n+2)` rectangles.'
+    The umbrella module `Palomar.CombinatoricsCosetsAndDeterminantsI.Challenge` imports Mathlib and states
+    all 32 compared theorems directly, while `Palomar.CombinatoricsCosetsAndDeterminantsI.Solution` re-exports
+    the 4 sub-bundle Solution modules. All compared theorems are proved unconditionally using only Mathlib
+    and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit hypothesis
+    is stated verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language summaries:
+    [AnticompleteBinomialBasisHausdorffCosetsAndCycles — Anticomplete Subgraphs, Central Binomial Primes,
+    Minimal Additive Bases, Hausdorff Dimension, Sumset Cosets, and Cycle Length Gaps (13 theorems)] Standalone
+    Lean 4 / Mathlib clean-room formalizations of thirteen solved theorems across structural graph theory,
+    analytic and additive number theory, fractal geometry, and additive combinatorics, matching `google-deepmind/formal-conjectures`
+    at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #1111 (`Erdos1111.erdos_1111.variants.three_three`,
+    `el_zahar_erdos`): El-Zahar and Erdős''s (1985) anticomplete 3-chromatic subgraph theorem `d(3, 3)
+    ≤ 8` and existence of `d(t, 3)` for every `t ≥ 1`; (2) Erdős #377 (`Erdos377.erdos_377.variants.limit.i`,
+    `limit.ii`, `ae`): Erdős–Graham–Ruzsa–Straus''s (1975) first-moment, second-moment, and natural-density-1
+    normal-order theorems for the sum of reciprocals of primes `p ≤ n` not dividing `C(2n, n)`, proved
+    elementarily via Kummer digit counting, Mertens estimates, and an explicit Fejér trigonometric majorant;
+    (3) Erdős #868 (`Erdos868.erdos_868.variants.fixed_ε`): Erdős and Nathanson''s (1979) existence of
+    minimal asymptotic additive bases of order 2 whenever `r_A(n) > c log n` with `c > (log (4/3))⁻¹`,
+    proved via elementary finite powerset conditional expectations; (4) Erdős #1154 (`Erdos1154.erdos_1154.variants.group`,
+    `continuumHypothesis_field`): Erdős–Volkmann''s (1966) additive subgroups of `ℝ` of arbitrary Hausdorff
+    dimension `a ∈ [0, 1]` and Mauldin''s (2016) subfields of `ℝ` of arbitrary Hausdorff dimension under
+    CH via large-intersection `G_δ` hulls, binary-tree min-cut/max-flow duality, and transfinite induction;
+    (5) Green #51 (`Green51.green_51.lower`, `upper`): linear-dimension cosets in `A + A ⊆ 𝔽₂^n` via Walsh–Fourier
+    orthogonality, Chang''s lemma, and density increment, together with the Hamming-ball `n - √n` upper-bound
+    obstruction; and (6) Erdős #751 (`Erdos751.erdos_751.variants.bondy_vince`, `parts.i`, `parts.ii`):
+    Bondy and Vince''s (1998) cycle-length-gap theorem for graphs of minimum degree at least 3 via Thomassen
+    non-separating induced cycles and 2-cut splicing, lifted to infinite 4-chromatic graphs via de Bruijn–Erdős
+    Tychonoff compactness. [GraphsAnalysisAndPrimes — Ramsey Theory, Hypercube Snakes, Cartan''s Lemma,
+    Isosceles Sets, and Hardy–Littlewood Incompatibility (6 theorems)] Standalone Lean 4 / Mathlib formalizations
+    of six solved theorems across extremal graph theory, complex analysis, discrete geometry, and prime
+    number theory, matching the statements in google-deepmind/formal-conjectures (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`)
+    verbatim: (1) Erdős #165: Shearer''s (1983) Ramsey upper bound R(3, k) ≤ (1 + ε) k² / log k for all
+    ε > 0 and sufficiently large k (`Erdos165.erdos_165.variants.upper`); (2) Snake-in-the-Box: Danzer–Klee''s
+    (1967) upper bound LongestSnakeInTheBox n ≤ 2^{n - 1} for all n ≥ 1 (`SnakeInBox.snake_upper_bound`,
+    proved via Huang''s signed hypercube operator); (3) Hardy–Littlewood Conjectures: Richards''s (1974)
+    incompatibility theorem showing that the first and second Hardy–Littlewood conjectures cannot both
+    hold (`HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture`, verified via an explicit admissible
+    1411-tuple of even offsets with diameter 11774 and π(11775) = 1409 using kernel `decide` and zero
+    `native_decide`); (4) Erdős #509: Cartan''s (1928) lemma covering the lemniscate {z ∈ ℂ : ‖f(z)‖ ≤
+    1} of any monic non-constant complex polynomial f by closed discs of total radius at most 2e (`Erdos509.erdos_509.variants.Cartan_bound`);
+    (5) Erdős #503: Alweiss''s lower bound constructing an isosceles subset of ℝ^n of cardinality at least
+    C(n + 1, 2) for every n ∈ ℕ (`Erdos503.erdos_503.variants.lower_bound`); and (6) Erdős #23 (`n = 5`
+    tightness): the balanced 25-vertex blow-up C₅[5] is triangle-free and requires removing at least 25
+    edges to become bipartite (`Erdos23.erdos_23.variants.n5_tight`). [AdditiveAndEgyptianNT — Additive
+    Number Theory and Egyptian Fractions (Erdős Problems #126, #168, #294, #295, #345) (5 theorems)] Standalone
+    Lean 4 / Mathlib formalizations of five solved theorems in additive number theory and Egyptian fractions
+    from the Erdős problem collection, matching the statements in google-deepmind/formal-conjectures (commit
+    `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim: (1) Erdős #126: Erdős and Turán''s (1934) two-sided
+    order-of-magnitude bounds log n ≪ f(n) ≪ n / log n (`Erdos126.erdos_126.variants.IsBigO`) on the greatest
+    integer f(n) such that every n-element set A ⊆ ℕ satisfies ω(∏_{a ≠ b ∈ A} (a + b)) ≥ f(n); (2) Erdős
+    #168: Graham, Spencer, and Witsenhausen''s (1977) theorem that the asymptotic density limit lim_{N
+    → ∞} F(N) / N exists (`Erdos168.erdos_168.variants.limit_exists`), where F(N) is the largest cardinality
+    of a subset of {1, ..., N} containing no triple {n, 2n, 3n}; (3) Erdős #294: Erdős and Graham''s (1980)
+    upper bound t(N) ≪ N / log N (`Erdos294.erdos_294.variants.erdos_graham_upper`) on the least positive
+    integer t(N) such that 1 has no representation as a sum of distinct unit fractions with least denominator
+    t(N) and largest denominator at most N; (4) Erdős #295: the Erdős–Straus bounds showing there exist
+    constants C > 0 and O > 0 such that eventually -C < k(N) - (e - 1) N ≤ O · N / log N (`Erdos295.erdos_295.variants.erdos_straus`),
+    where k(N) is the fewest distinct integers N ≤ n_1 < ... < n_k whose reciprocals sum to 1; and (5)
+    Erdős #345: additive completeness of the positive k-th powers (`Erdos345.kthPowers_isAddComplete`),
+    proving that for every positive integer k ≥ 1, every sufficiently large natural number is a sum of
+    distinct positive k-th powers (Sprague 1948; cited via Kim 2017 in upstream). [HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking
+    — Hankel Determinants Mod p, Cofactor Thresholds, Harmonic Joint Ranking, and Reciprocal Rectangle
+    Packing (8 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of eight solved theorems
+    across combinatorial number theory, analytic asymptotics, and discrete packing geometry, matching
+    `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) OEIS A228304 (`OeisA228304.conjecture_1`, `conjecture_2`): anti-triangular Hankel determinant
+    reduction in `ZMod p` via Lucas''s theorem showing `det(a(i+j)) ≡ (-1)^((p-1)/2)` and `det(c(i+j))
+    ≡ 1 (mod p)` for every odd prime `p`; (2) Erdős #539 (`Erdos539.erdos_539.variants.sq_isBigO`, `isBigO_sq_cube_root`):
+    Erdős–Szemerédi lower bound `√n ≪ h(n)` via cofactor-pair injectivity and Granville–Roesler upper
+    bound `h(n) ≪ n^(2/3)` via a two-prime diagonal strip `2^x 3^(k^2 - x + s)`; (3) OEIS A206911 (`OeisA206911.conjecture_1`,
+    `conjecture_2`): proof that differences of `a(n) = n + ⌊exp(H_n) - 1⌋` lie in `{2, 3}` for all `n
+    ≥ 1` and the ratio of 3s to 2s converges to `(exp γ - 1) / (2 - exp γ) ∈ (3.5, 3.6)`; and (4) MathOverflow
+    #34145 (`Mathoverflow34145.rectangles_pack_square_501_div_500`, `rectangles_pack_square_133_div_132`):
+    explicit binary guillotine partition of `[0, 501/500]^2` combined with a telescoping greedy shelf-packing
+    lemma for the infinite tail of `1/(n+1) × 1/(n+2)` rectangles.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -128,18 +129,24 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves `erdos_868.variants.fixed_ε`.
-- title: Additive Gruppen mit vorgegebener Hausdorffscher Dimension; Subfields of R with arbitrary Hausdorff
-    dimension
+- title: Additive Gruppen mit vorgegebener Hausdorffscher Dimension
   authors:
   - Paul Erdős
   - Bodo Volkmann
-  - R. Daniel Mauldin
   type: paper
-  location: J. Reine Angew. Math. 221 (1966), 203-208; Math. Proc. Cambridge Philos. Soc. 160 (2016),
-    157-165; Erdős Problem 1154
+  location: J. Reine Angew. Math. 221 (1966), 203-208
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_1154.variants.group` and `erdos_1154.variants.continuumHypothesis_field`.
+  note: Proves existence of additive subgroups of ℝ of arbitrary Hausdorff dimension α ∈ [0, 1] (`Erdos1154.erdos_1154.variants.group`).
+- title: Subfields of ℝ with arbitrary Hausdorff dimension
+  authors:
+  - R. Daniel Mauldin
+  type: paper
+  location: Math. Proc. Cambridge Philos. Soc. 160 (2016), 157-165
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves existence of subfields of ℝ of arbitrary Hausdorff dimension α ∈ [0, 1] under the Continuum
+    Hypothesis (`Erdos1154.erdos_1154.variants.continuumHypothesis_field`).
 - title: Restriction and Kakeya phenomena (2003 course notes)
   authors:
   - Ben Green
@@ -170,11 +177,18 @@ sources:
   - Ludwig Danzer
   - Victor Klee
   type: paper
-  location: J. Combin. Theory 2 (1967), 258-265; proof route via H. Huang, Ann. of Math. 190 (2019), 949-955
+  location: J. Combin. Theory 2 (1967), 258-265
   relationship: formalizes
-  author_endorsement: n/a
-  note: Proves that the longest induced path in the n-dimensional hypercube has length at most 2^{n-1}
-    for all n ≥ 1 (`SnakeInBox.snake_upper_bound`).
+  author_endorsement: not-contacted
+  note: Establishes the upper bound `LongestSnakeInTheBox n ≤ 2^(n - 1)` for all `n ≥ 1` (`SnakeInBox.snake_upper_bound`).
+- title: Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture
+  authors:
+  - Hao Huang
+  type: paper
+  location: Ann. of Math. (2) 190 (2019), 949-955
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Supplies the signed hypercube operator technique adapted to prove `SnakeInBox.snake_upper_bound`.
 - title: On the incompatibility of two conjectures concerning primes
   authors:
   - Ian Richards
@@ -264,37 +278,65 @@ sources:
   note: Original proof that for every integer k ≥ 1, every sufficiently large natural number is a sum
     of distinct positive k-th powers (`Erdos345.kthPowers_isAddComplete`; upstream also cites D. Kim,
     J. Integer Sequences 20 (2017), arXiv:1610.02439).
-- title: 'OEIS Open: How many conjectures can language models turn into theorems? (A228304 & A206911)'
+- title: 'OEIS Open: How many conjectures can language models turn into theorems?'
   authors:
-  - T. Adamczewski
-  - Clark Kimberling
+  - Tom Adamczewski
   type: paper
-  location: arXiv:2608.11941 (2026); OEIS A228304; OEIS A206911
-  relationship: formalizes
+  location: arXiv:2608.11941 (2026)
+  relationship: builds-on
   author_endorsement: not-contacted
-  note: Proves `OeisA228304.conjecture_1`, `OeisA228304.conjecture_2`, `OeisA206911.conjecture_1`, and
-    `OeisA206911.conjecture_2`.
-- title: Problems and results on combinatorial number theory; The Set of Differences of a Given Set
+  note: Benchmark curating the OEIS conjectures formalized in `OeisA228304.conjecture_1`, `OeisA228304.conjecture_2`,
+    `OeisA206911.conjecture_1`, and `OeisA206911.conjecture_2`.
+- title: OEIS Sequence A228304
+  authors:
+  - OEIS Foundation
+  type: website
+  location: https://oeis.org/A228304
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Source of the Hankel determinant congruences formalized in `OeisA228304.conjecture_1` and `OeisA228304.conjecture_2`.
+- title: OEIS Sequence A206911
+  authors:
+  - Clark Kimberling
+  type: website
+  location: https://oeis.org/A206911
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Source of the joint harmonic/logarithm ranking conjectures formalized in `OeisA206911.conjecture_1`
+    and `OeisA206911.conjecture_2`.
+- title: Problems and results on combinatorial number theory
   authors:
   - Paul Erdős
-  - Endre Szemerédi
+  type: paper
+  location: A Survey of Combinatorial Theory, North-Holland (1973), 117-138
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Records the Erdős–Szemerédi cofactor lower bound `√n ≪ h(n)` (`Erdos539.erdos_539.variants.sq_isBigO`).
+- title: The Set of Differences of a Given Set
+  authors:
   - Andrew Granville
   - Friedrich Roesler
   type: paper
-  location: Survey of Combinatorial Theory (1973), 117-138; Amer. Math. Monthly 106 (1999), 338-344; Erdős
-    Problem 539
+  location: Amer. Math. Monthly 106 (1999), 338-344
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_539.variants.sq_isBigO` and `erdos_539.variants.isBigO_sq_cube_root`.
-- title: On packing rectangles of sides 1/k × 1/(k+1) into a square
+  note: Proves the cofactor upper bound `h(n) ≪ n^(2/3)` (`Erdos539.erdos_539.variants.isBigO_sq_cube_root`).
+- title: On packing unequal rectangles in the unit square
   authors:
   - Derek Jennings
-  - Antal Joós
   type: paper
-  location: J. Combin. Theory Ser. A 68 (1994), 465-469; Discrete Math. 308 (2008); MathOverflow 34145
+  location: J. Combin. Theory Ser. A 68 (1994), 465-469
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `rectangles_pack_square_501_div_500` and `rectangles_pack_square_133_div_132`.
+  note: Proves that the rectangles `1/(n+1) × 1/(n+2)` pack into a square of side `133/132` (`Mathoverflow34145.rectangles_pack_square_133_div_132`).
+- title: A packing problem and the geometrical series
+  authors:
+  - Vojtěch Bálint
+  type: paper
+  location: Annals of Discrete Mathematics 51 (1992), 17-21
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves that the rectangles `1/(n+1) × 1/(n+2)` pack into a square of side `501/500` (`Mathoverflow34145.rectangles_pack_square_501_div_500`).
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1111.lean
   relationship: builds-on
@@ -390,16 +432,26 @@ automation:
   methods:
   - method: agent
     models:
-    - Claude
     - Gemini
-    framework: Clean-room Lean 4 proving workflow
-    prompting_notes: 'Consolidated from 4 verified sub-bundles on `ChironTheCentaur/formal-conjectures-proofs`:
-      AnticompleteBinomialBasisHausdorffCosetsAndCycles, GraphsAnalysisAndPrimes, AdditiveAndEgyptianNT,
-      HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking.'
+    framework: Antigravity parallel Lean 4 proving workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/AnticompleteBinomialBasisHausdorffCosetsAndCycles/formalization.yaml`,
+      `Palomar/HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking/formalization.yaml`.'
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity & Claude Code multi-agent Lean 4 workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/GraphsAnalysisAndPrimes/formalization.yaml`, `Palomar/AdditiveAndEgyptianNT/formalization.yaml`.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski; locally verified that theorem types, universe
-    parameters, and auxiliary definition/inductive declarations match between Challenge and Solution,
-    with separate `#print axioms` verification.
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean
+    4 proof authoring per the pinned sub-bundle workflow accounts (`Palomar/AnticompleteBinomialBasisHausdorffCosetsAndCycles/formalization.yaml`,
+    `Palomar/GraphsAnalysisAndPrimes/formalization.yaml`, `Palomar/AdditiveAndEgyptianNT/formalization.yaml`,
+    `Palomar/HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking/formalization.yaml`). Separately,
+    mechanical verification was performed via Lean 4.35.0 compilation, recursive kernel `ConstantInfo`
+    comparison between `Palomar.CombinatoricsCosetsAndDeterminantsI.Challenge` and `Palomar.CombinatoricsCosetsAndDeterminantsI.Solution`,
+    and `#print axioms` checks confirming only standard axioms.
 fidelity:
   divergences: None known relative to `google-deepmind/formal-conjectures`.
 review:
@@ -568,7 +620,7 @@ alignment:
     module: FormalConjecturesProofs.Mathoverflow34145RectanglePackingFC
     status: proved
     note: Exact match to `FormalConjectures/Mathoverflow/34145.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Joós (2008): pack 1/(n+1) × 1/(n+2) rectangles into 501/500 square (MO #34145)'
+  - source: 'Bálint (1992): pack 1/(n+1) × 1/(n+2) rectangles into 501/500 square (MO #34145)'
     lean: Mathoverflow34145.rectangles_pack_square_501_div_500
     module: FormalConjecturesProofs.Mathoverflow34145RectanglePackingFC
     status: proved

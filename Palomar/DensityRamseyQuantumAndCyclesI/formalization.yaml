@@ -4,15 +4,15 @@ project:
   name: Asymptotic Density, Ramsey Theory, Bondy Longest Cycles, and Catalytic Majorization
   description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 29 checked statements from
     `google-deepmind/formal-conjectures` across 3 thematic sub-bundles (NumberTheoryDensityRamseyAndAnalysis,
-    CatalyticMajorizationAndMaximalSumFreeSets, GraphTheoryAndRamseyIII). The umbrella modules `Palomar.DensityRamseyQuantumAndCyclesI.Challenge`
-    and `Palomar.DensityRamseyQuantumAndCyclesI.Solution` re-export the corresponding sub-bundle Challenge
-    and Solution modules verbatim. All compared theorems are proved unconditionally using only Mathlib
-    and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit hypothesis
-    is stated verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language summaries:
-    [NumberTheoryDensityRamseyAndAnalysis — Power-of-Two Avoidance, Ordinal Ramsey, Factorial Divisors,
-    Entire Functions, Hypergraphs, and Powerful Sums (15 theorems)] Standalone Lean 4 / Mathlib clean-room
-    formalizations of fifteen solved theorems across combinatorial and analytic number theory, set-theoretic
-    Ramsey theory, complex analysis, and hypergraph coloring, matching `google-deepmind/formal-conjectures`
+    CatalyticMajorizationAndMaximalSumFreeSets, GraphTheoryAndRamseyIII). The umbrella module `Palomar.DensityRamseyQuantumAndCyclesI.Challenge`
+    imports Mathlib and states all 29 compared theorems directly, while `Palomar.DensityRamseyQuantumAndCyclesI.Solution`
+    re-exports the 3 sub-bundle Solution modules. All compared theorems are proved unconditionally using
+    only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit
+    hypothesis is stated verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language
+    summaries: [NumberTheoryDensityRamseyAndAnalysis — Power-of-Two Avoidance, Ordinal Ramsey, Factorial
+    Divisors, Entire Functions, Hypergraphs, and Powerful Sums (15 theorems)] Standalone Lean 4 / Mathlib
+    clean-room formalizations of fifteen solved theorems across combinatorial and analytic number theory,
+    set-theoretic Ramsey theory, complex analysis, and hypergraph coloring, matching `google-deepmind/formal-conjectures`
     at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #1136: multiples of 3 (`Erdos1136.erdos_1136.variants.multiples_of_three`)
     and Müller''s (2011) optimal density `1/2` power-of-two-avoiding set and upper bound (`mueller`, `upper_bound`);
     (2) Erdős #590: Specker''s (1957) ordinal partition theorems `ω² → (ω², 3)²` (`Erdos590.erdos_590.variants.two`)
@@ -128,37 +128,54 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves `infinite_of_six_le`, `finite`, `seven`, `eight`, and `triples`.
-- title: Inequalities that Collectively Completely Characterize the Catalytic Majorization Relation; Catalytic
-    transformations for bipartite pure states; The second laws of quantum thermodynamics
+- title: Inequalities that Collectively Completely Characterize the Catalytic Majorization Relation
   authors:
   - Matthew Klimesh
+  type: paper
+  location: arXiv:0709.3680 (2007)
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves the Klimesh additive-functional characterization of catalytic majorization (`OpenQuantumProblem4`).
+- title: Catalytic transformations for bipartite pure states
+  authors:
   - Sadi Turgut
+  type: paper
+  location: 'J. Phys. A: Math. Theor. 40 (2007), 12185-12212'
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Independent characterization of trumping / catalytic majorization (`OpenQuantumProblem4`).
+- title: The second laws of quantum thermodynamics
+  authors:
   - Fernando G. S. L. Brandão
   - Michał Horodecki
   - Nelly H. Y. Ng
   - Jonathan Oppenheim
   - Stephanie Wehner
   type: paper
-  location: arXiv:0709.3680 (2007); J. Phys. A 40 (2007), 12185-12212; PNAS 112 (2015), 3275-3279; Open
-    Quantum Problem 4
+  location: Proc. Natl. Acad. Sci. USA 112 (2015), 3275-3279
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves all four catalytic majorization statements in `OpenQuantumProblem4`.
-- title: On the number of sets of integers with various properties; The number of maximal sum-free subsets
-    of integers
+  note: Rényi-divergence formulation of catalytic majorization formalized in `OpenQuantumProblem4`.
+- title: On the number of sets of integers with various properties
   authors:
   - Peter J. Cameron
   - Paul Erdős
+  type: paper
+  location: Number Theory (Banff, AB, 1988), de Gruyter (1990), 61-79
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos877.erdos_877.variants.cameron_erdos`.
+- title: The number of maximal sum-free subsets of integers
+  authors:
   - József Balogh
   - Hong Liu
   - Maryam Sharifzadeh
   - Andrew Treglown
   type: paper
-  location: Number Theory (Banff 1988/1990), 61-79; Proc. Amer. Math. Soc. 143 (2015), 4713-4721; Erdős
-    Problem 877
+  location: Proc. Amer. Math. Soc. 143 (2015), 4713-4721
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_877.variants.cameron_erdos` and `erdos_877.variants.balogh_liu_sharifzadeh_treglown`.
+  note: Proves `Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown`.
 - title: Long cycles in vertex-transitive graphs
   authors:
   - László Babai
@@ -293,15 +310,24 @@ automation:
   methods:
   - method: agent
     models:
-    - Claude
     - Gemini
-    framework: Clean-room Lean 4 proving workflow
-    prompting_notes: 'Consolidated from 3 verified sub-bundles on `ChironTheCentaur/formal-conjectures-proofs`:
-      NumberTheoryDensityRamseyAndAnalysis, CatalyticMajorizationAndMaximalSumFreeSets, GraphTheoryAndRamseyIII.'
+    framework: Antigravity parallel Lean 4 proving workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/NumberTheoryDensityRamseyAndAnalysis/formalization.yaml`, `Palomar/CatalyticMajorizationAndMaximalSumFreeSets/formalization.yaml`.'
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity & Claude Code multi-agent Lean 4 workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/GraphTheoryAndRamseyIII/formalization.yaml`.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski; locally verified that theorem types, universe
-    parameters, and auxiliary definition/inductive declarations match between Challenge and Solution,
-    with separate `#print axioms` verification.
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean
+    4 proof authoring per the pinned sub-bundle workflow accounts (`Palomar/NumberTheoryDensityRamseyAndAnalysis/formalization.yaml`,
+    `Palomar/CatalyticMajorizationAndMaximalSumFreeSets/formalization.yaml`, `Palomar/GraphTheoryAndRamseyIII/formalization.yaml`).
+    Separately, mechanical verification was performed via Lean 4.35.0 compilation, recursive kernel `ConstantInfo`
+    comparison between `Palomar.DensityRamseyQuantumAndCyclesI.Challenge` and `Palomar.DensityRamseyQuantumAndCyclesI.Solution`,
+    and `#print axioms` checks confirming only standard axioms.
 fidelity:
   divergences: None known relative to `google-deepmind/formal-conjectures`.
 review:

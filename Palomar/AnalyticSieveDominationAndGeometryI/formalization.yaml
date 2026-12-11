@@ -4,10 +4,10 @@ project:
   name: Analytic Number Theory, Domination, Equidistribution, and Lp Rogers-Shephard
   description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 27 checked statements from
     `google-deepmind/formal-conjectures` across 3 thematic sub-bundles (AnalyticAndSieveNT, FarEdgesDominationQuadraticDivisorsAndRichDistances,
-    EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard). The umbrella modules `Palomar.AnalyticSieveDominationAndGeometryI.Challenge`
-    and `Palomar.AnalyticSieveDominationAndGeometryI.Solution` re-export the corresponding sub-bundle
-    Challenge and Solution modules verbatim. All compared theorems are proved unconditionally using only
-    Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit
+    EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard). The umbrella module `Palomar.AnalyticSieveDominationAndGeometryI.Challenge`
+    imports Mathlib and states all 27 compared theorems directly, while `Palomar.AnalyticSieveDominationAndGeometryI.Solution`
+    re-exports the 3 sub-bundle Solution modules. All compared theorems are proved unconditionally using
+    only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit
     hypothesis is stated verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language
     summaries: [AnalyticAndSieveNT — Analytic Number Theory, Transcendence, and Sieve Bounds (Erdős Problems
     #121, #244, #247, #267, #418, #1204) (7 theorems)] Standalone Lean 4 / Mathlib formalizations of seven
@@ -86,12 +86,11 @@ sources:
   authors:
   - Paul Erdős
   type: paper
-  location: Nederl. Akad. Wetensch. Proc. Ser. A 60 = Indag. Math. 19 (1957), 212-219; also Erdős–Graham
-    (1980)
+  location: Nederl. Akad. Wetensch. Proc. Ser. A 60 = Indag. Math. 19 (1957), 212-219
   relationship: formalizes
-  author_endorsement: n/a
-  note: Establishes transcendence of ∑ 1/2^{n_k} under superpolynomial growth limsup n_k / k^t = ∞ for
-    all t ≥ 1 (`Erdos247.erdos_247.variants.strong_condition`).
+  author_endorsement: not-contacted
+  note: Establishes transcendence of `∑ 1/2^(n_k)` under superpolynomial growth `limsup n_k / k^t = ∞`
+    for all `t ≥ 1` (`Erdos247.erdos_247.variants.strong_condition`).
 - title: On integers not of the form n - φ(n)
   authors:
   - Jerzy Browkin
@@ -140,28 +139,48 @@ sources:
   authors:
   - P. D. T. A. Elliott
   type: paper
-  location: Quarterly Journal of Mathematics, Oxford Series (2) 16 (1965), 35-45; also Polymath (2014),
-    arXiv:1407.4897
+  location: Quart. J. Math. Oxford Ser. (2) 16 (1965), 35-45
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves the Selberg-sieve lower bound (1/2 - o(1)) k log k ≤ A(k) for admissible k-tuples (`Erdos1204.erdos_1204.variants.A_lower`).
-- title: Maximising line subgraphs of diameter at most t; An improved bound for the strong clique index
-    of graphs; Asymptotically attaining the Moore bound
+  note: Proves the Selberg-sieve lower bound `(1/2 - o(1)) k log k ≤ A(k)` for admissible `k`-tuples (`Erdos1204.erdos_1204.variants.A_lower`).
+- title: Variants of the Selberg sieve, and bounded intervals containing many primes
+  authors:
+  - D. H. J. Polymath
+  type: paper
+  location: Res. Math. Sci. 1 (2014), Art. 12 (arXiv:1407.4897)
+  relationship: builds-on
+  author_endorsement: not-contacted
+  note: Modern Selberg-sieve formulation for admissible tuples referenced alongside `Erdos1204.erdos_1204.variants.A_lower`.
+- title: Maximising line subgraphs of diameter at most t
   authors:
   - Stijn Cambie
   - Wouter Cames van Batenburg
   - Rémi de Joannis de Verclos
   - Ross J. Kang
+  type: paper
+  location: SIAM J. Discrete Math. 36 (2022), 939-950
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `h_one`, `upper`, and poses the conjecture refuted in `ccjk_conjecture_false` for Erdős
+    Problem 934.
+- title: An improved bound for the strong clique index of graphs
+  authors:
   - Hitesh Kumar
   - Bojan Mohar
   - Shivaramakrishna Pragada
-  - Sam Korsky
   type: paper
-  location: SIAM J. Discrete Math. 36 (2022), 939-950; arXiv:2607.02698 (2026); arXiv:2608.03965 (2026);
-    Erdős Problem 934
+  location: arXiv:2607.02698 (2026)
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `h_one`, `upper`, `ccjk_conjecture_false`, `kmp_liminf`, `lower_liminf`, and `lower_large_t`.
+  note: Establishes `Erdos934.erdos_934.variants.kmp_liminf`.
+- title: Asymptotically attaining the Moore bound
+  authors:
+  - Sam Korsky
+  type: paper
+  location: arXiv:2608.03965 (2026)
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Establishes `ccjk_conjecture_false`, `lower_liminf`, and `lower_large_t` for Erdős Problem 934.
 - title: Independent domination of graphs with bounded maximum degree
   authors:
   - Eun-Kyung Cho
@@ -174,15 +193,23 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves `independentDominationEven` and `independentDominationOdd`.
-- title: Divisor sums over quadratic polynomials (Erdős Problem 975)
+- title: On the sum ∑_{k=1}^x d(f(k))
   authors:
   - Paul Erdős
-  - Christopher Hooley
   type: paper
-  location: Erdős Problem 975; J. London Math. Soc. (1952); Acta Math. 110 (1963)
+  location: J. London Math. Soc. 27 (1952), 7-15
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_975.variants.n2_plus_1_strong` and `erdos_975.variants.n2_plus_1`.
+  note: Establishes order-of-magnitude bounds for divisor sums of polynomial values (`Erdos975.erdos_975.variants.n2_plus_1`).
+- title: On the number of divisors of quadratic polynomials
+  authors:
+  - Christopher Hooley
+  type: paper
+  location: Acta Math. 110 (1963), 97-114
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Establishes the asymptotic formula for `∑_{n ≤ X} d(n^2 + 1)` (`Erdos975.erdos_975.variants.n2_plus_1_strong`
+    and `n2_plus_1`).
 - title: A note on rich distances in the plane (Erdős Problem 756)
   authors:
   - P. Bhowmick
@@ -191,36 +218,65 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves `erdos_756.variants.bhowmick_general` and `erdos_756`.
-- title: Egyptian fractions; Az 1/x_1 + ... + 1/x_n = A/B egyenlet egész számú megoldásairól
+- title: Az 1/x_1 + ... + 1/x_n = A/B egyenlet egész számú megoldásairól
+  authors:
+  - Paul Erdős
+  type: paper
+  location: Mat. Lapok 1 (1950), 192-210
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves the `O(log b / log log b)` upper bound on minimal Egyptian-fraction length (`Erdos304.erdos_304.variants.upper_1950`).
+- title: Egyptian fractions
   authors:
   - Michael D. Vose
-  - Paul Erdős
   type: paper
-  location: Bull. London Math. Soc. 17 (1985), 21-24; Mat. Lapok 1 (1950), 192-210; Erdős Problem 304
+  location: Bull. London Math. Soc. 17 (1985), 21-24
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_304.variants.upper_1985` and `erdos_304.variants.upper_1950`.
-- title: Some unsolved problems; Erdős's diameter conjecture for separated distances fails in high dimensions
+  note: Proves the `O(√(log b))` upper bound on minimal Egyptian-fraction length (`Erdos304.erdos_304.variants.upper_1985`).
+- title: Some unsolved problems
   authors:
   - Paul Erdős
+  type: paper
+  location: Combinatorics, Geometry and Probability, Cambridge Univ. Press (1997), 1-10
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Poses Erdős Problem 670 and records the 1-dimensional separated-distance diameter lower bound
+    (`Erdos670.erdos_670.variants.dim_one`).
+- title: Erdős's diameter conjecture for separated distances fails in high dimensions
+  authors:
   - B. S. Ho
   type: paper
-  location: Combinatorics, Geometry and Probability (1997), 1-10; arXiv:2604.15305 (2026); Erdős Problem
-    670
+  location: arXiv:2604.15305 (2026)
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_670.variants.dim_one` and `erdos_670.variants.uniform_in_dim`.
-- title: Uniform Distribution of Sequences; On the density of sequence {n_k ξ}
+  note: Refutes the dimension-uniform separated-distance diameter conjecture (`Erdos670.erdos_670.variants.uniform_in_dim`).
+- title: Uniform Distribution of Sequences
   authors:
-  - L. Kuipers
-  - H. Niederreiter
-  - Andrew Douglas Pollington
-  - Bernard de Mathan
+  - Lauwerens Kuipers
+  - Harald Niederreiter
   type: book
-  location: Wiley (1974); Illinois J. Math. 23 (1979), 511-515; Acta Math. Hungar. 36 (1980), 237-241
+  location: Wiley-Interscience, New York (1974)
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `isEquidistributedModuloOne_transcendental_three_halves_pow` and `isAccumulationPoint_three_halves_pow_infinite`.
+  note: Standard reference for Koksma's metric equidistribution theorem used for `isEquidistributedModuloOne_transcendental_three_halves_pow`.
+- title: On the density of sequence {n_k ξ}
+  authors:
+  - Andrew Douglas Pollington
+  type: paper
+  location: Illinois J. Math. 23 (1979), no. 4, 511-515
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Establishes existence of non-equidistributed / non-dense real multiples of `(3/2)^n` (`isAccumulationPoint_three_halves_pow_infinite`).
+- title: Numbers contravening a condition in density modulo 1
+  authors:
+  - Bernard de Mathan
+  type: paper
+  location: Acta Math. Acad. Sci. Hungar. 36 (1980), no. 3-4, 237-241
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Independent proof of existence of real multiples of `(3/2)^n` with bounded fractional-part distance
+    (`isAccumulationPoint_three_halves_pow_infinite`).
 - title: L_p-Rogers-Shephard type inequalities for L_p-zonoids and symmetric bodies
   authors:
   - Matthieu Fradelizi
@@ -287,6 +343,10 @@ related_formalizations:
   relationship: builds-on
   note: Reproduces `supportFunction`, `lpSum`, `HasCentreOfSymmetry`, `rsConstant`, `IsParallelogramAtOrigin`,
     and both Corollary 29 theorems verbatim.
+- id: https://github.com/laughingbear/erdos-1204-lean
+  relationship: independent
+  note: Prior Apache-2.0 Lean formalization proving `A_upper` and `B_upper` from `PrimeNumberTheoremAnd`;
+    not used here (this bundle proves `Erdos1204.erdos_1204.variants.A_lower` unconditionally from Mathlib).
 formalization:
   scope: Complete, sorry-free Lean 4.35.0 proofs of all 27 compared theorems across 14 `FormalConjecturesProofs`
     modules (via 3 sub-bundles), using only Mathlib and standard axioms (`propext`, `Classical.choice`,
@@ -298,15 +358,25 @@ automation:
   methods:
   - method: agent
     models:
-    - Claude
     - Gemini
-    framework: Clean-room Lean 4 proving workflow
-    prompting_notes: 'Consolidated from 3 verified sub-bundles on `ChironTheCentaur/formal-conjectures-proofs`:
-      AnalyticAndSieveNT, FarEdgesDominationQuadraticDivisorsAndRichDistances, EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard.'
+    framework: Antigravity parallel Lean 4 proving workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/FarEdgesDominationQuadraticDivisorsAndRichDistances/formalization.yaml`,
+      `Palomar/EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard/formalization.yaml`.'
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity & Claude Code multi-agent Lean 4 workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/AnalyticAndSieveNT/formalization.yaml`.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski; locally verified that theorem types, universe
-    parameters, and auxiliary definition/inductive declarations match between Challenge and Solution,
-    with separate `#print axioms` verification.
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean
+    4 proof authoring per the pinned sub-bundle workflow accounts (`Palomar/AnalyticAndSieveNT/formalization.yaml`,
+    `Palomar/FarEdgesDominationQuadraticDivisorsAndRichDistances/formalization.yaml`, `Palomar/EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard/formalization.yaml`).
+    Separately, mechanical verification was performed via Lean 4.35.0 compilation, recursive kernel `ConstantInfo`
+    comparison between `Palomar.AnalyticSieveDominationAndGeometryI.Challenge` and `Palomar.AnalyticSieveDominationAndGeometryI.Solution`,
+    and `#print axioms` checks confirming only standard axioms.
 fidelity:
   divergences: None known relative to `google-deepmind/formal-conjectures`.
 review:

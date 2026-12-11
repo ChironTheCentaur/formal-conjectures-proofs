@@ -4,22 +4,23 @@ project:
   name: Zero-Sum Sequences, Sidon Bases, Power Residues, and Minimally Tough Graphs
   description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 28 checked statements from
     `google-deepmind/formal-conjectures` across 3 thematic sub-bundles (SidonSubsetsSmallBasesTotientsAndPowerResidues,
-    MinimallyToughGraphsCameronErdosAndChungGraham, NumberTheoryZeroSumsAndGroups). The umbrella modules
-    `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Challenge` and `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Solution`
-    re-export the corresponding sub-bundle Challenge and Solution modules verbatim. All compared theorems
-    are proved unconditionally using only Mathlib and standard axioms (`propext`, `Classical.choice`,
-    `Quot.sound`), except where an explicit hypothesis is stated verbatim in the theorem signature and
-    alignment entry. Per-sub-bundle plain-language summaries: [SidonSubsetsSmallBasesTotientsAndPowerResidues
-    — Sidon Subsets, Small Additive Bases, Euler Totient Inequalities, and Consecutive Power Residues
-    (11 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of eleven solved theorems across
-    additive combinatorics, arithmetic functions, and algebraic number theory, matching `google-deepmind/formal-conjectures`
-    at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #772 (`Erdos772.erdos_772.variants.alon_erdos`,
-    `upper_bound`): Alon–Erdős (1985) `H_k(n) ≫_k n^(2/3)` via the 3-uniform hypergraph / independent-set
-    method and Erdős (1984) `H_k(n) ≪ n^(2/3)` for all `k ≥ 4`; (2) Erdős #806 (`Erdos806.erdos_806.variants.alon_bukh_sudakov`,
-    `erdos_newman`): Alon–Bukh–Sudakov (2009) small additive basis upper bound `|B| ≪ (log log n / log
-    n) √n` for `|A| ≤ √n` and Erdős–Newman (1977) matching lower bound `|B| ≫ (log log n / log n) √n`;
-    (3) Erdős #1064 (`Erdos1064.erdos_1064`, `erdos_1064.variants.general_function`): Luca–Pomerance (2002)
-    density-1 proof that `φ(n) > φ(n - φ(n)) + f(n)` for every `f(n) = o(n)`; and (4) Erdős #436 (`Erdos436.erdos_436.parts.i`,
+    MinimallyToughGraphsCameronErdosAndChungGraham, NumberTheoryZeroSumsAndGroups). The umbrella module
+    `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Challenge` imports Mathlib and states all 28 compared
+    theorems directly, while `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Solution` re-exports the 3
+    sub-bundle Solution modules. All compared theorems are proved unconditionally using only Mathlib and
+    standard axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit hypothesis
+    is stated verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language summaries:
+    [SidonSubsetsSmallBasesTotientsAndPowerResidues — Sidon Subsets, Small Additive Bases, Euler Totient
+    Inequalities, and Consecutive Power Residues (11 theorems)] Standalone Lean 4 / Mathlib clean-room
+    formalizations of eleven solved theorems across additive combinatorics, arithmetic functions, and
+    algebraic number theory, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim: (1) Erdős #772 (`Erdos772.erdos_772.variants.alon_erdos`, `upper_bound`): Alon–Erdős (1985)
+    `H_k(n) ≫_k n^(2/3)` via the 3-uniform hypergraph / independent-set method and Erdős (1984) `H_k(n)
+    ≪ n^(2/3)` for all `k ≥ 4`; (2) Erdős #806 (`Erdos806.erdos_806.variants.alon_bukh_sudakov`, `erdos_newman`):
+    Alon–Bukh–Sudakov (2009) small additive basis upper bound `|B| ≪ (log log n / log n) √n` for `|A|
+    ≤ √n` and Erdős–Newman (1977) matching lower bound `|B| ≫ (log log n / log n) √n`; (3) Erdős #1064
+    (`Erdos1064.erdos_1064`, `erdos_1064.variants.general_function`): Luca–Pomerance (2002) density-1
+    proof that `φ(n) > φ(n - φ(n)) + f(n)` for every `f(n) = o(n)`; and (4) Erdős #436 (`Erdos436.erdos_436.parts.i`,
     `two_two`, `three_two`, `even_three`, `ge_four`): Hildebrand''s (1991) finiteness `Λ(k, 2) < ∞` for
     all `k ≥ 2`, Lehmer–Lehmer''s (1962) `Λ(2, 2) = 9` and `Λ(k, 3) = ∞` for even `k`, Dunton''s (1965)
     `Λ(3, 2) = 77`, and Graham''s (1964) `Λ(k, l) = ∞` for `l ≥ 4` via Bauer''s theorem (Dedekind zeta
@@ -85,28 +86,42 @@ classification:
   - 11K38
   - 11N36
 sources:
-- title: An application of graph theory to additive number theory; Extremal problems in number theory,
-    combinatorics and geometry
+- title: An application of graph theory to additive number theory
   authors:
   - Noga Alon
   - Paul Erdős
   type: paper
-  location: European J. Combin. 6 (1985), 201-203; Proc. ICM Warsaw (1984), 51-70; Erdős Problem 772
+  location: European J. Combin. 6 (1985), 201-203
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_772.variants.alon_erdos` and `erdos_772.variants.upper_bound`.
-- title: Discrete Kakeya-type problems and small bases; Bases for sets of integers
+  note: Proves `Erdos772.erdos_772.variants.alon_erdos`.
+- title: Extremal problems in number theory, combinatorics and geometry
+  authors:
+  - Paul Erdős
+  type: paper
+  location: Proc. ICM Warsaw 1983 (1984), Vol. 1, 51-70
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Records the upper bound formalized in `Erdos772.erdos_772.variants.upper_bound`.
+- title: Discrete Kakeya-type problems and small bases
   authors:
   - Noga Alon
   - Boris Bukh
   - Benny Sudakov
+  type: paper
+  location: Israel J. Math. 174 (2009), 285-301
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos806.erdos_806.variants.alon_bukh_sudakov`.
+- title: Bases for sets of integers
+  authors:
   - Paul Erdős
   - Donald J. Newman
   type: paper
-  location: Israel J. Math. 174 (2009), 285-301; J. Number Theory 9 (1977), 420-425; Erdős Problem 806
+  location: J. Number Theory 9 (1977), 420-425
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_806.variants.alon_bukh_sudakov` and `erdos_806.variants.erdos_newman`.
+  note: Proves `Erdos806.erdos_806.variants.erdos_newman`.
 - title: On some problems of Mąkowski–Schinzel and Erdős concerning the arithmetical functions φ and σ
   authors:
   - Florian Luca
@@ -116,51 +131,98 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves `erdos_1064` and `erdos_1064.variants.general_function`.
-- title: On runs of residues; Bounds for pairs of cubic residues; On quadruples of consecutive kth power
-    residues; On consecutive kth power residues II
+- title: On runs of residues
   authors:
   - D. H. Lehmer
   - Emma Lehmer
-  - M. Dunton
-  - Ronald L. Graham
-  - Adolf Hildebrand
   type: paper
-  location: Proc. AMS 13 (1962), 102-106; Proc. AMS 15 (1964), 196-197; Proc. AMS 16 (1965), 330-332;
-    Michigan Math. J. 38 (1991), 241-253; Erdős Problem 436
+  location: Proc. Amer. Math. Soc. 13 (1962), 102-106
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_436.parts.i`, `two_two`, `three_two`, `even_three`, and `ge_four`.
-- title: Properties of minimally t-tough graphs; Disproof of a conjecture on minimally t-tough graphs
+  note: Proves `Erdos436.erdos_436.variants.two_two` (`Λ(2, 2) = 9`) and `Erdos436.erdos_436.variants.even_three`
+    (`Λ(2k, 3) = ∞`).
+- title: On quadruples of consecutive kth power residues
+  authors:
+  - Ronald L. Graham
+  type: paper
+  location: Proc. Amer. Math. Soc. 15 (1964), 196-197
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos436.erdos_436.variants.ge_four` (`Λ(k, l) = ∞` for `k ≥ 2, l ≥ 4`).
+- title: Bounds for pairs of cubic residues
+  authors:
+  - M. Dunton
+  type: paper
+  location: Proc. Amer. Math. Soc. 16 (1965), 330-332
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos436.erdos_436.variants.three_two` (`Λ(3, 2) = 77`).
+- title: On consecutive kth power residues, II
+  authors:
+  - Adolf Hildebrand
+  type: paper
+  location: Michigan Math. J. 38 (1991), 241-253
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos436.erdos_436.parts.i` (`Λ(k, 2) < ∞` for all `k ≥ 2`).
+- title: Properties of minimally t-tough graphs
   authors:
   - Gyula Y. Katona
   - Dániel Soltész
   - Kitti Varga
+  type: paper
+  location: Discrete Math. 341 (2018), 221-231
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga`.
+- title: Disproof of a conjecture on minimally t-tough graphs
+  authors:
   - Wei Zheng
   - Lei Sun
   type: paper
-  location: Discrete Math. 341 (2018), 221-231; Discrete Math. 347 (2024), 113982; MathOverflow 210811
+  location: Discrete Math. 347 (2024), 113982
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `kriesell_conjecture.variants.katona_soltesz_varga` and `generalized_kriesell_conjecture_false`.
+  note: Proves `Mathoverflow210811.generalized_kriesell_conjecture_false`.
 - title: The Cameron–Erdős conjecture
   authors:
   - Ben Green
-  - A. A. Sapozhenko
   type: paper
-  location: Bull. London Math. Soc. 36 (2004), 769-778; Dokl. Akad. Nauk (2003), 749-752; Erdős Problem
-    748
+  location: Bull. London Math. Soc. 36 (2004), 769-778
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_748.variants.green_sapozhenko` and `erdos_748.variants.asymptotic`.
+  note: Proves the Cameron–Erdős conjecture and asymptotic enumeration of sum-free subsets (`Erdos748.erdos_748.variants.green_sapozhenko`
+    and `asymptotic`).
+- title: The Cameron–Erdős conjecture
+  authors:
+  - A. A. Sapozhenko
+  type: paper
+  location: Dokl. Akad. Nauk 393 (2003), no. 6, 749-752
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Independent proof of the Cameron–Erdős conjecture (`Erdos748.erdos_748.variants.green_sapozhenko`
+    and `asymptotic`).
 - title: On irregularities of distribution of real sequences
   authors:
   - F. R. K. Chung
   - R. L. Graham
   type: paper
-  location: Proc. Natl. Acad. Sci. USA 78 (1981), 4001; J. London Math. Soc. (1984); Erdős Problem 480
+  location: Proc. Natl. Acad. Sci. USA 78 (1981), no. 7, 4001
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_480.variants.chung_graham` and `erdos_480.variants.chung_graham_best_possible`.
+  note: Announces the Chung–Graham bounds for Erdős Problem 480 (`Erdos480.erdos_480.variants.chung_graham`
+    and `chung_graham_best_possible`).
+- title: On irregularities of distribution
+  authors:
+  - F. R. K. Chung
+  - R. L. Graham
+  type: paper
+  location: Finite and Infinite Sets (Eger, 1981), Colloq. Math. Soc. János Bolyai 37, North-Holland (1984),
+    181-222
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Full proof of the Chung–Graham bounds formalized in `Erdos480.erdos_480.variants.chung_graham`
+    and `chung_graham_best_possible`.
 - title: Quasirandom groups
   authors:
   - William Timothy Gowers
@@ -193,22 +255,35 @@ sources:
   - Yahya Ould Hamidoune
   - Guoqing Wang
   type: paper
-  location: J. Number Theory 130 (2010), 1425-1431; also Erdős–Szemerédi (1976), Publ. Math. Debrecen
-    23, 123-127
+  location: J. Number Theory 130 (2010), 1425-1431
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Resolves Graham's unique-length zero-sum problem for all moduli p (`Erdos541.erdos_541.variants.general_moduli`)
-    and large primes (`Erdos541.erdos_541.variants.large_primes`).
-- title: Differences of residues (mod p) and On unique sums in Abelian groups
+  note: Resolves Graham's unique-length zero-sum conjecture for all moduli `p` (`Erdos541.erdos_541.variants.general_moduli`).
+- title: On a problem of Graham
+  authors:
+  - Paul Erdős
+  - Endre Szemerédi
+  type: paper
+  location: Publ. Math. Debrecen 23 (1976), 123-127
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves Graham's conjecture for sufficiently large primes (`Erdos541.erdos_541.variants.large_primes`).
+- title: Differences of residues (mod p)
   authors:
   - Ernst G. Straus
-  - Benjamin Bedert
   type: paper
-  location: J. Number Theory 8 (1976), 40-42; Combinatorica 44 (2024), 269-298; also Green Problem 27
+  location: J. Number Theory 8 (1976), 40-42
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves Straus's log p ≪ m(p) lower bound (`Green27.green_27.variants.previous_lower`) and Bedert's
-    m(p) ≪ √p upper bound (`Green27.green_27.variants.previous_upper`).
+  note: Proves Straus's `log p ≪ m(p)` lower bound (`Green27.green_27.variants.previous_lower`).
+- title: On unique sums in Abelian groups
+  authors:
+  - Benjamin Bedert
+  type: paper
+  location: Combinatorica 44 (2024), 269-298
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves Bedert's `m(p) ≪ √p` upper bound (`Green27.green_27.variants.previous_upper`).
 - title: Problems and results on number theoretic properties of consecutive integers and related questions
   authors:
   - Paul Erdős
@@ -292,16 +367,18 @@ automation:
   methods:
   - method: agent
     models:
-    - Claude
     - Gemini
-    framework: Clean-room Lean 4 proving workflow
-    prompting_notes: 'Consolidated from 3 verified sub-bundles on `ChironTheCentaur/formal-conjectures-proofs`:
-      SidonSubsetsSmallBasesTotientsAndPowerResidues, MinimallyToughGraphsCameronErdosAndChungGraham,
-      NumberTheoryZeroSumsAndGroups.'
+    framework: Antigravity parallel Lean 4 proving workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/SidonSubsetsSmallBasesTotientsAndPowerResidues/formalization.yaml`,
+      `Palomar/MinimallyToughGraphsCameronErdosAndChungGraham/formalization.yaml`, `Palomar/NumberTheoryZeroSumsAndGroups/formalization.yaml`.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski; locally verified that theorem types, universe
-    parameters, and auxiliary definition/inductive declarations match between Challenge and Solution,
-    with separate `#print axioms` verification.
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean
+    4 proof authoring per the pinned sub-bundle workflow accounts (`Palomar/SidonSubsetsSmallBasesTotientsAndPowerResidues/formalization.yaml`,
+    `Palomar/MinimallyToughGraphsCameronErdosAndChungGraham/formalization.yaml`, `Palomar/NumberTheoryZeroSumsAndGroups/formalization.yaml`).
+    Separately, mechanical verification was performed via Lean 4.35.0 compilation, recursive kernel `ConstantInfo`
+    comparison between `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Challenge` and `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Solution`,
+    and `#print axioms` checks confirming only standard axioms.
 fidelity:
   divergences: None known relative to `google-deepmind/formal-conjectures`.
 review:

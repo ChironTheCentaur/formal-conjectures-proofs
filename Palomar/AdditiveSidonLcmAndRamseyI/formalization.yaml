@@ -5,18 +5,18 @@ project:
   description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 32 checked statements from
     `google-deepmind/formal-conjectures` across 4 thematic sub-bundles (AdditiveAndSidonNT, AnalysisAndDiscreteGeometryII,
     ConsecutiveTripleLcmAndDistinctInducedSubgraphs, HarmonicLcmSunflowersAndNonIntersectingAPs). The
-    umbrella modules `Palomar.AdditiveSidonLcmAndRamseyI.Challenge` and `Palomar.AdditiveSidonLcmAndRamseyI.Solution`
-    re-export the corresponding sub-bundle Challenge and Solution modules verbatim. All compared theorems
-    are proved unconditionally using only Mathlib and standard axioms (`propext`, `Classical.choice`,
-    `Quot.sound`), except where an explicit hypothesis is stated verbatim in the theorem signature and
-    alignment entry. Per-sub-bundle plain-language summaries: [AdditiveAndSidonNT — Additive Combinatorics,
-    Sidon Sets, and Divisibility Systems (Erdős Problems #12, #41, #123, #158, #481, #535) (11 theorems)]
-    Standalone Lean 4 / Mathlib formalizations of eleven solved theorems in additive combinatorics and
-    combinatorial number theory from the Erdős problem collection, matching the statements in google-deepmind/formal-conjectures
-    (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim: (1) Erdős #12: all three solved Erdős–Sárközy
-    (1970) results on infinite sets A ⊆ ℕ with no distinct a, b, c ∈ A satisfying a ∣ b + c and b, c >
-    a — namely natural density zero (`erdos_12.variants.erdos_sarkozy_density_0`), existence of such sets
-    exceeding N / f(N) infinitely often for any f : ℕ → ℕ tending to ∞ (`erdos_12.variants.erdos_sarkozy`),
+    umbrella module `Palomar.AdditiveSidonLcmAndRamseyI.Challenge` imports Mathlib and states all 32 compared
+    theorems directly, while `Palomar.AdditiveSidonLcmAndRamseyI.Solution` re-exports the 4 sub-bundle
+    Solution modules. All compared theorems are proved unconditionally using only Mathlib and standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit hypothesis is stated
+    verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language summaries: [AdditiveAndSidonNT
+    — Additive Combinatorics, Sidon Sets, and Divisibility Systems (Erdős Problems #12, #41, #123, #158,
+    #481, #535) (11 theorems)] Standalone Lean 4 / Mathlib formalizations of eleven solved theorems in
+    additive combinatorics and combinatorial number theory from the Erdős problem collection, matching
+    the statements in google-deepmind/formal-conjectures (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`)
+    verbatim: (1) Erdős #12: all three solved Erdős–Sárközy (1970) results on infinite sets A ⊆ ℕ with
+    no distinct a, b, c ∈ A satisfying a ∣ b + c and b, c > a — namely natural density zero (`erdos_12.variants.erdos_sarkozy_density_0`),
+    existence of such sets exceeding N / f(N) infinitely often for any f : ℕ → ℕ tending to ∞ (`erdos_12.variants.erdos_sarkozy`),
     and the prime-square example {p² : p prime, p ≡ 3 (mod 4)} achieving positive liminf of |A ∩ {1, ...,
     N}| · log N / √N (`erdos_12.variants.example`); (2) Erdős #158: Erdős–Stöhr / Erdős–Sárközy–Sós (1994)
     upper bound liminf |A ∩ [0, N)| · N^{-1/2} (log N)^{1/2} < ∞ for every infinite Sidon set A ⊆ ℕ (`Erdos158.erdos_158.variants.isSidon''`,
@@ -116,10 +116,19 @@ sources:
   authors:
   - David A. Klarner
   type: paper
-  location: J. Algebra 74 (1982), 140-148; also Kolpakov–Talambutsa, Proc. AMS (2022), 2301-2307
+  location: J. Algebra 74 (1982), 140-148
   relationship: formalizes
-  author_endorsement: n/a
-  note: Proves repetition in affine semigroup iterations when ∑ 1/a_i > 1 (`Erdos481.erdos_481`).
+  author_endorsement: not-contacted
+  note: Proves repetition in affine semigroup iterations when `∑ 1/a_i > 1` (`Erdos481.erdos_481`).
+- title: On the freeness of affine semigroups
+  authors:
+  - Alexander Kolpakov
+  - Alexey Talambutsa
+  type: paper
+  location: Proc. Amer. Math. Soc. 150 (2022), 2301-2307
+  relationship: builds-on
+  author_endorsement: not-contacted
+  note: Modern treatment of affine semigroup freeness and repetition criteria related to `Erdos481.erdos_481`.
 - title: d-complete sequences of integers
   authors:
   - Paul Erdős
@@ -133,11 +142,19 @@ sources:
   authors:
   - Paul Erdős
   type: paper
-  location: Math. Comp. 18 (1964), 644-646; also Erdős (1973), A Survey of Combinatorial Theory
+  location: Math. Comp. 18 (1964), 644-646
   relationship: formalizes
-  author_endorsement: n/a
-  note: Proves the Erdős–Rado sunflower bound (`sunflower_erdos_rado`), the N^{3/4 + o(1)} upper bound
-    (`erdos_upper_bound`), and the N^{c / log log N} lower bound (`lower_bound`).
+  author_endorsement: not-contacted
+  note: Proves the Erdős–Rado sunflower bound (`sunflower_erdos_rado`), the `N^(3/4 + o(1))` upper bound
+    (`erdos_upper_bound`), and the `N^(c / log log N)` lower bound (`lower_bound`) for Erdős Problem 530.
+- title: Problems and results on combinatorial number theory
+  authors:
+  - Paul Erdős
+  type: paper
+  location: A Survey of Combinatorial Theory, North-Holland (1973), 117-138
+  relationship: builds-on
+  author_endorsement: not-contacted
+  note: Surveys Erdős Problem 530 and its Sidon-subset / sunflower bounds.
 - title: An extremal problem in number theory
   authors:
   - H. L. Abbott
@@ -247,32 +264,43 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves `erdos_873.variants.triple_upper_bound` and `triple_lower_bound_infinitely_often`.
-- title: Some of my favorite solved and unsolved problems in graph theory; Proof of a conjecture on induced
-    subgraphs of Ramsey graphs
+- title: Some of my favorite solved and unsolved problems in graph theory
   authors:
   - Paul Erdős
-  - Ralph Faudree
-  - Vera T. Sós
+  type: paper
+  location: Quaestiones Math. 16 (1993), 333-350
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Records the Erdős–Faudree–Sós construction (`Erdos636.erdos_636.variants.erdos_faudree_sos`) for
+    Erdős Problem 636.
+- title: Proof of a conjecture on induced subgraphs of Ramsey graphs
+  authors:
   - Matthew Kwan
   - Benny Sudakov
   type: paper
-  location: Quaestiones Math. (1993), 333-350; Trans. Amer. Math. Soc. 372 (2019), 5571-5594; Erdős Problem
-    636
+  location: Trans. Amer. Math. Soc. 372 (2019), 5571-5594
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `erdos_636.variants.erdos_faudree_sos` and `erdos_636.variants.best_possible`.
-- title: Some extremal problems in combinatorial number theory; Harmonic LCM patterns and sunflower-free
-    capacity
+  note: Proves `Erdos636.erdos_636.variants.best_possible` showing that the Erdős–Faudree–Sós exponent
+    is best possible.
+- title: Some extremal problems in combinatorial number theory
   authors:
   - Paul Erdős
+  type: paper
+  location: Mathematical Essays Dedicated to A. J. Macintyre, Ohio Univ. Press (1970), 123-133
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Poses Erdős Problem 856 and proves the baseline harmonic-sum bounds for subsets without `k` elements
+    sharing a pairwise LCM (`Erdos856`).
+- title: Harmonic LCM patterns and sunflower-free capacity
+  authors:
   - Quanyu Tang
   - Shengtong Zhang
   type: paper
-  location: Mathematical Essays Dedicated to A. J. Macintyre (1970), 123-133; arXiv:2512.20055 (2025);
-    Erdős Problem 856
+  location: arXiv:2512.20055 (2025)
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves all four solved theorems in `Erdos856`.
+  note: Proves the improved Tang–Zhang exponent and harmonic LCM bounds formalized in `Erdos856`.
 - title: On non-intersecting arithmetic progressions
   authors:
   - Régis de la Bretèche
@@ -289,9 +317,9 @@ related_formalizations:
   note: Reproduces `Erdos12.IsGood`, `Set.partialDensity`, `Set.HasDensity`, and all three variants verbatim.
 - id: https://github.com/Jaaaayden/erdos-lean-proofs
   relationship: inspired-by
-  note: The arithmetic-progression halving induction route for `erdos_12.variants.erdos_sarkozy_density_0`
-    follows the Apache-2.0 proof in `Jaaaayden/erdos-lean-proofs`; the Lean implementation here is our
-    own write-up.
+  note: 'The arithmetic-progression halving induction route for `erdos_12.variants.erdos_sarkozy_density_0`
+    follows the Apache-2.0 proof in `Jaaaayden/erdos-lean-proofs` (an earlier proof of the same declaration
+    appeared in `lefttosolve2/open-math-agents` PR #2761); the Lean implementation here is our own write-up.'
 - id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/158.lean
   relationship: builds-on
   note: Reproduces `IsSidon` and `Erdos158.erdos_158.variants.isSidon'` verbatim.
@@ -340,8 +368,9 @@ related_formalizations:
   note: Independent Lean formalization of the main disproof `Erdos1047.erdos_1047`; this entry formalizes
     the four unlinked `goodman`, `goodman_simple_roots`, `referee`, and `pommerenke` variants.
 - id: https://github.com/KitaKen1/erdos-1047-max-nonconvex-components/blob/87cc8666968b8228778fae5c5e54465128a864f6/lean/Erdos1047MaxNonConvexFC.lean
-  relationship: independent
-  note: Independent Lean formalization of `erdos_1047.variants.max_non_convex_components`.
+  relationship: adapts
+  note: Reuses K. Kita's Apache-2.0 degree-4 polynomial, level, and two witness points in `Erdos1047LemniscateFC.SimpleRoots`
+    (as noted in the file header).
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/873.lean
   relationship: builds-on
   note: Reproduces `Erdos873.F`, `triple_upper_bound`, and `triple_lower_bound_infinitely_often` verbatim.
@@ -366,16 +395,26 @@ automation:
   methods:
   - method: agent
     models:
-    - Claude
     - Gemini
-    framework: Clean-room Lean 4 proving workflow
-    prompting_notes: 'Consolidated from 4 verified sub-bundles on `ChironTheCentaur/formal-conjectures-proofs`:
-      AdditiveAndSidonNT, AnalysisAndDiscreteGeometryII, ConsecutiveTripleLcmAndDistinctInducedSubgraphs,
-      HarmonicLcmSunflowersAndNonIntersectingAPs.'
+    framework: Antigravity parallel Lean 4 proving workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/ConsecutiveTripleLcmAndDistinctInducedSubgraphs/formalization.yaml`,
+      `Palomar/HarmonicLcmSunflowersAndNonIntersectingAPs/formalization.yaml`.'
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity & Claude Code multi-agent Lean 4 workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle(s): `Palomar/AdditiveAndSidonNT/formalization.yaml`, `Palomar/AnalysisAndDiscreteGeometryII/formalization.yaml`.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski; locally verified that theorem types, universe
-    parameters, and auxiliary definition/inductive declarations match between Challenge and Solution,
-    with separate `#print axioms` verification.
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean
+    4 proof authoring per the pinned sub-bundle workflow accounts (`Palomar/AdditiveAndSidonNT/formalization.yaml`,
+    `Palomar/AnalysisAndDiscreteGeometryII/formalization.yaml`, `Palomar/ConsecutiveTripleLcmAndDistinctInducedSubgraphs/formalization.yaml`,
+    `Palomar/HarmonicLcmSunflowersAndNonIntersectingAPs/formalization.yaml`). Separately, mechanical verification
+    was performed via Lean 4.35.0 compilation, recursive kernel `ConstantInfo` comparison between `Palomar.AdditiveSidonLcmAndRamseyI.Challenge`
+    and `Palomar.AdditiveSidonLcmAndRamseyI.Solution`, and `#print axioms` checks confirming only standard
+    axioms.
 fidelity:
   divergences: None known relative to `google-deepmind/formal-conjectures`.
 review:
