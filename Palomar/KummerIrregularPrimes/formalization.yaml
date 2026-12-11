@@ -15,10 +15,10 @@ project:
     and `B_{1,χ} = (1/p) ∑_{a=1}^{p-1} a χ(a)`. Proved unconditionally from scratch by proving:
     the unit index `Q = 1` (`R_K = 2^((p-3)/2) R_{K⁺}`, `UnitIndexFC`), the discriminant
     `d_{K⁺} = p^((p-3)/2)` (`RealCyclotomicDiscrFC`), odd Dirichlet `L`-values
-    `‖L(1, χ)‖ = π ‖B_{1,χ}‖ / √p` (`OddLValuesFC`), the Dedekind zeta factorizations
-    `ζ_K(s) = ∏_χ L(s, χ)` (`CyclotomicZetaFC`) and `ζ_{K⁺}(s) = ζ(s) ∏_{χ even, χ ≠ 1} L(s, χ)`
-    (`RealCyclotomicZetaFC`), and comparing residues at `s → 1⁺` via the analytic class number
-    formula (`HMinusFC`).
+    `‖L(1, χ)‖ = π ‖B_{1,χ}‖ / √p` (`OddLValuesFC`), the Dedekind zeta factorizations for
+    `Re(s) > 1`, `ζ_K(s) = ζ(s) ∏_{χ ≠ 1} L(s, χ)` (`CyclotomicZetaFC`) and
+    `ζ_{K⁺}(s) = ζ(s) ∏_{χ even, χ ≠ 1} L(s, χ)` (`RealCyclotomicZetaFC`), and comparing residues
+    at `s → 1⁺` via the analytic class number formula (`HMinusFC`).
 
     (2) `KummerHMinusFC.kummerCriterionMp` (`RegularPrimes.KummerCriterionMp`, forward half of
     Kummer's criterion): every regular prime `p` (`p.Coprime (Fintype.card (ClassGroup (𝓞 (CyclotomicField p ℚ))))`)
@@ -31,10 +31,11 @@ project:
 
     (3) `RegularPrimes.infinitude_of_irregularprimes` (Jensen 1915, matching
     `FormalConjectures/Wikipedia/RegularPrimes.lean` verbatim): the set
-    `RegularPrimes.irregularPrimes` of irregular primes is infinite. Proved unconditionally by
-    combining Jensen's congruence proof that infinitely many primes divide numerators of even
-    Bernoulli numbers (`IrregularPrimesFC.bernoulliIrregularPrimes_infinite`, showing infinitely
-    many irregular primes `≡ 3 mod 4`) with `KummerHMinusFC.kummerCriterionMp`.
+    `RegularPrimes.irregularPrimes` of irregular primes is infinite (proved without restricting
+    the primes to a residue class modulo 4). Proved unconditionally by combining Carlitz's (1954)
+    Bernoulli-number proof of Jensen's theorem (`IrregularPrimesFC.bernoulliIrregularPrimes_infinite`,
+    establishing that infinitely many primes divide numerators of even Bernoulli numbers) with
+    `KummerHMinusFC.kummerCriterionMp`.
 
     Scope note: only the forward implication (`→`) of Kummer's criterion is proved here; neither
     the converse (`←`) of `RegularPrimes.isRegularPrime_iff_Bernoulli` nor the open conjecture
@@ -58,9 +59,24 @@ sources:
     authors: ["Kaj Løchte Jensen"]
     type: "paper"
     location: "Nyt Tidsskrift for Matematik, Afdeling B 26 (1915), 73–83"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Original theorem proving the infinitude of irregular primes
+      (`RegularPrimes.infinitude_of_irregularprimes`); the Lean proof establishes the unrestricted
+      infinitude via Carlitz's (1954) Bernoulli-number argument rather than Jensen's residue-class
+      route modulo 4.
+  - title: "Note on irregular primes"
+    authors: ["Leonard Carlitz"]
+    type: "paper"
+    location: "Proc. Amer. Math. Soc. 5 (1954), 329–331"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Formalizes the infinitude of irregular primes (`RegularPrimes.infinitude_of_irregularprimes`) unconditionally."
+    note: >-
+      Formalizes Carlitz's Bernoulli-number proof of Jensen's theorem
+      (`IrregularPrimesFC.bernoulliIrregularPrimes_infinite`), combined with forward Kummer's
+      criterion (`KummerHMinusFC.kummerCriterionMp`) to prove
+      `RegularPrimes.infinitude_of_irregularprimes`.
   - title: "Bestimmung der Anzahl nicht äquivalenter Classen für die aus λ-ten Wurzeln der Einheit gebildeten complexen Zahlen und die idealen Factoren derselben"
     authors: ["Ernst Eduard Kummer"]
     type: "paper"
@@ -90,7 +106,7 @@ formalization:
   scope: >-
     Complete, unconditional, sorry-free Lean 4.35.0 proofs of
     `RegularPrimes.infinitude_of_irregularprimes`, `KummerHMinusFC.kummerCriterionMp`, and
-    `KummerHMinusFC.hMinusFormula` across seven clean-room Mathlib-only modules
+    `KummerHMinusFC.hMinusFormula` across eight clean-room Mathlib-only modules
     (`IrregularPrimesFC` and `Kummer.{UnitIndexFC, RealCyclotomicDiscrFC, OddLValuesFC,
     CyclotomicZetaFC, RealCyclotomicZetaFC, KummerPadicFC, HMinusFC}`), using only standard
     axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`. See also
@@ -107,7 +123,8 @@ automation:
       prompting_notes: >-
         Clean-room Mathlib-only modular construction of the relative class number formula
         (K1–K6), negacyclic-determinant p-adic proof of forward Kummer's criterion (K7), and
-        Jensen's congruence proof of the infinitude of Bernoulli-irregular primes.
+        Carlitz's (1954) Bernoulli-number proof of Jensen's theorem on the infinitude of
+        irregular primes.
   spend_usd: "subscription-based"
   notes: >-
     Directed and maintained by Skyler Niedzielski; locally verified standalone Mathlib-only
@@ -134,11 +151,11 @@ review:
 alignment:
   namespace: ""
   statements:
-    - source: "Jensen (1915) / Kummer: the set of irregular primes (`p` not coprime to `|Cl(ℚ(ζ_p))|`) is infinite."
+    - source: "Jensen (1915) / Carlitz (1954): the set of irregular primes (`p` not coprime to `|Cl(ℚ(ζ_p))|`) is infinite."
       lean: "RegularPrimes.infinitude_of_irregularprimes"
       module: "Palomar.KummerIrregularPrimes.Solution"
       status: "proved"
-      note: "Unconditional; matches `FormalConjectures/Wikipedia/RegularPrimes.lean` @ `6fbb54f24ccc2e64dcfaffc28c58950e377110d2` verbatim (proved via `FormalConjecturesProofs.Kummer.HMinusFC.irregularPrimes_infinite`)."
+      note: "Unconditional; matches `FormalConjectures/Wikipedia/RegularPrimes.lean` @ `6fbb54f24ccc2e64dcfaffc28c58950e377110d2` verbatim (proved via Carlitz's 1954 Bernoulli-number proof of Jensen's theorem in `IrregularPrimesFC.bernoulliIrregularPrimes_infinite` and `FormalConjecturesProofs.Kummer.HMinusFC.irregularPrimes_infinite`)."
     - source: "Kummer's criterion (forward half): every regular prime `p` divides no numerator of `B_k` for even `k ∈ [2, p - 3]`."
       lean: "KummerHMinusFC.kummerCriterionMp"
       module: "FormalConjecturesProofs.Kummer.HMinusFC"
