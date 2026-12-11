@@ -1,150 +1,168 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Conditional Reductions for Erdős–Ulam, Ringel–Kotzig, and Mills Irrationality"
-  description: >-
-    Sorry-free Lean 4.35.0 / Mathlib formalization of four **explicitly conditional reduction
-    theorems**, each proving the verbatim conclusion of a `google-deepmind/formal-conjectures` @
-    `5df6107b116f` target from explicitly named, unproved mathematical hypotheses (none of the
-    underlying unconditional theorems is claimed here).
-
-    Plain-language account of all 4 compared conditional reductions and their exact named
-    unproved hypotheses:
-    (1) `ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares`:
-    proves the Solymosi–de Zeeuw (2010) finite-exception theorem (if a planar set `S` with
-    pairwise rational distances has infinitely many points on a line or circle, then all but
-    finitely many points of `S` lie on a line or circle) **conditional on** the named unproved
-    genus-5 Faltings hypothesis `FaltingsThreeSquares` (for rationals `a_i`, `c_i > 0` with
-    distinct pairs `(a_i, c_i)`, only finitely many `x ∈ ℚ` make all three `(x - a_i)^2 + c_i`
-    rational squares). The rational-coordinate geometry, two-point-per-pair fiber bound, and
-    circle-to-line inversion reduction are proved unconditionally.
-    (2–3) `Arxiv2001_02665.kotzig_conjecture_large_of_rainbowTreeLarge` and
-    `Arxiv2001_02665.ringel_conjecture_large_of_rainbowTreeLarge` (ASCII re-exports of
-    `Arxiv.«2001.02665».*`): prove the verbatim large-`n` Kotzig and Ringel tree-decomposition
-    conclusions **conditional on** the named unproved hypothesis `RainbowTreeLarge` (the
-    Montgomery–Pokrovskiy–Sudakov theorem that every large `n`-edge tree has a rainbow labelling
-    in `ℤ/(2n+1)`), via Kotzig's cyclic rotation argument.
-    (4) `Mills.irrational_of_shortIntervalPrimes_mahler`: proves Saito's theorem that the minimal
-    Mills constant `A` (`IsMinMills A`) is irrational **conditional on** two named unproved
-    hypotheses: `ShortIntervalPrimes θ` for some `θ < 2/3` (every large `[x - x^θ, x]` contains a
-    prime; Baker–Harman–Pintz 2001 gives `θ = 0.525`) and `MahlerRationalPowers` (Mahler 1957:
-    for non-integer rational `r > 1` and `ε > 0`, `|r^n - round(r^n)| > e^{-εn}` eventually).
+  name: Conditional Reductions for Erdős–Ulam and Mills Irrationality
+  description: 'Sorry-free Lean 4.35.0 / Mathlib formalization of two **explicitly conditional reduction theorems**,
+    each proving the verbatim conclusion of a `google-deepmind/formal-conjectures` target at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`
+    from explicitly named, unproved classical hypotheses (neither unconditional parent theorem is claimed here).
+    Plain-language account of both compared conditional reductions and their exact named unproved hypotheses:
+    (1) `ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares` (in `FormalConjecturesProofs.ErdosUlamSdZFC`):
+    proves the finite-exception theorem of Solymosi–de Zeeuw (2010) — if a planar set `S ⊆ ℝ²` with pairwise
+    rational distances (`PairwiseRationalDistances S`) has infinitely many points on a line or on a circle
+    of positive radius, then all but finitely many points of `S` lie on a line or on a circle of positive radius
+    — **conditional on** the single named unproved genus-5 Faltings hypothesis `FaltingsThreeSquares` (for
+    rationals `a₁, a₂, a₃` and `c₁, c₂, c₃ > 0` with pairwise distinct pairs `(aᵢ, cᵢ)`, only finitely many
+    `x ∈ ℚ` make all three `(x - aᵢ)² + cᵢ` squares of rationals; mathematically justified by Faltings'' 1983
+    theorem applied to the geometrically irreducible genus-5 `(ℤ/2)³`-cover of `ℙ¹`, which is not proved here).
+    All geometric reduction steps — rational coordinates along a unit line, rationality of the orthogonal projection
+    and squared distance `(α, κ)` for off-line points, the two-point-per-pair fiber bound yielding three distinct
+    off-line `(α, κ)` pairs, and the circle-to-line reduction via radius-1 Euclidean inversion preserving rational
+    distances — are proved unconditionally. (2) `Mills.irrational_of_shortIntervalPrimes_mahler` (in `FormalConjecturesProofs.MillsIrrationalFC`):
+    proves Saito''s (2025) theorem that the least Mills constant `A` (`IsMinMills A`, i.e., the least real
+    `A > 1` such that `⌊A^(3^n)⌋₊` is prime for every `n : ℕ+`) is irrational (`Irrational A`), **conditional
+    on** two named unproved hypotheses: `ShortIntervalPrimes θ` for some real `θ < 2/3` (for all sufficiently
+    large `x`, `[x - x^θ, x]` contains a prime; Baker–Harman–Pintz 2001 establishes `θ = 0.525 < 2/3`) and
+    `MahlerRationalPowers` (Mahler 1957: for every non-integer rational `r > 1` and every `ε > 0`, `|r^n -
+    round(r^n)| > e^{-εn}` for all sufficiently large `n`). All reduction steps — the cube-step inequalities
+    `p_k^3 ≤ p_{k+1}` and `p_{k+1} + 1 < (p_k + 1)^3` along a Mills prime sequence, nested-interval reconstruction
+    of a Mills number from any valid prime chain (`exists_of_chain`), the minimality step bound `p_{k+1} ≤
+    p_k^3 + (3 p_k^3)^θ` via greedy-chain comparison (`minMills_small_step`), the resulting exponential decay
+    bound on `|A^(3^(k+1)) - round(A^(3^(k+1)))|`, and the final contradiction with `MahlerRationalPowers`
+    — are proved unconditionally.'
   authors:
-    - "Skyler Niedzielski"
-  license: "Apache-2.0"
+  - Skyler Niedzielski
+  license: Apache-2.0
   responsible_maintainers:
-    - "Skyler Niedzielski"
-
+  - Skyler Niedzielski
 classification:
   arxiv:
-    - "math.CO"
-    - "math.NT"
-    - "math.MG"
+  - math.NT
+  - math.MG
   msc2020:
-    - "11J72"
-    - "05C70"
-    - "52C10"
-
+  - 11J72
+  - 52C10
+  - 11A41
 sources:
-  - title: "On a question of Erdős and Ulam"
-    authors: ["József Solymosi", "Frank de Zeeuw"]
-    type: "paper"
-    location: "Discrete Comput. Geom. 43 (2010), 393–401"
-    relationship: "adapts"
-    author_endorsement: "not-contacted"
-    note: "Conditional reduction from named Faltings genus-5 hypothesis `FaltingsThreeSquares`."
-  - title: "A proof of Ringel's conjecture"
-    authors: ["Richard Montgomery", "Alexey Pokrovskiy", "Benny Sudakov"]
-    type: "paper"
-    location: "Geom. Funct. Anal. 31 (2021), 663–720 (arXiv:2001.02665)"
-    relationship: "adapts"
-    author_endorsement: "not-contacted"
-    note: "Conditional reductions of large-`n` Kotzig and Ringel from named hypothesis `RainbowTreeLarge`."
-  - title: "Irrationality of Mills' constant"
-    authors: ["Kota Saito"]
-    type: "paper"
-    location: "Mathematika 71 (2025), e70027"
-    relationship: "adapts"
-    author_endorsement: "not-contacted"
-    note: "Conditional reduction from named hypotheses `ShortIntervalPrimes θ` (`θ < 2/3`) and `MahlerRationalPowers`."
-
+- title: On a question of Erdős and Ulam
+  authors:
+  - József Solymosi
+  - Frank de Zeeuw
+  id: arXiv:0806.3095
+  type: paper
+  location: Discrete Comput. Geom. 43 (2010), 393–401 (arXiv:0806.3095)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Conditional reduction of the finite-exception line/circle theorem (`ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares`)
+    from the named unproved genus-5 Faltings hypothesis `FaltingsThreeSquares`.
+- title: Endlichkeitssätze für abelsche Varietäten über Zahlkörpern
+  authors:
+  - Gerd Faltings
+  type: paper
+  location: 'Invent. Math. 73 (1983), 349–366 (erratum: Invent. Math. 75 (1984), 381)'
+  relationship: background
+  author_endorsement: not-contacted
+  note: Proves finiteness of rational points on smooth projective curves of genus `≥ 2` over number fields,
+    which mathematically supplies the unproved genus-5 hypothesis `FaltingsThreeSquares` assumed in `solymosi_de_zeeuw_of_faltingsThreeSquares`.
+- title: Mills' constant is irrational
+  authors:
+  - Kota Saito
+  id: arXiv:2404.19461
+  type: paper
+  location: Mathematika 71 (2025), e70027 (arXiv:2404.19461)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Conditional reduction (`Mills.irrational_of_shortIntervalPrimes_mahler`) from the named unproved hypotheses
+    `ShortIntervalPrimes θ` (`θ < 2/3`) and `MahlerRationalPowers`, following Saito's proof outline as recorded
+    in the public blueprint of `unaoya/Mills` (written clean-room with zero code copied).
+- title: The difference between consecutive primes, II
+  authors:
+  - R. C. Baker
+  - G. Harman
+  - J. Pintz
+  type: paper
+  location: Proc. London Math. Soc. (3) 83 (2001), 532–562
+  relationship: background
+  author_endorsement: not-contacted
+  note: Establishes primes in short intervals `[x - x^θ, x]` for `θ = 0.525 < 2/3`, supplying the unproved
+    hypothesis `ShortIntervalPrimes θ` assumed in `Mills.irrational_of_shortIntervalPrimes_mahler`.
+- title: On the fractional parts of the powers of a rational number (II)
+  authors:
+  - Kurt Mahler
+  type: paper
+  location: Mathematika 4 (1957), no. 2, 122–124
+  relationship: background
+  author_endorsement: not-contacted
+  note: Proves `|r^n - round(r^n)| > e^{-εn}` eventually for non-integer rational `r > 1` (via Ridout's p-adic
+    Roth theorem), supplying the unproved hypothesis `MahlerRationalPowers` assumed in `Mills.irrational_of_shortIntervalPrimes_mahler`.
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/ErdosUlamProblem.lean"
-    relationship: "builds-on"
-    note: "Conditional reduction of `solymosi_de_zeeuw` from `FaltingsThreeSquares`."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Arxiv/2001.02665/RingelConjecture.lean"
-    relationship: "builds-on"
-    note: "Conditional reductions of `kotzig_conjecture_large` and `ringel_conjecture_large` from `RainbowTreeLarge`."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/Mills.lean"
-    relationship: "builds-on"
-    note: "Conditional reduction of `Mills.irrational` from `ShortIntervalPrimes θ` and `MahlerRationalPowers`."
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Wikipedia/ErdosUlamProblem.lean
+  relationship: builds-on
+  note: 'Reproduces `PairwiseRationalDistances` and the hypotheses and conclusion of `ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw`
+    verbatim, adding only the explicit named hypothesis `hF : FaltingsThreeSquares`.'
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Wikipedia/Mills.lean
+  relationship: builds-on
+  note: 'Reproduces `IsMills`, `IsMinMills`, and the conclusion `Irrational A` of `Mills.irrational` verbatim,
+    adding explicit named hypotheses `{θ : ℝ} (hθ : θ < 2 / 3) (hS : ShortIntervalPrimes θ) (hM : MahlerRationalPowers)`.'
+- id: https://github.com/unaoya/Mills
+  relationship: independent
+  note: Independent public Lean 4 project and blueprint on Mills' constant by Naoya Umezaki (unlicensed); `MillsIrrationalFC`
+    follows the high-level proof outline of Saito's route recorded in its public blueprint with zero code copied
+    (all Lean written clean-room).
+- id: https://github.com/lefttosolve2/open-math-agents
+  relationship: independent
+  note: Independent collaborative Lean 4 effort that formalized unconditional proofs of the Mills irrationality
+    reduction hypotheses (merged November 2026); our conditional reduction was formalized independently with
+    zero code reuse.
 formalization:
-  scope: >-
-    Four explicitly conditional reduction theorems proved without `sorry` in Lean 4.35.0 using
-    only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`); each theorem
-    takes its unproved external input(s) as explicit named `Prop` hypotheses (`FaltingsThreeSquares`,
-    `RainbowTreeLarge`, `ShortIntervalPrimes`, `MahlerRationalPowers`).
+  scope: Two explicitly conditional reduction theorems proved without `sorry` in Lean 4.35.0 across `FormalConjecturesProofs.ErdosUlamSdZFC`
+    and `FormalConjecturesProofs.MillsIrrationalFC`, using only Mathlib and standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`) with zero `native_decide`. Each theorem takes its unproved classical input(s) as explicit
+    named `Prop` hypotheses (`FaltingsThreeSquares`; `ShortIntervalPrimes θ` with `θ < 2/3` and `MahlerRationalPowers`).
     See also `Palomar/ConditionalReductionsBatchI/README.md`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
-
 automation:
   methods:
-    - method: "agent"
-      models: ["Claude"]
-      framework: "Clean-room Lean 4 proving workflow"
-      prompting_notes: >-
-        Clean-room Mathlib-only formalizations of reduction layers for Erdős–Ulam,
-        Ringel–Kotzig, and Mills irrationality.
-  spend_usd: "subscription-based"
-  notes: >-
-    Directed and maintained by Skyler Niedzielski; locally checked that theorem types, universe
-    parameters, and auxiliary definition declarations match between Challenge and Solution, with
-    separate `#print axioms` verification.
-
+  - method: agent
+    models:
+    - Claude
+    framework: Clean-room Lean 4 proving workflow
+    prompting_notes: Coding agents performed proof search and clean-room Lean 4 formalization under human direction
+      for the conditional reduction layers in `FormalConjecturesProofs.ErdosUlamSdZFC` and `FormalConjecturesProofs.MillsIrrationalFC`.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents handled proof search and Lean 4 formalization;
+    mechanical verification was performed separately via Lean 4.35.0 compilation, standalone `Challenge.lean`
+    checking, recursive kernel `ConstantInfo` equality checks between Challenge and Solution, and `#print axioms`
+    verification.
 fidelity:
-  divergences: >-
-    Every compared theorem adds explicit named unproved hypothesis parameter(s)
-    (`FaltingsThreeSquares`, `RainbowTreeLarge`, `ShortIntervalPrimes θ` + `MahlerRationalPowers`)
-    while preserving the upstream conclusion verbatim. None of the unconditional theorems is
-    claimed here.
-
+  divergences: 'Both compared theorems add explicit named unproved hypothesis parameter(s) while preserving
+    the upstream conclusion verbatim: `solymosi_de_zeeuw_of_faltingsThreeSquares` adds `(hF : FaltingsThreeSquares)`
+    to `ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw`; `irrational_of_shortIntervalPrimes_mahler`
+    adds `{θ : ℝ} (hθ : θ < 2 / 3) (hS : ShortIntervalPrimes θ) (hM : MahlerRationalPowers)` to `Mills.irrational`.
+    Neither unconditional theorem is claimed here.'
 review:
-  status: "self-assessed"
-  reviewers: ["Skyler Niedzielski"]
-  notes: >-
-    All 4 conditional reduction theorems compiled cleanly under Lean 4.35.0 with
-    `autoImplicit = false`, 0 errors, and 0 warnings in Solution; locally checked standalone
-    `Challenge.lean` compilation and exact kernel equality of theorem types, universe parameters,
-    and auxiliary definitions between Challenge and Solution, and separately verified `#print axioms`
-    strictly within `[propext, Classical.choice, Quot.sound]`.
-
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Both conditional reduction theorems compiled cleanly under Lean 4.35.0 with `autoImplicit = false`,
+    0 errors, and 0 warnings in Solution; locally checked standalone `Challenge.lean` compilation and exact
+    recursive kernel equality of theorem types, universe parameters, and auxiliary definitions between Challenge
+    and Solution, and separately verified `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
 alignment:
-  namespace: ""
+  namespace: ''
   statements:
-    - source: "Conditional reduction of Solymosi–de Zeeuw (2010) from the named unproved genus-5 Faltings hypothesis `FaltingsThreeSquares`."
-      lean: "ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares"
-      module: "FormalConjecturesProofs.ErdosUlamSdZFC"
-      status: "proved"
-      note: "Explicitly conditional on `hF : FaltingsThreeSquares`; Faltings' theorem is not proved."
-    - source: "Conditional reduction of large-`n` Kotzig tree decomposition from the named unproved MPS hypothesis `RainbowTreeLarge`."
-      lean: "Arxiv2001_02665.kotzig_conjecture_large_of_rainbowTreeLarge"
-      module: "Palomar.ConditionalReductionsBatchI.Solution"
-      status: "proved"
-      note: "Explicitly conditional on `hR : RainbowTreeLarge`; ASCII re-export of `Arxiv.«2001.02665»`."
-    - source: "Conditional reduction of large-`n` Ringel tree decomposition from the named unproved MPS hypothesis `RainbowTreeLarge`."
-      lean: "Arxiv2001_02665.ringel_conjecture_large_of_rainbowTreeLarge"
-      module: "Palomar.ConditionalReductionsBatchI.Solution"
-      status: "proved"
-      note: "Explicitly conditional on `hR : RainbowTreeLarge`; ASCII re-export of `Arxiv.«2001.02665»`."
-    - source: "Conditional reduction of Saito's irrationality of Mills' constant from the named unproved hypotheses `ShortIntervalPrimes θ` (`θ < 2/3`) and `MahlerRationalPowers`."
-      lean: "Mills.irrational_of_shortIntervalPrimes_mahler"
-      module: "FormalConjecturesProofs.MillsIrrationalFC"
-      status: "proved"
-      note: "Explicitly conditional on `ShortIntervalPrimes θ` and `MahlerRationalPowers`."
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
+  - source: Conditional reduction of Solymosi–de Zeeuw (2010), finite-exception line/circle theorem, from the
+      named unproved genus-5 Faltings hypothesis `FaltingsThreeSquares`.
+    lean: ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares
+    module: FormalConjecturesProofs.ErdosUlamSdZFC
+    status: proved
+    note: 'Explicitly conditional on `hF : FaltingsThreeSquares`; Faltings'' theorem is not proved.'
+  - source: Conditional reduction of Saito (2025), irrationality of the least Mills constant, from the named
+      unproved hypotheses `ShortIntervalPrimes θ` (`θ < 2/3`) and `MahlerRationalPowers`.
+    lean: Mills.irrational_of_shortIntervalPrimes_mahler
+    module: FormalConjecturesProofs.MillsIrrationalFC
+    status: proved
+    note: Explicitly conditional on `θ < 2/3`, `ShortIntervalPrimes θ`, and `MahlerRationalPowers`; neither
+      Baker–Harman–Pintz (2001) nor Mahler (1957) is proved.
+acknowledgements: Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

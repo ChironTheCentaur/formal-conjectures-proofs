@@ -3,8 +3,6 @@
   "solution_module": "Palomar.ConditionalReductionsBatchI.Solution",
   "theorem_names": [
     "ErdosUlamProblem.erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares",
-    "Arxiv2001_02665.kotzig_conjecture_large_of_rainbowTreeLarge",
-    "Arxiv2001_02665.ringel_conjecture_large_of_rainbowTreeLarge",
     "Mills.irrational_of_shortIntervalPrimes_mahler"
   ],
   "permitted_axioms": [

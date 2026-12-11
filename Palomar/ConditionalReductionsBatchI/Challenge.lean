@@ -19,11 +19,12 @@ module
 public import Mathlib
 
 /-!
-# Challenge: Conditional Reductions for Erdős–Ulam, Ringel–Kotzig, and Mills Irrationality
+# Challenge: Conditional Reductions for Erdős–Ulam and Mills Irrationality
 
-Explicitly conditional reduction theorems reducing three landmark results to named unproved
-hypotheses (`FaltingsThreeSquares`, `RainbowTreeLarge`, `ShortIntervalPrimes`,
-`MahlerRationalPowers`). None of the unconditional parent conjectures is claimed here.
+Explicitly conditional reduction theorems reducing two results — Solymosi–de Zeeuw (2010) on the
+Erdős–Ulam problem and Saito (2025) on the irrationality of Mills' constant — to explicitly named,
+unproved classical hypotheses (`FaltingsThreeSquares`, `ShortIntervalPrimes`,
+`MahlerRationalPowers`). None of the unconditional parent theorems is claimed here.
 -/
 
 @[expose] public section
@@ -59,42 +60,6 @@ theorem erdos_ulam_problem.variants.solymosi_de_zeeuw_of_faltingsThreeSquares
 
 end ErdosUlamProblem
 end Sub_Palomar_ConditionalReductionsBatchI_ErdosUlamCondChallenge
-
-/-! ### Inlined from `Palomar.ConditionalReductionsBatchI.RingelCondChallenge` -/
-section Sub_Palomar_ConditionalReductionsBatchI_RingelCondChallenge
-
-namespace Arxiv2001_02665
-
-open SimpleGraph
-
-def IsRainbowLabelling {V : Type} (T : SimpleGraph V) (n : ℕ) (g : V ↪ Fin (2 * n + 1)) :
-    Prop :=
-  ∀ u v x y, T.Adj u v → T.Adj x y → g u - g v = g x - g y → u = x ∧ v = y
-
-/-- Named unproved MPS rainbow-tree hypothesis for large `n`. -/
-def RainbowTreeLarge : Prop :=
-  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ {V : Type} [Finite V] (T : SimpleGraph V),
-    T.IsTree → T.edgeSet.ncard = n → ∃ g : V ↪ Fin (2 * n + 1), IsRainbowLabelling T n g
-
-theorem kotzig_conjecture_large_of_rainbowTreeLarge (hR : RainbowTreeLarge) :
-    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ {V : Type} [Finite V] (T : SimpleGraph V),
-      T.IsTree → T.edgeSet.ncard = n →
-      ∃ f : Fin (2 * n + 1) → (V ↪ Fin (2 * n + 1)),
-        (∀ i v, f i v = f 0 v + i) ∧
-        Pairwise (fun i j => Disjoint (T.map (f i)).edgeSet (T.map (f j)).edgeSet) ∧
-        ⨆ i, T.map (f i) = (⊤ : SimpleGraph (Fin (2 * n + 1))) := by
-  sorry
-
-theorem ringel_conjecture_large_of_rainbowTreeLarge (hR : RainbowTreeLarge) :
-    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ {V : Type} [Finite V] (T : SimpleGraph V),
-      T.IsTree → T.edgeSet.ncard = n →
-      ∃ f : Fin (2 * n + 1) → (V ↪ Fin (2 * n + 1)),
-        Pairwise (fun i j => Disjoint (T.map (f i)).edgeSet (T.map (f j)).edgeSet) ∧
-        ⨆ i, T.map (f i) = (⊤ : SimpleGraph (Fin (2 * n + 1))) := by
-  sorry
-
-end Arxiv2001_02665
-end Sub_Palomar_ConditionalReductionsBatchI_RingelCondChallenge
 
 /-! ### Inlined from `Palomar.ConditionalReductionsBatchI.MillsIrrationalCondChallenge` -/
 section Sub_Palomar_ConditionalReductionsBatchI_MillsIrrationalCondChallenge
