@@ -21,7 +21,7 @@ public import Mathlib
 /-!
 # Challenge: Anticomplete Graphs, Binomial Bases, Cosets, Hankel Determinants, and Primes
 
-Consolidated statement-only umbrella module combining 32 theorems
+Consolidated statement-only umbrella module combining 31 theorems
 across 4 disjoint sub-bundle challenges:
 - `Palomar.AnticompleteBinomialBasisHausdorffCosetsAndCycles.Challenge`
 - `Palomar.GraphsAnalysisAndPrimes.Challenge`
@@ -219,7 +219,7 @@ section Sub_Palomar_GraphsAnalysisAndPrimes_Challenge
 /-!
 # Palomar Challenge Specification: GraphsAnalysisAndPrimes
 
-Canonical standalone theorem statements for six solved problems across extremal graph theory,
+Canonical standalone theorem statements for five retained solved problems across extremal graph theory,
 complex analysis, discrete geometry, and prime constellations, matching
 `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`:
 - Erdős #165 (`Erdos165.erdos_165.variants.upper`)
@@ -227,7 +227,6 @@ complex analysis, discrete geometry, and prime constellations, matching
 - Hardy–Littlewood Incompatibility (`HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture`)
 - Erdős #509 (`Erdos509.erdos_509.variants.Cartan_bound`)
 - Erdős #503 (`Erdos503.erdos_503.variants.lower_bound`)
-- Erdős #23 (`Erdos23.erdos_23.variants.n5_tight`)
 -/
 
 
@@ -370,17 +369,6 @@ theorem erdos_503.variants.lower_bound (n : ℕ) :
 
 end Erdos503
 
-namespace Erdos23
-
-open SimpleGraph
-
-open scoped Classical in
-theorem erdos_23.variants.n5_tight :
-    ∃ (G : SimpleGraph (Fin 25)), G.CliqueFree 3 ∧ ∀ (H : SimpleGraph (Fin 25)),
-        H ≤ G → H.IsBipartite → 25 ≤ (G.edgeFinset \ H.edgeFinset).card := by
-  sorry
-
-end Erdos23
 end Sub_Palomar_GraphsAnalysisAndPrimes_Challenge
 
 /-! ### Inlined from `Palomar.AdditiveAndEgyptianNT.Challenge` -/

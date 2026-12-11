@@ -496,7 +496,7 @@ open scoped Nat
 
 /--
 Let `S` be the set of non-trivial solutions to the equation `n! = a₁! ··· aₖ!`
-such that `a₁ ≥ ... ≥ aₖ` and `n-1 > a₁`.
+such that `n - 1 > a₁ ≥ ... ≥ aₖ ≥ 2`.
 -/
 abbrev S : Set (ℕ × List ℕ) :=
   {(n, l) | n ! = (l.map Nat.factorial).prod ∧ l.Pairwise (· ≥ ·)
@@ -505,7 +505,7 @@ abbrev S : Set (ℕ × List ℕ) :=
 /--
 Show that if `P(n(n−1)) > 4 log n` for large enough `n`, where `P(m)` denotes the
 largest prime factor of `m`, then the equation `n!=a_1!a_2!···a_k!`, with
-`n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has only finitely many solutions.
+`n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k ≥ 2`, has only finitely many solutions.
 -/
 theorem erdos_373.variants.of_lower_bound
     (H : ∀ᶠ (n : ℕ) in Filter.atTop, 4*(n : ℝ).log < (n*(n-1 : ℕ)).maxPrimeFac) :
@@ -514,7 +514,7 @@ theorem erdos_373.variants.of_lower_bound
 
 /--
 Show that if `P(n(n+1)) / log n → ∞` where `P(m)` denotes the largest prime factor of `m`, then
-the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has only
+the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k ≥ 2`, has only
 finitely many solutions.
 -/
 theorem erdos_373.variants.of_limit

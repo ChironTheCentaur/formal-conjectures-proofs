@@ -7,60 +7,74 @@ project:
     UnitDistanceQuadraticFormsTreePackingRamseyAndLcm, ErdosSelfridgeConsecutivePowers). The umbrella
     module `Palomar.SumFreeLemniscatesPowersAndPackingI.Challenge` imports Mathlib and states all 33 compared
     theorems directly, while `Palomar.SumFreeLemniscatesPowersAndPackingI.Solution` re-exports the 3 sub-bundle
-    Solution modules. All compared theorems are proved unconditionally using only Mathlib and standard
-    axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit hypothesis is stated
-    verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language summaries: [SumFreeLemniscatesAndRestrictedBases
+    Solution modules. All compared theorems are proved using only Mathlib and standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`), with their exact hypotheses fixed in `Challenge.lean` and summarized
+    in the README and alignment entries. Per-sub-bundle plain-language summaries: [SumFreeLemniscatesAndRestrictedBases
     — Sum-Free Subsets, Polynomial Lemniscate Components, and Restricted Additive Bases (16 theorems)]
     Standalone Lean 4 / Mathlib clean-room formalizations of sixteen solved theorems across sum-avoiding
     subsets in additive combinatorics, complex polynomial lemniscates, and restricted orders of asymptotic
     additive bases, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
-    verbatim: (1) Erdős #787 (`Erdos787.erdos_787.variants.integers`, `klarner`, `choi`, `ruzsa`): Choi''s
-    reduction from reals to integers `g(ℝ, n) = g(ℤ, n)`, Klarner''s greedy `Ω(log n)` lower bound, Choi''s
-    (1971) `n^(2/5 + ε)` upper bound, and Ruzsa''s (2005) `exp(C √(log n))` upper bound; (2) Erdős #1048
-    (`Erdos1048.erdos_1048.variants.pommerenke_ncard_components`, `pommerenke_diam_tendsto_zero`, `r_le_one`,
-    `diam_ge_two`, `diam_ge_two_is_best`, `diam_gt_inv_r`, `diam_gt_two_sub_sq`): Pommerenke''s (1961)
-    full suite of diameter and connected-component results for monic complex polynomial lemniscates, including
-    `z^n - r^n` for `r > 1` (`n` components with vanishing diameter), optimality of `z^n`, and the sharp
-    diameter bounds `≥ 2` (`r ≤ 1/2`), `> 1/r` (`1/2 < r ≤ (√5 - 1)/2`), `> 2 - r^2` (`(√5 - 1)/2 ≤ r
-    ≤ 1`), and `> 2 - r` on the open level set (`0 < r ≤ 1`); and (3) Erdős #338 (`Erdos338.erdos_338.variants.bateman`,
-    `kelly`, `kelly_lowerDensity`, `squares`, `hegyvari_hennecart_plagne`): Bateman''s order-`h` basis
-    with no restricted order, Kelly''s (1957) restricted-order bounds `≤ 4` for all order-2 bases and
-    `≤ 3` for positive lower-density order-2 bases (via Roth''s 3-AP theorem), Pall/Lagrange''s determination
-    `(4, 5)` for the squares (including a clean-room proof of Legendre''s three-squares theorem via Ankeny''s
-    1957 Dirichlet + Minkowski lattice argument), and Hegyvári–Hennecart–Plagne''s (2007) exact `(k, 2^(k-2)
-    + k - 1)` construction. [UnitDistanceQuadraticFormsTreePackingRamseyAndLcm — Unit-Distance Chromatic
-    Numbers, Kaplansky''s u-Invariant, Tree Packings, Odd-Cycle Ramsey Numbers, and Pairwise LCM Sets
-    (15 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of fifteen solved theorems across
-    discrete geometry, quadratic forms over fields, extremal graph theory, multicolour Ramsey theory,
-    and multiplicative combinatorics, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim: (1) Erdős #787 (`Erdos787.erdos_787.variants.integers`, `klarner`, `choi`, `ruzsa`): bounds
+    on `g(G, n)`, the largest size `m` such that every `n`-element subset `A ⊆ G` contains a subset `B
+    ⊆ A` of cardinality `≥ m` whose sums of two distinct elements all lie outside `A` — Choi''s reduction
+    `g(ℤ, n) = g(ℝ, n)`, Klarner''s greedy lower bound `g(ℝ, n) ≥ c log n`, Choi''s (1971) eventual upper
+    bound `g(ℝ, n) ≤ n^(2/5 + ε)`, and Ruzsa''s (2005) eventual upper bound `g(ℝ, n) ≤ exp(C √(log n))`
+    for some `C > 0`; (2) Erdős #1048 (`Erdos1048.erdos_1048.variants.pommerenke_ncard_components`, `pommerenke_diam_tendsto_zero`,
+    `r_le_one`, `diam_ge_two`, `diam_ge_two_is_best`, `diam_gt_inv_r`, `diam_gt_two_sub_sq`): Pommerenke''s
+    (1961) diameter and connected-component results for monic complex polynomial lemniscates, including
+    `z^n - r^n` for `r > 1` (`n` components in `{|f| ≤ 1}` with diameters tending to 0), and for any monic
+    `f ∈ ℂ[X]` of degree `≥ 1` whose roots all satisfy `|z_i| ≤ r`: origin-component diameter bounds in
+    the closed level set `{|f| ≤ 1}` of `≥ 2` (`0 ≤ r ≤ 1/2`, sharp with exact diameter `2` attained by
+    `z^n` in `diam_ge_two_is_best`), `> 1/r` (`1/2 < r ≤ (√5 - 1)/2`), and `> 2 - r^2` (`(√5 - 1)/2 ≤
+    r ≤ 1`), plus existence of a connected component of the open level set `{|f| < 1}` with diameter `>
+    2 - r` (`0 < r ≤ 1`); and (3) Erdős #338 (`Erdos338.erdos_338.variants.bateman`, `kelly`, `kelly_lowerDensity`,
+    `squares`, `hegyvari_hennecart_plagne`): results on asymptotic additive bases where `A ⊆ ℕ` has ordinary
+    order `h` (resp. restricted order `t`) if every sufficiently large integer is a sum of at most `h`
+    elements of `A` allowing repetition (resp. at most `t` distinct elements of `A`), and exact `basisOrder`
+    / `restrictedOrder` are the least such bounds — Bateman''s order-`h` basis (`h ≥ 3`) with no restricted
+    order, Kelly''s (1957) restricted-order bounds `≤ 4` for all order-2 bases and `≤ 3` for positive
+    lower-density order-2 bases (via Roth''s 3-AP theorem), Lagrange/Pall''s determination `(basisOrder,
+    restrictedOrder) = (4, 5)` for the squares (using Ankeny''s 1957 Dirichlet + Minkowski lattice proof
+    that integers `≡ 2, 5, 6 (mod 8)` are sums of three squares to supply distinct squares in the required
+    residue classes), and Hegyvári–Hennecart–Plagne''s (2007) exact `(k, 2^(k-2) + k - 1)` construction
+    for `k ≥ 2`. [UnitDistanceQuadraticFormsTreePackingRamseyAndLcm — Unit-Distance Chromatic Numbers,
+    Kaplansky''s u-Invariant, Tree Packings, Odd-Cycle Ramsey Numbers, and Pairwise LCM Sets (15 theorems)]
+    Standalone Lean 4 / Mathlib clean-room formalizations of fifteen solved theorems across discrete geometry,
+    quadratic forms over fields, extremal graph theory, multicolour Ramsey theory, and multiplicative
+    combinatorics, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
     verbatim: (1) Erdős #704 (`Erdos704.erdos_704.variants.frankl_wilson`, `parts.i`): Frankl and Wilson''s
-    (1981) `(1 - ε) 1.2^n` chromatic lower bound for the unit-distance graph on `ℝ^n` via elementary Chebyshev
-    short-interval primes and `ZMod p` incidence operators, paired with the `9^n` exponential upper bound
-    via Zorn''s Lemma, Haar ball volume packing, and Tychonoff compactness; (2) Kaplansky''s u-invariant
-    (`KaplanskyUInvariant.u_invariant_values.variants.not_three`, `not_five`, `not_seven`): Kaplansky''s
-    (1953) and Elman–Lam''s (1973) theorems ruling out `u(F) ∈ {3, 5, 7}` over every field of characteristic
-    not 2 via diagonalization, Brahmagupta–Fibonacci identities, Householder Witt cancellation, and 3-fold
-    Pfister hyperbolicity; (3) Erdős #743 (`Erdos743.erdos_743.variants.stars_or_paths`, `all_but_two_stars`):
-    Gyárfás and Lehel''s (1978) tree-packing theorems for `K_n` when all trees are stars or paths or when
-    all but two are stars; (4) Erdős #554 (`Erdos554.erdos_554.variants.lower_bound`, `upper_bound`, `acjmr`,
-    `day_johnson`): Bondy–Erdős (1973) and Erdős–Graham (1975) lower and upper bounds, Axenovich– Cames
-    van Batenburg–Janzer–Michel–Rundström''s (2026) `(4n - 2)^k k^(k/n) + 1` upper bound via BFS-layer
-    coloring and strong-induction weight bounds, and Day–Johnson''s (2017) exponential improvement via
-    Bohman–Holzman (2003) separated vectors and lexicographic products; and (5) Erdős #441 (`Erdos441.erdos_441.variants.lower_bound`,
-    `erdos_upper_bound`, `chen_dai_upper_bound`, `chen`): Erdős''s (1951) `√(9/8 N)` lower and `√(4N)`
-    upper bounds, Chen''s (1998) asymptotic `g(N) ~ √(9/8 N)`, and Dai–Chen''s (2006) `O(√(N / log N)
-    log log N)` error bound via an elementary multi-prime bilinear product theorem. [ErdosSelfridgeConsecutivePowers
-    — Erdős–Selfridge Theorem: The Product of Consecutive Integers Is Never a Power (Erdős #930) (2 theorems)]
-    Standalone Lean 4 / Mathlib clean-room formalization of the classic Erdős–Selfridge (1975) theorem
-    that the product of two or more consecutive positive integers is never a perfect power, matching both
-    solved theorems in `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/930.lean`)
-    at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: `Erdos930.erdos_930.variants.consecutive_strong`
-    (Theorem 2: for `k ≥ 3`, `l ≥ 2`, and `nextPrime k ≤ n + k`, some prime `p ≥ k` has `¬ (l ∣ v_p((n+1)⋯(n+k)))`)
-    and `Erdos930.erdos_930.variants.consecutive_integers` (Theorem 1: for all `n` and `k ≥ 2`, `(n+1)⋯(n+k)`
-    is not a perfect power). Proved cleanly via the full Erdős–Selfridge method: `l = 2` square-part graph/inclusion-exclusion
-    bounds, smooth-deletion contradiction and chunked prime covers for `3 ≤ k < 1400`, telescoping Legendre/Stirling
-    bounds, `l = 3` and `l ≥ 5` lexicographic stripped-product lower bounds with Chebyshev prime-counting
-    bounds, and Bertrand''s postulate for small `n + k < nextPrime k`.'
+    (1981) `(1 - ε) 1.2^n` chromatic lower bound for the unit-distance graph `G_n` on `ℝ^n` (via elementary
+    Chebyshev short-interval primes and `ZMod p` incidence operators), paired in `parts.i` with the eventual
+    exponential upper bound `∃ C ∈ ℝ, ∀ᶠ n, χ(G_n) ≤ C^n` (classically due to Larman–Rogers 1972; proved
+    independently in Lean with witness `C = 9` via an auxiliary Zorn-net Haar ball volume-packing and
+    Tychonoff compactness coloring theorem); (2) Kaplansky''s u-invariant (`KaplanskyUInvariant.u_invariant_values.variants.not_three`,
+    `not_five`, `not_seven`): Kaplansky''s (1953) and Elman–Lam''s (1973) theorems (as presented in Lam
+    2005) ruling out `u(F) ∈ {3, 5, 7}` over every field of characteristic not 2 via diagonalization,
+    Brahmagupta–Fibonacci identities, Householder Witt cancellation, and 3-fold Pfister hyperbolicity;
+    (3) Erdős #743 (`Erdos743.erdos_743.variants.stars_or_paths`, `all_but_two_stars`): Gyárfás and Lehel''s
+    (1978) tree-packing theorems packing one tree of each order `2, …, n` into `K_n` with pairwise edge-disjoint
+    images when every tree is a star or path, or when all but two trees are stars; (4) Erdős #554 (`Erdos554.erdos_554.variants.lower_bound`,
+    `upper_bound`, `acjmr`, `day_johnson`): Bondy–Erdős''s (1973) `n 2^k + 1` lower bound, Erdős–Graham''s
+    (1975) `2n (k+2)!` upper bound, Axenovich–Cames van Batenburg–Janzer–Michel–Rundström''s (2026) `(4n
+    - 2)^k k^(k/n) + 1` upper bound (via BFS-layer coloring and strong-induction weight bounds), and Day–Johnson''s
+    (2017) theorem that for each fixed odd cycle length `2n + 1` (`n ≥ 1`), there exists `c > 0` (possibly
+    depending on `n`) such that `R_k(C_{2n+1}) > 2n (2 + c)^(k - 1)` for all sufficiently large color
+    counts `k` (via Bohman–Holzman 2003 separated vectors and lexicographic products); and (5) Erdős #441
+    (`Erdos441.erdos_441.variants.lower_bound`, `erdos_upper_bound`, `chen_dai_upper_bound`, `chen`):
+    Erdős''s (1951) shifted bounds `∃ C, ∀ N, √(9N/8) - C ≤ g(N)` and `∃ C, ∀ N, g(N) ≤ √(4N) + C`, Chen''s
+    (1998) asymptotic `g(N) ~ √(9N/8)`, and Dai–Chen''s (2006) `O(√(N / log N) log log N)` error bound
+    via an elementary multi-prime bilinear product theorem. [ErdosSelfridgeConsecutivePowers — Erdős–Selfridge
+    Theorem: The Product of Consecutive Integers Is Never a Power (Erdős #930) (2 theorems)] Standalone
+    Lean 4 / Mathlib clean-room formalization of the classic Erdős–Selfridge (1975) theorem that the product
+    of two or more consecutive positive integers is never a perfect power, matching both solved theorems
+    in `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/930.lean`) at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim: `Erdos930.erdos_930.variants.consecutive_strong` (Theorem 2: for `k ≥ 3`, `l ≥ 2`, and `nextPrime
+    k ≤ n + k`, some prime `p ≥ k` has `¬ (l ∣ v_p((n+1)⋯(n+k)))`) and `Erdos930.erdos_930.variants.consecutive_integers`
+    (Theorem 1: for all `n` and `k ≥ 2`, `(n+1)⋯(n+k)` is not a perfect power). Proved cleanly via the
+    full Erdős–Selfridge method: `l = 2` square-part graph/inclusion-exclusion bounds, smooth-deletion
+    contradiction and chunked prime covers for `3 ≤ k < 1400`, telescoping Legendre/Stirling bounds, `l
+    = 3` and `l ≥ 5` lexicographic stripped-product lower bounds with Chebyshev prime-counting bounds,
+    and Bertrand''s postulate for small `n + k < nextPrime k`.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -98,7 +112,7 @@ sources:
   location: Ramanujan J. 9 (2005), 77-82
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves Ruzsa's sum-avoiding subset lower bound (`Erdos787.erdos_787.variants.ruzsa`).
+  note: Proves Ruzsa's eventual upper bound `g(ℝ, n) ≤ exp(C √(log n))` for some `C > 0` (`Erdos787.erdos_787.variants.ruzsa`).
 - title: On metric properties of complex polynomials
   authors:
   - Christian Pommerenke
@@ -115,6 +129,15 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves the restricted basis property for squares (`Erdos338.erdos_338.variants.squares`).
+- title: Sums of three squares
+  authors:
+  - N. C. Ankeny
+  type: paper
+  location: Proc. Amer. Math. Soc. 8 (1957), 316-319
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Supplies the Dirichlet + Minkowski lattice proof that integers `≡ 2, 5, 6 (mod 8)` are sums of
+    three squares, used as a proof ingredient for the restricted basis order of squares (`Erdos338.erdos_338.variants.squares`).
 - title: Restricted bases
   authors:
   - John B. Kelly
@@ -142,7 +165,19 @@ sources:
   location: Combinatorica 1 (1981), 357-368; Erdős Problem 704
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `frankl_wilson` and `parts.i`.
+  note: Proves the exponential chromatic lower bound `Erdos704.erdos_704.variants.frankl_wilson` and the
+    lower half of `Erdos704.erdos_704.parts.i`.
+- title: The realization of distances within sets in Euclidean space
+  authors:
+  - D. G. Larman
+  - C. A. Rogers
+  type: paper
+  location: Mathematika 19 (1972), no. 1, 1-24; doi:10.1112/S0025579300004903; Erdős Problem 704
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: Classical exponential upper bound `χ(G_n) ≤ C^n` for the upper half of `Erdos704.erdos_704.parts.i`;
+    the Lean development proves the existential `C^n` upper bound independently with witness `C = 9` via
+    an auxiliary Haar ball volume-packing and Tychonoff compactness coloring argument.
 - title: Quadratic forms
   authors:
   - Irving Kaplansky
@@ -151,6 +186,15 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Introduces the `u`-invariant and proves `u(F) ≠ 3` (`KaplanskyUInvariant.not_three`).
+- title: Quadratic forms and the u-invariant. I
+  authors:
+  - Richard Elman
+  - Tsit-Yuen Lam
+  type: paper
+  location: Math. Z. 131 (1973), 283-304
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Original proof excluding `7` as a field u-invariant (`KaplanskyUInvariant.u_invariant_values.variants.not_seven`).
 - title: Introduction to Quadratic Forms over Fields
   authors:
   - Tsit-Yuen Lam
@@ -176,8 +220,17 @@ sources:
   location: J. Combin. Theory Ser. B 14 (1973), 46-54
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Establishes baseline odd-cycle multicolour Ramsey bounds (`Erdos554.erdos_554.variants.lower_bound`,
-    `upper_bound`).
+  note: Establishes the `n 2^k + 1` odd-cycle multicolour Ramsey lower bound (`Erdos554.erdos_554.variants.lower_bound`).
+- title: On partition theorems for finite graphs
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: paper
+  location: Colloq. Math. Soc. János Bolyai 10 (Infinite and Finite Sets, Keszthely 1973), North-Holland
+    (1975), 515-527; Erdős Problem 554
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Establishes the `2n (k + 2)!` factorial upper bound (`Erdos554.erdos_554.variants.upper_bound`).
 - title: Multicolour Ramsey numbers of odd cycles
   authors:
   - A. Nicholas Day
@@ -187,6 +240,16 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves `Erdos554.erdos_554.variants.day_johnson`.
+- title: A nontrivial lower bound on the Shannon capacities of the complements of odd cycles
+  authors:
+  - Tom Bohman
+  - Ron Holzman
+  type: paper
+  location: IEEE Trans. Inform. Theory 49 (2003), no. 3, 721-722
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Supplies the separated-vector construction used as a proof ingredient in Day–Johnson's odd-cycle
+    Ramsey lower bound (`Erdos554.erdos_554.variants.day_johnson`).
 - title: An improved upper bound for the multicolour Ramsey number of odd cycles
   authors:
   - Maria Axenovich
@@ -302,7 +365,8 @@ review:
 alignment:
   namespace: ''
   statements:
-  - source: 'Choi: reduction of g(n) from R to Z (Erdős #787)'
+  - source: 'Choi: g(ℤ, n) = g(ℝ, n), where g(G, n) is the guaranteed size of B ⊆ A (|A| = n) whose sums
+      of two distinct elements lie outside A (Erdős #787)'
     lean: Erdos787.erdos_787.variants.integers
     module: FormalConjecturesProofs.Erdos787SumFreeFC
     status: proved
@@ -317,7 +381,7 @@ alignment:
     module: FormalConjecturesProofs.Erdos787SumFreeFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/787.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Ruzsa (2005): g(n) <= exp(C sqrt(log n)) (Erdős #787)'
+  - source: 'Ruzsa (2005): eventual upper bound g(ℝ, n) ≤ exp(C √(log n)) for some C > 0 (Erdős #787)'
     lean: Erdos787.erdos_787.variants.ruzsa
     module: FormalConjecturesProofs.Erdos787SumFreeFC
     status: proved
@@ -332,33 +396,38 @@ alignment:
     module: FormalConjecturesProofs.Erdos1048LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Pommerenke (1961): open level-set component diameter > 2 - r for 0 < r <= 1 (Erdős #1048)'
+  - source: 'Pommerenke (1961): for monic f of deg ≥ 1 with all roots in |z| ≤ r (0 < r ≤ 1), some component
+      of open level set {|f| < 1} has diameter > 2 - r (Erdős #1048)'
     lean: Erdos1048.erdos_1048.variants.r_le_one
     module: FormalConjecturesProofs.Erdos1048LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Pommerenke (1961): origin component diameter >= 2 for 0 <= r <= 1/2 (Erdős #1048)'
+  - source: 'Pommerenke (1961): for monic f of deg ≥ 1 with all roots in |z| ≤ r (0 ≤ r ≤ 1/2), origin
+      component of closed {|f| ≤ 1} has diameter ≥ 2 (Erdős #1048)'
     lean: Erdos1048.erdos_1048.variants.diam_ge_two
     module: FormalConjecturesProofs.Erdos1048LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Pommerenke (1961): exact diameter 2 for z^n (Erdős #1048)'
+  - source: 'Pommerenke (1961): sharpness of bound 2 — origin component of {|z^n| ≤ 1} has exact diameter
+      2 (Erdős #1048)'
     lean: Erdos1048.erdos_1048.variants.diam_ge_two_is_best
     module: FormalConjecturesProofs.Erdos1048LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Pommerenke (1961): origin component diameter > 1/r for 1/2 < r <= (sqrt 5 - 1)/2 (Erdős #1048)'
+  - source: 'Pommerenke (1961): for monic f of deg ≥ 1 with all roots in |z| ≤ r (1/2 < r ≤ (√5 - 1)/2),
+      origin component of closed {|f| ≤ 1} has diameter > 1/r (Erdős #1048)'
     lean: Erdos1048.erdos_1048.variants.diam_gt_inv_r
     module: FormalConjecturesProofs.Erdos1048LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Pommerenke (1961): origin component diameter > 2 - r^2 for (sqrt 5 - 1)/2 <= r <= 1 (Erdős
-      #1048)'
+  - source: 'Pommerenke (1961): for monic f of deg ≥ 1 with all roots in |z| ≤ r ((√5 - 1)/2 ≤ r ≤ 1),
+      origin component of closed {|f| ≤ 1} has diameter > 2 - r² (Erdős #1048)'
     lean: Erdos1048.erdos_1048.variants.diam_gt_two_sub_sq
     module: FormalConjecturesProofs.Erdos1048LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1048.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Bateman: order-h basis with no restricted order for h >= 3 (Erdős #338)'
+  - source: 'Bateman: for h ≥ 3, basis of least ordinary order (≤ h summands with repetition) h with no
+      restricted order (≤ t distinct summands) (Erdős #338)'
     lean: Erdos338.erdos_338.variants.bateman
     module: FormalConjecturesProofs.Erdos338RestrictedBasesFC
     status: proved
@@ -373,7 +442,8 @@ alignment:
     module: FormalConjecturesProofs.Erdos338RestrictedBasesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/338.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Lagrange / Pall (1933): squares have basisOrder = 4 and restrictedOrder = 5 (Erdős #338)'
+  - source: 'Lagrange / Pall (1933) (using Ankeny 1957 for n ≡ 2, 5, 6 mod 8): squares have least ordinary
+      basis order 4 and least restricted basis order 5 (Erdős #338)'
     lean: Erdos338.erdos_338.variants.squares
     module: FormalConjecturesProofs.Erdos338RestrictedBasesFC
     status: proved
@@ -389,7 +459,9 @@ alignment:
     module: FormalConjecturesProofs.Erdos704UnitDistChromaticFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/704.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Frankl–Wilson + Haar packing: exponential growth of chi(G_n) (Erdős #704)'
+  - source: 'Frankl–Wilson (1981) lower bound & Larman–Rogers (1972) exponential upper bound: c^n ≤ χ(G_n)
+      ≤ C^n eventually for some c > 1 and C ∈ ℝ (Lean proves upper half independently with witness C =
+      9; Erdős #704)'
     lean: Erdos704.erdos_704.parts.i
     module: FormalConjecturesProofs.Erdos704UnitDistChromaticFC
     status: proved
@@ -409,12 +481,14 @@ alignment:
     module: FormalConjecturesProofs.KaplanskyUInvariantFC
     status: proved
     note: Exact match to `FormalConjectures/Paper/KaplanskyUInvariant.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Gyárfás–Lehel (1978): packing stars or paths (Erdős #743)'
+  - source: 'Gyárfás–Lehel (1978): edge-disjoint packing of one tree of each order 2,…,n into K_n when
+      all are stars or paths (Erdős #743)'
     lean: Erdos743.erdos_743.variants.stars_or_paths
     module: FormalConjecturesProofs.Erdos743TreePackingFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/743.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Gyárfás–Lehel (1978): packing all but two stars (Erdős #743)'
+  - source: 'Gyárfás–Lehel (1978): edge-disjoint packing of one tree of each order 2,…,n into K_n when
+      all but two are stars (Erdős #743)'
     lean: Erdos743.erdos_743.variants.all_but_two_stars
     module: FormalConjecturesProofs.Erdos743TreePackingFC
     status: proved
@@ -434,7 +508,8 @@ alignment:
     module: FormalConjecturesProofs.Erdos554OddCycleRamseyFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/554.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Day–Johnson (2017): 2n (2 + c)^(k-1) lower bound (Erdős #554)'
+  - source: 'Day–Johnson (2017): for each fixed cycle length 2n+1 (n ≥ 1), ∃ c > 0 (may depend on n) with
+      R_k(C_(2n+1)) > 2n (2 + c)^(k-1) for sufficiently large k (Erdős #554)'
     lean: Erdos554.erdos_554.variants.day_johnson
     module: FormalConjecturesProofs.Erdos554OddCycleRamseyFC
     status: proved

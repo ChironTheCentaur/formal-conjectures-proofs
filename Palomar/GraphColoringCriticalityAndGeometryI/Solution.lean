@@ -20,7 +20,7 @@ public import Palomar.ListChromaticSubsetSumFreeAndCriticalGraphs.Solution
 public import Palomar.GeometryGraphsRulersAndSeries.Solution
 
 /-!
-# Solution: List Chromatic Number, Critical Graphs, Golomb Rulers, and Discrete Geometry
+# Solution: List Chromatic Number, Critical Graphs, Perfect Rulers (Restricted Difference Bases), and Discrete Geometry
 
 Consolidated proof umbrella module re-exporting complete, sorry-free Lean 4.35.0
 proofs of all 25 theorems across 2 sub-bundles:

@@ -21,7 +21,7 @@ public import Palomar.Erdos652PlanarDistinctDistancesAndCrossingLemma.Solution
 public import Palomar.DiscreteGeometryAndRamseyIII.Solution
 
 /-!
-# Solution: Additive Complements, Planar Distinct Distances, Crossing Lemma, and Ramsey Theory
+# Solution: Additive Complements, Planar Distinct Distances, Cube Sums, and Ramsey Theory
 
 Consolidated proof umbrella module re-exporting complete, sorry-free Lean 4.35.0
 proofs of all 33 theorems across 3 sub-bundles:

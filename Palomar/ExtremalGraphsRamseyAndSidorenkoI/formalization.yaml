@@ -5,41 +5,49 @@ project:
   description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 31 checked statements from
     `google-deepmind/formal-conjectures` across 4 thematic sub-bundles (NearlyBipartiteGraphsWellDistributionAndErdosFuchs,
     BalancedSubgraphsAlonAndJanzerSudakov, SidorenkoGraphonsLebesgueNodesAndGirthChromatic, RamseyWittPolynomialsAndGaps).
-    The umbrella modules `Palomar.ExtremalGraphsRamseyAndSidorenkoI.Challenge` and `Palomar.ExtremalGraphsRamseyAndSidorenkoI.Solution`
-    re-export the corresponding sub-bundle Challenge and Solution modules verbatim. All compared theorems
-    are proved unconditionally using only Mathlib and standard axioms (`propext`, `Classical.choice`,
-    `Quot.sound`), except where an explicit hypothesis is stated verbatim in the theorem signature and
-    alignment entry. Per-sub-bundle plain-language summaries: [NearlyBipartiteGraphsWellDistributionAndErdosFuchs
+    The umbrella module `Palomar.ExtremalGraphsRamseyAndSidorenkoI.Challenge` imports Mathlib and states
+    all 31 compared theorems directly, while `Palomar.ExtremalGraphsRamseyAndSidorenkoI.Solution` re-exports
+    the 4 sub-bundle Solution modules. All compared theorems are proved using only Mathlib and standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`), with their exact hypotheses fixed in `Challenge.lean`
+    and summarized in the README and alignment entries. Per-sub-bundle plain-language summaries: [NearlyBipartiteGraphsWellDistributionAndErdosFuchs
     — Nearly Bipartite Graphs, Well-Distribution Modulo One, and the Erdős-Fuchs / Montgomery-Vaughan
     Theorem (6 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of six solved theorems
     across graph coloring, Diophantine uniform distribution, and additive number theory, matching `google-deepmind/formal-conjectures`
     at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #1092 (`Erdos1092.f_asymptotic_2`,
-    `Erdos1092.f_asymptotic_general`): refutation of the linear edge-budget admissibility conjecture via
-    deterministic projective-plane cube-surface quadrangulations `projCube R` (discrete Green''s theorem
-    non-3-colorability plus antipodal hyperplane-cut averaging showing every m-vertex subgraph is made
-    bipartite by removing at most `15 m / (4 R + 3)` edges); (2) Erdős #997 (`Erdos997.erdos_997.variants.lacunary`,
-    `erdos_997.variants.irrational`): Erdős''s almost-everywhere non-well-distribution theorem for lacunary
-    sequences `{α n_k}` and the Champagne–Le–Liu–Wooley (2024) theorem establishing the existence of an
-    irrational `α` for which `{α p_n}` is not well-distributed; and (3) Erdős #763 (`Erdos763.erdos_763.variants.montgomery_vaughan`,
-    `erdos_763.variants.erdos_fuchs`): the Montgomery–Vaughan (1990) improvement `o(N^(1/4))` and the
-    classical Erdős–Fuchs (1956) `o(N^(1/4) / sqrt(log N))` obstruction to linear additive representation
-    counts `∑_(n ≤ N) (1_A ∗ 1_A)(n) = c N + E(N)`, proved via radial differences `f(r e^(iθ)) - f(r^2
-    e^(iθ))`, a Fejér triangle lower bound, radial IVT branch selection, and Parseval''s identity. [BalancedSubgraphsAlonAndJanzerSudakov
-    — Balanced Subgraphs of Dense Graphs: Alon (2008) & Janzer–Sudakov (2023) (Erdős #803) (2 theorems)]
-    Standalone Lean 4 / Mathlib clean-room formalizations of both solved balanced-subgraph bounds in `google-deepmind/formal-conjectures`
-    (`FormalConjectures/ErdosProblems/803.lean`) at commit `3c015386985e74819d9e30929dda3ed181f2d08e`:
-    (1) `Erdos803.erdos_803.variants.alon` (Alon 2008): layered random `d`-out bipartite graph construction
-    with `≥ n log n` edges in which every `D`-balanced subgraph on `m` vertices has `≤ C (m √(log m) +
-    log D)` edges (proved via finite-probability first-moment union bounds); and (2) `Erdos803.erdos_803.variants.janzer_sudakov`
-    (Janzer–Sudakov 2023): every graph on `n` vertices with `≥ n log n` edges contains a `D`-balanced
-    subgraph on `m ≥ k` vertices with `≥ c · m · √(log m) / (log log m)^(3/2)` edges (proved via `K_{t,t}`
-    extraction, core and double-exponential bucketing, polynomial regularization, KST codegree cleaning,
-    and uniform & non-uniform `C_4`-free probabilistic subsampling). [SidorenkoGraphonsLebesgueNodesAndGirthChromatic
-    — Sidorenko''s Inequality (Finite Graphs and Graphons), Optimal Interpolation Nodes, and Girth vs.
-    Chromatic Number (13 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of thirteen
-    solved theorems across extremal graph and graphon homomorphism inequalities, optimal polynomial interpolation
-    nodes, and high-girth high-chromatic graphs, matching `google-deepmind/formal-conjectures` at commit
-    `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Sidorenko''s conjecture (`SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite`,
+    `Erdos1092.f_asymptotic_general`): Rödl''s refutation via deterministic projective-plane cube-surface
+    quadrangulations `projCube R` (discrete Green''s theorem non-3-colorability plus antipodal hyperplane-cut
+    averaging showing every `m`-vertex subgraph is made bipartite by removing at most `15 m / (4 R + 3)`
+    edges); `f_asymptotic_2` establishes separately for `r = 2` that no admissible edge-budget function
+    `g` satisfies `n = O(g(n))`, and `f_asymptotic_general` negates the existence of such an admissible
+    linear edge budget holding simultaneously for every `r ≥ 2` (which follows from the `r = 2` case);
+    (2) Erdős #997 (`Erdos997.erdos_997.variants.lacunary`, `erdos_997.variants.irrational`): Erdős''s
+    (1964) almost-everywhere non-well-distribution theorem for lacunary sequences `{α n_k}` and Champagne–Le–Liu–Wooley''s
+    (2024) theorem establishing the existence of an irrational `α` for which `{α p_n}` is not well-distributed
+    (Erdős had retracted his earlier prime-sequence claim); and (3) Erdős #763 (`Erdos763.erdos_763.variants.montgomery_vaughan`,
+    `erdos_763.variants.erdos_fuchs`): the Montgomery–Vaughan (1990) `o(N^(1/4))` obstruction and the
+    classical Erdős–Fuchs (1956) `o(N^(1/4) / √(log N))` obstruction showing that no `A ⊆ ℕ` and positive
+    slope `c > 0` can satisfy `∑_(n ≤ N) (1_A ∗ 1_A)(n) = c N + E(N)` with those error bounds, proved
+    via radial differences `f(r e^(iθ)) - f(r^2 e^(iθ))`, a Fejér triangle lower bound, radial IVT branch
+    selection, and Parseval''s identity. [BalancedSubgraphsAlonAndJanzerSudakov — Balanced Subgraphs of
+    Dense Graphs: Alon (2008) & Janzer–Sudakov (2023) (Erdős #803) (2 theorems)] Standalone Lean 4 / Mathlib
+    clean-room formalizations of both solved balanced-subgraph bounds in `google-deepmind/formal-conjectures`
+    (`FormalConjectures/ErdosProblems/803.lean`) at commit `3c015386985e74819d9e30929dda3ed181f2d08e`,
+    both holding for sufficiently large `n`: (1) `Erdos803.erdos_803.variants.alon` (Alon 2008): there
+    exists `C ∈ ℝ` such that for every `D > 1` and all sufficiently large `n` (with threshold allowed
+    to depend on `D`), there exists an `n`-vertex graph with `≥ n log n` edges in which every `D`-balanced
+    subgraph on `m` vertices has `≤ C (m √(log m) + log D)` edges (proved via a layered random `d`-out
+    bipartite construction and finite-probability first-moment union bounds); and (2) `Erdos803.erdos_803.variants.janzer_sudakov`
+    (Janzer–Sudakov 2023): there exists a fixed `D ∈ ℝ` such that for every `k ∈ ℕ`, there exist `c >
+    0` and a threshold (both allowed to depend on `k`) such that for all sufficiently large `n`, every
+    `n`-vertex graph with `≥ n log n` edges contains a `D`-balanced subgraph on `m ≥ k` vertices with
+    `≥ c · m · √(log m) / (log log m)^(3/2)` edges (proved via `K_{t,t}` extraction, core and double-exponential
+    bucketing, polynomial regularization, KST codegree cleaning, and uniform & non-uniform `C_4`-free
+    probabilistic subsampling). [SidorenkoGraphonsLebesgueNodesAndGirthChromatic — Sidorenko''s Inequality
+    (Finite Graphs and Graphons), Optimal Interpolation Nodes, and Girth vs. Chromatic Number (13 theorems)]
+    Standalone Lean 4 / Mathlib clean-room formalizations of thirteen solved theorems across extremal
+    graph and graphon homomorphism inequalities, optimal polynomial interpolation nodes, and high-girth
+    high-chromatic graphs, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim: (1) Sidorenko''s conjecture (`SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite`,
     `even_cycle`, `path_blakley_roy`, `sidorenko_completeBipartiteGraph_graphon`, `sidorenko_tree_graphon`,
     `sidorenko_even_cycle_graphon`): unified weighted symmetric matrix proofs (double Jensen for `K_{s,t}`,
     spectral trace for `C_{2k}`, leaf-peeling Markov tree entropy for trees/paths) lifted to general measurable
@@ -48,29 +56,39 @@ project:
     3-node minimiser `(-1, 0, 1)` (`Λ = 5/4`), Rack–Vajda''s (2015) unique canonical 4-node minimiser
     `(-1, -t, t, 1)` (`Λ = (1+t^2)/(1-t^2)`) and uncountability of free optimal node sets for all `n ≥
     3`, and Erdős''s (1961) `(2/π) log n + C` upper bound for Chebyshev nodes; and (3) Erdős #626 (`Erdos626.erdos_626.variants.kostochka`,
-    `h_lower`, `h_upper_odd`): Kostochka''s (1988) `g_k(n) ≥ (1/(4 log k) - ε) log n` lower bound and
-    Erdős''s (1959) `n^(c/m - ε)` lower bound via a unified discrete `G(n, p)` cycle-deletion and edge-deletion
-    IVT construction, together with Erdős''s (1959) `h^(m)(n) ≤ n^(2/(m+1) + ε)` upper bound for odd `m`
-    via bipartite BFS-ball peeling and degeneracy coloring. [RamseyWittPolynomialsAndGaps — Witt Design
-    S(5,8,24), Ramsey Numbers, Dilate Gaps, Sparse Polynomial Roots, and Strong Completeness (10 theorems)]
-    Standalone Lean 4 / Mathlib formalizations of ten solved theorems across combinatorial designs, Ramsey
-    theory, additive combinatorics in finite fields, polynomial root distribution, and Egyptian-fraction
-    completeness, matching `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`
-    verbatim: (1) Large Witt Design: existence of the Steiner system S(5, 8, 24) (`SteinerSystems.steiner_system_5_8_24`),
-    proved via 759 extended binary Golay octads with kernel-checked `decide +kernel` weight-8 and pairwise
-    intersection ≤ 4 verification plus double counting 759 · C(8, 5) = C(24, 5) (zero `native_decide`);
-    (2) Green #32: Shakan''s (2020) polynomial-method dilate gap theorem in 𝔽_p for arbitrary sets of
-    size > 1 (`Green32.green_32.variants.sh20_general`) and for sets of size ⌊√p⌋ (`Green32.green_32.variants.sh20_sqrt`),
-    together with Tom Sanders''s finite-field variant producing an affine coset hole of size ≥ ⌊100 √(2^n)⌋
-    in 𝔽₂^n (`Green32.green_32.variants.finite_field`); (3) Erdős #351: strong completeness of {n + 1/n
-    : n ∈ ℕ} (`Erdos351.erdos_351.variants.X`) and {n² + 1/n : n ∈ ℕ} (`Erdos351.erdos_351.variants.X_sq`);
-    (4) Classical Ramsey Numbers: exact determination R(3, 6) = 18 (`RamseyNumbers.ramsey_number_three_six`,
+    `h_lower`, `h_upper_odd`): the eventual consequence `g_k(n) ≥ (1/(4 log k) - ε) log n` (`k ≥ 4`, `ε
+    > 0`, sufficiently large `n`) of Kostochka''s (1988) bound for the strict-girth quantity `g_k(n)`
+    (largest `m` with a `k`-chromatic `n`-vertex graph of girth `> m`) and Erdős''s (1959) `h^(m)(n) ≥
+    n^(c/m - ε)` lower bound via a unified discrete `G(n, p)` cycle-deletion and edge-deletion IVT construction,
+    together with Erdős''s (1959) `h^(m)(n) ≤ n^(2/(m+1) + ε)` upper bound for odd `m` via bipartite BFS-ball
+    peeling and degeneracy coloring. [RamseyWittPolynomialsAndGaps — Witt Design S(5,8,24), Ramsey Numbers,
+    Dilate Gaps, Sparse Polynomial Roots, and Strong Completeness (10 theorems)] Standalone Lean 4 / Mathlib
+    formalizations of ten solved theorems across combinatorial designs, Ramsey theory, additive combinatorics
+    in finite fields, polynomial root distribution, and Egyptian-fraction completeness, matching `google-deepmind/formal-conjectures`
+    at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim: (1) Large Witt Design: existence of
+    the Steiner system S(5, 8, 24) (`SteinerSystems.steiner_system_5_8_24`), proved via 759 extended binary
+    Golay octads with kernel-checked `decide +kernel` weight-8 and pairwise intersection ≤ 4 verification
+    plus double counting 759 · C(8, 5) = C(24, 5) (zero `native_decide`); (2) Green #32: Shakan''s (2020)
+    polynomial-method dilate gap theorem in `𝔽_p` for arbitrary sets of size `> 1` (`Green32.green_32.variants.sh20_general`)
+    and for sets of size `⌊√p⌋` (`Green32.green_32.variants.sh20_sqrt`), together with Tom Sanders''s
+    binary vector-space variant (`Green32.green_32.variants.finite_field`, recorded in Green''s Problem
+    32) showing that for all sufficiently large dimensions `n`, every set `A ⊆ 𝔽₂^n` of exact cardinality
+    `|A| = ⌊√(2^n)⌋` avoids an affine coset of size `≥ ⌊100 √(2^n)⌋` (proved independently via coordinate
+    pigeonhole and a dual linear functional); (3) Erdős #351: strong completeness of `{n + 1/n : n ∈ ℕ}`
+    (`Erdos351.erdos_351.variants.X`) and `{n² + 1/n : n ∈ ℕ}` (`Erdos351.erdos_351.variants.X_sq`), posed
+    by Erdős–Graham (1980, p. 57) and proved independently via an elementary base-13 Brown chain and Egyptian-fraction
+    Frobenius overlap; (4) Classical Ramsey Numbers: exact determination `R(3, 6) = 18` (`RamseyNumbers.ramsey_number_three_six`,
     combining a 17-vertex triangle-free witness with a 5-regular closed-5-walk parity contradiction) and
-    the Paley(101) lower bound R(6, 6) ≥ 102 (`RamseyNumbers.ramsey_number_six_six_lower_bound`); and
-    (5) Erdős #990: Hayman''s (1972) angular root-distribution discrepancy bound |(#θ_i ∈ [α, β]) - (β
-    - α)/(2π) · deg f| ≤ |supp f| - 1 (`Erdos990.erdos_990.variants.hayman`) and for every n ≥ 1 an explicit
-    sparse polynomial f ∈ ℂ[X] with f(0) ≠ 0, n nonzero terms, M(f) < 3, and a positive real root of multiplicity
-    n - 1 (`Erdos990.erdos_990.variants.counterexample`).'
+    the Paley(101) lower bound `R(6, 6) ≥ 102` (`RamseyNumbers.ramsey_number_six_six_lower_bound`); and
+    (5) Erdős #990: Hayman''s (1972) angular root-distribution discrepancy bound (`Erdos990.erdos_990.variants.hayman`)
+    showing that for every `f ∈ ℂ[X]` with nonzero constant coefficient `f(0) ≠ 0` and every closed angular
+    interval `0 ≤ α ≤ β ≤ 2π`, counting roots with multiplicity using principal arguments in `[0, 2π)`
+    satisfies `|(#θ_i ∈ [α, β]) - (β - α)/(2π) · deg f| ≤ |supp f| - 1`; and the sparse-polynomial counterexample
+    of Alexeev, Putterman, Sawhney, Sellke, and Valiant (2026) (`Erdos990.erdos_990.variants.counterexample`)
+    producing for every `n ≥ 1` a polynomial `f ∈ ℂ[X]` with `f(0) ≠ 0`, `n` nonzero terms, `M(f) < 3`,
+    and a positive real point `x > 0` of root multiplicity `n - 1` (hence a positive real root of multiplicity
+    `n - 1` for `n ≥ 2`, and the multiplicity-zero endpoint at a positive point for `n = 1`, where `f`
+    is a nonzero constant).'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -99,76 +117,136 @@ sources:
   location: Graph Theory, Combinatorics, and Algorithms (Kalamazoo 1982); Erdős Problem 1092
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `Erdos1092.f_asymptotic_2` and `Erdos1092.f_asymptotic_general`.
-- title: Problems and results on diophantine approximations; Well-distribution modulo one and the primes
+  note: Proves `Erdos1092.f_asymptotic_2` (no linear admissible edge budget for `r = 2`) and `Erdos1092.f_asymptotic_general`
+    (negating a linear admissible edge budget holding for every `r ≥ 2` simultaneously).
+- title: Problems and results on diophantine approximations
   authors:
   - Paul Erdős
+  type: paper
+  location: Compositio Math. 16 (1964), 52-65; Erdős Problem 997
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves almost-everywhere non-well-distribution of lacunary sequences `{α n_k}` (`Erdos997.erdos_997.variants.lacunary`).
+    Erdős later retracted his claim in this paper regarding the primes.
+- title: Well-distribution modulo one and the primes
+  authors:
   - J. Champagne
   - T. Le
   - Y.-R. Liu
   - T. D. Wooley
+  id: arXiv:2406.19491
   type: paper
-  location: Compositio Math. (1964), 52-65; arXiv:2406.19491 (2024); Erdős Problem 997
+  location: arXiv:2406.19491 (2024); Erdős Problem 997
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `Erdos997.erdos_997.variants.lacunary` and `Erdos997.erdos_997.variants.irrational`.
-- title: On the Erdős-Fuchs theorems; On a problem of additive number theory
+  note: Proves existence of an irrational `α` for which `{α p_n}` is not well-distributed modulo one (`Erdos997.erdos_997.variants.irrational`).
+- title: On a problem of additive number theory
   authors:
-  - Hugh L. Montgomery
-  - Robert C. Vaughan
   - Paul Erdős
   - W. H. J. Fuchs
   type: paper
-  location: J. London Math. Soc. (1956), 67-73; Analytic Number Theory (1990), 331-338; Erdős Problem
-    763
+  location: J. London Math. Soc. 31 (1956), 67-73; Erdős Problem 763
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves `Erdos763.erdos_763.variants.erdos_fuchs` (impossibility of `∑_(n ≤ N) (1_A ∗ 1_A)(n) =
+    c N + o(N^(1/4) / √(log N))` for `c > 0`).
+- title: On the Erdős-Fuchs theorems
+  authors:
+  - Hugh L. Montgomery
+  - Robert C. Vaughan
+  type: paper
+  location: Analytic Number Theory (Allerton Park, 1989), Progr. Math. 85, Birkhäuser (1990), 331-338;
+    Erdős Problem 763
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `Erdos763.erdos_763.variants.montgomery_vaughan` and `Erdos763.erdos_763.variants.erdos_fuchs`.
-- title: Problems and results in extremal combinatorics. II; Resolution of the Erdős-Sauer problem on
-    regular subgraphs
+  note: Proves `Erdos763.erdos_763.variants.montgomery_vaughan` (impossibility of `∑_(n ≤ N) (1_A ∗ 1_A)(n)
+    = c N + o(N^(1/4))` for `c > 0`).
+- title: Problems and results in extremal combinatorics. II
   authors:
   - Noga Alon
+  type: paper
+  location: Discrete Math. 308 (2008), 4460-4472; Erdős Problem 803
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos803.erdos_803.variants.alon` (for every `D > 1` and sufficiently large `n` depending
+    on `D`, existence of an `n`-vertex graph with `≥ n log n` edges whose `D`-balanced subgraphs have
+    `≤ C (m √(log m) + log D)` edges).
+- title: Resolution of the Erdős-Sauer problem on regular subgraphs
+  authors:
   - Oliver Janzer
   - Benny Sudakov
   type: paper
-  location: Discrete Math. 308 (2008), 4460-4472; Forum Math. Pi 11 (2023), e19; Erdős Problem 803
+  location: Forum Math. Pi 11 (2023), e19; Erdős Problem 803
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `Erdos803.erdos_803.variants.alon` and `Erdos803.erdos_803.variants.janzer_sudakov`.
-- title: A correlation inequality for bipartite graphs; A Hölder type inequality for symmetric matrices
-    with nonnegative entries
+  note: Proves `Erdos803.erdos_803.variants.janzer_sudakov` (existence of a fixed `D` such that for every
+    `k`, sufficiently large `n`-vertex graphs with `≥ n log n` edges contain a `D`-balanced subgraph on
+    `m ≥ k` vertices with `≥ c m √(log m) / (log log m)^(3/2)` edges, with `c > 0` and threshold depending
+    on `k`).
+- title: A Hölder type inequality for symmetric matrices with nonnegative entries
   authors:
-  - Alexander Sidorenko
   - G. R. Blakley
   - Prabir Roy
   type: paper
-  location: Graphs Combin. 9 (1993), 201-204; Proc. AMS 16 (1965), 1244-1245
+  location: Proc. Amer. Math. Soc. 16 (1965), 1244-1245
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves Sidorenko's inequality for finite paths `P_n` (`SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy`).
+- title: A correlation inequality for bipartite graphs
+  authors:
+  - Alexander Sidorenko
+  type: paper
+  location: Graphs Combin. 9 (1993), 201-204
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `complete_bipartite`, `even_cycle`, `path_blakley_roy`, and the three graphon variants
-    (`completeBipartiteGraph`, `tree`, `even_cycle`).
-- title: Sur la limitation des valeurs d'un polynôme; Problems and results on the theory of interpolation
-    II; Optimal cubic Lagrange interpolation
+  note: Proves `complete_bipartite`, `even_cycle`, and the graphon Sidorenko inequalities (`sidorenko_completeBipartiteGraph_graphon`,
+    `sidorenko_tree_graphon`, `sidorenko_even_cycle_graphon`).
+- title: Sur la limitation des valeurs d'un polynôme P_n(x) de degré n sur tout un segment par ses valeurs
+    en (n+1) points du segment
   authors:
   - Sergei Bernstein
+  type: paper
+  location: Izv. Akad. Nauk SSSR (1931), 1025-1050; Erdős Problem 1129
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves `Erdos1129.erdos_1129.variants.three_nodes` (unique canonical 3-node minimiser `(-1, 0,
+    1)` with Lebesgue constant `5/4`).
+- title: Problems and results on the theory of interpolation. II
+  authors:
   - Paul Erdős
+  type: paper
+  location: Acta Math. Acad. Sci. Hungar. 12 (1961), 235-244; Erdős Problem 1129
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves `Erdos1129.erdos_1129.variants.chebyshev_upper_bound` (`(2/π) log n + C` upper bound for
+    Chebyshev interpolation nodes).
+- title: 'On optimal cubic Lagrange interpolation: Extremal node systems with minimal Lebesgue constant'
+  authors:
   - Heinz-Joachim Rack
   - Róbert Vajda
   type: paper
-  location: Izv. AN SSSR (1931); Acta Math. Acad. Sci. Hungar. 12 (1961); Studia UBB Math. 60 (2015);
-    Erdős Problem 1129
+  location: Studia Univ. Babeș-Bolyai Math. 60 (2015), 151-171; Erdős Problem 1129
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `three_nodes`, `four_nodes`, `chebyshev_upper_bound`, and `free_nodes_not_unique`.
-- title: Graph theory and probability; Upper bounds on the chromatic number of graphs
+  note: Proves `Erdos1129.erdos_1129.variants.four_nodes` and `free_nodes_not_unique` (Theorem 2.5).
+- title: Graph theory and probability
   authors:
   - Paul Erdős
+  type: paper
+  location: Canad. J. Math. 11 (1959), 34-38; Erdős Problem 626
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves `Erdos626.erdos_626.variants.h_lower` and `Erdos626.erdos_626.variants.h_upper_odd`.
+- title: Upper bounds on the chromatic number of graphs
+  authors:
   - Alexandr V. Kostochka
   type: paper
-  location: Canad. J. Math. 11 (1959), 34-38; Trudy Inst. Mat. (1988), 204-226; Erdős Problem 626
+  location: Trudy Inst. Mat. (Novosibirsk) 10 (1988), Modeli i Metody Optim., 204-226; Erdős Problem 626
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `kostochka`, `h_lower`, and `h_upper_odd`.
+  note: 'Establishes the high-girth chromatic bound whose eventual consequence with an `ε`-loss (`g_k(n)
+    ≥ (1/(4 log k) - ε) log n` for `k ≥ 4`, where `g_k(n)` is defined using the strict girth inequality
+    `(m : ℕ∞) < G.egirth`) is formalized in `Erdos626.erdos_626.variants.kostochka`.'
 - title: Über Steinersche Systeme
   authors:
   - Ernst Witt
@@ -181,40 +259,81 @@ sources:
   authors:
   - George Shakan
   type: paper
-  location: SIAM J. Discrete Math. 34.4 (2020), 2553-2555; also B. Green, 100 Open Problems (2024), Problem
-    32
-  relationship: formalizes
+  location: SIAM J. Discrete Math. 34 (2020), no. 4, 2553-2555
+  relationship: independently-proves
   author_endorsement: not-contacted
-  note: Proves `Green32.green_32.variants.{sh20_general, sh20_sqrt}`, together with Tom Sanders's finite-field
-    coset-hole variant (`Green32.green_32.variants.finite_field`).
+  note: Proves the prime-field dilate-gap bounds formalized in `Green32.green_32.variants.sh20_general`
+    and `Green32.green_32.variants.sh20_sqrt` (the paper text was unavailable during development; the
+    Lean proof reconstructs a Rédei-type polynomial proof independently).
+- title: 100 Open Problems (Problem 32, recording Tom Sanders's binary vector-space variant)
+  authors:
+  - Ben Green
+  - Tom Sanders
+  type: preprint
+  location: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.32
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Records Tom Sanders's finite-field coset-hole variant over `𝔽₂^n` (`Green32.green_32.variants.finite_field`),
+    proved in Lean via an independent coordinate-pigeonhole and dual linear-functional argument.
+- title: Old and New Problems and Results in Combinatorial Number Theory (Erdős Problem 351)
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: book
+  location: Monographies de L'Enseignement Mathématique 28 (1980), p. 57; https://www.erdosproblems.com/351
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: Poses Erdős Problem 351 and records strong completeness of `{n + 1/n}` and `{n² + 1/n}` (`Erdos351.erdos_351.variants.X`
+    and `X_sq`); the Lean development proves both special cases independently via an elementary base-13
+    Brown chain and Frobenius-overlap argument.
 - title: Complete sequences of polynomial values
   authors:
   - Ronald L. Graham
   type: paper
-  location: Duke Math. J. 31 (1964), 275-285; also Erdős–Graham (1980), Problem 351
-  relationship: formalizes
+  location: Duke Math. J. 31 (1964), 275-285
+  relationship: background
   author_endorsement: n/a
-  note: Establishes strong completeness of {n + 1/n} and {n² + 1/n} (`Erdos351.erdos_351.variants.{X,
-    X_sq}`).
+  note: Background theory on completeness of polynomial sequences motivating Erdős Problem 351; not directly
+    formalized by our independent elementary proof of `X` and `X_sq`.
 - title: Some graph theoretic results associated with Ramsey's theorem
   authors:
   - Jack E. Graver
   - James Yackel
   type: paper
-  location: J. Combin. Theory 4 (1968), 125-175; also S. P. Radziszowski, Small Ramsey Numbers, EJC DS1
+  location: J. Combin. Theory 4 (1968), 125-175
   relationship: formalizes
   author_endorsement: n/a
-  note: Determines R(3, 6) = 18 (`ramsey_number_three_six`) and records the Paley(101) lower bound R(6,
-    6) ≥ 102 (`ramsey_number_six_six_lower_bound`).
+  note: Determines the exact Ramsey number `R(3, 6) = 18` (`RamseyNumbers.ramsey_number_three_six`).
+- title: Small Ramsey Numbers
+  authors:
+  - Stanisław P. Radziszowski
+  type: paper
+  location: Electron. J. Combin., Dynamic Survey DS1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Survey recording the Paley(101) lower bound `R(6, 6) ≥ 102` formalized in `RamseyNumbers.ramsey_number_six_six_lower_bound`.
 - title: Angular value distribution of power series with gaps
   authors:
   - Walter K. Hayman
   type: paper
-  location: Proc. London Math. Soc. (3) 24 (1972), 590-624; also Alexeev et al., arXiv:2604.06609 (2026)
+  location: Proc. London Math. Soc. (3) 24 (1972), 590-624; Erdős Problem 990
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves Hayman's angular root-count discrepancy bound (`Erdos990.erdos_990.variants.hayman`).
+- title: Short proofs in combinatorics, probability, and number theory II
+  authors:
+  - Boris Alexeev
+  - Michael Putterman
+  - Mehtaab Sawhney
+  - Mark Sellke
+  - Gregory Valiant
+  id: arXiv:2604.06609
+  type: paper
+  location: arXiv:2604.06609 (2026); Erdős Problem 990
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves Hayman's angular root-count discrepancy bound (`Erdos990.erdos_990.variants.hayman`) and
-    constructs sparse polynomials with M(f) < 3 and multiplicity-(n-1) positive real root (`Erdos990.erdos_990.variants.counterexample`).
+  note: Constructs sparse complex polynomials with `f(0) ≠ 0`, `n` nonzero terms, `M(f) < 3`, and root
+    multiplicity `n - 1` at a positive real point (`Erdos990.erdos_990.variants.counterexample`).
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1092.lean
   relationship: builds-on
@@ -259,6 +378,11 @@ related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/990.lean
   relationship: builds-on
   note: Reproduces `Erdos990.{rootArgCount, M}` and both variants verbatim.
+- id: https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos351.lean
+  relationship: independent
+  note: Prior Lean formalization proving the general polynomial theorem `Erdos351.erdos_351` (via `Shashi456/erdos-formalizations`
+    P283); not used by this development, which independently proves the special cases `P(n) = n` (`X`)
+    and `P(n) = n²` (`X_sq`).
 formalization:
   scope: Complete, sorry-free Lean 4.35.0 proofs of all 31 compared theorems across 12 `FormalConjecturesProofs`
     modules (via 4 sub-bundles), using only Mathlib and standard axioms (`propext`, `Classical.choice`,
@@ -270,16 +394,26 @@ automation:
   methods:
   - method: agent
     models:
-    - Claude
     - Gemini
-    framework: Clean-room Lean 4 proving workflow
-    prompting_notes: 'Consolidated from 4 verified sub-bundles on `ChironTheCentaur/formal-conjectures-proofs`:
-      NearlyBipartiteGraphsWellDistributionAndErdosFuchs, BalancedSubgraphsAlonAndJanzerSudakov, SidorenkoGraphonsLebesgueNodesAndGirthChromatic,
-      RamseyWittPolynomialsAndGaps.'
+    framework: Antigravity parallel Lean 4 proving workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundles: `Palomar/NearlyBipartiteGraphsWellDistributionAndErdosFuchs/formalization.yaml`,
+      `Palomar/BalancedSubgraphsAlonAndJanzerSudakov/formalization.yaml`, `Palomar/SidorenkoGraphonsLebesgueNodesAndGirthChromatic/formalization.yaml`.'
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity & Claude Code multi-agent Lean 4 workflow
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
+      for sub-bundle: `Palomar/RamseyWittPolynomialsAndGaps/formalization.yaml`.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski; locally verified that theorem types, universe
-    parameters, and auxiliary definition/inductive declarations match between Challenge and Solution,
-    with separate `#print axioms` verification.
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean
+    4 proof authoring per the pinned sub-bundle workflow accounts (`Palomar/NearlyBipartiteGraphsWellDistributionAndErdosFuchs/formalization.yaml`,
+    `Palomar/BalancedSubgraphsAlonAndJanzerSudakov/formalization.yaml`, `Palomar/SidorenkoGraphonsLebesgueNodesAndGirthChromatic/formalization.yaml`,
+    `Palomar/RamseyWittPolynomialsAndGaps/formalization.yaml`). Separately, mechanical verification was
+    performed via Lean 4.35.0 compilation, recursive kernel `ConstantInfo` comparison between `Palomar.ExtremalGraphsRamseyAndSidorenkoI.Challenge`
+    and `Palomar.ExtremalGraphsRamseyAndSidorenkoI.Solution`, and `#print axioms` checks confirming only
+    standard axioms.
 fidelity:
   divergences: None known relative to `google-deepmind/formal-conjectures`.
 review:
@@ -293,12 +427,13 @@ review:
 alignment:
   namespace: ''
   statements:
-  - source: 'Rödl: no admissible edge-budget function g for r = 2 satisfies n = O(g(n)) (Erdős #1092)'
+  - source: 'Rödl: for r = 2, no admissible edge-budget function g satisfies n = O(g(n)) (Erdős #1092)'
     lean: Erdos1092.f_asymptotic_2
     module: FormalConjecturesProofs.Erdos1092RodlNearlyBipartiteFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1092.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Rödl: general r >= 2 linear admissibility disproof (Erdős #1092)'
+  - source: 'Rödl: negation of an admissible linear edge-budget function g existing for every r ≥ 2 simultaneously
+      (implied by r = 2; Erdős #1092)'
     lean: Erdos1092.f_asymptotic_general
     module: FormalConjecturesProofs.Erdos1092RodlNearlyBipartiteFC
     status: proved
@@ -314,26 +449,27 @@ alignment:
     module: FormalConjecturesProofs.Erdos997WellDistributedFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/997.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Montgomery–Vaughan (1990): ∑_(n ≤ N) (1_A ∗ 1_A)(n) = c N + o(N^(1/4)) is impossible (Erdős
-      #763)'
+  - source: 'Montgomery–Vaughan (1990): for c > 0, ∑_(n ≤ N) (1_A ∗ 1_A)(n) = c N + o(N^(1/4)) is impossible
+      (Erdős #763)'
     lean: Erdos763.erdos_763.variants.montgomery_vaughan
     module: FormalConjecturesProofs.Erdos763MontgomeryVaughanFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/763.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Erdős–Fuchs (1956): ∑_(n ≤ N) (1_A ∗ 1_A)(n) = c N + o(N^(1/4) / sqrt(log N)) is impossible
-      (Erdős #763)'
+  - source: 'Erdős–Fuchs (1956): for c > 0, ∑_(n ≤ N) (1_A ∗ 1_A)(n) = c N + o(N^(1/4) / √(log N)) is
+      impossible (Erdős #763)'
     lean: Erdos763.erdos_763.variants.erdos_fuchs
     module: FormalConjecturesProofs.Erdos763MontgomeryVaughanFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/763.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Alon (2008): n-vertex graph with ≥ n log n edges whose D-balanced subgraphs have ≤ C(m √(log
-      m) + log D) edges (Erdős #803)'
+  - source: 'Alon (2008): ∃ C, ∀ D > 1, for sufficiently large n (depending on D), ∃ n-vertex graph with
+      ≥ n log n edges whose D-balanced subgraphs have ≤ C(m √(log m) + log D) edges (Erdős #803)'
     lean: Erdos803.erdos_803.variants.alon
     module: FormalConjecturesProofs.Erdos803BalancedSubgraphsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/803.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Janzer–Sudakov (2023): every n-vertex graph with ≥ n log n edges has a D-balanced subgraph
-      on m ≥ k vertices with ≫ m √(log m) / (log log m)^(3/2) edges (Erdős #803)'
+  - source: 'Janzer–Sudakov (2023): ∃ fixed D, ∀ k, ∃ c > 0, for sufficiently large n (both depending
+      on k), every n-vertex graph with ≥ n log n edges has a D-balanced subgraph on m ≥ k vertices with
+      ≥ c m √(log m)/(log log m)^(3/2) edges (Erdős #803)'
     lean: Erdos803.erdos_803.variants.janzer_sudakov
     module: FormalConjecturesProofs.Erdos803BalancedSubgraphsFC
     status: proved
@@ -388,7 +524,8 @@ alignment:
     module: FormalConjecturesProofs.Erdos1129LebesgueNodesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1129.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Kostochka (1988): g_k(n) >= (1/(4 log k) - eps) log n for k >= 4 (Erdős #626)'
+  - source: 'Kostochka (1988) consequence: for k ≥ 4, ε > 0, and large n, strict-girth g_k(n) ≥ (1/(4
+      log k) - ε) log n (Erdős #626)'
     lean: Erdos626.erdos_626.variants.kostochka
     module: FormalConjecturesProofs.Erdos626GirthChromaticFC
     status: proved
@@ -418,17 +555,20 @@ alignment:
     module: FormalConjecturesProofs.Green32DilateGapFC
     status: proved
     note: Exact match to `FormalConjectures/GreensOpenProblems/32.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Sanders / Green #32: affine coset hole of size ≥ ⌊100 √(2^n)⌋ in 𝔽₂^n'
+  - source: 'Sanders / Green #32: for sufficiently large dimension n and every A ⊆ 𝔽₂^n of exact size
+      ⌊√(2^n)⌋, A avoids an affine coset of size ≥ ⌊100 √(2^n)⌋'
     lean: Green32.green_32.variants.finite_field
     module: FormalConjecturesProofs.Green32DilateGapFC
     status: proved
     note: Exact match to `FormalConjectures/GreensOpenProblems/32.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Graham / Erdős #351: strong completeness of {n + 1/n}'
+  - source: 'Erdős–Graham (1980, p. 57) / Erdős #351: strong completeness of {n + 1/n} (independent elementary
+      proof)'
     lean: Erdos351.erdos_351.variants.X
     module: FormalConjecturesProofs.Erdos351GrahamCompleteFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/351.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Graham / Erdős #351: strong completeness of {n² + 1/n}'
+  - source: 'Erdős–Graham (1980, p. 57) / Erdős #351: strong completeness of {n² + 1/n} (independent elementary
+      proof)'
     lean: Erdos351.erdos_351.variants.X_sq
     module: FormalConjecturesProofs.Erdos351GrahamCompleteFC
     status: proved
@@ -443,13 +583,15 @@ alignment:
     module: FormalConjecturesProofs.RamseyNumbersIIFC
     status: proved
     note: Exact match to `FormalConjectures/Wikipedia/RamseyNumbers.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Hayman (1972): angular root-distribution discrepancy ≤ |supp f| - 1 (Erdős #990)'
+  - source: 'Hayman (1972): for f ∈ ℂ[X] with f(0) ≠ 0 and 0 ≤ α ≤ β ≤ 2π, root count (with multiplicity,
+      arguments in [0, 2π)) has discrepancy ≤ |supp f| - 1 (Erdős #990)'
     lean: Erdos990.erdos_990.variants.hayman
     module: FormalConjecturesProofs.Erdos990RootAnglesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/990.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Alexeev et al. (2026) / Erdős #990: sparse polynomial with M(f) < 3 and root multiplicity
-      n - 1'
+  - source: 'Alexeev et al. (2026) / Erdős #990: for n ≥ 1, sparse f with f(0) ≠ 0, n nonzero terms, M(f)
+      < 3, and root multiplicity n - 1 at some x > 0 (positive root for n ≥ 2; multiplicity 0 at x > 0
+      for n = 1)'
     lean: Erdos990.erdos_990.variants.counterexample
     module: FormalConjecturesProofs.Erdos990RootAnglesFC
     status: proved

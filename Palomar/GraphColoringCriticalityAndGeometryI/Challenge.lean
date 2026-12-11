@@ -19,7 +19,7 @@ module
 public import Mathlib
 
 /-!
-# Challenge: List Chromatic Number, Critical Graphs, Golomb Rulers, and Discrete Geometry
+# Challenge: List Chromatic Number, Critical Graphs, Perfect Rulers (Restricted Difference Bases), and Discrete Geometry
 
 Consolidated statement-only umbrella module combining 25 theorems
 across 2 disjoint sub-bundle challenges:
@@ -368,14 +368,14 @@ def HasCompactdegreeSequence (G : SimpleGraph α) [DecidableRel G.Adj] : Prop :=
   DegreeSequencesTriangleFree.IsCompactSequenceOn (fun k => (degreeSequence G).getD k 0) {k | k + 2 < Fintype.card α}
 
 omit [DecidableEq α] in
-/-- **Theorem 1.** If a triangle-free graph has `f = 2`, then it is bipartite, has minimum degree `1`, and its degree sequence is compact. -/
+/-- **Theorem 1.** If a connected triangle-free graph has `f = 2`, then it is bipartite, has minimum degree `1`, and its degree sequence is compact. -/
 theorem theorem1 (G : SimpleGraph α) (h_conn: G.Connected) [DecidableRel G.Adj]
     (h₁ : G.CliqueFree 3) (h₂ : degreeSequenceMultiplicity G = 2) :
     G.IsBipartite ∧ G.minDegree = 1 ∧ HasCompactdegreeSequence G := by
   sorry
 
 omit [DecidableEq α] in
-/-- **Theorem 2.** Every triangle-free graph is an induced subgraph of one with `f = 3`. -/
+/-- **Theorem 2.** Every connected triangle-free graph is an induced subgraph of one with `f = 3`. -/
 theorem theorem2 (G : SimpleGraph α) [DecidableRel G.Adj] (h_conn: G.Connected)
     (h : G.CliqueFree 3) :
     ∃ (β : Type*) (_ : Fintype β) (H : SimpleGraph β) (_ : DecidableRel H.Adj) (i : G ↪g H),

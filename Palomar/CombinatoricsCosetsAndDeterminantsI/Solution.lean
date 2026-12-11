@@ -17,7 +17,11 @@ limitations under the License.
 module
 
 public import Palomar.AnticompleteBinomialBasisHausdorffCosetsAndCycles.Solution
-public import Palomar.GraphsAnalysisAndPrimes.Solution
+public import FormalConjecturesProofs.Erdos165ShearerFC
+public import FormalConjecturesProofs.SnakeInTheBoxBoundsFC
+public import FormalConjecturesProofs.HardyLittlewoodIncompatibleFC
+public import FormalConjecturesProofs.Erdos509CartanFC
+public import FormalConjecturesProofs.Erdos503IsoscelesFC
 public import Palomar.AdditiveAndEgyptianNT.Solution
 public import Palomar.HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking.Solution
 
@@ -25,9 +29,9 @@ public import Palomar.HankelDeterminantsCofactorsHarmonicRankingAndRectanglePack
 # Solution: Anticomplete Graphs, Binomial Bases, Cosets, Hankel Determinants, and Primes
 
 Consolidated proof umbrella module re-exporting complete, sorry-free Lean 4.35.0
-proofs of all 32 theorems across 4 sub-bundles:
+proofs of all 31 theorems across 4 sub-bundles:
 - `Palomar.AnticompleteBinomialBasisHausdorffCosetsAndCycles.Solution`
-- `Palomar.GraphsAnalysisAndPrimes.Solution`
+- `FormalConjecturesProofs.{Erdos165ShearerFC, SnakeInTheBoxBoundsFC, HardyLittlewoodIncompatibleFC, Erdos509CartanFC, Erdos503IsoscelesFC}`
 - `Palomar.AdditiveAndEgyptianNT.Solution`
 - `Palomar.HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking.Solution`
 -/

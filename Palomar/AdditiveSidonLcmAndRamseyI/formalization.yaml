@@ -7,55 +7,69 @@ project:
     ConsecutiveTripleLcmAndDistinctInducedSubgraphs, HarmonicLcmSunflowersAndNonIntersectingAPs). The
     umbrella module `Palomar.AdditiveSidonLcmAndRamseyI.Challenge` imports Mathlib and states all 32 compared
     theorems directly, while `Palomar.AdditiveSidonLcmAndRamseyI.Solution` re-exports the 4 sub-bundle
-    Solution modules. All compared theorems are proved unconditionally using only Mathlib and standard
-    axioms (`propext`, `Classical.choice`, `Quot.sound`), except where an explicit hypothesis is stated
-    verbatim in the theorem signature and alignment entry. Per-sub-bundle plain-language summaries: [AdditiveAndSidonNT
+    Solution modules. All compared theorems are proved using only Mathlib and standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`), with their exact hypotheses fixed in `Challenge.lean` and summarized
+    in the README and alignment entries. Per-sub-bundle plain-language summaries: [AdditiveAndSidonNT
     — Additive Combinatorics, Sidon Sets, and Divisibility Systems (Erdős Problems #12, #41, #123, #158,
     #481, #535) (11 theorems)] Standalone Lean 4 / Mathlib formalizations of eleven solved theorems in
     additive combinatorics and combinatorial number theory from the Erdős problem collection, matching
-    the statements in google-deepmind/formal-conjectures (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`)
-    verbatim: (1) Erdős #12: all three solved Erdős–Sárközy (1970) results on infinite sets A ⊆ ℕ with
-    no distinct a, b, c ∈ A satisfying a ∣ b + c and b, c > a — namely natural density zero (`erdos_12.variants.erdos_sarkozy_density_0`),
-    existence of such sets exceeding N / f(N) infinitely often for any f : ℕ → ℕ tending to ∞ (`erdos_12.variants.erdos_sarkozy`),
-    and the prime-square example {p² : p prime, p ≡ 3 (mod 4)} achieving positive liminf of |A ∩ {1, ...,
-    N}| · log N / √N (`erdos_12.variants.example`); (2) Erdős #158: Erdős–Stöhr / Erdős–Sárközy–Sós (1994)
-    upper bound liminf |A ∩ [0, N)| · N^{-1/2} (log N)^{1/2} < ∞ for every infinite Sidon set A ⊆ ℕ (`Erdos158.erdos_158.variants.isSidon''`,
-    proving explicit liminf ≤ 30); (3) Erdős #41: Erdős''s theorem that every infinite pairwise-distinct-sum
-    (B_2 / Sidon) set A ⊆ ℕ satisfies liminf |A ∩ {1, ..., N}| / √N = 0 (`Erdos41.erdos_41.variants.pairwise`);
-    (4) Erdős #481: Klarner''s (1982) theorem that iterating finite lists of affine maps x ↦ a_i x + b_i
-    (a_i > 0, b_i ≥ 0) with ∑ 1 / a_i > 1 from [1] eventually produces a duplicate (`Erdos481.erdos_481`);
-    (5) Erdős #123: Erdős and Lewin''s (1996) theorem that {3^a 5^b 7^c : a, b, c ∈ ℕ} is d-complete (`Erdos123.erdos_123.variants.erdos_lewin_3_5_7`,
-    proved explicitly for all n ≥ 1728 with kernel-checked `decide`); and (6) Erdős #535: all four solved
-    variants on subsets of {1, ..., N} avoiding r-element subsets with constant pairwise GCD — Erdős–Rado
-    sunflower bound c_r^k · k! for Ω(a) = k (`sunflower_erdos_rado`), Abbott–Hanson (1970) upper bound
-    f_r(N) ≤ N^{1/2 + ε} (`abbott_hanson`), Erdős (1964) upper bound f_r(N) ≤ N^{3/4 + ε} (`erdos_upper_bound`),
-    and Erdős (1964) lower bound f_3(N) ≥ N^{c / log log N} (`lower_bound`). [AnalysisAndDiscreteGeometryII
-    — Real/Complex Analysis and Discrete Geometry II (Erdős #214, #995, #1047, #1086, Green #85) (10 theorems)]
-    Standalone Lean 4 / Mathlib formalizations of ten solved theorems in harmonic/real analysis, complex
-    polynomial lemniscates, and Euclidean discrete geometry matching `google-deepmind/formal-conjectures`
-    at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim: (1) Erdős #995: Erdős''s (1949) lower
-    bound constructing a lacunary sequence `(n_k)` and a mean-zero `f ∈ L^2([0, 1])` with `limsup S_N(α)
-    / (N (log log N)^(1/2 - ε)) = ∞` almost everywhere; (2) Green #85: Carbery''s rectangle-area lower
-    bound `≫ α^2 (log(1/α))⁻¹` for open subsets of `[0, 1]^2` of measure `α`; (3) Erdős #214: Csizmadia–Tóth''s
-    (1994) `¬ HasRedCopies 8`, Juhász''s (1979) `¬ HasRedCopies 12`, and EGMRSS''s (1975) `3 ≤ k ≤ 10^12`
-    bounds for unit-distance-avoiding plane colourings; (4) Erdős #1086: Erdős–Purdy''s (1971) `n^2 log
-    log n ≪ g(n)` lower bound on unit-area triangles determined by `n` planar points; and (5) Erdős #1047:
-    Pommerenke''s (1961) and Goodman''s (1966) four non-convex polynomial lemniscate component constructions
-    (`goodman`, `goodman_simple_roots`, `referee`, `pommerenke`). [ConsecutiveTripleLcmAndDistinctInducedSubgraphs
-    — Consecutive Triple LCM Counts and Distinct Induced Subgraphs of Ramsey Graphs (4 theorems)] Standalone
-    Lean 4 / Mathlib clean-room formalizations of four solved theorems in multiplicative number theory
-    and extremal graph theory matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
-    verbatim: (1) Erdős #873 (`Erdos873.erdos_873.variants.triple_upper_bound`, `erdos_873.variants.triple_lower_bound_infinitely_often`):
-    Erdős''s (1992) matching `Theta(X^(1/3) log X)` upper bound and infinitely-often lower bound for the
-    count `F(A, X, 3)` of consecutive triples `a_i < a_(i+1) < a_(i+2)` with `lcm(a_i, a_(i+1), a_(i+2))
-    < X`, proved via the 3-integer gap inequality `4 x y z <= lcm(x, y, z) (z - x)^3` with dyadic parity
-    splitting for the upper bound, and multi-scale squarefree mediant triples with Cauchy–Schwarz box-collision
-    control (Dirichlet pigeonhole + Liouville denominator bounds) for the lower bound; and (2) Erdős #636
-    (`Erdos636.erdos_636.variants.erdos_faudree_sos`, `erdos_636.variants.best_possible`): the Erdős–Faudree–Sós
-    `Omega(n^(3/2))` lower bound on induced subgraphs differing in vertex or edge count in Ramsey graphs
-    (proved via iterative high-degree pruning, an exact 4-tuple variance identity, permutation + Rademacher
-    averaging, and single-vertex swap paths) together with the sharp `O(n^(5/2))` upper bound witnessed
-    by uniform finite graph counting (`G(n, 1/2)` concentration via exponential moments). [HarmonicLcmSunflowersAndNonIntersectingAPs
+    `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim:
+    (1) Erdős #12: all three solved Erdős–Sárközy (1970) results on infinite sets `A ⊆ ℕ` with no distinct
+    `a, b, c ∈ A` satisfying `a ∣ b + c` and `b, c > a` — natural density zero (`erdos_12.variants.erdos_sarkozy_density_0`),
+    existence of such sets exceeding `N / f(N)` infinitely often for any `f : ℕ → ℕ` tending to `∞` (`erdos_12.variants.erdos_sarkozy`),
+    and the prime-square example `{p² : p prime, p ≡ 3 (mod 4)}` achieving positive `liminf` of `|A ∩
+    {1, ..., N}| · log N / √N` (`erdos_12.variants.example`); (2) Erdős #158: Erdős–Stöhr / Erdős–Sárközy–Sós
+    (1994) upper bound `liminf |A ∩ [0, N)| · N^(-1/2) (log N)^(1/2) < ∞` for every infinite Sidon set
+    `A ⊆ ℕ` (`Erdos158.erdos_158.variants.isSidon''`, proving explicit `liminf ≤ 30` in the proof); (3)
+    Erdős #41: Erdős''s theorem that every infinite pairwise-distinct-sum (`B_2` / Sidon) set `A ⊆ ℕ`
+    satisfies `liminf |A ∩ {1, ..., N}| / √N = 0` (`Erdos41.erdos_41.variants.pairwise`); (4) Erdős #481:
+    Klarner''s (1982) theorem that iterating finite lists of affine maps `x ↦ a_i x + b_i` (`a_i > 0`,
+    `b_i ≥ 0`) with `∑ 1 / a_i > 1` from `[1]` eventually produces a duplicate (`Erdos481.erdos_481`),
+    proved in Lean via K. Barreto''s harmonic-weight argument recorded on `erdosproblems.com/481`; (5)
+    Erdős #123: Erdős and Lewin''s (1996) theorem that `{3^a 5^b 7^c : a, b, c ∈ ℕ}` is `d`-complete (`Erdos123.erdos_123.variants.erdos_lewin_3_5_7`,
+    proved explicitly for all `n ≥ 1728` with kernel-checked `decide`); and (6) Erdős #535: three extremal
+    bounds on `f_r(N)` (maximum size of a subset of `{1, ..., N}` avoiding `r`-element subsets with constant
+    pairwise GCD) — Abbott–Hanson''s (1970) upper bound `f_r(N) ≤ N^(1/2 + ε)` (`abbott_hanson`), Erdős''s
+    (1964) upper bound `f_r(N) ≤ N^(3/4 + ε)` (`erdos_upper_bound`, derived in Lean from `abbott_hanson`),
+    and Erdős''s (1964) lower bound `f_3(N) ≥ N^(c / log log N)` (`lower_bound`) — together with the separate
+    auxiliary Erdős–Rado sunflower bound (`sunflower_erdos_rado`, cited via Erdős''s 1973 survey): for
+    every `r ≥ 3`, there exists `c_r > 0` such that any finite family `A` of positive integers each having
+    exactly `k` prime factors counted with multiplicity (`Ω(a) = k`) and containing no `r`-element subset
+    whose members share a common pairwise GCD `d` with every quotient `a / d` also coprime to `d` has
+    cardinality `|A| ≤ c_r^k · k!`. [AnalysisAndDiscreteGeometryII — Real/Complex Analysis and Discrete
+    Geometry II (Erdős #214, #995, #1047, #1086, Green #85) (10 theorems)] Standalone Lean 4 / Mathlib
+    formalizations of ten solved theorems in harmonic/real analysis, complex polynomial lemniscates, and
+    Euclidean discrete geometry matching `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`
+    verbatim: (1) Erdős #995: Erdős''s (1949) lower bound constructing a lacunary sequence `(n_k)` and
+    a mean-zero `f ∈ L^2([0, 1])` with `limsup S_N(α) / (N (log log N)^(1/2 - ε)) = ∞` almost everywhere;
+    (2) Green #85 (`Green85.green_85_loose`): Carbery–Christ–Wright''s rectangle-area bound showing there
+    exists `c > 0` such that for all sufficiently small `α > 0`, every nonempty open set `A ⊆ [0, 1]^2`
+    of measure `α` contains the four vertices `{(x₁, y₁), (x₂, y₁), (x₂, y₂), (x₁, y₂)}` of an axis-parallel
+    rectangle of area `≥ c α^2 (log(1/α))⁻¹`; (3) Erdős #214: Csizmadia–Tóth''s (1994) `¬ HasRedCopies
+    8`, Juhász''s (1979) `¬ HasRedCopies 12`, and EGMRSS''s (1975) `3 ≤ k ≤ 10^12` bounds for unit-distance-avoiding
+    plane colourings; (4) Erdős #1086: Erdős–Purdy''s (1971) `n^2 log log n ≪ g(n)` lower bound on unit-area
+    triangles determined by `n` planar points; and (5) Erdős #1047: Pommerenke''s (1961) and Goodman''s
+    (1966) four non-convex polynomial lemniscate constructions — using strict sublevel sets `{z : |f(z)|
+    < c}` for `goodman` (3 components) and `referee` (6 components for `z(z^5 - 1)`), and closed sublevel
+    sets `{z : |f(z)| ≤ c}` for `goodman_simple_roots` (4-component simple-root quartic) and `pommerenke`
+    (2-component family). [ConsecutiveTripleLcmAndDistinctInducedSubgraphs — Consecutive Triple LCM Counts
+    and Distinct Induced Subgraphs of Ramsey Graphs (4 theorems)] Standalone Lean 4 / Mathlib clean-room
+    formalizations of four solved theorems in multiplicative number theory and extremal graph theory matching
+    `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
+    (1) Erdős #873 (`Erdos873.erdos_873.variants.triple_upper_bound`, `erdos_873.variants.triple_lower_bound_infinitely_often`):
+    Erdős''s (1992) bounds for the count `F(A, X, 3)` of consecutive triples `a_i < a_(i+1) < a_(i+2)`
+    with `lcm(a_i, a_(i+1), a_(i+2)) < X` — namely the eventual upper bound `F(A, X, 3) ≤ C X^(1/3) log
+    X` holding for every strictly increasing sequence `A` of positive integers (proved via `4 x y z ≤
+    lcm(x, y, z) (z - x)^3` and dyadic parity splitting), and the lower bound `F(A, X, 3) ≥ c X^(1/3)
+    log X` holding at arbitrarily large thresholds `X` for some strictly increasing sequence `A` of positive
+    integers (proved via multi-scale squarefree mediant triples with Cauchy–Schwarz box-collision control);
+    and (2) Erdős #636 (`Erdos636.erdos_636.variants.erdos_faudree_sos`, `erdos_636.variants.best_possible`):
+    the historical Erdős–Faudree–Sós `Ω(n^(3/2))` lower bound on induced subgraphs differing in vertex
+    or edge count in Ramsey graphs with clique and independence number `< C log n` (proved via iterative
+    high-degree pruning, 4-tuple variance, permutation + Rademacher averaging, and single-vertex swap
+    paths), paired with the `O(n^(5/2))` upper-bound example (`best_possible`, witnessed by uniform finite
+    `G(n, 1/2)` concentration via exponential moments; Kwan and Sudakov 2019 later proved the matching
+    universal `Ω(n^(5/2))` lower bound, which is not among the selected declarations). [HarmonicLcmSunflowersAndNonIntersectingAPs
     — Harmonic LCM Patterns (Erdős #856) and Non-Intersecting Arithmetic Progressions (Erdős #1190) (7
     theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of seven solved theorems in combinatorial
     and analytic number theory, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
@@ -65,10 +79,10 @@ project:
     theorems, tensor-power prime-bucket lifting, a verified 27-set Sperner 3-sunflower-free brick on `Fin
     8` with DEGKM chain lifting, and Tao''s slice-rank / Naslund–Sawin upper bound); and (2) Erdős #1190
     (`Erdos1190.erdos_1190.variants.tendsto_zero`, `lower_bound`, `upper_bound`): de la Bretèche–Ford–Vandehey''s
-    (2013) bounds `scaleL m ^ (-1 - ε) < eps m < scaleL m ^ (-√3/2 + ε)` and convergence `eps m → 0` for
-    the maximum reciprocal sum of pairwise non-intersecting arithmetic progressions with moduli `> m`
-    (proved via geometric CRT prime chains, 4-level Rankin / `k`-th LCM moment Euler products, and Hölder
-    dyadic shell bounds).'
+    (2013) bounds `scaleL m ^ (-1 - ε) < eps m < scaleL m ^ (-√3/2 + ε)` and convergence `eps m → 0`,
+    where `eps m` is the supremum of reciprocal-modulus sums `∑ 1/n_i` over finite families of pairwise
+    disjoint congruence classes with distinct moduli `n_i > m` (proved via geometric CRT prime chains,
+    4-level Rankin / `k`-th LCM moment Euler products, and Hölder dyadic shell bounds).'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -120,15 +134,24 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves repetition in affine semigroup iterations when `∑ 1/a_i > 1` (`Erdos481.erdos_481`).
-- title: On the freeness of affine semigroups
+- title: Erdős Problem 481 (harmonic-weight proof argument)
+  authors:
+  - K. Barreto
+  type: website
+  location: https://www.erdosproblems.com/481
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Credits K. Barreto (as documented on erdosproblems.com/481 and in `Erdos481KlarnerFC`) for the
+    harmonic-weight growth argument used in the Lean proof of Klarner's theorem (`Erdos481.erdos_481`).
+- title: On free semigroups of affine maps on the real line
   authors:
   - Alexander Kolpakov
   - Alexey Talambutsa
   type: paper
-  location: Proc. Amer. Math. Soc. 150 (2022), 2301-2307
-  relationship: builds-on
+  location: Proc. Amer. Math. Soc. 150 (2022), no. 6, 2301-2307 (arXiv:2105.09387)
+  relationship: background
   author_endorsement: not-contacted
-  note: Modern treatment of affine semigroup freeness and repetition criteria related to `Erdos481.erdos_481`.
+  note: Modern reference on free semigroups of affine maps related to Klarner's theorem (`Erdos481.erdos_481`).
 - title: d-complete sequences of integers
   authors:
   - Paul Erdős
@@ -145,16 +168,19 @@ sources:
   location: Math. Comp. 18 (1964), 644-646
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves the Erdős–Rado sunflower bound (`sunflower_erdos_rado`), the `N^(3/4 + o(1))` upper bound
-    (`erdos_upper_bound`), and the `N^(c / log log N)` lower bound (`lower_bound`) for Erdős Problem 530.
+  note: Proves the `N^(3/4 + ε)` upper bound (`Erdos535.erdos_535.variants.erdos_upper_bound`, derived
+    in Lean from the stronger `abbott_hanson` bound) and the `N^(c / log log N)` lower bound (`Erdos535.erdos_535.variants.lower_bound`)
+    for Erdős Problem 535.
 - title: Problems and results on combinatorial number theory
   authors:
   - Paul Erdős
   type: paper
   location: A Survey of Combinatorial Theory, North-Holland (1973), 117-138
-  relationship: builds-on
+  relationship: formalizes
   author_endorsement: not-contacted
-  note: Surveys Erdős Problem 530 and its Sidon-subset / sunflower bounds.
+  note: Survey for Erdős Problem 535 recording the auxiliary Erdős–Rado sunflower bound `Erdos535.erdos_535.variants.sunflower_erdos_rado`
+    for families with `Ω(a) = k` avoiding `r`-subsets with common pairwise GCD `d` and quotients `a /
+    d` coprime to `d`.
 - title: An extremal problem in number theory
   authors:
   - H. L. Abbott
@@ -271,18 +297,21 @@ sources:
   location: Quaestiones Math. 16 (1993), 333-350
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Records the Erdős–Faudree–Sós construction (`Erdos636.erdos_636.variants.erdos_faudree_sos`) for
-    Erdős Problem 636.
+  note: Records the historical Erdős–Faudree–Sós `Ω(n^(3/2))` lower bound (`Erdos636.erdos_636.variants.erdos_faudree_sos`)
+    and the `O(n^(5/2))` upper-bound example (`Erdos636.erdos_636.variants.best_possible`) for Erdős Problem
+    636.
 - title: Proof of a conjecture on induced subgraphs of Ramsey graphs
   authors:
   - Matthew Kwan
   - Benny Sudakov
   type: paper
   location: Trans. Amer. Math. Soc. 372 (2019), 5571-5594
-  relationship: formalizes
+  relationship: background
   author_endorsement: not-contacted
-  note: Proves `Erdos636.erdos_636.variants.best_possible` showing that the Erdős–Faudree–Sós exponent
-    is best possible.
+  note: Proves the matching universal `Ω(n^(5/2))` lower bound for Ramsey graphs in Erdős Problem 636
+    (not among the selected declarations), showing that the `O(n^(5/2))` upper-bound example formalized
+    in `Erdos636.erdos_636.variants.best_possible` has the sharp exponent; `erdos_faudree_sos` formalizes
+    the earlier historical `Ω(n^(3/2))` lower bound.
 - title: Some extremal problems in combinatorial number theory
   authors:
   - Paul Erdős
@@ -453,7 +482,8 @@ alignment:
     module: FormalConjecturesProofs.Erdos41SidonFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/41.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Klarner (1982): affine semigroup repetition when ∑ 1/a_i > 1 (Erdős #481)'
+  - source: 'Klarner (1982) via K. Barreto''s harmonic-weight proof: affine semigroup repetition when
+      ∑ 1/a_i > 1 (Erdős #481)'
     lean: Erdos481.erdos_481
     module: FormalConjecturesProofs.Erdos481KlarnerFC
     status: proved
@@ -463,12 +493,14 @@ alignment:
     module: FormalConjecturesProofs.Erdos123DCompleteFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/123.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Erdős (1973): Erdős–Rado sunflower bound c_r^k · k! (Erdős #535)'
+  - source: 'Erdős (1973): auxiliary Erdős–Rado bound |A| ≤ c_r^k · k! for Ω(a) = k families avoiding
+      r-subsets with common pairwise GCD d and quotients a/d coprime to d (Erdős #535)'
     lean: Erdos535.erdos_535.variants.sunflower_erdos_rado
     module: FormalConjecturesProofs.Erdos535SunflowerGcdFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/535.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Erdős (1964): upper bound f_r(N) ≤ N^{3/4 + ε} (Erdős #535)'
+  - source: 'Erdős (1964): upper bound f_r(N) ≤ N^(3/4 + ε) for r ≥ 3 (derived in Lean from Abbott–Hanson;
+      Erdős #535)'
     lean: Erdos535.erdos_535.variants.erdos_upper_bound
     module: FormalConjecturesProofs.Erdos535SunflowerGcdFC
     status: proved
@@ -488,7 +520,8 @@ alignment:
     module: FormalConjecturesProofs.Erdos995FC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/995.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Carbery rectangle-area lower bound α^2 (log(1/α))⁻¹ (Green #85)'
+  - source: 'Carbery–Christ–Wright (1999): for sufficiently small α > 0, every open A ⊆ [0, 1]^2 of measure
+      α contains the four vertices of an axis-parallel rectangle of area ≥ c α² / log(1/α) (Green #85)'
     lean: Green85.green_85_loose
     module: FormalConjecturesProofs.Green85FC
     status: proved
@@ -513,45 +546,48 @@ alignment:
     module: FormalConjecturesProofs.Erdos1086ErdosPurdyFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1086.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Goodman (1966) 3-component non-convex lemniscate (Erdős #1047)'
+  - source: 'Goodman (1966): 3-component non-convex strict sublevel set {|f| < c} (Erdős #1047)'
     lean: Erdos1047.erdos_1047.variants.goodman
     module: FormalConjecturesProofs.Erdos1047LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Goodman (1966) simple-root quartic non-convex lemniscate (Erdős #1047)'
+  - source: 'Goodman (1966): 4-component simple-root quartic non-convex closed sublevel set {|f| ≤ c}
+      (Erdős #1047)'
     lean: Erdos1047.erdos_1047.variants.goodman_simple_roots
     module: FormalConjecturesProofs.Erdos1047LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Goodman (1966) referee 6-component z(z^5 - 1) non-convex lemniscate (Erdős #1047)'
+  - source: 'Goodman (1966) referee: 6-component z(z^5 - 1) non-convex strict sublevel set {|f| < c} (Erdős
+      #1047)'
     lean: Erdos1047.erdos_1047.variants.referee
     module: FormalConjecturesProofs.Erdos1047LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Pommerenke (1961) 2-component non-convex lemniscate family (Erdős #1047)'
+  - source: 'Pommerenke (1961): 2-component non-convex closed sublevel set {|f| ≤ 1} family (Erdős #1047)'
     lean: Erdos1047.erdos_1047.variants.pommerenke
     module: FormalConjecturesProofs.Erdos1047LemniscateFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Erdős (1992): F(A, X, 3) <= C X^(1/3) log X (Erdős #873)'
+  - source: 'Erdős (1992): eventual upper bound F(A, X, 3) ≤ C X^(1/3) log X for every strictly increasing
+      positive sequence A (Erdős #873)'
     lean: Erdos873.erdos_873.variants.triple_upper_bound
     module: FormalConjecturesProofs.Erdos873ConsecutiveLcmFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/873.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Erdős (1992): existence of sequence with F(A, X, 3) >= c X^(1/3) log X infinitely often (Erdős
-      #873)'
+  - source: 'Erdős (1992): existence of a strictly increasing positive sequence A with F(A, X, 3) ≥ c
+      X^(1/3) log X at arbitrarily large X (Erdős #873)'
     lean: Erdos873.erdos_873.variants.triple_lower_bound_infinitely_often
     module: FormalConjecturesProofs.Erdos873ConsecutiveLcmFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/873.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Erdős–Faudree–Sós: Omega(n^(3/2)) induced subgraphs differing in vertex or edge count (Erdős
-      #636)'
+  - source: 'Erdős–Faudree–Sós: historical Ω(n^(3/2)) lower bound on induced subgraphs differing in vertex
+      or edge count in Ramsey graphs (Erdős #636)'
     lean: Erdos636.erdos_636.variants.erdos_faudree_sos
     module: FormalConjecturesProofs.Erdos636InducedSubgraphsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/636.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Erdős–Faudree–Sós / Alon–Kostochka / Kwan–Sudakov: O(n^(5/2)) upper bound is best possible
-      (Erdős #636)'
+  - source: 'Erdős–Faudree–Sós: O(n^(5/2)) upper-bound Ramsey-graph example (matches Kwan–Sudakov''s later
+      universal Ω(n^(5/2)) lower bound; Erdős #636)'
     lean: Erdos636.erdos_636.variants.best_possible
     module: FormalConjecturesProofs.Erdos636InducedSubgraphsFC
     status: proved
@@ -576,17 +612,20 @@ alignment:
     module: FormalConjecturesProofs.Erdos856HarmonicLcmFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/856.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'de la Bretèche–Ford–Vandehey (2013): eps m → 0 (Erdős #1190)'
+  - source: 'de la Bretèche–Ford–Vandehey (2013): eps m → 0 for supremum reciprocal sum over pairwise
+      disjoint congruence classes with distinct moduli > m (Erdős #1190)'
     lean: Erdos1190.erdos_1190.variants.tendsto_zero
     module: FormalConjecturesProofs.Erdos1190NonIntersectingAPsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1190.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'de la Bretèche–Ford–Vandehey (2013): scaleL m ^ (-1 - ε) < eps m (Erdős #1190)'
+  - source: 'de la Bretèche–Ford–Vandehey (2013): scaleL m ^ (-1 - ε) < eps m (distinct moduli > m; Erdős
+      #1190)'
     lean: Erdos1190.erdos_1190.variants.lower_bound
     module: FormalConjecturesProofs.Erdos1190NonIntersectingAPsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1190.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'de la Bretèche–Ford–Vandehey (2013): eps m < scaleL m ^ (-√3/2 + ε) (Erdős #1190)'
+  - source: 'de la Bretèche–Ford–Vandehey (2013): eps m < scaleL m ^ (-√3/2 + ε) (distinct moduli > m;
+      Erdős #1190)'
     lean: Erdos1190.erdos_1190.variants.upper_bound
     module: FormalConjecturesProofs.Erdos1190NonIntersectingAPsFC
     status: proved

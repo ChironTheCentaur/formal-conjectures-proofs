@@ -19,7 +19,7 @@ module
 public import Mathlib
 
 /-!
-# Challenge: Additive Complements, Planar Distinct Distances, Crossing Lemma, and Ramsey Theory
+# Challenge: Additive Complements, Planar Distinct Distances, Cube Sums, and Ramsey Theory
 
 Consolidated statement-only umbrella module combining 33 theorems
 across 3 disjoint sub-bundle challenges:
@@ -214,7 +214,7 @@ theorem erdos_785 :
       Tendsto (fun x : ℕ => (counting A x * counting B x : ℝ) - (x : ℝ)) atTop atTop := by
   sorry
 
-/-- Sárközy–Szemerédi [SaSz94]: `A(x)B(x) - x ≥ c min(A(x), B(x))`. -/
+/-- Eventual linear lower bound `A(x)B(x) - x ≥ c min(A(x), B(x))`: strengthens Sárközy–Szemerédi [SaSz94] (which ruled out global `o(min(A(x), B(x)))`) and follows in Lean from Chen–Fang [ChFa15, Theorem 0.2] with `M = 2`. -/
 theorem erdos_785.variants.sarkozy_szemeredi (A B : Set ℕ) (hA : A.Infinite) (hB : B.Infinite)
     (hA₀ : 0 ∉ A) (hB₀ : 0 ∉ B) (h : IsExactAdditiveComplement A B) :
     ∃ c > (0 : ℝ), ∀ᶠ x : ℕ in atTop,
