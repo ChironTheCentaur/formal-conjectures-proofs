@@ -1,130 +1,137 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Erdős Problem 652: Planar Bipartite Distinct Distances, Hopf's Umlaufsatz, and the Crossing Lemma"
-  description: >-
-    Complete standalone Lean 4 / Mathlib clean-room formalization of all seven solved theorems of
-    Erdős Problem 652 (`FormalConjectures/ErdosProblems/652.lean` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`),
-    building from scratch: (1) elementary bounds `erdos_652.variants.first`,
-    `erdos_652.variants.product`, and Elekes' sharp grid construction `erdos_652.variants.elekes`
-    showing `alpha k <= 4 sqrt k`; (2) Hopf's $C^1$ and polygonal Umlaufsatz via secant-map
-    homotopy and corner rounding; (3) the straight-line planar Euler bound `|E| <= 3|V| - 6` via
-    offset-polygon face turn sums; (4) the full probabilistic Crossing Lemma for general polygonal
-    drawings (`|E|^3 / (72 |V|^2) <= cr(G)` for `|E| >= 6|V|`) including adjacent-crossing bypass
-    uncrossing; (5) circular-arc subdivision converting circle drawings into polygonal `GoodDrawing`s;
-    and (6) Mathialagan's (2021, Theorem 14) bipartite distinct-distances bound
-    `erdos_652.variants.mathialagan`, yielding `erdos_652.variants.kth_lower_bound`,
-    `erdos_652.variants.order_sqrt` (`alpha k = Theta(sqrt k)`), and the main question
-    `Erdos652.erdos_652` (`alpha k -> infty`).
+  name: 'Erdős Problem 652: Planar Bipartite Distinct Distances, Hopf''s Umlaufsatz, and the Crossing Lemma'
+  description: 'Complete standalone Lean 4 / Mathlib clean-room formalization of all seven selected planar
+    distinct-distances theorems of Erdős Problem 652 (`FormalConjectures/ErdosProblems/652.lean` at commit
+    `3c015386985e74819d9e30929dda3ed181f2d08e`), where `a > 0` is admissible for `k` (`AdmissibleConstant k
+    a`) if for every sufficiently large `n` some `n`-point planar set has at least `k` points each determining
+    fewer than `a √n` distinct distances, and `α_k` is the infimum of all admissible `a`: (1) baseline bounds
+    `first`, `product` and Elekes''s grid construction `elekes` (recorded on `erdosproblems.com/652`, with
+    witness `4 √k` for `k ≥ 1` inside the Lean proof); (2) Mathialagan''s (2021, Theorem 14) bipartite pinned
+    distinct-distances bound `mathialagan` and its `k`-th smallest distinct-distance corollary `kth_lower_bound`;
+    and (3) Zach Hunter''s forum deduction combining Mathialagan and Elekes to prove `order_sqrt` (`α_k = Θ(√k)`)
+    and `erdos_652` (`α_k → ∞`). Supporting proof machinery (Hopf''s Umlaufsatz, straight-line planar Euler
+    bound, probabilistic Crossing Lemma, and circular-arc subdivision) is built internally in the proof modules.'
   authors:
-    - "Skyler Niedzielski"
-  license: "Apache-2.0"
+  - Skyler Niedzielski
+  license: Apache-2.0
   responsible_maintainers:
-    - "Skyler Niedzielski"
-
+  - Skyler Niedzielski
 classification:
   arxiv:
-    - "math.CO"
-    - "math.MG"
+  - math.CO
+  - math.MG
   msc2020:
-    - "52C10"
-    - "05C10"
-    - "05C62"
-
+  - 52C10
+  - 05C10
+  - 05C62
 sources:
-  - title: "On bipartite distinct distances in the plane"
-    authors:
-      - "Surya Mathialagan"
-    type: "paper"
-    location: "Electron. J. Combin. 28 (2021), no. 4, Paper No. 4.33; doi:10.37236/9687; Erdős Problem 652"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Proves `erdos_652.variants.mathialagan`, `kth_lower_bound`, `order_sqrt`, and `erdos_652`, together with `first`, `product`, and Elekes' construction `elekes`."
-
+- title: On bipartite distinct distances in the plane
+  authors:
+  - Surya Mathialagan
+  type: paper
+  location: Electron. J. Combin. 28 (2021), no. 4, Paper No. 4.33; doi:10.37236/9687
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Supplies Theorem 14, the bipartite pinned distinct-distances bound formalized in `Erdos652.erdos_652.variants.mathialagan`
+    and its rank-restricted corollary `kth_lower_bound` (`2 ≤ k` and `k³ ≤ n`).
+- title: Erdős Problem 652
+  authors:
+  - Thomas Bloom
+  contributors:
+  - name: Paul Erdős
+    role: problem proposer and baseline distinct-distance bounds
+  - name: György Elekes
+    role: grid construction proving AdmissibleConstant k a exists for every k
+  type: website
+  location: https://www.erdosproblems.com/652
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Catalogue page edited by Thomas Bloom recording the baseline planar distinct-distance bounds `Erdos652.erdos_652.variants.first`
+    and `product` (credited to Erdős) and György Elekes's grid construction formalized in `Erdos652.erdos_652.variants.elekes`
+    (`∀ k, ∃ a, AdmissibleConstant k a`, with `4 √k` for `k ≥ 1` supplied as a witness inside the Lean proof).
+- title: Erdős Problem 652 forum discussion (α_k = Θ(√k) deduction)
+  authors:
+  - Zach Hunter
+  type: website
+  location: https://www.erdosproblems.com/forum/thread/652
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Forum post by Zach Hunter combining Mathialagan's pinned-distance lower bound and Elekes's grid construction
+    to deduce `α_k = Θ(√k)` (`Erdos652.erdos_652.variants.order_sqrt`) and hence `α_k → ∞` (`Erdos652.erdos_652`).
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/652.lean"
-    relationship: "builds-on"
-    note: "Reproduces `distinctDistancesFrom`, `Erdos652.AdmissibleConstant`, `Erdos652.alpha`, and all seven solved theorems verbatim."
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/652.lean
+  relationship: builds-on
+  note: Reproduces `distinctDistancesFrom`, `Erdos652.AdmissibleConstant`, `Erdos652.alpha`, and all seven
+    solved theorems verbatim.
 formalization:
-  scope: >-
-    Complete, sorry-free, original clean-room Lean 4.35.0 proof of all seven theorems in Erdős
-    Problem 652 (12,504 lines, default maxHeartbeats) using only standard axioms
-    (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`.
+  scope: Complete, sorry-free, original clean-room Lean 4.35.0 proof of all seven theorems in Erdős Problem
+    652 (12,504 lines, default maxHeartbeats) using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`)
+    and zero `native_decide`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
-
 automation:
   methods:
-    - method: "agent"
-      models:
-        - "Gemini"
-      framework: "Antigravity parallel Lean 4 proving workflow"
-      prompting_notes: >-
-        Self-contained clean-room Mathlib formalization of Hopf's Umlaufsatz, straight-line planar
-        Euler bound, full Crossing Lemma with adjacent-crossing bypass reduction, circular-arc
-        subdivision, and Mathialagan (2021) Theorem 14.
-  spend_usd: "subscription-based"
-  notes: >-
-    Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof
-    search and Lean formalization, with automated public+private kernel ConstantInfo, axiom, and
-    independent `nanoda_bin` verification.
-
+  - method: agent
+    models:
+    - Gemini
+    framework: Antigravity parallel Lean 4 proving workflow
+    prompting_notes: Self-contained clean-room Mathlib formalization of Hopf's Umlaufsatz, straight-line planar
+      Euler bound, full Crossing Lemma with adjacent-crossing bypass reduction, circular-arc subdivision, and
+      Mathialagan (2021) Theorem 14.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for clean-room proof search and
+    Lean formalization, with automated public+private kernel ConstantInfo, axiom, and independent `nanoda_bin`
+    verification.
 fidelity:
-  divergences: >-
-    None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
-
+  divergences: None known relative to `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Skyler Niedzielski"
-  notes: >-
-    Every declaration (public and private) in `Palomar.Erdos652PlanarDistinctDistancesAndCrossingLemma.Challenge` was checked for exact
-    kernel ConstantInfo match against `Palomar.Erdos652PlanarDistinctDistancesAndCrossingLemma.Solution`, compiled cleanly under
-    Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified locally with
-    `nanoda_bin`.
-
+  - Skyler Niedzielski
+  notes: Every declaration (public and private) in `Palomar.Erdos652PlanarDistinctDistancesAndCrossingLemma.Challenge`
+    was checked for exact kernel ConstantInfo match against `Palomar.Erdos652PlanarDistinctDistancesAndCrossingLemma.Solution`,
+    compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, audited via `#print axioms`, and verified
+    locally with `nanoda_bin`.
 alignment:
-  namespace: "Erdos652"
+  namespace: Erdos652
   statements:
-    - source: "Erdős Problem 652: R(x_1) = 1 is possible for all n >= 2"
-      lean: "Erdos652.erdos_652.variants.first"
-      module: "FormalConjecturesProofs.Erdos652BipartiteDistancesFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
-    - source: "Erdős Problem 652: R(x_1) R(x_2) >> n"
-      lean: "Erdos652.erdos_652.variants.product"
-      module: "FormalConjecturesProofs.Erdos652BipartiteDistancesFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
-    - source: "Elekes: for every k there exists a > 0 with AdmissibleConstant k a"
-      lean: "Erdos652.erdos_652.variants.elekes"
-      module: "FormalConjecturesProofs.Erdos652BipartiteDistancesFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
-    - source: "Mathialagan (2021, Thm. 14): bipartite distinct distances >> sqrt(|P| |Q|) for 2 <= |P| <= |Q|^(1/3)"
-      lean: "Erdos652.erdos_652.variants.mathialagan"
-      module: "FormalConjecturesProofs.Erdos652BipartiteDistancesFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
-    - source: "Mathialagan (2021): kth smallest distinct-distance count R(x_k) >> sqrt(k n)"
-      lean: "Erdos652.erdos_652.variants.kth_lower_bound"
-      module: "FormalConjecturesProofs.Erdos652BipartiteDistancesFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
-    - source: "Hunter / Mathialagan / Elekes: alpha k = Theta(sqrt k)"
-      lean: "Erdos652.erdos_652.variants.order_sqrt"
-      module: "FormalConjecturesProofs.Erdos652BipartiteDistancesFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
-    - source: "Erdős Problem 652 main question: alpha k -> infty"
-      lean: "Erdos652.erdos_652"
-      module: "FormalConjecturesProofs.Erdos652BipartiteDistancesFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`."
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  - source: 'Erdős Problem 652: R(x_1) = 1 is possible for all n >= 2'
+    lean: Erdos652.erdos_652.variants.first
+    module: FormalConjecturesProofs.Erdos652BipartiteDistancesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős Problem 652: R(x_1) R(x_2) >> n'
+    lean: Erdos652.erdos_652.variants.product
+    module: FormalConjecturesProofs.Erdos652BipartiteDistancesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Elekes: for every k there exists a > 0 with AdmissibleConstant k a'
+    lean: Erdos652.erdos_652.variants.elekes
+    module: FormalConjecturesProofs.Erdos652BipartiteDistancesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Mathialagan (2021, Thm. 14): bipartite distinct distances >> sqrt(|P| |Q|) for 2 <= |P| <= |Q|^(1/3)'
+    lean: Erdos652.erdos_652.variants.mathialagan
+    module: FormalConjecturesProofs.Erdos652BipartiteDistancesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Mathialagan (2021): kth smallest distinct-distance count R(x_k) >> sqrt(k n)'
+    lean: Erdos652.erdos_652.variants.kth_lower_bound
+    module: FormalConjecturesProofs.Erdos652BipartiteDistancesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Hunter / Mathialagan / Elekes: alpha k = Theta(sqrt k)'
+    lean: Erdos652.erdos_652.variants.order_sqrt
+    module: FormalConjecturesProofs.Erdos652BipartiteDistancesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+  - source: 'Erdős Problem 652 main question: alpha k -> infty'
+    lean: Erdos652.erdos_652
+    module: FormalConjecturesProofs.Erdos652BipartiteDistancesFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/652.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+acknowledgements: Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
   and erdosproblems.com.

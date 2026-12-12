@@ -1,267 +1,249 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Real/Complex Analysis and Discrete Geometry II (Erdős #214, #995, #1047, #1086, Green #85)"
-  description: >-
-    Standalone Lean 4 / Mathlib formalizations of ten solved theorems in harmonic/real analysis,
-    complex polynomial lemniscates, and Euclidean discrete geometry matching
-    `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim:
-    (1) Erdős #995: Erdős's (1949) lower bound constructing a lacunary sequence `(n_k)` and a
-    mean-zero `f ∈ L^2([0, 1])` with `limsup S_N(α) / (N (log log N)^(1/2 - ε)) = ∞` almost everywhere;
-    (2) Green #85: Carbery's rectangle-area lower bound `≫ α^2 (log(1/α))⁻¹` for open subsets
-    of `[0, 1]^2` of measure `α`;
-    (3) Erdős #214: Csizmadia–Tóth's (1994) `¬ HasRedCopies 8`, Juhász's (1979) `¬ HasRedCopies 12`,
-    and EGMRSS's (1975) `3 ≤ k ≤ 10^12` bounds for unit-distance-avoiding plane colourings;
-    (4) Erdős #1086: Erdős–Purdy's (1971) `n^2 log log n ≪ g(n)` lower bound on unit-area triangles
-    determined by `n` planar points; and
-    (5) Erdős #1047: Pommerenke's (1961) and Goodman's (1966) four non-convex polynomial lemniscate
-    component constructions (`goodman`, `goodman_simple_roots`, `referee`, `pommerenke`).
+  name: 'Real/Complex Analysis and Discrete Geometry II (Erdős #214, #995, #1047, #1086, Green #85)'
+  description: 'Standalone Lean 4 / Mathlib formalizations of ten solved theorems in harmonic/real analysis,
+    complex polynomial lemniscates, and Euclidean discrete geometry matching `google-deepmind/formal-conjectures`
+    at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim: (1) Erdős #995: Erdős''s (1949) lower bound
+    constructing a lacunary sequence `(n_k)` and a mean-zero `f ∈ L^2([0, 1])` with `limsup S_N(α) / (N (log
+    log N)^(1/2 - ε)) = ∞` almost everywhere; (2) Green #85: Carbery''s rectangle-area lower bound `≫ α^2 (log(1/α))⁻¹`
+    for open subsets of `[0, 1]^2` of measure `α`; (3) Erdős #214: Csizmadia–Tóth''s (1994) `¬ HasRedCopies
+    8`, Juhász''s (1979) `¬ HasRedCopies 12`, and EGMRSS''s (1975) `3 ≤ k ≤ 10^12` bounds for unit-distance-avoiding
+    plane colourings; (4) Erdős #1086: Erdős–Purdy''s (1971) `n^2 log log n ≪ g(n)` lower bound on unit-area
+    triangles determined by `n` planar points; and (5) Erdős #1047: Pommerenke''s (1961) and Goodman''s (1966)
+    four non-convex polynomial lemniscate component constructions (`goodman`, `goodman_simple_roots`, `referee`,
+    `pommerenke`).'
   authors:
-    - "Skyler Niedzielski"
-  license: "Apache-2.0"
+  - Skyler Niedzielski
+  license: Apache-2.0
   responsible_maintainers:
-    - "Skyler Niedzielski"
-
+  - Skyler Niedzielski
 classification:
   arxiv:
-    - "math.CA"
-    - "math.MG"
-    - "math.CV"
+  - math.CA
+  - math.MG
+  - math.CV
   msc2020:
-    - "42A55"
-    - "28A75"
-    - "52C10"
-    - "30C10"
-
+  - 42A55
+  - 28A75
+  - 52C10
+  - 30C10
 sources:
-  - title: "On the strong law of large numbers"
-    authors:
-      - "Paul Erdős"
-    type: "paper"
-    location: "Trans. Amer. Math. Soc. 67 (1949), 51-56"
-    relationship: "formalizes"
-    author_endorsement: "n/a"
-    note: "Proves `Erdos995.erdos_995.variants.erdos_lower_bound` (lacunary `L^2` counterexample to the strong law)."
-  - title: "Multidimensional van der Corput and sublevel set estimates"
-    authors:
-      - "Anthony Carbery"
-      - "Michael Christ"
-      - "James Wright"
-    type: "paper"
-    location: "J. Amer. Math. Soc. 12 (1999), 981-1015 (Section 6)"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Gives the rectangle-area bound formalized in `Green85.green_85_loose`."
-  - title: "100 open problems (Problem 85)"
-    authors:
-      - "Ben Green"
-    type: "preprint"
-    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.85"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: "Records Carbery's rectangle problem and the `α^2 (log(1/α))⁻¹` loose bound."
-  - title: "Note on a Ramsey-type problem in geometry"
-    authors:
-      - "György Csizmadia"
-      - "Géza Tóth"
-    type: "paper"
-    location: "J. Combin. Theory Ser. A 65 (1994), 302-306"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Proves `Erdos214.erdos_214.variants.csizmadia_toth` (`¬ HasRedCopies 8`)."
-  - title: "Ramsey type theorems in the plane"
-    authors:
-      - "Rozália Juhász"
-    type: "paper"
-    location: "J. Combin. Theory Ser. A 27 (1979), 152-160"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Proves `Erdos214.erdos_214.variants.juhasz_twelve_points` (`¬ HasRedCopies 12`)."
-  - title: "Euclidean Ramsey theorems. II"
-    authors:
-      - "Paul Erdős"
-      - "Ronald L. Graham"
-      - "Peter Montgomery"
-      - "Bruce L. Rothschild"
-      - "Joel Spencer"
-      - "Ernst G. Straus"
-    type: "paper"
-    location: "Colloq. Math. Soc. János Bolyai 10 (1975), 529-557"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Proves `Erdos214.erdos_214.variants.egmrss` (`3 ≤ k ≤ 10^12`)."
-  - title: "Some extremal problems in geometry"
-    authors:
-      - "Paul Erdős"
-      - "George Purdy"
-    type: "paper"
-    location: "J. Combin. Theory Ser. A 10 (1971), 246-252"
-    relationship: "formalizes"
-    author_endorsement: "n/a"
-    note: "Proves `Erdos1086.erdos_1086.variants.erdos_purdy_lower` (`n^2 log log n ≪ g(n)`)."
-  - title: "On metric properties of complex polynomials"
-    authors:
-      - "Christian Pommerenke"
-    type: "paper"
-    location: "Michigan Math. J. 8 (1961), 97-115"
-    relationship: "formalizes"
-    author_endorsement: "n/a"
-    note: "Proves `Erdos1047.erdos_1047.variants.pommerenke`."
-  - title: "On the convexity of the level curves of a polynomial"
-    authors:
-      - "A. W. Goodman"
-    type: "paper"
-    location: "Proc. Amer. Math. Soc. 17 (1966), 358-361"
-    relationship: "formalizes"
-    author_endorsement: "n/a"
-    note: "Proves `Erdos1047.erdos_1047.variants.goodman`, `goodman_simple_roots`, and records `referee`."
-  - title: "Metric properties of polynomials"
-    authors:
-      - "Paul Erdős"
-      - "Fritz Herzog"
-      - "George Piranian"
-    type: "paper"
-    location: "J. Analyse Math. 6 (1958), 125-148"
-    relationship: "background"
-    author_endorsement: "n/a"
-    note: "Poses Erdős Problem #1047 on convexity of lemniscate components."
-
+- title: On the strong law of large numbers
+  authors:
+  - Paul Erdős
+  type: paper
+  location: Trans. Amer. Math. Soc. 67 (1949), 51-56
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves `Erdos995.erdos_995.variants.erdos_lower_bound` (lacunary `L^2` counterexample to the strong
+    law).
+- title: Multidimensional van der Corput and sublevel set estimates
+  authors:
+  - Anthony Carbery
+  - Michael Christ
+  - James Wright
+  type: paper
+  location: J. Amer. Math. Soc. 12 (1999), 981-1015 (Section 6)
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Gives the rectangle-area bound formalized in `Green85.green_85_loose`.
+- title: 100 open problems (Problem 85)
+  authors:
+  - Ben Green
+  type: preprint
+  location: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.85
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records Carbery's rectangle problem and the `α^2 (log(1/α))⁻¹` loose bound.
+- title: Note on a Ramsey-type problem in geometry
+  authors:
+  - György Csizmadia
+  - Géza Tóth
+  type: paper
+  location: J. Combin. Theory Ser. A 65 (1994), 302-306
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos214.erdos_214.variants.csizmadia_toth` (`¬ HasRedCopies 8`).
+- title: Ramsey type theorems in the plane
+  authors:
+  - Rozália Juhász
+  type: paper
+  location: J. Combin. Theory Ser. A 27 (1979), 152-160
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos214.erdos_214.variants.juhasz_twelve_points` (`¬ HasRedCopies 12`).
+- title: Euclidean Ramsey theorems. II
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  - Peter Montgomery
+  - Bruce L. Rothschild
+  - Joel Spencer
+  - Ernst G. Straus
+  type: paper
+  location: Colloq. Math. Soc. János Bolyai 10 (1975), 529-557
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Proves `Erdos214.erdos_214.variants.egmrss` (`3 ≤ k ≤ 10^12`).
+- title: Some extremal problems in geometry
+  authors:
+  - Paul Erdős
+  - George Purdy
+  type: paper
+  location: J. Combin. Theory Ser. A 10 (1971), 246-252
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves `Erdos1086.erdos_1086.variants.erdos_purdy_lower` (`n^2 log log n ≪ g(n)`).
+- title: On metric properties of complex polynomials
+  authors:
+  - Christian Pommerenke
+  type: paper
+  location: Michigan Math. J. 8 (1961), 97-115
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves `Erdos1047.erdos_1047.variants.pommerenke`.
+- title: On the convexity of the level curves of a polynomial
+  authors:
+  - A. W. Goodman
+  type: paper
+  location: Proc. Amer. Math. Soc. 17 (1966), 358-361
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves `Erdos1047.erdos_1047.variants.goodman`, `goodman_simple_roots`, and records `referee`.
+- title: Metric properties of polynomials
+  authors:
+  - Paul Erdős
+  - Fritz Herzog
+  - George Piranian
+  type: paper
+  location: J. Analyse Math. 6 (1958), 125-148
+  relationship: background
+  author_endorsement: n/a
+  note: 'Poses Erdős Problem #1047 on convexity of lemniscate components.'
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/995.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Erdos995.partialSum` and `erdos_995.variants.erdos_lower_bound` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/GreensOpenProblems/85.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Green85.green_85_loose` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/214.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Erdos214.UnitDistanceAvoiding`, `HasRedCopies`, `k`, `csizmadia_toth`, `juhasz_twelve_points`, and `egmrss` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1086.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Erdos1086.triangleAreaCount`, `g`, and `erdos_purdy_lower` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1047.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Erdos1047.sublevelSet`, `strictSublevelSet`, `componentsIn`, `goodman`, `goodman_simple_roots`, `referee`, and `pommerenke` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/NumberTheory/Lacunary.lean"
-    relationship: "builds-on"
-    note: "Reproduces the reused helper definition `IsLacunary` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/Geometry/2d.lean"
-    relationship: "builds-on"
-    note: "Reproduces `EuclideanGeometry.triangle_area` and the 2D orientation instances verbatim."
-  - id: "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos214.lean"
-    relationship: "independent"
-    note: "Independent Lean formalization of the unit-square case `Erdos214.erdos_214`; this entry proves `csizmadia_toth`, `juhasz_twelve_points`, and `egmrss`."
-  - id: "https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos1047.lean"
-    relationship: "independent"
-    note: "Independent Lean formalization of the main disproof `Erdos1047.erdos_1047`; this entry formalizes the four unlinked `goodman`, `goodman_simple_roots`, `referee`, and `pommerenke` variants."
-  - id: "https://github.com/KitaKen1/erdos-1047-max-nonconvex-components/blob/87cc8666968b8228778fae5c5e54465128a864f6/lean/Erdos1047MaxNonConvexFC.lean"
-    relationship: "independent"
-    note: "Independent Lean formalization of `erdos_1047.variants.max_non_convex_components`."
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/995.lean
+  relationship: builds-on
+  note: Reproduces `Erdos995.partialSum` and `erdos_995.variants.erdos_lower_bound` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/GreensOpenProblems/85.lean
+  relationship: builds-on
+  note: Reproduces `Green85.green_85_loose` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/214.lean
+  relationship: builds-on
+  note: Reproduces `Erdos214.UnitDistanceAvoiding`, `HasRedCopies`, `k`, `csizmadia_toth`, `juhasz_twelve_points`,
+    and `egmrss` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1086.lean
+  relationship: builds-on
+  note: Reproduces `Erdos1086.triangleAreaCount`, `g`, and `erdos_purdy_lower` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1047.lean
+  relationship: builds-on
+  note: Reproduces `Erdos1047.sublevelSet`, `strictSublevelSet`, `componentsIn`, `goodman`, `goodman_simple_roots`,
+    `referee`, and `pommerenke` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/NumberTheory/Lacunary.lean
+  relationship: builds-on
+  note: Reproduces the reused helper definition `IsLacunary` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/Geometry/2d.lean
+  relationship: builds-on
+  note: Reproduces `EuclideanGeometry.triangle_area` and the 2D orientation instances verbatim.
+- id: https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos214.lean
+  relationship: independent
+  note: Independent Lean formalization of the unit-square case `Erdos214.erdos_214`; this entry proves `csizmadia_toth`,
+    `juhasz_twelve_points`, and `egmrss`.
+- id: https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos1047.lean
+  relationship: independent
+  note: Independent Lean formalization of the main disproof `Erdos1047.erdos_1047`; this entry formalizes the
+    four unlinked `goodman`, `goodman_simple_roots`, `referee`, and `pommerenke` variants.
+- id: https://github.com/KitaKen1/erdos-1047-max-nonconvex-components/blob/87cc8666968b8228778fae5c5e54465128a864f6/lean/Erdos1047MaxNonConvexFC.lean
+  relationship: adapts
+  note: Reuses K. Kita's Apache-2.0 degree-4 polynomial, level, and two witness points in `Erdos1047LemniscateFC.SimpleRoots`.
 formalization:
-  scope: >-
-    Complete, sorry-free Lean 4.35.0 proofs of all ten listed target theorems using only
-    standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures and other
-    variants in these five files (including `Erdos214.erdos_214.variants.juhasz` and `bounds`)
-    are not claimed.
+  scope: Complete, sorry-free Lean 4.35.0 proofs of all ten listed target theorems using only standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`). Open conjectures and other variants in these five files
+    (including `Erdos214.erdos_214.variants.juhasz` and `bounds`) are not claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
-
 automation:
   methods:
-    - method: "agent"
-      models:
-        - "Claude Opus"
-        - "Gemini"
-      framework: "Antigravity agentic Lean 4 workflow"
-      tool_setup: >-
-        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted
-        statement-matching checks against google-deepmind/formal-conjectures, and local
-        axiom audits.
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "subscription-based"
-        hardware: "local machine"
-      prompting_notes: >-
-        Self-contained proofs: exact dyadic Rademacher construction + elementary Gaussian
-        lower-tail + first Borel–Cantelli (#995), ENNReal Tonelli + Cauchy–Schwarz + dyadic
-        bands (Green #85), analytic D_6 fundamental-triangle regular-heptagon arc overlap +
-        algebraic 3-point proof (#214), factorial-determinant lattice counting (#1086), and
-        minimum-modulus root counting + separating walls + Pommerenke scaling (#1047).
-  spend_usd: "subscription-based"
-  notes: >-
-    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
-    Lean formalization, with automated verbatim-signature and axiom checks.
-
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted statement-matching
+      checks against google-deepmind/formal-conjectures, and local axiom audits.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: 'Self-contained proofs: exact dyadic Rademacher construction + elementary Gaussian lower-tail
+      + first Borel–Cantelli (#995), ENNReal Tonelli + Cauchy–Schwarz + dyadic bands (Green #85), analytic
+      D_6 fundamental-triangle regular-heptagon arc overlap + algebraic 3-point proof (#214), factorial-determinant
+      lattice counting (#1086), and minimum-modulus root counting + separating walls + Pommerenke scaling (#1047).'
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean formalization,
+    with automated verbatim-signature and axiom checks.
 fidelity:
-  divergences: >-
-    None known relative to `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-
+  divergences: None known relative to `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Skyler Niedzielski"
-  notes: >-
-    All ten theorem signatures and supporting definitions were verified against
-    `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`, compiled cleanly under Lean
-    4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
-
+  - Skyler Niedzielski
+  notes: All ten theorem signatures and supporting definitions were verified against `google-deepmind/formal-conjectures`
+    at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`, compiled cleanly under Lean 4.35.0 with `autoImplicit
+    = false`, and audited via `#print axioms`.
 alignment:
-  namespace: "Erdos995, Green85, Erdos214, Erdos1086, Erdos1047"
+  namespace: Erdos995, Green85, Erdos214, Erdos1086, Erdos1047
   statements:
-    - source: "Erdős (1949) lacunary L^2 strong-law lower bound (Erdős #995)"
-      lean: "Erdos995.erdos_995.variants.erdos_lower_bound"
-      module: "FormalConjecturesProofs.Erdos995FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/995.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Carbery rectangle-area lower bound α^2 (log(1/α))⁻¹ (Green #85)"
-      lean: "Green85.green_85_loose"
-      module: "FormalConjecturesProofs.Green85FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/GreensOpenProblems/85.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Csizmadia & Tóth (1994) ¬ HasRedCopies 8 (Erdős #214)"
-      lean: "Erdos214.erdos_214.variants.csizmadia_toth"
-      module: "FormalConjecturesProofs.Erdos214FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/214.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Juhász (1979) ¬ HasRedCopies 12 (Erdős #214)"
-      lean: "Erdos214.erdos_214.variants.juhasz_twelve_points"
-      module: "FormalConjecturesProofs.Erdos214FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/214.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "EGMRSS (1975) 3 ≤ k ≤ 10^12 bounds (Erdős #214)"
-      lean: "Erdos214.erdos_214.variants.egmrss"
-      module: "FormalConjecturesProofs.Erdos214FC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/214.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Erdős & Purdy (1971) n^2 log log n ≪ g(n) unit-area triangles (Erdős #1086)"
-      lean: "Erdos1086.erdos_1086.variants.erdos_purdy_lower"
-      module: "FormalConjecturesProofs.Erdos1086ErdosPurdyFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/1086.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Goodman (1966) 3-component non-convex lemniscate (Erdős #1047)"
-      lean: "Erdos1047.erdos_1047.variants.goodman"
-      module: "FormalConjecturesProofs.Erdos1047LemniscateFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Goodman (1966) simple-root quartic non-convex lemniscate (Erdős #1047)"
-      lean: "Erdos1047.erdos_1047.variants.goodman_simple_roots"
-      module: "FormalConjecturesProofs.Erdos1047LemniscateFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Goodman (1966) referee 6-component z(z^5 - 1) non-convex lemniscate (Erdős #1047)"
-      lean: "Erdos1047.erdos_1047.variants.referee"
-      module: "FormalConjecturesProofs.Erdos1047LemniscateFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Pommerenke (1961) 2-component non-convex lemniscate family (Erdős #1047)"
-      lean: "Erdos1047.erdos_1047.variants.pommerenke"
-      module: "FormalConjecturesProofs.Erdos1047LemniscateFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, and the problem statements curated in
-  google-deepmind/formal-conjectures, Ben Green's 100 Open Problems, and erdosproblems.com.
+  - source: 'Erdős (1949) lacunary L^2 strong-law lower bound (Erdős #995)'
+    lean: Erdos995.erdos_995.variants.erdos_lower_bound
+    module: FormalConjecturesProofs.Erdos995FC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/995.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Carbery rectangle-area lower bound α^2 (log(1/α))⁻¹ (Green #85)'
+    lean: Green85.green_85_loose
+    module: FormalConjecturesProofs.Green85FC
+    status: proved
+    note: Exact match to `FormalConjectures/GreensOpenProblems/85.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Csizmadia & Tóth (1994) ¬ HasRedCopies 8 (Erdős #214)'
+    lean: Erdos214.erdos_214.variants.csizmadia_toth
+    module: FormalConjecturesProofs.Erdos214FC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/214.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Juhász (1979) ¬ HasRedCopies 12 (Erdős #214)'
+    lean: Erdos214.erdos_214.variants.juhasz_twelve_points
+    module: FormalConjecturesProofs.Erdos214FC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/214.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'EGMRSS (1975) 3 ≤ k ≤ 10^12 bounds (Erdős #214)'
+    lean: Erdos214.erdos_214.variants.egmrss
+    module: FormalConjecturesProofs.Erdos214FC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/214.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Erdős & Purdy (1971) n^2 log log n ≪ g(n) unit-area triangles (Erdős #1086)'
+    lean: Erdos1086.erdos_1086.variants.erdos_purdy_lower
+    module: FormalConjecturesProofs.Erdos1086ErdosPurdyFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1086.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Goodman (1966) 3-component non-convex lemniscate (Erdős #1047)'
+    lean: Erdos1047.erdos_1047.variants.goodman
+    module: FormalConjecturesProofs.Erdos1047LemniscateFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Goodman (1966) simple-root quartic non-convex lemniscate (Erdős #1047)'
+    lean: Erdos1047.erdos_1047.variants.goodman_simple_roots
+    module: FormalConjecturesProofs.Erdos1047LemniscateFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Goodman (1966) referee 6-component z(z^5 - 1) non-convex lemniscate (Erdős #1047)'
+    lean: Erdos1047.erdos_1047.variants.referee
+    module: FormalConjecturesProofs.Erdos1047LemniscateFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Pommerenke (1961) 2-component non-convex lemniscate family (Erdős #1047)'
+    lean: Erdos1047.erdos_1047.variants.pommerenke
+    module: FormalConjecturesProofs.Erdos1047LemniscateFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1047.lean` at `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+acknowledgements: Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures,
+  Ben Green's 100 Open Problems, and erdosproblems.com.

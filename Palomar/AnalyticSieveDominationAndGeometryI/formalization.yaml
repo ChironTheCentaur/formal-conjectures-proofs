@@ -2,80 +2,93 @@
 version: v0.4
 project:
   name: Analytic Number Theory, Domination, Equidistribution, and Lp Rogers-Shephard
-  description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 27 checked statements from
-    `google-deepmind/formal-conjectures` across 3 thematic sub-bundles (AnalyticAndSieveNT, FarEdgesDominationQuadraticDivisorsAndRichDistances,
+  description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 27 checked statements from `google-deepmind/formal-conjectures`
+    across 3 thematic sub-bundles (AnalyticAndSieveNT, FarEdgesDominationQuadraticDivisorsAndRichDistances,
     EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard). The umbrella module `Palomar.AnalyticSieveDominationAndGeometryI.Challenge`
     imports Mathlib and states all 27 compared theorems directly, while `Palomar.AnalyticSieveDominationAndGeometryI.Solution`
-    re-exports the 3 sub-bundle Solution modules. All compared theorems are proved using only Mathlib
-    and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with their exact hypotheses fixed
-    in `Challenge.lean` and summarized in the README and alignment entries. Per-sub-bundle plain-language
-    summaries: [AnalyticAndSieveNT — Analytic Number Theory, Transcendence, and Sieve Bounds (Erdős Problems
-    #121, #244, #247, #267, #418, #1204) (7 theorems)] Standalone Lean 4 / Mathlib formalizations of seven
-    solved theorems in analytic number theory, transcendence, and sieve theory from the Erdős problem
-    collection, matching `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`
-    verbatim: (1) Erdős #247: Erdős''s (1957) transcendence theorem showing that for any strictly increasing
-    sequence `n : ℕ → ℕ` satisfying `limsup n_k / (k + 1)^t = ∞` for all real `t ≥ 1`, the binary series
-    `∑_{k=0}^∞ 1 / 2^{n_k}` is transcendental over `ℚ` (`Erdos247.erdos_247.variants.strong_condition`);
-    (2) Erdős #418: Browkin and Schinzel''s (1995) theorem that every integer of the form `2^{k+1} · 509203`
-    (`k ∈ ℕ`) is a non-cototient (`Erdos418.erdos_418.variants.soln`, proved without `native_decide` via
-    Riesel covering and kernel-checked `decide +kernel`), together with Erdős''s (1973) theorem that the
-    set of untouchable (nonaliquot) integers has strictly positive lower asymptotic density (`Erdos418.erdos_418.variants.sigma`,
+    re-exports the 3 sub-bundle Solution modules. All compared theorems are proved using only Mathlib and standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`), with their exact hypotheses fixed in `Challenge.lean`
+    and summarized in the README and alignment entries. Per-sub-bundle plain-language summaries: [AnalyticAndSieveNT
+    — Analytic Number Theory, Transcendence, and Sieve Bounds (Erdős Problems #121, #244, #247, #267, #418,
+    #1204) (7 theorems)] Standalone Lean 4 / Mathlib formalizations of seven solved theorems in analytic number
+    theory, transcendence, and sieve theory from the Erdős problem collection, matching `google-deepmind/formal-conjectures`
+    at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim: (1) Erdős #247: Erdős''s (1957) transcendence
+    theorem showing that for any strictly increasing sequence `n : ℕ → ℕ` satisfying `limsup n_k / (k + 1)^t
+    = ∞` for all real `t ≥ 1`, the binary series `∑_{k=0}^∞ 1 / 2^{n_k}` is transcendental over `ℚ` (`Erdos247.erdos_247.variants.strong_condition`,
+    reconstructed independently from the structural outline in `plasma-ai/erdos` with zero code reused); (2)
+    Erdős #418: Browkin and Schinzel''s (1995) theorem that every integer of the form `2^{k+1} · 509203` (`k
+    ∈ ℕ`) is a non-cototient (`Erdos418.erdos_418.variants.soln`, proved without `native_decide` via Riesel
+    covering and kernel-checked `decide +kernel`), together with Erdős''s (1973) theorem that the set of untouchable
+    (nonaliquot) integers has strictly positive lower asymptotic density (`Erdos418.erdos_418.variants.sigma`,
     with `≥ 1/560` established as an explicit bound inside the Lean proof); (3) Erdős #267: André-Jeannin''s
-    (1989) theorem that the reciprocal Fibonacci sum `∑_{k=0}^∞ 1 / F_k` (with Lean''s convention `1/0
-    = 0` for `k = 0`) is irrational (`Erdos267.erdos_267.variants.fibonacci_inverse_sum`); (4) Erdős #121:
-    Erdős, Sós, and Sárközy''s (1995) asymptotic `F_2(N) ~ (6/π²) N` (`Erdos121.erdos_121.variants.two`)
-    for the largest subset of `{1, ..., N}` containing no two distinct elements whose product is a square;
-    (5) Erdős #244: Romanoff''s (1934) theorem proving that for every integer `C > 1`, the set `{p + C^k
-    : p prime, k ≥ 0}` has strictly positive lower asymptotic density (`Erdos244.erdos_244.variants.Romanoff`,
-    reconstructed independently from the classical second-moment argument using Selberg `Λ²` sieve code
-    adapted from `google-deepmind/formal-papers`); and (6) Erdős #1204: Elliott''s (1965) / Polymath''s
-    (2014) Selberg-sieve lower bound `(1/2 - ε) k log k ≤ A(k)` (`Erdos1204.erdos_1204.variants.A_lower`)
+    (1989) theorem that the reciprocal Fibonacci sum `∑_{k=0}^∞ 1 / F_k` (with Lean''s convention `1/0 = 0`
+    for `k = 0`) is irrational (`Erdos267.erdos_267.variants.fibonacci_inverse_sum`, proved independently via
+    a Padé-type linear-form construction in `ℤ[φ]`); (4) Erdős #121: Erdős, Sós, and Sárközy''s (1995) asymptotic
+    `F_2(N) ~ (6/π²) N` (`Erdos121.erdos_121.variants.two`) for the largest subset of `{1, ..., N}` containing
+    no two distinct elements whose product is a square; (5) Erdős #244: Romanoff''s (1934) theorem proving
+    that for every integer `C > 1`, the set `{p + C^k : p prime, k ≥ 0}` has strictly positive lower asymptotic
+    density (`Erdos244.erdos_244.variants.Romanoff`, reconstructed independently from the classical second-moment
+    argument using Selberg `Λ²` sieve code adapted from `google-deepmind/formal-papers`); and (6) Erdős #1204:
+    Elliott''s (1965) / Polymath''s (2014) Selberg-sieve lower bound `(1/2 - ε) k log k ≤ A(k)` (`Erdos1204.erdos_1204.variants.A_lower`)
     on the minimum largest element `A(k)` of an admissible `k`-element subset of `ℕ`. [FarEdgesDominationQuadraticDivisorsAndRichDistances
-    — Far Edges in Bounded-Degree Graphs, Independent Domination, Quadratic Divisor Sums, and Planar Rich
-    Distances (12 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of twelve solved theorems
-    across extremal graph theory, domination theory, analytic number theory, and discrete geometry, matching
-    `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim:
-    (1) Erdős #934 (`Erdos934.erdos_934.variants.h_one`, `upper`, `ccjk_conjecture_false`, `kmp_liminf`,
-    `lower_liminf`, `lower_large_t`): star-graph exact value `h_1(d) = d + 1` for `d ≠ 2` and Cambie–Cames
-    van Batenburg–de Joannis de Verclos–Kang (2022, Thm. 6) upper bound `2 h_t(d) ≤ 3 d^t + 2`; Kumar–Mohar–Pragada
-    (2026) odd-graph `KG(7,3)` refutation of the CCJK conjecture (Lem. 3.1) and `253/225 - ε` cubic lower
-    bound (Thm. 1.11, via the extended binary Golay code `G_24`, Steiner system `S(5,8,24)`, 506-vertex
-    Witt octad graph, and polarity graphs); Cames van Batenburg–Korsky (2026, Cor. 1.2) asymptotic Moore-bound
-    lower bound `(1 - ε) d^t` for all `t ≥ 2` (`lower_liminf`, via bipartite flag tensor products and
-    Bruhat odd-even transposition sorting); and Cambie–Cames van Batenburg–de Joannis de Verclos–Kang
-    (2022, Prop. 5) large-`t` lower bound `h_t(d) ≥ (629/1000)^t d^t` infinitely often (`lower_large_t`,
-    derived in Lean directly from `lower_liminf`); (2) Independent domination (`Arxiv2107_00295.independentDominationEven`,
-    `independentDominationOdd`): Cho–Kim–Kim–Oum''s (2023, Corollary 1.3; resolving Conjecture 1.6 of
-    Cho–Choi–Park, `arXiv:2107.00295`) sharp max-degree bounds for isolate-free graphs via leaf-pruning
-    reduction and weighted Caro–Wei; (3) Erdős #975 (`Erdos975.erdos_975.variants.n2_plus_1_strong`, `n2_plus_1`):
-    asymptotic `∑_(n ≤ x) τ(n^2 + 1) = (3/π) x log x + O(x)` via exact hyperbola splitting, Dirichlet
-    convolution `ρ = μ^2 * (χ_4 * 1)`, Abel summation, and `ζ(2) = π^2 / 6`; and (4) Erdős #756 (`Erdos756.erdos_756`,
-    `erdos_756.variants.bhowmick_general`): Bhowmick''s (2024) chained regular `k`-gon construction showing
-    that for every fixed positive integer `m ≥ 1` and all sufficiently large `n`, some `n`-point planar
-    set determines at least `⌊n / (2(m + 1))⌋` distances each of multiplicity `≥ n + m`, yielding `n =
-    O(maxRichDistances n)`. [EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard —
-    Short Egyptian Fractions, Separated Distances, Equidistribution of (3/2)^n, and Planar L_p Rogers-Shephard
-    (8 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of eight solved theorems across
-    elementary number theory, discrete geometry, uniform distribution modulo one, and planar convex geometry,
-    matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
-    verbatim: (1) Erdős #304 (`Erdos304.erdos_304.variants.upper_1985`, `upper_1950`): Vose''s (1985)
-    `N(b) ≪ √(log b)` Egyptian-fraction bound (and Erdős''s 1950 corollary `log b / log log b`) via explicit
-    dyadic practical numbers `2^(s^2 + s + 3) ∏_(j=1)^s (2^j + 1)` and two-phase greedy divisor representation;
-    (2) Erdős #670 (`Erdos670.erdos_670.variants.dim_one`, `uniform_in_dim`): Erdős''s (1997) 1D diameter
-    bound `(1 - ε) n^2` via integer sliding-window Cauchy–Schwarz, and a Ho-style high-dimensional refutation
-    using Ruzsa''s cyclic Sidon set in `ZMod (p(p-1))` with Fourier-projected half-circle indicator vectors
-    achieving diameter `< 0.97 n^2`; (3) Fractional parts and equidistribution of `(3/2)^n` (`Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow`,
-    `isAccumulationPoint_three_halves_pow_infinite`): Pollington (1979) / de Mathan (1980) existence of
-    a transcendental real `x` for which `x · (3/2)^n` is not equidistributed modulo one (proved directly
-    via a nested-interval Cantor set and short-interval visit frequency contradiction), and Vijayaraghavan''s
-    (1940) theorem that the fractional parts `{(3/2)^n}` have infinitely many accumulation points; and
-    (4) Planar `L_p` Rogers–Shephard (`Arxiv2607_03582.volume_lpSum_le`, `volume_lpSum_eq_of_isParallelogramAtOrigin`):
-    Fradelizi–Manui–Meyer–Ndiaye (2026, Corollary 29) proving that for every `p > 1` with conjugate exponent
-    `q` (`1/p + 1/q = 1`) and every compact centrally symmetric planar convex body `K` with nonempty interior
-    containing the origin, the area of the `L_p` sum of `K` with its reflection `-K` satisfies `vol(K
-    +_p (-K)) ≤ (2 Γ(1 + 1/q)² / Γ(1 + 2/q) + 2) vol(K)`, with equality attained for every nondegenerate
-    parallelogram with a vertex at the origin (proved via exact quarter `ℓ_q`-ball Beta-integral evaluation,
-    planar zonotope angular cone covering, and radial boundary approximation).'
+    — Far Edges in Bounded-Degree Graphs, Independent Domination, Quadratic Divisor Sums, and Planar Rich Distances
+    (12 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of twelve solved theorems across extremal
+    graph theory, domination theory, analytic number theory, and discrete geometry, matching `google-deepmind/formal-conjectures`
+    at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #934 (`Erdos934.erdos_934.variants.h_one`,
+    `upper`, `ccjk_conjecture_false`, `kmp_liminf`, `lower_liminf`, `lower_large_t`): bounds on the far-edges
+    threshold `h_t(d)`, defined as the least edge count `m` forcing every finite simple graph of maximum degree
+    at most `d` with at least `m` edges to contain two edges `uv, wx` such that every endpoint in `{u, v}`
+    is at graph distance at least `t` from every endpoint in `{w, x}` — namely the star-graph exact value `h_1(d)
+    = d + 1` for all `d ≠ 2` (`h_one`), Cambie–Cames van Batenburg–de Joannis de Verclos–Kang''s (2022, Thm.
+    6) upper bound `2 h_t(d) ≤ 3 d^t + 2` for all `t ≥ 1` and all `d : ℕ` (`upper`), Kumar–Mohar–Pragada''s
+    (2026, Lem. 3.1) odd-graph `KG(7,3)` refutation of the CCJK conjecture inequality `∀ d : ℕ, h_3(d) + d²
+    ≤ d³ + d + 2` (`ccjk_conjecture_false`), Kumar–Mohar–Pragada''s (2026, Thm. 1.11) cubic lower bound showing
+    `h_3(d) ≥ (253/225 - ε) d³` for every `ε > 0` and all sufficiently large `d` (`kmp_liminf`, via the extended
+    binary Golay code `G_24`, Steiner system `S(5,8,24)`, 506-vertex Witt octad graph, and polarity graphs),
+    Cames van Batenburg–Korsky''s (2026, Cor. 1.2) asymptotic Moore-bound lower bound showing `h_t(d) ≥ (1
+    - ε) d^t` for every `t ≥ 2`, every `ε > 0`, and all sufficiently large `d` (`lower_liminf`, via bipartite
+    flag tensor products and Bruhat odd-even transposition sorting), and Cambie–Cames van Batenburg–de Joannis
+    de Verclos–Kang''s (2022, Prop. 5) large-`t` lower bound showing there exists `t₀` such that for all `t
+    ≥ t₀`, `h_t(d) ≥ (629/1000)^t d^t` for infinitely many `d` (`lower_large_t`, derived in Lean directly from
+    `lower_liminf`); (2) Independent domination (`Arxiv2107_00295.independentDominationEven`, `independentDominationOdd`):
+    Cho–Kim–Kim–Oum''s (2023, Corollary 1.3; resolving Conjecture 1.6 of Cho–Choi–Park, `arXiv:2107.00295`)
+    sharp max-degree bounds for isolate-free graphs via leaf-pruning reduction and weighted Caro–Wei; (3) Erdős
+    #975 (`Erdos975.erdos_975.variants.n2_plus_1_strong`, `n2_plus_1`): asymptotic `∑_(n ≤ x) τ(n^2 + 1) =
+    (3/π) x log x + O(x)` via exact hyperbola splitting, Dirichlet convolution `ρ = μ^2 * (χ_4 * 1)`, Abel
+    summation, and `ζ(2) = π^2 / 6`; and (4) Erdős #756 (`Erdos756.erdos_756`, `erdos_756.variants.bhowmick_general`):
+    Bhowmick''s (2024) chained regular `k`-gon construction showing that for every fixed positive integer `m
+    ≥ 1` and all sufficiently large `n`, some `n`-point planar set determines at least `⌊n / (2(m + 1))⌋` distances
+    each of multiplicity `≥ n + m`, yielding `n = O(maxRichDistances n)`. [EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard
+    — Short Egyptian Fractions, Separated Distances, Equidistribution of (3/2)^n, and Planar L_p Rogers-Shephard
+    (8 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of eight solved theorems across elementary
+    number theory, discrete geometry, uniform distribution modulo one, and planar convex geometry, matching
+    `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1)
+    Erdős #304 (`Erdos304.erdos_304.variants.upper_1985`, `upper_1950`): uniform Egyptian-fraction length bounds
+    on `N(b)` (`smallestCollectionTo b`), defined as the maximum over all numerators `1 ≤ a < b` of the minimum
+    number of distinct unit fractions `1/n` with integer denominators `n > 1` whose sum equals `a/b` — Vose''s
+    (1985) bound `N(b) ≪ √(log b)` and Erdős''s (1950) corollary `N(b) ≪ log b / log log b`, both holding for
+    all sufficiently large denominators `b` uniformly across all `1 ≤ a < b` (proved via explicit dyadic practical
+    numbers `2^(s^2 + s + 3) ∏_(j=1)^s (2^j + 1)` and two-phase greedy divisor representation); (2) Erdős #670
+    (`Erdos670.erdos_670.variants.dim_one`, `uniform_in_dim`): diameter bounds for finite sets `A ⊆ ℝ^d` whose
+    pairwise distances are 1-separated (`HasSeparatedDistances A`: for any two different unordered pairs `{a,
+    b} ≠ {c, e}` of distinct points in `A`, `|dist a b - dist c e| ≥ 1`, so no distance may repeat across distinct
+    pairs) — Erdős''s (1997) 1D bound proving that for every `ε > 0` and all sufficiently large `n`, every
+    such `n`-point set in `ℝ¹` has diameter `≥ (1 - ε) n²` (via integer sliding-window Cauchy–Schwarz), and
+    Ho''s (2026) refutation (`uniform_in_dim`) showing that no size cutoff `n₀(ε)` guarantees diameter `≥ (1
+    - ε) n²` simultaneously across all dimensions `d` (proved using Ruzsa''s cyclic Sidon set in `ZMod (p(p-1))`
+    with Fourier-projected half-circle indicator vectors achieving pairwise-separated diameter `< 0.97 n²`);
+    (3) Fractional parts and equidistribution of `(3/2)^n` (`Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow`,
+    `isAccumulationPoint_three_halves_pow_infinite`): Pollington (1979) / de Mathan (1980) existence of a transcendental
+    real `x` for which `x · (3/2)^n` is not equidistributed modulo one (proved directly via a nested-interval
+    Cantor set and short-interval visit frequency contradiction), and Vijayaraghavan''s (1940) theorem that
+    the fractional parts `{(3/2)^n}` have infinitely many accumulation points; and (4) Planar `L_p` Rogers–Shephard
+    (`Arxiv2607_03582.volume_lpSum_le`, `volume_lpSum_eq_of_isParallelogramAtOrigin`): Fradelizi–Manui–Meyer–Ndiaye
+    (2026, Corollary 29) proving that for every `p > 1` with conjugate exponent `q` (`1/p + 1/q = 1`) and every
+    compact centrally symmetric planar convex body `K` with nonempty interior containing the origin, the area
+    of the `L_p` sum of `K` with its reflection `-K` satisfies `vol(K +_p (-K)) ≤ (2 Γ(1 + 1/q)² / Γ(1 + 2/q)
+    + 2) vol(K)`, with equality attained for every nondegenerate parallelogram with a vertex at the origin
+    (proved via exact quarter `ℓ_q`-ball Beta-integral evaluation, planar zonotope angular cone covering, and
+    radial boundary approximation).'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -101,10 +114,12 @@ sources:
   - Paul Erdős
   type: paper
   location: Nederl. Akad. Wetensch. Proc. Ser. A 60 = Indag. Math. 19 (1957), 212-219
-  relationship: formalizes
+  relationship: independently-proves
   author_endorsement: not-contacted
-  note: Establishes transcendence of `∑ 1/2^(n_k)` under superpolynomial growth `limsup n_k / k^t = ∞`
-    for all `t ≥ 1` (`Erdos247.erdos_247.variants.strong_condition`).
+  note: Mathematical priority for transcendence of `∑ 1/2^(n_k)` under superpolynomial growth `limsup n_k /
+    k^t = ∞` for all `t ≥ 1` (`Erdos247.erdos_247.variants.strong_condition`). The 1957 paper was not reachable;
+    Lean reconstructs the positivity/Liouville argument independently (guided by the structural summary in
+    `plasma-ai/erdos`, with zero code reused).
 - title: On integers not of the form n - φ(n)
   authors:
   - Jerzy Browkin
@@ -127,10 +142,10 @@ sources:
   - Richard André-Jeannin
   type: paper
   location: Comptes Rendus de l'Académie des Sciences, Série I 308 (1989), 539-541
-  relationship: formalizes
+  relationship: independently-proves
   author_endorsement: not-contacted
-  note: Proves irrationality of ∑ 1/F_n (`Erdos267.erdos_267.variants.fibonacci_inverse_sum`); our Lean
-    proof uses a self-contained Padé-type linear-form construction in ℤ[φ].
+  note: Mathematical priority for irrationality of `∑ 1/F_n` (`Erdos267.erdos_267.variants.fibonacci_inverse_sum`).
+    The 1989 paper was not consulted; Lean supplies an independent Padé-type linear-form construction in `ℤ[φ]`.
 - title: On product representations of powers. I
   authors:
   - Paul Erdős
@@ -148,8 +163,8 @@ sources:
   location: Mathematische Annalen 109 (1934), 668-678
   relationship: independently-proves
   author_endorsement: n/a
-  note: 'Classical theorem (`Erdos244.erdos_244.variants.Romanoff`: positive lower density of `{p + C^k}`
-    for integer `C > 1`); the 1934 paper was not consulted and the Lean development reconstructs the classical
+  note: 'Classical theorem (`Erdos244.erdos_244.variants.Romanoff`: positive lower density of `{p + C^k}` for
+    integer `C > 1`); the 1934 paper was not consulted and the Lean development reconstructs the classical
     second-moment argument using the separately credited Selberg `Λ²` sieve adapted from `google-deepmind/formal-papers`.'
 - title: On sequences of integers
   authors:
@@ -164,7 +179,7 @@ sources:
   - D. H. J. Polymath
   type: paper
   location: Res. Math. Sci. 1 (2014), Art. 12 (arXiv:1407.4897)
-  relationship: builds-on
+  relationship: background
   author_endorsement: not-contacted
   note: Modern Selberg-sieve formulation for admissible tuples referenced alongside `Erdos1204.erdos_1204.variants.A_lower`.
 - title: Maximising line subgraphs of diameter at most t
@@ -177,8 +192,8 @@ sources:
   location: SIAM J. Discrete Math. 36 (2022), 939-950
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `h_one`, `upper` (Theorem 6), and `lower_large_t` (Proposition 5; derived in Lean from
-    the later asymptotic Moore-bound result `lower_liminf`), and poses the conjecture refuted in `ccjk_conjecture_false`
+  note: Proves `h_one`, `upper` (Theorem 6), and `lower_large_t` (Proposition 5; derived in Lean from the later
+    asymptotic Moore-bound result `lower_liminf`), and poses the conjecture refuted in `ccjk_conjecture_false`
     for Erdős Problem 934.
 - title: An improved bound for the strong clique index of graphs
   authors:
@@ -189,8 +204,8 @@ sources:
   location: arXiv:2607.02698 (2026)
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `Erdos934.erdos_934.variants.ccjk_conjecture_false` (Lemma 3.1, via odd graph `KG(7,3)`)
-    and `Erdos934.erdos_934.variants.kmp_liminf` (Theorem 1.11).
+  note: Proves `Erdos934.erdos_934.variants.ccjk_conjecture_false` (Lemma 3.1, via odd graph `KG(7,3)`) and
+    `Erdos934.erdos_934.variants.kmp_liminf` (Theorem 1.11).
 - title: Asymptotically attaining the Moore bound
   authors:
   - Wouter Cames van Batenburg
@@ -200,8 +215,7 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves the asymptotic Moore-bound lower bound `Erdos934.erdos_934.variants.lower_liminf` (Corollary
-    1.2) for Erdős Problem 934; Lean also deduces the earlier CCJK bound `lower_large_t` directly from
-    `lower_liminf`.
+    1.2) for Erdős Problem 934; Lean also deduces the earlier CCJK bound `lower_large_t` directly from `lower_liminf`.
 - title: On independent domination of regular graphs
   authors:
   - Eun-Kyung Cho
@@ -224,8 +238,8 @@ sources:
   location: J. Combin. Theory Ser. B 158 (2023), 341-352 (arXiv:2202.09594), Corollary 1.3
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves `Arxiv2107_00295.independentDominationEven` and `Arxiv2107_00295.independentDominationOdd`
-    (resolving Conjecture 1.6 of Cho–Choi–Park).
+  note: Proves `Arxiv2107_00295.independentDominationEven` and `Arxiv2107_00295.independentDominationOdd` (resolving
+    Conjecture 1.6 of Cho–Choi–Park).
 - title: On the sum ∑_{k=1}^x d(f(k))
   authors:
   - Paul Erdős
@@ -258,7 +272,9 @@ sources:
   location: Mat. Lapok 1 (1950), 192-210
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves the `O(log b / log log b)` upper bound on minimal Egyptian-fraction length (`Erdos304.erdos_304.variants.upper_1950`).
+  note: Proves that for all sufficiently large denominators `b`, `N(b) ≪ log b / log log b` (`Erdos304.erdos_304.variants.upper_1950`),
+    where `N(b)` is the maximum over `1 ≤ a < b` of the minimum number of distinct unit fractions with denominators
+    `> 1` summing to `a/b`.
 - title: Egyptian fractions
   authors:
   - Michael D. Vose
@@ -266,7 +282,9 @@ sources:
   location: Bull. London Math. Soc. 17 (1985), 21-24
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Proves the `O(√(log b))` upper bound on minimal Egyptian-fraction length (`Erdos304.erdos_304.variants.upper_1985`).
+  note: Proves that for all sufficiently large denominators `b`, `N(b) ≪ √(log b)` (`Erdos304.erdos_304.variants.upper_1985`),
+    where `N(b)` is the maximum over `1 ≤ a < b` of the minimum number of distinct unit fractions with denominators
+    `> 1` summing to `a/b`.
 - title: Some unsolved problems
   authors:
   - Paul Erdős
@@ -274,8 +292,8 @@ sources:
   location: Combinatorics, Geometry and Probability, Cambridge Univ. Press (1997), 1-10
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Poses Erdős Problem 670 and records the 1-dimensional separated-distance diameter lower bound
-    (`Erdos670.erdos_670.variants.dim_one`).
+  note: Poses Erdős Problem 670 and records the 1D diameter lower bound `≥ (1 - ε) n²` for finite sets in `ℝ¹`
+    whose distances across any two distinct unordered point pairs differ by at least `1` (`Erdos670.erdos_670.variants.dim_one`).
 - title: Erdős's diameter conjecture for separated distances fails in high dimensions
   authors:
   - B. S. Ho
@@ -283,7 +301,8 @@ sources:
   location: arXiv:2604.15305 (2026)
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Refutes the dimension-uniform separated-distance diameter conjecture (`Erdos670.erdos_670.variants.uniform_in_dim`).
+  note: Refutes the existence of a dimension-uniform size cutoff `n₀(ε)` guaranteeing diameter `≥ (1 - ε) n²`
+    across all dimensions `d` for sets with pairwise 1-separated distances (`Erdos670.erdos_670.variants.uniform_in_dim`).
 - title: Uniform Distribution of Sequences
   authors:
   - Lauwerens Kuipers
@@ -338,8 +357,7 @@ related_formalizations:
   note: Reproduces `Erdos247.erdos_247.variants.strong_condition` verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/418.lean
   relationship: builds-on
-  note: Reproduces `Nat.IsUntouchable`, `Set.partialDensity`, `Set.lowerDensity`, `soln`, and `sigma`
-    verbatim.
+  note: Reproduces `Nat.IsUntouchable`, `Set.partialDensity`, `Set.lowerDensity`, `soln`, and `sigma` verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/267.lean
   relationship: builds-on
   note: Reproduces `Erdos267.erdos_267.variants.fibonacci_inverse_sum` verbatim.
@@ -351,8 +369,8 @@ related_formalizations:
   note: Reproduces `Erdos244.erdos_244.variants.Romanoff` verbatim.
 - id: https://github.com/google-deepmind/formal-papers/tree/642cfe61/PaperLib/NumberTheory/Sieve
   relationship: adapts
-  note: Part A of `Erdos244RomanoffFC` (~880 lines of generic Selberg Λ² upper-bound sieve lemmas on top
-    of Mathlib's `BoundingSieve`) is adapted under Apache-2.0 from `google-deepmind/formal-papers` @ `642cfe61`
+  note: Part A of `Erdos244RomanoffFC` (~880 lines of generic Selberg Λ² upper-bound sieve lemmas on top of
+    Mathlib's `BoundingSieve`) is adapted under Apache-2.0 from `google-deepmind/formal-papers` @ `642cfe61`
     (`PaperLib/NumberTheory/Sieve/{Defs,Basic,LinearFormSieve}.lean`); the second-moment Romanoff argument,
     order-sum convergence, and density lower bound are our own.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1204.lean
@@ -363,15 +381,15 @@ related_formalizations:
   note: Reproduces `Erdos934.HasFarEdges`, `Erdos934.h`, and six solved variants verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean
   relationship: builds-on
-  note: Reproduces `SimpleGraph.IsDominating`, `IsNIndepDominatingSet`, `indepDominationNumber`, and both
-    max-degree bounds verbatim.
+  note: Reproduces `SimpleGraph.IsDominating`, `IsNIndepDominatingSet`, `indepDominationNumber`, and both max-degree
+    bounds verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/975.lean
   relationship: builds-on
   note: Reproduces `Erdos975.Erdos975Sum` and both `X^2 + 1` asymptotic theorems verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/756.lean
   relationship: builds-on
-  note: Reproduces `distanceSet`, `distanceMultiplicity`, `richDistances`, `maxRichDistances`, and both
-    solved theorems verbatim.
+  note: Reproduces `distanceSet`, `distanceMultiplicity`, `richDistances`, `maxRichDistances`, and both solved
+    theorems verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/304.lean
   relationship: builds-on
   note: Reproduces `unitFractionExpressible`, `smallestCollection`, `smallestCollectionTo`, and both unlinked
@@ -381,20 +399,20 @@ related_formalizations:
   note: Reproduces `HasSeparatedDistances`, `dim_one`, and `uniform_in_dim` verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean
   relationship: builds-on
-  note: Reproduces `IsEquidistributed`, `IsEquidistributedModuloOne`, `IsAccumulationPoint`, and both
-    solved `(3/2)^n` theorems verbatim.
+  note: Reproduces `IsEquidistributed`, `IsEquidistributedModuloOne`, `IsAccumulationPoint`, and both solved
+    `(3/2)^n` theorems verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean
   relationship: builds-on
   note: Reproduces `supportFunction`, `lpSum`, `HasCentreOfSymmetry`, `rsConstant`, `IsParallelogramAtOrigin`,
     and both Corollary 29 theorems verbatim.
 - id: https://github.com/laughingbear/erdos-1204-lean
   relationship: independent
-  note: Prior Apache-2.0 Lean formalization proving `A_upper` and `B_upper` from `PrimeNumberTheoremAnd`;
-    not used here (this bundle proves `Erdos1204.erdos_1204.variants.A_lower` unconditionally from Mathlib).
+  note: Prior Apache-2.0 Lean formalization proving `A_upper` and `B_upper` from `PrimeNumberTheoremAnd`; not
+    used here (this bundle proves `Erdos1204.erdos_1204.variants.A_lower` unconditionally from Mathlib).
 formalization:
   scope: Complete, sorry-free Lean 4.35.0 proofs of all 27 compared theorems across 14 `FormalConjecturesProofs`
-    modules (via 3 sub-bundles), using only Mathlib and standard axioms (`propext`, `Classical.choice`,
-    `Quot.sound`) with zero `native_decide`. See also `Palomar/AnalyticSieveDominationAndGeometryI/README.md`.
+    modules (via 3 sub-bundles), using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`)
+    with zero `native_decide`. See also `Palomar/AnalyticSieveDominationAndGeometryI/README.md`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -404,19 +422,18 @@ automation:
     models:
     - Gemini
     framework: Antigravity parallel Lean 4 proving workflow
-    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
-      for sub-bundle(s): `Palomar/FarEdgesDominationQuadraticDivisorsAndRichDistances/formalization.yaml`,
-      `Palomar/EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard/formalization.yaml`.'
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction for
+      sub-bundle(s): `Palomar/FarEdgesDominationQuadraticDivisorsAndRichDistances/formalization.yaml`, `Palomar/EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard/formalization.yaml`.'
   - method: agent
     models:
     - Claude Opus
     - Gemini
     framework: Antigravity & Claude Code multi-agent Lean 4 workflow
-    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
-      for sub-bundle(s): `Palomar/AnalyticAndSieveNT/formalization.yaml`.'
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction for
+      sub-bundle(s): `Palomar/AnalyticAndSieveNT/formalization.yaml`.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean
-    4 proof authoring per the pinned sub-bundle workflow accounts (`Palomar/AnalyticAndSieveNT/formalization.yaml`,
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean 4 proof
+    authoring per the pinned sub-bundle workflow accounts (`Palomar/AnalyticAndSieveNT/formalization.yaml`,
     `Palomar/FarEdgesDominationQuadraticDivisorsAndRichDistances/formalization.yaml`, `Palomar/EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard/formalization.yaml`).
     Separately, mechanical verification was performed via Lean 4.35.0 compilation, recursive kernel `ConstantInfo`
     comparison between `Palomar.AnalyticSieveDominationAndGeometryI.Challenge` and `Palomar.AnalyticSieveDominationAndGeometryI.Solution`,
@@ -427,10 +444,10 @@ review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: All 27 theorems compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, and
-    0 warnings in Solution; locally checked that theorem types, universe parameters, and auxiliary definition/inductive
-    declarations match between Challenge and Solution, and separately verified `#print axioms` strictly
-    within `[propext, Classical.choice, Quot.sound]`.
+  notes: All 27 theorems compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, and 0 warnings
+    in Solution; locally checked that theorem types, universe parameters, and auxiliary definition/inductive
+    declarations match between Challenge and Solution, and separately verified `#print axioms` strictly within
+    `[propext, Classical.choice, Quot.sound]`.
 alignment:
   namespace: ''
   statements:
@@ -444,8 +461,8 @@ alignment:
     module: FormalConjecturesProofs.Erdos418CototientFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/418.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Erdős (1973): untouchable numbers have strictly positive lower asymptotic density (with ≥
-      1/560 proved internally; Erdős #418)'
+  - source: 'Erdős (1973): untouchable numbers have strictly positive lower asymptotic density (with ≥ 1/560
+      proved internally; Erdős #418)'
     lean: Erdos418.erdos_418.variants.sigma
     module: FormalConjecturesProofs.Erdos418CototientFC
     status: proved
@@ -470,34 +487,37 @@ alignment:
     module: FormalConjecturesProofs.Erdos1204CoveringFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1204.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
-  - source: 'Star-graph exact value h_1(d) = d + 1 for d != 2 (Erdős #934)'
+  - source: 'Star-graph exact value h_1(d) = d + 1 for all d ≠ 2, where h_t(d) is the least edge count forcing
+      two edges in every finite graph of max degree ≤ d whose endpoints are all at distance ≥ t (Erdős #934)'
     lean: Erdos934.erdos_934.variants.h_one
     module: FormalConjecturesProofs.Erdos934FarEdgesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'CCJK (2022, Thm. 6): 2 h_t(d) <= 3 d^t + 2 (Erdős #934)'
+  - source: 'CCJK (2022, Thm. 6): 2 h_t(d) ≤ 3 d^t + 2 for all t ≥ 1 and all d : ℕ (Erdős #934)'
     lean: Erdos934.erdos_934.variants.upper
     module: FormalConjecturesProofs.Erdos934FarEdgesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'KMP (2026, Lem. 3.1): Odd graph KG(7,3) refutes CCJK conjecture (Erdős #934)'
+  - source: 'KMP (2026, Lem. 3.1): Odd graph KG(7,3) refutes the CCJK conjecture inequality ∀ d : ℕ, h_3(d)
+      + d² ≤ d³ + d + 2 (Erdős #934)'
     lean: Erdos934.erdos_934.variants.ccjk_conjecture_false
     module: FormalConjecturesProofs.Erdos934FarEdgesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'KMP (2026, Thm. 1.11): liminf h_3(d)/d^3 >= 253/225 via Witt octad & polarity graphs (Erdős
-      #934)'
+  - source: 'KMP (2026, Thm. 1.11): for every ε > 0 and all sufficiently large d, h_3(d) ≥ (253/225 - ε) d³
+      via Witt octad & polarity graphs (Erdős #934)'
     lean: Erdos934.erdos_934.variants.kmp_liminf
     module: FormalConjecturesProofs.Erdos934FarEdgesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'CvBK (2026, Cor. 1.2): liminf h_t(d)/d^t >= 1 for all t >= 2 (Erdős #934)'
+  - source: 'CvBK (2026, Cor. 1.2): for every t ≥ 2, every ε > 0, and all sufficiently large d, h_t(d) ≥ (1
+      - ε) d^t (Erdős #934)'
     lean: Erdos934.erdos_934.variants.lower_liminf
     module: FormalConjecturesProofs.Erdos934FarEdgesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/934.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'CCJK (2022, Prop. 5): h_t(d) ≥ (629/1000)^t d^t infinitely often for large t (derived in
-      Lean from CvBK26 `lower_liminf`; Erdős #934)'
+  - source: 'CCJK (2022, Prop. 5): ∃ t₀, ∀ t ≥ t₀, h_t(d) ≥ (629/1000)^t d^t for infinitely many d (derived
+      in Lean from CvBK26 `lower_liminf`; Erdős #934)'
     lean: Erdos934.erdos_934.variants.lower_large_t
     module: FormalConjecturesProofs.Erdos934FarEdgesFC
     status: proved
@@ -533,39 +553,43 @@ alignment:
     module: FormalConjecturesProofs.Erdos756RichDistancesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/756.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Erdős (1950): N(b) << log b / log log b (Erdős #304)'
+  - source: 'Erdős (1950): for all sufficiently large b, N(b) ≪ log b / log log b, where N(b) is the maximum
+      over 1 ≤ a < b of the minimum number of distinct unit fractions with denominators > 1 summing to a/b
+      (Erdős #304)'
     lean: Erdos304.erdos_304.variants.upper_1950
     module: FormalConjecturesProofs.Erdos304EgyptianFractionsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/304.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Vose (1985): N(b) << sqrt(log b) (Erdős #304)'
+  - source: 'Vose (1985): for all sufficiently large b, N(b) ≪ √(log b), where N(b) is the maximum over 1 ≤
+      a < b of the minimum number of distinct unit fractions with denominators > 1 summing to a/b (Erdős #304)'
     lean: Erdos304.erdos_304.variants.upper_1985
     module: FormalConjecturesProofs.Erdos304EgyptianFractionsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/304.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Erdős (1997): 1D separated-distance diameter >= (1 - eps) n^2 (Erdős #670)'
+  - source: 'Erdős (1997): for every ε > 0 and all sufficiently large n, every n-point set in ℝ¹ whose distances
+      across distinct unordered point pairs differ by ≥ 1 has diameter ≥ (1 - ε) n² (Erdős #670)'
     lean: Erdos670.erdos_670.variants.dim_one
     module: FormalConjecturesProofs.Erdos670SeparatedDistancesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/670.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Ho (2026): separated-distance bound fails uniformly in dimension d (Erdős #670)'
+  - source: 'Ho (2026): refutes a dimension-uniform cutoff n₀(ε) guaranteeing diameter ≥ (1 - ε) n² across
+      all dimensions d for n-point sets whose distances across distinct unordered point pairs differ by ≥ 1
+      (Erdős #670)'
     lean: Erdos670.erdos_670.variants.uniform_in_dim
     module: FormalConjecturesProofs.Erdos670SeparatedDistancesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/670.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Pollington (1979) / de Mathan (1980): transcendental x with x*(3/2)^n not equidistributed
-      mod 1'
+  - source: 'Pollington (1979) / de Mathan (1980): transcendental x with x*(3/2)^n not equidistributed mod
+      1'
     lean: Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow
     module: FormalConjecturesProofs.EquidistributionThreeHalvesPowFC
     status: proved
-    note: Exact match to `FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean`
-      @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+    note: Exact match to `FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
   - source: 'Vijayaraghavan (1940): the fractional parts {(3/2)^n} have infinitely many accumulation points'
     lean: Equidistribution.isAccumulationPoint_three_halves_pow_infinite
     module: FormalConjecturesProofs.EquidistributionThreeHalvesPowFC
     status: proved
-    note: Exact match to `FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean`
-      @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
+    note: Exact match to `FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
   - source: 'Fradelizi–Manui–Meyer–Ndiaye (2026, Cor. 29): for p > 1, 1/p + 1/q = 1, and compact centrally
       symmetric planar convex body K with 0 ∈ K and nonempty interior, vol(K +_p (-K)) ≤ (2 Γ(1+1/q)²/Γ(1+2/q)
       + 2) vol(K)'
@@ -573,8 +597,8 @@ alignment:
     module: FormalConjecturesProofs.LpRogersShephardFC
     status: proved
     note: Exact match to `FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Fradelizi–Manui–Meyer–Ndiaye (2026, Cor. 29): equality in the planar L_p Rogers–Shephard
-      inequality for every nondegenerate parallelogram with a vertex at the origin'
+  - source: 'Fradelizi–Manui–Meyer–Ndiaye (2026, Cor. 29): equality in the planar L_p Rogers–Shephard inequality
+      for every nondegenerate parallelogram with a vertex at the origin'
     lean: Arxiv2607_03582.volume_lpSum_eq_of_isParallelogramAtOrigin
     module: FormalConjecturesProofs.LpRogersShephardFC
     status: proved

@@ -2,82 +2,81 @@
 version: v0.4
 project:
   name: Zero-Sum Sequences, Sidon Bases, Power Residues, and Minimally Tough Graphs
-  description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 28 checked statements from
-    `google-deepmind/formal-conjectures` across 3 thematic sub-bundles (SidonSubsetsSmallBasesTotientsAndPowerResidues,
-    MinimallyToughGraphsCameronErdosAndChungGraham, NumberTheoryZeroSumsAndGroups). The umbrella module
-    `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Challenge` imports Mathlib and states all 28 compared
-    theorems directly, while `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Solution` re-exports the 3
-    sub-bundle Solution modules. All compared theorems are proved using only Mathlib and standard axioms
-    (`propext`, `Classical.choice`, `Quot.sound`), with their exact hypotheses (including the largest-prime-factor
+  description: 'Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 28 checked statements from `google-deepmind/formal-conjectures`
+    across 3 thematic sub-bundles (SidonSubsetsSmallBasesTotientsAndPowerResidues, MinimallyToughGraphsCameronErdosAndChungGraham,
+    NumberTheoryZeroSumsAndGroups). The umbrella module `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Challenge`
+    imports Mathlib and states all 28 compared theorems directly, while `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Solution`
+    re-exports the 3 sub-bundle Solution modules. All compared theorems are proved using only Mathlib and standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`), with their exact hypotheses (including the largest-prime-factor
     assumptions in `Erdos373`) fixed in `Challenge.lean` and summarized in the README and alignment entries.
     Per-sub-bundle plain-language summaries: [SidonSubsetsSmallBasesTotientsAndPowerResidues — Sidon Subsets,
     Small Additive Bases, Euler Totient Inequalities, and Consecutive Power Residues (11 theorems)] Standalone
-    Lean 4 / Mathlib clean-room formalizations of eleven solved theorems across additive combinatorics,
-    arithmetic functions, and algebraic number theory, matching `google-deepmind/formal-conjectures` at
-    commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #772 (`Erdos772.erdos_772.variants.alon_erdos`,
-    `upper_bound`): bounds on `H_k(n)`, the largest Sidon-subset size guaranteed in every `n`-element
-    set `A ⊆ ℕ` whose every sum has at most `k` ordered representations `(a, b) ∈ A × A` (capped at `n`)
-    — Alon–Erdős''s (1985) `H_k(n) ≫_k n^(2/3)` for all `k ≥ 1` (via the 3-uniform hypergraph / independent-set
-    method) and Erdős''s (1984) `H_k(n) ≪ n^(2/3)` for all `k ≥ 4`; (2) Erdős #806 (`Erdos806.erdos_806.variants.alon_bukh_sudakov`,
-    `erdos_newman`): for sufficiently large `n` and subsets `A ⊆ {1, …, n}` with `|A| ≤ √n`, Alon–Bukh–Sudakov''s
-    (2009) upper bound showing every such `A` admits a finite integer basis `B ⊆ ℤ` with `A ⊆ B + B` and
-    `|B| ≤ C (log log n / log n) √n`, matched by Erdős–Newman''s (1977) worst-case lower bound supplying
-    some `A ⊆ {1, …, n}` (`c √n ≤ |A| ≤ √n`) for which every finite integer set `B ⊆ ℤ` with `A ⊆ B +
-    B` satisfies `|B| ≥ c (log log n / log n) √n`; (3) Erdős #1064 (`Erdos1064.erdos_1064`, `erdos_1064.variants.general_function`):
-    Luca–Pomerance''s (2002) density-1 proof that `φ(n) > φ(n - φ(n)) + f(n)` for every `f(n) = o(n)`;
-    and (4) Erdős #436 (`Erdos436.erdos_436.parts.i`, `two_two`, `three_two`, `even_three`, `ge_four`):
-    bounds on `Λ(k, m)`, defined as the `limsup` over primes `p` of the least positive start `r ≥ 1` of
-    a run of `m` consecutive nonzero `k`-th power residues modulo `p` (with `∞` assigned when a prime
-    has no such run) — Hildebrand''s (1991) finiteness `Λ(k, 2) < ∞` for all `k ≥ 2`, Lehmer–Lehmer''s
-    (1962) `Λ(2, 2) = 9` and `Λ(k, 3) = ∞` for even `k ≥ 2`, Dunton''s (1965) `Λ(3, 2) = 77`, and Graham''s
-    (1964) `Λ(k, l) = ∞` for `k ≥ 2, l ≥ 4`, proved via Bauer''s theorem (Dedekind zeta residue) and Kummer–Bauer
-    power residue characters. [MinimallyToughGraphsCameronErdosAndChungGraham — Minimally Tough Graphs,
-    the Cameron-Erdős Conjecture, and Chung-Graham Sequence Irregularities (6 theorems)] Standalone Lean
-    4 / Mathlib clean-room formalizations of six solved theorems across graph toughness, additive combinatorics,
-    and irregularities of distribution of real sequences, matching `google-deepmind/formal-conjectures`
+    Lean 4 / Mathlib clean-room formalizations of eleven solved theorems across additive combinatorics, arithmetic
+    functions, and algebraic number theory, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim: (1) Erdős #772 (`Erdos772.erdos_772.variants.alon_erdos`, `upper_bound`): bounds on `H_k(n)`,
+    the largest Sidon-subset size guaranteed in every `n`-element set `A ⊆ ℕ` whose every sum has at most `k`
+    ordered representations `(a, b) ∈ A × A` (capped at `n`) — Alon–Erdős''s (1985) `H_k(n) ≫_k n^(2/3)` for
+    all `k ≥ 1` (via the 3-uniform hypergraph / independent-set method) and Erdős''s (1984) `H_k(n) ≪ n^(2/3)`
+    for all `k ≥ 4`; (2) Erdős #806 (`Erdos806.erdos_806.variants.alon_bukh_sudakov`, `erdos_newman`): for
+    sufficiently large `n` and subsets `A ⊆ {1, …, n}` with `|A| ≤ √n`, Alon–Bukh–Sudakov''s (2009) upper bound
+    showing every such `A` admits a finite integer basis `B ⊆ ℤ` with `A ⊆ B + B` and `|B| ≤ C (log log n /
+    log n) √n`, matched by Erdős–Newman''s (1977) worst-case lower bound supplying some `A ⊆ {1, …, n}` (`c
+    √n ≤ |A| ≤ √n`) for which every finite integer set `B ⊆ ℤ` with `A ⊆ B + B` satisfies `|B| ≥ c (log log
+    n / log n) √n`; (3) Erdős #1064 (`Erdos1064.erdos_1064`, `erdos_1064.variants.general_function`): Luca–Pomerance''s
+    (2002) density-1 proof that `φ(n) > φ(n - φ(n)) + f(n)` for every `f(n) = o(n)`; and (4) Erdős #436 (`Erdos436.erdos_436.parts.i`,
+    `two_two`, `three_two`, `even_three`, `ge_four`): bounds on `Λ(k, m)`, defined as the `limsup` over primes
+    `p` of the least positive start `r ≥ 1` of a run of `m` consecutive nonzero `k`-th power residues modulo
+    `p` (with `∞` assigned when a prime has no such run) — Hildebrand''s (1991) finiteness `Λ(k, 2) < ∞` for
+    all `k ≥ 2`, Lehmer–Lehmer''s (1962) `Λ(2, 2) = 9` and `Λ(k, 3) = ∞` for even `k ≥ 2`, Dunton''s (1965)
+    `Λ(3, 2) = 77`, and Graham''s (1964) `Λ(k, l) = ∞` for `k ≥ 2, l ≥ 4`, proved via Bauer''s theorem (Dedekind
+    zeta residue) and Kummer–Bauer power residue characters. [MinimallyToughGraphsCameronErdosAndChungGraham
+    — Minimally Tough Graphs, the Cameron-Erdős Conjecture, and Chung-Graham Sequence Irregularities (6 theorems)]
+    Standalone Lean 4 / Mathlib clean-room formalizations of six solved theorems across graph toughness, additive
+    combinatorics, and irregularities of distribution of real sequences, matching `google-deepmind/formal-conjectures`
     at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) MathOverflow #210811 (`Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga`,
-    `generalized_kriesell_conjecture_false`): Katona–Soltész–Varga (2018, Thm. 1.7) showing every finite
-    minimally 1-tough graph has a vertex of degree `≤ n/3 + 1` (including a clean-room proof of Ore''s
-    Hamiltonian-connectedness theorem), and Zheng–Sun''s (2024) refutation of the generalized Kriesell
-    conjecture (which asserts every finite minimally `t`-tough graph for `t > 0` has a vertex of degree
-    `⌈2t⌉`) via the 10-vertex 4-regular minimally `4/3`-tough blow-up `C_5[bar K_2]`, for which `⌈2 ·
-    4/3⌉ = 3` would require a vertex of degree 3; (2) Erdős #748 (`Erdos748.erdos_748.variants.green_sapozhenko`,
-    `asymptotic`): complete elementary proof of the Cameron–Erdős conjecture `f(n) ≪ 2^(n/2)` and the
-    stronger parity asymptotics `f(2m)/2^m → c_0 > 0`, `f(2m+1)/2^((2m+1)/2) → c_1 > 0` via Freiman difference-set
-    diameter bounds, Schur arithmetic removal (from Mathlib''s triangle removal lemma), 1-round hypergraph
-    containers, geometric near-half tail decay, and exact profile bijections; and (3) Erdős #480 (`Erdos480.erdos_480.variants.chung_graham`,
-    `chung_graham_best_possible`): Chung–Graham''s (1981/1984) sharp constant `1 / (1 + ∑_(k ≥ 1) 1 /
-    F_(2k))` for `inf_n liminf_m n |x_(m+n) - x_m|` over sequences `x : ℕ → ℝ` taking values in `[0, 1]`
-    (both the universal upper bound for all `[0, 1]`-valued sequences and its optimality), proved via
-    Cassini-identity Fibonacci-block span induction and the even-Fibonacci digit expansion with Galois
-    norm / Pell descent in `ℤ[φ]`. [NumberTheoryZeroSumsAndGroups — Quasirandom SL2(Fp), Convex Primes,
-    Squarefree Gaps, Graham Zero-Sums, Unique Sums, Factorial Products, and Irrationality Sequences (11
-    theorems)] Standalone Lean 4 / Mathlib formalizations of eleven solved theorems across quasirandom
-    finite groups, elementary and additive number theory, zero-sum combinatorics, and irrationality sequences,
-    matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
-    verbatim: (1) Green #5: Gowers''s (2008) product-free subset upper bound `|S| ≤ C · |SL₂(𝔽_p)|^(8/9)`
-    with explicit uniform constant `C = 2` across all primes `p` (`Green5.green_5.variants.gowers_sl_two`),
-    proved via the Frobenius quasirandomness inequality on Cayley bipartite graphs and Schur-lemma character
-    bounds on `SL₂(𝔽_p)`; (2) Erdős #455: Richter''s (1976) convex-prime-sequence bound `liminf q_n /
-    n² > 0.352` (`Erdos455.erdos_455.variants.liminf`), proved via explicit 2/3/5/7-residue block counting
-    yielding `liminf q_n / n² ≥ 43/100`; (3) Erdős #489 & #145: Erdős''s (1951) existence of the `α`-th
-    moment limit `lim (1/x) ∑_{s_n ≤ x} (s_{n+1} - s_n)^α` for all `α ∈ [0, 2]` (`Erdos145.erdos_145.variants.le_two`)
-    and the squared-gap limit for squarefree numbers (`Erdos489.erdos_489.variants.squarefree`), proved
-    via CRT pattern densities, tail-prime sieve bounds, and dominated convergence; (4) Erdős #541 (Graham''s
-    zero-sum conjecture): if all nonempty zero-sum subsequences of a length-`p` sequence in `ℤ/pℤ` have
-    the same length, then the sequence takes at most two distinct values — proved unconditionally for
-    all moduli `p : ℕ` (including all positive moduli; Gao–Hamidoune–Wang 2010, `Erdos541.erdos_541.variants.general_moduli`)
-    and for all sufficiently large prime moduli `p` (Erdős–Szemerédi 1976, `Erdos541.erdos_541.variants.large_primes`);
-    (5) Green #27: Straus''s (1976) Hadamard-determinant lower bound `log p ≪ m(p)` (`Green27.green_27.variants.previous_lower`,
-    with explicit constant `log 3`) and Bedert''s (2023) 3-representation grid upper bound `m(p) ≪ √p`
-    (`Green27.green_27.variants.previous_upper`, with explicit constant 6); (6) Erdős #373: Erdős''s (1976)
-    conditional finiteness of nontrivial factorial-product solutions `n! = a₁! ⋯ a_k!` with `n - 1 > a₁
-    ≥ a₂ ≥ ⋯ ≥ a_k ≥ 2` assuming `P(n(n-1)) > 4 log n` eventually (`Erdos373.erdos_373.variants.of_lower_bound`)
-    or `P(n(n+1))/log n → ∞` (`Erdos373.erdos_373.variants.of_limit`), proved via Legendre''s formula,
-    Stirling/factorial bounds, and Bertrand''s postulate; and (7) Erdős #263 (part ii): refutation of
-    the conjecture of Erdős–Graham (1980) that every strictly increasing irrationality sequence satisfies
-    `a_n^(1/n) → ∞` (`Erdos263.erdos_263.parts.ii`), formalizing Liam Price''s explicit block-constructed
-    strictly increasing irrationality sequence with `liminf a_n^(1/n) ≤ 2`.'
+    `generalized_kriesell_conjecture_false`): Katona–Soltész–Varga (2018, Thm. 1.7) showing every finite minimally
+    1-tough graph has a vertex of degree `≤ n/3 + 1` (including a clean-room proof of Ore''s Hamiltonian-connectedness
+    theorem), and Zheng–Sun''s (2024) refutation of the generalized Kriesell conjecture (which asserts every
+    finite minimally `t`-tough graph for `t > 0` has a vertex of degree `⌈2t⌉`) via the 10-vertex 4-regular
+    minimally `4/3`-tough blow-up `C_5[bar K_2]`, for which `⌈2 · 4/3⌉ = 3` would require a vertex of degree
+    3; (2) Erdős #748 (`Erdos748.erdos_748.variants.green_sapozhenko`, `asymptotic`): complete elementary proof
+    of the Cameron–Erdős conjecture `f(n) ≪ 2^(n/2)` and the stronger parity asymptotics `f(2m)/2^m → c_0 >
+    0`, `f(2m+1)/2^((2m+1)/2) → c_1 > 0` via Freiman difference-set diameter bounds, Schur arithmetic removal
+    (from Mathlib''s triangle removal lemma), 1-round hypergraph containers, geometric near-half tail decay,
+    and exact profile bijections; and (3) Erdős #480 (`Erdos480.erdos_480.variants.chung_graham`, `chung_graham_best_possible`):
+    Chung–Graham''s (1981/1984) sharp constant `1 / (1 + ∑_(k ≥ 1) 1 / F_(2k))` for `inf_n liminf_m n |x_(m+n)
+    - x_m|` over sequences `x : ℕ → ℝ` taking values in `[0, 1]` (both the universal upper bound for all `[0,
+    1]`-valued sequences and its optimality), proved via Cassini-identity Fibonacci-block span induction and
+    the even-Fibonacci digit expansion with Galois norm / Pell descent in `ℤ[φ]`. [NumberTheoryZeroSumsAndGroups
+    — Quasirandom SL2(Fp), Convex Primes, Squarefree Gaps, Graham Zero-Sums, Unique Sums, Factorial Products,
+    and Irrationality Sequences (11 theorems)] Standalone Lean 4 / Mathlib formalizations of eleven solved
+    theorems across quasirandom finite groups, elementary and additive number theory, zero-sum combinatorics,
+    and irrationality sequences, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e`
+    verbatim: (1) Green #5: Gowers''s (2008) product-free subset upper bound `|S| ≤ C · |SL₂(𝔽_p)|^(8/9)` with
+    explicit uniform constant `C = 2` across all primes `p` (`Green5.green_5.variants.gowers_sl_two`), proved
+    via the Frobenius quasirandomness inequality on Cayley bipartite graphs and Schur-lemma character bounds
+    on `SL₂(𝔽_p)`; (2) Erdős #455: Richter''s (1976) convex-prime-sequence bound `liminf q_n / n² > 0.352`
+    (`Erdos455.erdos_455.variants.liminf`), proved via explicit 2/3/5/7-residue block counting yielding `liminf
+    q_n / n² ≥ 43/100`; (3) Erdős #489 & #145: Erdős''s (1951) existence of the `α`-th moment limit `lim (1/x)
+    ∑_{s_n ≤ x} (s_{n+1} - s_n)^α` for all `α ∈ [0, 2]` (`Erdos145.erdos_145.variants.le_two`) and the squared-gap
+    limit for squarefree numbers (`Erdos489.erdos_489.variants.squarefree`), proved via CRT pattern densities,
+    tail-prime sieve bounds, and dominated convergence; (4) Erdős #541 (Graham''s zero-sum conjecture): if
+    all nonempty zero-sum subsequences of a length-`p` sequence in `ℤ/pℤ` have the same length, then the sequence
+    takes at most two distinct values — proved unconditionally for all moduli `p : ℕ` (including all positive
+    moduli; Gao–Hamidoune–Wang 2010, `Erdos541.erdos_541.variants.general_moduli`) and for all sufficiently
+    large prime moduli `p` (Erdős–Szemerédi 1976, `Erdos541.erdos_541.variants.large_primes`); (5) Green #27:
+    Straus''s (1976) Hadamard-determinant lower bound `log p ≪ m(p)` (`Green27.green_27.variants.previous_lower`,
+    with explicit constant `log 3`) and Bedert''s (2023) 3-representation grid upper bound `m(p) ≪ √p` (`Green27.green_27.variants.previous_upper`,
+    with explicit constant 6); (6) Erdős #373: Erdős''s (1976) conditional finiteness of nontrivial factorial-product
+    solutions `n! = a₁! ⋯ a_k!` with `n - 1 > a₁ ≥ a₂ ≥ ⋯ ≥ a_k ≥ 2` assuming `P(n(n-1)) > 4 log n` eventually
+    (`Erdos373.erdos_373.variants.of_lower_bound`) or `P(n(n+1))/log n → ∞` (`Erdos373.erdos_373.variants.of_limit`),
+    proved via Legendre''s formula, Stirling/factorial bounds, and Bertrand''s postulate; and (7) Erdős #263
+    (part ii): refutation of the conjecture of Erdős–Graham (1980) that every strictly increasing irrationality
+    sequence satisfies `a_n^(1/n) → ∞` (`Erdos263.erdos_263.parts.ii`); Liam Price gave a counterexample with
+    `liminf a_n^(1/n) = 1`, while the submitted Lean proof (`Erdos263IrrationalitySeqFC`) constructs a simpler
+    blockwise dyadic sequence `a_n = 2^{E_k} + (n - N_k)` (whose `n`-th roots remain eventually bounded away
+    from `1` yet satisfy `a_n^(1/n) ≤ 2` at the ends of arbitrarily late blocks, directly refuting divergence
+    to `∞`).'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -212,8 +211,8 @@ sources:
   location: Dokl. Akad. Nauk 393 (2003), no. 6, 749-752
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Independent proof of the Cameron–Erdős conjecture (`Erdos748.erdos_748.variants.green_sapozhenko`
-    and `asymptotic`).
+  note: Independent proof of the Cameron–Erdős conjecture (`Erdos748.erdos_748.variants.green_sapozhenko` and
+    `asymptotic`).
 - title: On irregularities of distribution of real sequences
   authors:
   - F. R. K. Chung
@@ -233,14 +232,14 @@ sources:
     181-222
   relationship: formalizes
   author_endorsement: not-contacted
-  note: Full proof of the Chung–Graham bounds formalized in `Erdos480.erdos_480.variants.chung_graham`
-    and `chung_graham_best_possible`.
+  note: Full proof of the Chung–Graham bounds formalized in `Erdos480.erdos_480.variants.chung_graham` and
+    `chung_graham_best_possible`.
 - title: Quasirandom groups
   authors:
   - William Timothy Gowers
   type: paper
-  location: Combin. Probab. Comput. 17 (2008), no. 3, 363-387; also B. Green, 100 Open Problems (2024),
-    Problem 5
+  location: Combin. Probab. Comput. 17 (2008), no. 3, 363-387; also B. Green, 100 Open Problems (2024), Problem
+    5
   relationship: formalizes
   author_endorsement: not-contacted
   note: Proves the O(n^(8/9)) upper bound on product-free subsets of SL₂(𝔽_p) (`Green5.green_5.variants.gowers_sl_two`).
@@ -303,9 +302,8 @@ sources:
   location: Proc. Fifth Manitoba Conf. Numer. Math. (1976), 25-44; also Erdős Problem 373
   relationship: formalizes
   author_endorsement: n/a
-  note: Proves conditional finiteness of nontrivial `n! = a₁! ⋯ a_k!` with `n - 1 > a₁ ≥ ⋯ ≥ a_k ≥ 2`
-    under `P(n(n-1)) > 4 log n` (`Erdos373.erdos_373.variants.of_lower_bound`) and `P(n(n+1))/log n →
-    ∞` (`Erdos373.erdos_373.variants.of_limit`).
+  note: Proves conditional finiteness of nontrivial `n! = a₁! ⋯ a_k!` with `n - 1 > a₁ ≥ ⋯ ≥ a_k ≥ 2` under
+    `P(n(n-1)) > 4 log n` (`Erdos373.erdos_373.variants.of_lower_bound`) and `P(n(n+1))/log n → ∞` (`Erdos373.erdos_373.variants.of_limit`).
 - title: Old and New Problems and Results in Combinatorial Number Theory
   authors:
   - Paul Erdős
@@ -314,17 +312,19 @@ sources:
   location: Monographies de L'Enseignement Mathématique 28 (1980), p. 62
   relationship: background
   author_endorsement: n/a
-  note: Poses Erdős Problem 263(ii) asking whether every irrationality sequence satisfies `a_n^(1/n) →
-    ∞`.
+  note: Poses Erdős Problem 263(ii) asking whether every irrationality sequence satisfies `a_n^(1/n) → ∞`.
 - title: Counterexample construction for Erdős Problem 263(ii)
   authors:
   - Liam Price
   type: website
   location: https://www.erdosproblems.com/forum/thread/263#post-6338
-  relationship: formalizes
+  relationship: independently-proves
   author_endorsement: not-contacted
-  note: Supplies the block-constructed strictly increasing irrationality sequence with `liminf a_n^(1/n)
-    ≤ 2` refuting `a_n^(1/n) → ∞`, formalized in `Erdos263.erdos_263.parts.ii`.
+  note: Credits Liam Price for the counterexample refuting Erdős–Graham (1980) (`Erdos263.erdos_263.parts.ii`)
+    via a strictly increasing irrationality sequence with `liminf a_n^(1/n) = 1`. Rather than replicating Price's
+    `liminf = 1` witness, the Lean proof constructs a simpler dyadic block sequence `a_n = 2^{E_k} + (n - N_k)`
+    whose `n`-th roots remain eventually bounded away from `1` while staying `≤ 2` at the ends of arbitrarily
+    late blocks, directly refuting `a_n^(1/n) → ∞`.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/772.lean
   relationship: builds-on
@@ -367,8 +367,8 @@ related_formalizations:
   note: Reproduces `Erdos541.erdos_541.variants.general_moduli` and `large_primes` verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/GreensOpenProblems/27.lean
   relationship: builds-on
-  note: Reproduces `allUniqueSums`, `HasNoUniqueRepresentation`, `Green27.m`, `Green27.primesAtTop`, and
-    both previous bounds verbatim.
+  note: Reproduces `allUniqueSums`, `HasNoUniqueRepresentation`, `Green27.m`, `Green27.primesAtTop`, and both
+    previous bounds verbatim.
 - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/373.lean
   relationship: builds-on
   note: Reproduces `Erdos373.S` and both conditional finiteness variants verbatim (using `Nat.maxPrimeFac`
@@ -378,8 +378,8 @@ related_formalizations:
   note: Reproduces `Erdos263.IsIrrationalitySequence` and `Erdos263.erdos_263.parts.ii` verbatim.
 formalization:
   scope: Complete, sorry-free Lean 4.35.0 proofs of all 28 compared theorems across 14 `FormalConjecturesProofs`
-    modules (via 3 sub-bundles), using only Mathlib and standard axioms (`propext`, `Classical.choice`,
-    `Quot.sound`) with zero `native_decide`. See also `Palomar/ZeroSumsSidonBasesAndGraphToughnessI/README.md`.
+    modules (via 3 sub-bundles), using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`)
+    with zero `native_decide`. See also `Palomar/ZeroSumsSidonBasesAndGraphToughnessI/README.md`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -389,12 +389,12 @@ automation:
     models:
     - Gemini
     framework: Antigravity parallel Lean 4 proving workflow
-    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction
-      for sub-bundle(s): `Palomar/SidonSubsetsSmallBasesTotientsAndPowerResidues/formalization.yaml`,
-      `Palomar/MinimallyToughGraphsCameronErdosAndChungGraham/formalization.yaml`, `Palomar/NumberTheoryZeroSumsAndGroups/formalization.yaml`.'
+    prompting_notes: 'Coding agents performed proof search and Lean 4 formalization under human direction for
+      sub-bundle(s): `Palomar/SidonSubsetsSmallBasesTotientsAndPowerResidues/formalization.yaml`, `Palomar/MinimallyToughGraphsCameronErdosAndChungGraham/formalization.yaml`,
+      `Palomar/NumberTheoryZeroSumsAndGroups/formalization.yaml`.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean
-    4 proof authoring per the pinned sub-bundle workflow accounts (`Palomar/SidonSubsetsSmallBasesTotientsAndPowerResidues/formalization.yaml`,
+  notes: Directed and maintained by Skyler Niedzielski. Coding agents carried out proof search and Lean 4 proof
+    authoring per the pinned sub-bundle workflow accounts (`Palomar/SidonSubsetsSmallBasesTotientsAndPowerResidues/formalization.yaml`,
     `Palomar/MinimallyToughGraphsCameronErdosAndChungGraham/formalization.yaml`, `Palomar/NumberTheoryZeroSumsAndGroups/formalization.yaml`).
     Separately, mechanical verification was performed via Lean 4.35.0 compilation, recursive kernel `ConstantInfo`
     comparison between `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Challenge` and `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Solution`,
@@ -405,34 +405,33 @@ review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: All 28 theorems compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, and
-    0 warnings in Solution; locally checked that theorem types, universe parameters, and auxiliary definition/inductive
-    declarations match between Challenge and Solution, and separately verified `#print axioms` strictly
-    within `[propext, Classical.choice, Quot.sound]`.
+  notes: All 28 theorems compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, and 0 warnings
+    in Solution; locally checked that theorem types, universe parameters, and auxiliary definition/inductive
+    declarations match between Challenge and Solution, and separately verified `#print axioms` strictly within
+    `[propext, Classical.choice, Quot.sound]`.
 alignment:
   namespace: ''
   statements:
-  - source: 'Alon–Erdős (1985): H_k(n) ≫_k n^(2/3) for k ≥ 1, where H_k(n) is the largest Sidon-subset
-      size (capped at n) guaranteed in every n-element A ⊆ ℕ with ≤ k ordered representations per sum
-      (Erdős #772)'
+  - source: 'Alon–Erdős (1985): H_k(n) ≫_k n^(2/3) for k ≥ 1, where H_k(n) is the largest Sidon-subset size
+      (capped at n) guaranteed in every n-element A ⊆ ℕ with ≤ k ordered representations per sum (Erdős #772)'
     lean: Erdos772.erdos_772.variants.alon_erdos
     module: FormalConjecturesProofs.Erdos772SidonSubsetsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/772.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Erdős (1984): H_k(n) ≪ n^(2/3) for k ≥ 4 (H_k(n) using ordered sum representations, capped
-      at n; Erdős #772)'
+  - source: 'Erdős (1984): H_k(n) ≪ n^(2/3) for k ≥ 4 (H_k(n) using ordered sum representations, capped at
+      n; Erdős #772)'
     lean: Erdos772.erdos_772.variants.upper_bound
     module: FormalConjecturesProofs.Erdos772SidonSubsetsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/772.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Alon–Bukh–Sudakov (2009): for large n and every A ⊆ {1,…,n} with |A| ≤ √n, ∃ finite B ⊆ ℤ
-      with A ⊆ B + B and |B| ≤ C (log log n / log n) √n (Erdős #806)'
+  - source: 'Alon–Bukh–Sudakov (2009): for large n and every A ⊆ {1,…,n} with |A| ≤ √n, ∃ finite B ⊆ ℤ with
+      A ⊆ B + B and |B| ≤ C (log log n / log n) √n (Erdős #806)'
     lean: Erdos806.erdos_806.variants.alon_bukh_sudakov
     module: FormalConjecturesProofs.Erdos806SmallBasesFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/806.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Erdős–Newman (1977): for large n, ∃ worst-case A ⊆ {1,…,n} (c √n ≤ |A| ≤ √n) such that every
-      finite B ⊆ ℤ with A ⊆ B + B has |B| ≥ c (log log n / log n) √n (Erdős #806)'
+  - source: 'Erdős–Newman (1977): for large n, ∃ worst-case A ⊆ {1,…,n} (c √n ≤ |A| ≤ √n) such that every finite
+      B ⊆ ℤ with A ⊆ B + B has |B| ≥ c (log log n / log n) √n (Erdős #806)'
     lean: Erdos806.erdos_806.variants.erdos_newman
     module: FormalConjecturesProofs.Erdos806SmallBasesFC
     status: proved
@@ -442,8 +441,7 @@ alignment:
     module: FormalConjecturesProofs.Erdos1064TotientInequalityFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/1064.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Luca–Pomerance (2002): phi(n) > phi(n - phi(n)) + f(n) has density 1 for f(n) = o(n) (Erdős
-      #1064)'
+  - source: 'Luca–Pomerance (2002): phi(n) > phi(n - phi(n)) + f(n) has density 1 for f(n) = o(n) (Erdős #1064)'
     lean: Erdos1064.erdos_1064.variants.general_function
     module: FormalConjecturesProofs.Erdos1064TotientInequalityFC
     status: proved
@@ -476,8 +474,7 @@ alignment:
     module: FormalConjecturesProofs.Erdos436PowerResidueRunsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/436.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Katona–Soltész–Varga (2018, Thm. 1.7): minimally 1-tough graph has vertex of degree <= n/3
-      + 1'
+  - source: 'Katona–Soltész–Varga (2018, Thm. 1.7): minimally 1-tough graph has vertex of degree <= n/3 + 1'
     lean: Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga
     module: FormalConjecturesProofs.Mathoverflow210811MinimallyToughFC
     status: proved
@@ -494,14 +491,14 @@ alignment:
     module: FormalConjecturesProofs.Erdos748CameronErdosFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/748.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Green (2004) / Sapozhenko (2003): parity asymptotics f(2m)/2^m -> c_0, f(2m+1)/2^((2m+1)/2)
-      -> c_1 (Erdős #748)'
+  - source: 'Green (2004) / Sapozhenko (2003): parity asymptotics f(2m)/2^m -> c_0, f(2m+1)/2^((2m+1)/2) ->
+      c_1 (Erdős #748)'
     lean: Erdos748.erdos_748.variants.asymptotic
     module: FormalConjecturesProofs.Erdos748CameronErdosFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/748.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Chung–Graham (1981/1984): for every sequence x : ℕ → [0, 1], inf_n liminf_m n |x_(m+n) -
-      x_m| ≤ 1/c (Erdős #480)'
+  - source: 'Chung–Graham (1981/1984): for every sequence x : ℕ → [0, 1], inf_n liminf_m n |x_(m+n) - x_m|
+      ≤ 1/c (Erdős #480)'
     lean: Erdos480.erdos_480.variants.chung_graham
     module: FormalConjecturesProofs.Erdos480ChungGrahamFC
     status: proved
@@ -531,9 +528,8 @@ alignment:
     module: FormalConjecturesProofs.Erdos489SquarefreeGapsFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/145.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Gao–Hamidoune–Wang (2010): for all moduli p : ℕ, if all nonempty zero-sum subsequences of
-      a length-p sequence in ℤ/pℤ have equal length then the sequence takes ≤ 2 distinct values (Erdős
-      #541)'
+  - source: 'Gao–Hamidoune–Wang (2010): for all moduli p : ℕ, if all nonempty zero-sum subsequences of a length-p
+      sequence in ℤ/pℤ have equal length then the sequence takes ≤ 2 distinct values (Erdős #541)'
     lean: Erdos541.erdos_541.variants.general_moduli
     module: FormalConjecturesProofs.Erdos541ZeroSumFC
     status: proved
@@ -566,8 +562,9 @@ alignment:
     module: FormalConjecturesProofs.Erdos373FactorialProdFC
     status: proved
     note: Exact match to `FormalConjectures/ErdosProblems/373.lean` @ `3c015386985e74819d9e30929dda3ed181f2d08e`.
-  - source: 'Liam Price (refuting Erdős–Graham 1980, Erdős #263 part ii): strictly increasing irrationality
-      sequence without a_n^(1/n) → ∞'
+  - source: 'Refutation of Erdős–Graham (1980) (`a_n^(1/n) → ∞` for irrationality sequences; Liam Price gave
+      a `liminf = 1` counterexample; Lean constructs a dyadic block irrationality sequence with `a_n^(1/n)
+      ≤ 2` at arbitrarily late block ends; Erdős #263 part ii)'
     lean: Erdos263.erdos_263.parts.ii
     module: FormalConjecturesProofs.Erdos263IrrationalitySeqFC
     status: proved

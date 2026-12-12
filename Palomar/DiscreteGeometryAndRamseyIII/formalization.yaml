@@ -1,243 +1,219 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Discrete Geometry, Graph Decompositions, and Ramsey Theory III (Erdős Problems #184, #193, #195, #198, #232, #1121)"
-  description: >-
-    Standalone Lean 4 / Mathlib formalizations of nine solved theorems across discrete geometry,
-    graph decompositions, and combinatorial Ramsey theory from the Erdős problem collection,
-    matching the statements in google-deepmind/formal-conjectures (commit
-    `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim:
-    (1) Erdős #184: Erdős and Gallai's (1966) theorem that every finite graph on n vertices can be
-    decomposed into O(n log n) edge-disjoint cycles and single edges (`Erdos184.erdos_184.variants.n_log_n`);
-    (2) Erdős #193: Gerver and Ramsey's (1979) theorem that every infinite-range walk in ℤ² taking
-    steps from a finite set S contains three distinct collinear points (`Erdos193.erdos_193_z2`);
-    (3) Erdős #195: upper bounds proving that the supremum over k such that every bijection ℕ ≃ ℤ
-    contains a monotone k-term arithmetic progression is at most 4 (Adenwalla 2022,
-    `Erdos195.erdos_195.variants.leq_4_bound`) and hence at most 5 (Geneson 2019, `leq_5_bound`),
-    via an explicit 2-adic block-ordered permutation avoiding monotone 5-term arithmetic progressions;
-    (4) Erdős #198: Baumgartner's (1975) theorem that for every vector space V over ℚ (of arbitrary
-    dimension) and every natural number k, there exists X ⊆ V intersecting every infinite arithmetic
-    progression in V while intersecting every k-term arithmetic progression in at most two points
-    (`Erdos198.baumgartner_strong` and its k = 3 headline case `Erdos198.baumgartner_headline`);
-    (5) Erdős #232: lower bounds on the supremum upper density m₁ of Lebesgue-measurable planar
-    sets avoiding unit distances, establishing Croft's (1967) tortoise bound 0.22936 ≤ m₁
-    (`Erdos232.erdos_232.variants.croft_lower_bound`) and the hexagonal disc-packing bound
-    π / (8 √3) ≤ m₁ (`hexagonal_lower_bound`); and
-    (6) Erdős #1121: Goodman and Goodman's (1945) higher-dimensional ball-covering theorem showing
-    that any finite family of closed balls of positive radii r_1, ..., r_n in ℝ^d that cannot be
-    separated into two nonempty subfamilies by a disjoint hyperplane is contained in a single
-    closed ball of radius ∑ r_i (`Erdos1121.erdos_1121.variants.higher_dimension`).
+  name: 'Discrete Geometry, Graph Decompositions, and Ramsey Theory III (Erdős Problems #184, #193, #195, #198,
+    #232, #1121)'
+  description: 'Standalone Lean 4 / Mathlib formalizations of nine solved theorems across discrete geometry,
+    graph decompositions, and combinatorial Ramsey theory from the Erdős problem collection, matching the statements
+    in google-deepmind/formal-conjectures (commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`) verbatim: (1)
+    Erdős #184: Erdős and Gallai''s (1966) theorem that every finite graph on n vertices can be decomposed
+    into O(n log n) edge-disjoint cycles and single edges (`Erdos184.erdos_184.variants.n_log_n`); (2) Erdős
+    #193: Gerver and Ramsey''s (1979) theorem that every infinite-range walk in ℤ² taking steps from a finite
+    set S contains three distinct collinear points (`Erdos193.erdos_193_z2`); (3) Erdős #195: upper bounds
+    proving that the supremum over k such that every bijection ℕ ≃ ℤ contains a monotone k-term arithmetic
+    progression is at most 4 (Adenwalla 2022, `Erdos195.erdos_195.variants.leq_4_bound`) and hence at most
+    5 (Geneson 2019, `leq_5_bound`), via an explicit 2-adic block-ordered permutation avoiding monotone 5-term
+    arithmetic progressions; (4) Erdős #198: Baumgartner''s (1975) theorem that for every vector space V over
+    ℚ (of arbitrary dimension) and every natural number k, there exists X ⊆ V intersecting every infinite arithmetic
+    progression in V while intersecting every k-term arithmetic progression in at most two points (`Erdos198.baumgartner_strong`
+    and its k = 3 headline case `Erdos198.baumgartner_headline`); (5) Erdős #232: lower bounds on the supremum
+    upper density m₁ of Lebesgue-measurable planar sets avoiding unit distances, establishing Croft''s (1967)
+    tortoise bound 0.22936 ≤ m₁ (`Erdos232.erdos_232.variants.croft_lower_bound`) and the hexagonal disc-packing
+    bound π / (8 √3) ≤ m₁ (`hexagonal_lower_bound`); and (6) Erdős #1121: Goodman and Goodman''s (1945) higher-dimensional
+    ball-covering theorem showing that any finite family of closed balls of positive radii r_1, ..., r_n in
+    ℝ^d that cannot be separated into two nonempty subfamilies by a disjoint hyperplane is contained in a single
+    closed ball of radius ∑ r_i (`Erdos1121.erdos_1121.variants.higher_dimension`).'
   authors:
-    - "Skyler Niedzielski"
-  license: "Apache-2.0"
+  - Skyler Niedzielski
+  license: Apache-2.0
   responsible_maintainers:
-    - "Skyler Niedzielski"
-
+  - Skyler Niedzielski
 classification:
   arxiv:
-    - "math.CO"
-    - "math.MG"
+  - math.CO
+  - math.MG
   msc2020:
-    - "05C70"
-    - "05D10"
-    - "52C15"
-
+  - 05C70
+  - 05D10
+  - 52C15
 sources:
-  - title: "The representation of a graph by set intersections"
-    authors:
-      - "Paul Erdős"
-      - "A. W. Goodman"
-      - "Lajos Pósa"
-    type: "paper"
-    location: "Canadian Journal of Mathematics 18 (1966), 106-112"
-    relationship: "formalizes"
-    author_endorsement: "n/a"
-    note: >-
-      Records Erdős and Gallai's O(n log n) decomposition of any n-vertex graph into edge-disjoint
-      cycles and edges (`Erdos184.erdos_184.variants.n_log_n`).
-  - title: "On certain sequences of lattice points"
-    authors:
-      - "Joseph L. Gerver"
-      - "L. Thomas Ramsey"
-    type: "paper"
-    location: "Pacific Journal of Mathematics 83 (1979), 357-363"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: >-
-      Proves that every infinite-range finite-step walk in ℤ² contains three distinct collinear
-      points (`Erdos193.erdos_193_z2`).
-  - title: "Avoiding Monotone Arithmetic Progressions in Permutations of Integers"
-    authors:
-      - "S. Adenwalla"
-    id: "arXiv:2211.04451"
-    type: "paper"
-    location: "arXiv:2211.04451 (2022)"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: >-
-      Proves that there exists a permutation of ℤ avoiding monotone 5-term arithmetic progressions
-      (`Erdos195.erdos_195.variants.leq_4_bound`), strengthening J. Geneson, Discrete Math. 342
-      (2019), 1489-1491 (`leq_5_bound`). Our Lean proof gives an independent explicit 2-adic
-      block-ordered permutation witness.
-  - title: "Partitioning vector spaces"
-    authors:
-      - "James E. Baumgartner"
-    type: "paper"
-    location: "Journal of Combinatorial Theory, Series A 18 (1975), 231-233"
-    relationship: "formalizes"
-    author_endorsement: "n/a"
-    note: >-
-      Proves the existence of subsets of any ℚ-vector space meeting every infinite arithmetic
-      progression and meeting every k-term arithmetic progression in at most two points
-      (`Erdos198.baumgartner_strong`, `Erdos198.baumgartner_headline`).
-  - title: "Incidence incidents"
-    authors:
-      - "Hallard T. Croft"
-    type: "paper"
-    location: "Eureka 30 (1967), 22-26"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: >-
-      Introduces the planar tortoise lattice construction giving the lower bound 0.22936 ≤ m₁
-      (`Erdos232.erdos_232.variants.croft_lower_bound`), which directly implies the hexagonal disc
-      packing bound π / (8 √3) ≤ m₁ (`hexagonal_lower_bound`).
-  - title: "A circle covering theorem"
-    authors:
-      - "A. W. Goodman"
-      - "R. E. Goodman"
-    type: "paper"
-    location: "American Mathematical Monthly 52 (1945), 494-498"
-    relationship: "formalizes"
-    author_endorsement: "n/a"
-    note: >-
-      Proves the non-separable ball covering theorem in ℝ^d
-      (`Erdos1121.erdos_1121.variants.higher_dimension`).
-
+- title: The representation of a graph by set intersections
+  authors:
+  - Paul Erdős
+  - A. W. Goodman
+  - Lajos Pósa
+  contributors:
+  - name: Tibor Gallai
+    role: co-credited with Erdős for the O(n log n) cycle/edge decomposition
+  type: paper
+  location: Canadian Journal of Mathematics 18 (1966), 106-112
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Records Erdős and Gallai's O(n log n) decomposition of any n-vertex graph into edge-disjoint cycles
+    and edges (`Erdos184.erdos_184.variants.n_log_n`).
+- title: On certain sequences of lattice points
+  authors:
+  - Joseph L. Gerver
+  - L. Thomas Ramsey
+  type: paper
+  location: Pacific Journal of Mathematics 83 (1979), 357-363
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Mathematical priority for collinear triples in infinite-range finite-step walks in ℤ² (`Erdos193.erdos_193_z2`).
+    The 1979 paper was not consulted; Lean proves the theorem independently via loop erasure, Kőnig's lemma,
+    and Stern–Brocot cone descent.
+- title: Avoiding Monotone Arithmetic Progressions in Permutations of Integers
+  authors:
+  - S. Adenwalla
+  id: arXiv:2211.04451
+  type: paper
+  location: arXiv:2211.04451 (2022)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Mathematical priority for permutations of ℤ avoiding monotone 5-term APs (`Erdos195.erdos_195.variants.leq_4_bound`),
+    strengthening J. Geneson, Discrete Math. 342 (2019), 1489-1491 (`leq_5_bound`). Neither paper was consulted;
+    Lean constructs an independent 2-adic block-ordered permutation witness.
+- title: Partitioning vector spaces
+  authors:
+  - James E. Baumgartner
+  type: paper
+  location: Journal of Combinatorial Theory, Series A 18 (1975), 231-233
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: Mathematical priority for subsets of any ℚ-vector space meeting every infinite AP and every k-term
+    AP in at most two points (`Erdos198.baumgartner_strong`, `Erdos198.baumgartner_headline`). The 1975 paper
+    was not reachable; Lean gives an independent pattern-seed greedy proof.
+- title: Incidence incidents
+  authors:
+  - Hallard T. Croft
+  type: paper
+  location: Eureka 30 (1967), 22-26
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Introduces the planar tortoise lattice construction giving the lower bound 0.22936 ≤ m₁ (`Erdos232.erdos_232.variants.croft_lower_bound`),
+    which directly implies the hexagonal disc packing bound π / (8 √3) ≤ m₁ (`hexagonal_lower_bound`).
+- title: A circle covering theorem
+  authors:
+  - A. W. Goodman
+  - R. E. Goodman
+  type: paper
+  location: American Mathematical Monthly 52 (1945), 494-498
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves the non-separable ball covering theorem in ℝ^d (`Erdos1121.erdos_1121.variants.higher_dimension`).
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/184.lean"
-    relationship: "builds-on"
-    note: "Reproduces `SimpleGraph.IsDecomposition`, `Erdos184.IsCycleOrEdge`, and `erdos_184.variants.n_log_n` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/193.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Erdos193.IsSWalk`, `HasCollinearTriple`, and `erdos_193_z2` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/195.lean"
-    relationship: "builds-on"
-    note: "Reproduces `List.IsAPOfLengthWith`, `List.IsAPOfLength`, `HasMonotoneAP`, and both Erdős #195 bounds verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/198.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Set.IsAPOfLengthWith`, `Set.IsAPOfLength`, `baumgartner_strong`, and `baumgartner_headline` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/232.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Erdos214.UnitDistanceAvoiding`, `Erdos232.ballDensity`, `upperDensity`, `m₁`, `hexagonal_lower_bound`, and `croft_lower_bound` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1121.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Erdos1121.erdos_1121.variants.higher_dimension` verbatim."
-  - id: "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1121.lean"
-    relationship: "independent"
-    note: "Prior planar (ℝ²) formalization of `erdos_1121`; our `Erdos1121GoodmanFC` proves the general ℝ^d variant independently without code reuse."
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/184.lean
+  relationship: builds-on
+  note: Reproduces `SimpleGraph.IsDecomposition`, `Erdos184.IsCycleOrEdge`, and `erdos_184.variants.n_log_n`
+    verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/193.lean
+  relationship: builds-on
+  note: Reproduces `Erdos193.IsSWalk`, `HasCollinearTriple`, and `erdos_193_z2` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/195.lean
+  relationship: builds-on
+  note: 'Reproduces `List.IsAPOfLengthWith`, `List.IsAPOfLength`, `HasMonotoneAP`, and both Erdős #195 bounds
+    verbatim.'
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/198.lean
+  relationship: builds-on
+  note: Reproduces `Set.IsAPOfLengthWith`, `Set.IsAPOfLength`, `baumgartner_strong`, and `baumgartner_headline`
+    verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/232.lean
+  relationship: builds-on
+  note: Reproduces `Erdos214.UnitDistanceAvoiding`, `Erdos232.ballDensity`, `upperDensity`, `m₁`, `hexagonal_lower_bound`,
+    and `croft_lower_bound` verbatim.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1121.lean
+  relationship: builds-on
+  note: Reproduces `Erdos1121.erdos_1121.variants.higher_dimension` verbatim.
+- id: https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1121.lean
+  relationship: independent
+  note: Prior planar (ℝ²) formalization of `erdos_1121`; our `Erdos1121GoodmanFC` proves the general ℝ^d variant
+    independently without code reuse.
 formalization:
-  scope: >-
-    Complete, sorry-free Lean 4.35.0 proofs of all nine listed theorems using only standard axioms
-    (`propext`, `Classical.choice`, `Quot.sound`). Open or separately proved conjectures in these
-    files (such as `erdos_184.variants.covering` and the ℝ³ counterexample `erdos_193`) are not
-    claimed here.
+  scope: Complete, sorry-free Lean 4.35.0 proofs of all nine listed theorems using only standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`). Open or separately proved conjectures in these files (such as `erdos_184.variants.covering`
+    and the ℝ³ counterexample `erdos_193`) are not claimed here.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
-
 automation:
   methods:
-    - method: "agent"
-      models:
-        - "Claude Opus"
-        - "Gemini"
-      framework: "Antigravity & Claude Code multi-agent Lean 4 workflow"
-      tool_setup: >-
-        Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted
-        upstream statement-diff verification, kernel Expr comparison, and axiom audits.
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "subscription-based"
-        hardware: "local and cloud workstations"
-      prompting_notes: >-
-        Self-contained Mathlib proofs: minimum-degree core + longest-path cycle peeling with log
-        potential (#184), loop-erasure + König lemma + Stern–Brocot unimodular cone descent (#193),
-        explicit 2-adic bit-reversal block permutation with pair-parity obstruction (#195), Hamel
-        basis pattern reduction + countable greedy avoiding bad triples (#198), exact FTC area
-        evaluation of Croft's tortoise tile on a hexagonal lattice (#232), and weighted centre
-        projection + 1D interval-length counting (#1121).
-  spend_usd: "subscription-based"
-  notes: >-
-    Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and
-    Lean formalization, with automated verbatim-signature, kernel Expr, and axiom audits.
-
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity & Claude Code multi-agent Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, scripted upstream
+      statement-diff verification, kernel Expr comparison, and axiom audits.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local and cloud workstations
+    prompting_notes: 'Self-contained Mathlib proofs: minimum-degree core + longest-path cycle peeling with
+      log potential (#184), loop-erasure + König lemma + Stern–Brocot unimodular cone descent (#193), explicit
+      2-adic bit-reversal block permutation with pair-parity obstruction (#195), Hamel basis pattern reduction
+      + countable greedy avoiding bad triples (#198), exact FTC area evaluation of Croft''s tortoise tile on
+      a hexagonal lattice (#232), and weighted centre projection + 1D interval-length counting (#1121).'
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean formalization,
+    with automated verbatim-signature, kernel Expr, and axiom audits.
 fidelity:
-  divergences: >-
-    None known relative to `google-deepmind/formal-conjectures` at commit
-    `5df6107b116f0228108cccd7ef0a8158c8aa7234`. Helper definitions (`SimpleGraph.IsDecomposition`,
-    `List.IsAPOfLength*`, `HasMonotoneAP`, `Set.IsAPOfLength*`, `Erdos214.UnitDistanceAvoiding`)
-    are reproduced verbatim from upstream at the same commit.
-
+  divergences: None known relative to `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+    Helper definitions (`SimpleGraph.IsDecomposition`, `List.IsAPOfLength*`, `HasMonotoneAP`, `Set.IsAPOfLength*`,
+    `Erdos214.UnitDistanceAvoiding`) are reproduced verbatim from upstream at the same commit.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Skyler Niedzielski"
-  notes: >-
-    All nine theorem signatures and supporting definitions were checked for exact kernel Expr
-    equality against `Palomar.DiscreteGeometryAndRamseyIII.Challenge`, compiled cleanly under
-    Lean 4.35.0 with `autoImplicit = false`, and audited via `#print axioms`.
-
+  - Skyler Niedzielski
+  notes: All nine theorem signatures and supporting definitions were checked for exact kernel Expr equality
+    against `Palomar.DiscreteGeometryAndRamseyIII.Challenge`, compiled cleanly under Lean 4.35.0 with `autoImplicit
+    = false`, and audited via `#print axioms`.
 alignment:
-  namespace: "Erdos184, Erdos193, Erdos195, Erdos198, Erdos232, Erdos1121"
+  namespace: Erdos184, Erdos193, Erdos195, Erdos198, Erdos232, Erdos1121
   statements:
-    - source: "Erdős–Gallai (1966): O(n log n) cycle/edge decomposition (Erdős #184)"
-      lean: "Erdos184.erdos_184.variants.n_log_n"
-      module: "FormalConjecturesProofs.Erdos184CycleCoverFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/184.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Gerver–Ramsey (1979): collinear triple in finite-step ℤ² walks (Erdős #193)"
-      lean: "Erdos193.erdos_193_z2"
-      module: "FormalConjecturesProofs.Erdos193GerverRamseyFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/193.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Geneson (2019): monotone AP upper bound k ≤ 5 in permutations of ℤ (Erdős #195)"
-      lean: "Erdos195.erdos_195.variants.leq_5_bound"
-      module: "FormalConjecturesProofs.Erdos195MonotoneAPFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/195.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Adenwalla (2022): monotone AP upper bound k ≤ 4 in permutations of ℤ (Erdős #195)"
-      lean: "Erdos195.erdos_195.variants.leq_4_bound"
-      module: "FormalConjecturesProofs.Erdos195MonotoneAPFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/195.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Baumgartner (1975): AP-hitting / k-AP-avoiding subset of any ℚ-vector space (Erdős #198)"
-      lean: "Erdos198.baumgartner_strong"
-      module: "FormalConjecturesProofs.Erdos198BaumgartnerFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/198.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Baumgartner (1975): headline k = 3 case (Erdős #198)"
-      lean: "Erdos198.baumgartner_headline"
-      module: "FormalConjecturesProofs.Erdos198BaumgartnerFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/198.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Hexagonal disc-packing lower bound π/(8√3) ≤ m₁ (Erdős #232)"
-      lean: "Erdos232.erdos_232.variants.hexagonal_lower_bound"
-      module: "FormalConjecturesProofs.Erdos232DensityFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/232.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Croft (1967): tortoise lower bound 0.22936 ≤ m₁ (Erdős #232)"
-      lean: "Erdos232.erdos_232.variants.croft_lower_bound"
-      module: "FormalConjecturesProofs.Erdos232DensityFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/232.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-    - source: "Goodman–Goodman (1945): higher-dimensional ball covering in ℝ^d (Erdős #1121)"
-      lean: "Erdos1121.erdos_1121.variants.higher_dimension"
-      module: "FormalConjecturesProofs.Erdos1121GoodmanFC"
-      status: "proved"
-      note: "Exact match to `FormalConjectures/ErdosProblems/1121.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`."
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, and the problem statements curated in
-  google-deepmind/formal-conjectures and Thomas Bloom's erdosproblems.com.
+  - source: 'Erdős–Gallai (1966): O(n log n) cycle/edge decomposition (Erdős #184)'
+    lean: Erdos184.erdos_184.variants.n_log_n
+    module: FormalConjecturesProofs.Erdos184CycleCoverFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/184.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Gerver–Ramsey (1979): collinear triple in finite-step ℤ² walks (Erdős #193)'
+    lean: Erdos193.erdos_193_z2
+    module: FormalConjecturesProofs.Erdos193GerverRamseyFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/193.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Geneson (2019): monotone AP upper bound k ≤ 5 in permutations of ℤ (Erdős #195)'
+    lean: Erdos195.erdos_195.variants.leq_5_bound
+    module: FormalConjecturesProofs.Erdos195MonotoneAPFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/195.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Adenwalla (2022): monotone AP upper bound k ≤ 4 in permutations of ℤ (Erdős #195)'
+    lean: Erdos195.erdos_195.variants.leq_4_bound
+    module: FormalConjecturesProofs.Erdos195MonotoneAPFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/195.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Baumgartner (1975): AP-hitting / k-AP-avoiding subset of any ℚ-vector space (Erdős #198)'
+    lean: Erdos198.baumgartner_strong
+    module: FormalConjecturesProofs.Erdos198BaumgartnerFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/198.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Baumgartner (1975): headline k = 3 case (Erdős #198)'
+    lean: Erdos198.baumgartner_headline
+    module: FormalConjecturesProofs.Erdos198BaumgartnerFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/198.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Hexagonal disc-packing lower bound π/(8√3) ≤ m₁ (Erdős #232)'
+    lean: Erdos232.erdos_232.variants.hexagonal_lower_bound
+    module: FormalConjecturesProofs.Erdos232DensityFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/232.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Croft (1967): tortoise lower bound 0.22936 ≤ m₁ (Erdős #232)'
+    lean: Erdos232.erdos_232.variants.croft_lower_bound
+    module: FormalConjecturesProofs.Erdos232DensityFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/232.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+  - source: 'Goodman–Goodman (1945): higher-dimensional ball covering in ℝ^d (Erdős #1121)'
+    lean: Erdos1121.erdos_1121.variants.higher_dimension
+    module: FormalConjecturesProofs.Erdos1121GoodmanFC
+    status: proved
+    note: Exact match to `FormalConjectures/ErdosProblems/1121.lean` @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`.
+acknowledgements: Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures
+  and Thomas Bloom's erdosproblems.com.
