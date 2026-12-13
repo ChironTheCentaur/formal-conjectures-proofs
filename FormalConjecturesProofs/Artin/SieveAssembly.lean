@@ -654,6 +654,7 @@ private lemma sum_inv_mul_pred_tail_le {m₁ m₂ : ℕ} (hm₁ : 2 ≤ m₁) :
       positivity
   exact h1.trans (htele m₂)
 
+set_option maxHeartbeats 600000 in
 private lemma range2_err_tendsto_zero {a : ℤ} {c : ℝ} (hc : 0 < c)
     (hdeg : ∀ k : ℕ, Squarefree k → c * (k : ℝ) * (Nat.totient k : ℝ) ≤ (kummerDeg a k : ℝ))
     (hH4 : HooleySplittingBound a) :

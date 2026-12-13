@@ -18,13 +18,15 @@ namespace ArtinPrimitiveRootsConjecture
 
 open Polynomial
 
+private theorem oai_erh (K : Type*) [Field K] [NumberField K] :
+    ERH.ExtendedRiemannHypothesis K := fun Z hZ s h0 h1 hs =>
+  OAI.NumberTheory.ERH.extended_riemann_hypothesis K Z ⟨hZ.1, hZ.2⟩ s h0 h1 hs
+
 /-- Discharges `HooleyHypothesis a` for every `a : ℤ` from `openai/math`'s ERH. -/
 theorem hooleyHypothesis_via_oai_erh (a : ℤ) : HooleyHypothesis a := by
+  unfold HooleyHypothesis
   intro k _
-  letI := NumberField.of_module_finite ℚ (X ^ k - C (a : ℚ)).SplittingField
-  intro Z hZ s h0 h1 hs
-  exact OAI.NumberTheory.ERH.extended_riemann_hypothesis
-    (X ^ k - C (a : ℚ)).SplittingField Z ⟨hZ.1, hZ.2⟩ s h0 h1 hs
+  exact @oai_erh _ _ _
 
 /-- **Artin's Conjecture on Primitive Roots**, part (i), discharged via `openai/math` ERH. -/
 theorem artin_primitive_roots_parts_i_via_oai_erh (a : ℤ) (ha : ¬IsSquare a) (ha' : a ≠ -1) :

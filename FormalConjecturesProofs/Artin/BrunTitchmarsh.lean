@@ -741,6 +741,7 @@ private lemma harmonic_not_dvd_ge {q z : ℕ} (hq : 2 ≤ q) :
 
 /-! ### Part 3: Unconditional Brun–Titchmarsh for primes `p ≡ 1 (mod q)` -/
 
+set_option maxHeartbeats 600000 in
 /-- **Unconditional Brun–Titchmarsh** (via Mathlib `BoundingSieve`) for primes `p < x`
 satisfying `q ∣ p - 1` (`q` prime, `2 * q ≤ x`). -/
 theorem brun_titchmarsh_prime_mod_one :
