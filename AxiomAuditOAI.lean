@@ -1,0 +1,9 @@
+import MillsCC05AndChebotarevOAI
+
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis
+#print axioms OAI.NumberTheory.ERH.extended_riemann_hypothesis
+#print axioms Mills.lower_bound_via_oai_rh
+#print axioms ChebotarevSplitERH.abs_splitTheta_sub_le_via_oai_erh
+#print axioms ChebotarevSplitERH.abs_splitPrimeCounting_sub_integral_le_via_oai_erh
+#print axioms ChebotarevSplitERH.abs_splitPrimeCounting_sub_primeCounting_div_le_via_oai_erh
+#print axioms ChebotarevSplitERH.exists_splitsCompletely_le_via_oai_erh
