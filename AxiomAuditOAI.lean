@@ -1,0 +1,5 @@
+import MillsIrrationalOAI
+
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis
+#print axioms Mills.shortIntervalPrimes_five_eighths_via_oai_rh
+#print axioms Mills.irrational_of_mahler_via_oai_rh
