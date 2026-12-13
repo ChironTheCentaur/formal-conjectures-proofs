@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Clements–Lindström Theorem, Alon–Saks–Seymour Disproof, Snake-in-the-Box Upper Bound, and Tournament Anti-Sidorenko Trees"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of five theorem
+    declarations covering four numbered problems or conjectures in commutative algebra,
+    combinatorics, and extremal graph theory from `google-deepmind/formal-conjectures` @ `81d5b5b`,
+    with zero unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all five compared theorems:
+    (1) `EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom`
+    (Clements–Lindström 1969): Every homogeneous ideal `I` of `k[x_1, ..., x_n]` containing the
+    pure powers `(x_1^{d_1}, ..., x_c^{d_c})` with `d_1 ≤ ... ≤ d_c` shares its Hilbert function
+    `d ↦ dim_k I_d` with `L + (x_1^{d_1}, ..., x_c^{d_c})` for a lex ideal `L`. Proved
+    self-contained via bounded-box coordinate compression and box duality (`x ↦ b - x`) establishing
+    the Clements–Lindström shadow inequality `|∂_b^+ Lex_b(d, |A|)| ≤ |∂_b^+ A|`.
+    (2)–(3) `AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.huang_sudakov` and
+    `AlonSaksSeymourConjecture.alon_saks_seymour_conjecture` (Huang–Sudakov 2012, disproving the
+    Alon–Saks–Seymour conjecture reported in Kahn 1991/1994): Constructs explicit graphs `G_n` on
+    `[n]^6` from the 7-element octahedron antichain `Z ⊆ {0, 1}^6` together with a 14-subcube
+    tiling of `Q_6 \ ({1^6} ∪ Z)` yielding `bp(G_n) ≤ 112 n^4` and `χ(G_n) ≥ n^5 / 7`, hence
+    `χ(G) ≥ c · bp(G)^{6/5}` (in fact `Ω(k^{5/4})`) and disproving `χ(G) ≤ bp(G) + 1`.
+    (4) `SnakeInBox.snake_upper_bound` (Danzer–Klee 1967, Theorem B): For every `n ≥ 1`, the length
+    of the longest induced path (snake) in the `n`-dimensional hypercube `Q_n` is at most
+    `2^{n-1}`. Proved by partitioning `Q_n` into `2^{n-4}` copies of `Q_4` for `n ≥ 4`, proving
+    every linear-forest subset of `Q_4` has cardinality at most `8` (via parity splitting, pair
+    common-neighbor bounds, and an explicit check of the 56 even triples), plus direct degree and
+    boundary-edge counts for `n = 1, 2, 3`.
+    (5) `SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree`
+    (Fox–Himwich–Mani–Zhou 2024, Proposition 1.13): Every finite tree `T` with exactly one vertex
+    of even degree admits an orientation `D` satisfying the tournament anti-Sidorenko inequality
+    `t_D(G) ≤ 2^{-|E(T)|}` for every finite nonempty tournament `G`. Proved by rooting `T` at its
+    unique even-degree vertex, splitting each vertex's even number of children equally into
+    out-children and in-children, and applying bottom-up subtree homomorphism induction with the
+    AM-GM inequality `d^+(u) d^-(u) ≤ (|W| / 2)^2`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.AC"
+    - "math.CO"
+  msc2020:
+    - "13D40"
+    - "05C15"
+    - "05C38"
+    - "05C20"
+
+sources:
+  - title: "A generalization of a combinatorial theorem of Macaulay"
+    authors:
+      - "George F. Clements"
+      - "Bernt Lindström"
+    type: "paper"
+    location: "J. Combin. Theory 7 (1969), 230–238"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Clements–Lindström theorem on bounded-box shadows and lex-plus-powers ideals."
+  - title: "A counterexample to the Alon–Saks–Seymour conjecture and related problems"
+    authors:
+      - "Hao Huang"
+      - "Benny Sudakov"
+    type: "paper"
+    location: "Combinatorica 32 (2012), 205–219; arXiv:1002.4687"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Polynomial separation χ(G) ≥ c · bp(G)^{6/5} disproving the Alon–Saks–Seymour conjecture."
+  - title: "Recent results on some not-so-recent hypergraph matching and covering problems"
+    authors:
+      - "Jeff Kahn"
+    type: "paper"
+    location: "Extremal Problems for Finite Sets (Visegrád, 1991), Bolyai Soc. Math. Stud. 3 (1994), 305–353"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original published statement of the Alon–Saks–Seymour conjecture."
+  - title: "Lengths of snakes in boxes"
+    authors:
+      - "Ludwig Danzer"
+      - "Victor Klee"
+    type: "paper"
+    location: "J. Combin. Theory 2 (1967), 258–265, Theorem B"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Upper bound 2^{n-1} on the length of induced paths (snakes) in Q_n for n ≥ 1."
+  - title: "Variations on Sidorenko's conjecture in tournaments"
+    authors:
+      - "Jacob Fox"
+      - "Zoe Himwich"
+      - "Nitya Mani"
+      - "Yunkun Zhou"
+    type: "paper"
+    location: "arXiv:2402.08418 (2024), Proposition 1.13"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Introduces tournament anti-Sidorenko orientations of trees and proves the single-even-degree-vertex tree case."
+  - title: "On Tournament Anti-Sidorenko Orientations of Trees"
+    authors:
+      - "Hao Chen"
+      - "Felix Christian Clemen"
+      - "Jonathan A. Noel"
+    type: "paper"
+    location: "arXiv:2605.14138 (2026)"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Follow-up work on tournament anti-Sidorenko orientations of trees referenced in Formal Conjectures."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/EisenbudGreenHarris.lean"
+    relationship: "builds-on"
+    note: "Reproduces `hilbertFunction`, `IsMonomialIdeal`, `IsLexIdeal`, `purePowersIdeal`, and `eisenbud_green_harris.variants.clements_lindstrom` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `InBiclique`, `IsBicliquePartition`, `bicliquePartitionNumber`, `alon_saks_seymour_conjecture.variants.huang_sudakov`, and `alon_saks_seymour_conjecture` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/SnakeInTheBox.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Hypercube`, `IsSnakeInGraphOfLength`, `LongestSnakeInGraph`, `LongestSnakeInTheBox`, and `snake_upper_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/SidorenkoConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Digraph.IsTournament`, `Digraph.IsOrientation`, `Digraph.Hom`, `Digraph.homCount`, `Digraph.homDensity`, and `tournament_anti_sidorenko_single_even_degree_tree` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all five theorem declarations
+    covering four numbered problems or conjectures across four self-contained modules
+    (`ClementsLindstromFC.lean`, `AlonSaksSeymourHS12FC.lean`, `SnakeUpperBoundFC.lean`,
+    `TournamentAntiSidorenkoFC.lean`), using only Mathlib and standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Four self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "EisenbudGreenHarris"
+  statements:
+    - source: "Clements–Lindström (1969): EGH holds for homogeneous ideals containing pure powers."
+      lean: "EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom"
+      module: "FormalConjecturesProofs.ClementsLindstromFC"
+      status: "proved"
+      note: "Unconditional; exact match to Paper/EisenbudGreenHarris.lean @ 81d5b5b."
+    - source: "Huang–Sudakov (2012): Graphs with bp(G) ≤ k and χ(G) ≥ c k^{6/5}."
+      lean: "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.huang_sudakov"
+      module: "FormalConjecturesProofs.AlonSaksSeymourHS12FC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/AlonSaksSeymourConjecture.lean @ 81d5b5b."
+    - source: "Huang–Sudakov (2012): Disproof of the Alon–Saks–Seymour conjecture χ(G) ≤ bp(G) + 1."
+      lean: "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture"
+      module: "FormalConjecturesProofs.AlonSaksSeymourHS12FC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/AlonSaksSeymourConjecture.lean @ 81d5b5b."
+    - source: "Danzer–Klee (1967, Theorem B): Longest snake in Q_n has length at most 2^{n-1} for n ≥ 1."
+      lean: "SnakeInBox.snake_upper_bound"
+      module: "FormalConjecturesProofs.SnakeUpperBoundFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/SnakeInTheBox.lean @ 81d5b5b; zero native_decide."
+    - source: "Fox–Himwich–Mani–Zhou (2024, Prop. 1.13): Single-even-degree trees admit a TAS orientation."
+      lean: "SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree"
+      module: "FormalConjecturesProofs.TournamentAntiSidorenkoFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/SidorenkoConjecture.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

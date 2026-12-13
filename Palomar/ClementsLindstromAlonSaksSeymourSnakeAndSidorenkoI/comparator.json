@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.ClementsLindstromAlonSaksSeymourSnakeAndSidorenkoI.Challenge",
+  "solution_module": "Palomar.ClementsLindstromAlonSaksSeymourSnakeAndSidorenkoI.Solution",
+  "theorem_names": [
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom",
+    "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.huang_sudakov",
+    "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture",
+    "SnakeInBox.snake_upper_bound",
+    "SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
