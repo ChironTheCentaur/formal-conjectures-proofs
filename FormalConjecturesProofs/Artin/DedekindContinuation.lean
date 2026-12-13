@@ -345,6 +345,7 @@ theorem invSGammaFactor_mul_s_gammaFactor (K : Type*) [Field K] [NumberField K] 
             hGs_add, mul_inv_cancel₀ (mul_ne_zero hs0 hGs_ne)]
       _ = 1 := by ring
 
+set_option maxHeartbeats 600000 in
 theorem norm_invSGammaFactor_le_of_strip (K : Type*) [Field K] [NumberField K] :
     ∃ C > 0, ∀ s : ℂ, -(1 / 2 : ℝ) ≤ s.re → s.re ≤ 3 / 2 → 2 ≤ |s.im| →
       ‖invSGammaFactor K s‖ ≤ C * Real.exp ((Module.finrank ℚ K : ℝ) * Real.pi * |s.im|) := by
@@ -485,7 +486,8 @@ theorem norm_invSGammaFactor_le_of_strip (K : Type*) [Field K] [NumberField K] :
             ring
         _ ≤ M_A * ((7 / Real.pi) * Real.exp (Real.pi * (|s.im| / 2))) ^ nrRealPlaces K *
               (((7 / Real.pi) * Real.exp (Real.pi * |s.im|)) ^ (nrComplexPlaces K - 1) *
-                ((7 / Real.pi) * Real.exp (Real.pi * |s.im|))) := by gcongr
+                ((7 / Real.pi) * Real.exp (Real.pi * |s.im|))) :=
+            mul_le_mul (mul_le_mul hA_norm h2 (by positivity) hMA_pos.le) hb (by positivity) (by positivity)
     refine hnorm.trans ?_
     rw [mul_pow, mul_pow, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
     have hcombine : M_A * ((7 / Real.pi) ^ nrRealPlaces K *
@@ -576,7 +578,7 @@ lemma exists_gen_of_idealInClass {K : Type*} [Field K] [NumberField K]
     simpa [FractionalIdeal.mk0] using ha
   have ha_ne : a ≠ 0 := by
     intro h0
-    rw [h0, map_zero] at hJI
+    rw [h0, FractionalIdeal.spanSingleton_zero] at hJI
     have hne : ((FractionalIdeal.mk0 K J.1 * I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
         FractionalIdeal (𝓞 K)⁰ K) ≠ 0 := Units.ne_zero _
     exact hne (by simpa [FractionalIdeal.mk0] using hJI)
@@ -627,7 +629,7 @@ def unitIdealEquiv {K : Type*} [Field K] [NumberField K] (I : (FractionalIdeal (
         have hsp : ∀ (u : (𝓞 K)ˣ) (x : K),
             FractionalIdeal.spanSingleton (𝓞 K)⁰ ((u : K) * x) =
               FractionalIdeal.spanSingleton (𝓞 K)⁰ x := fun u x => by
-          rw [map_mul]
+          rw [← FractionalIdeal.spanSingleton_mul_spanSingleton]
           have hu1 : FractionalIdeal.spanSingleton (𝓞 K)⁰ (u : K) = 1 := by
             rw [← FractionalIdeal.coeIdeal_span_singleton (u : 𝓞 K),
               Ideal.span_singleton_eq_top.mpr u.isUnit, FractionalIdeal.coeIdeal_top]
@@ -685,7 +687,7 @@ def unitIdealEquiv {K : Type*} [Field K] [NumberField K] (I : (FractionalIdeal (
         have h1 : FractionalIdeal.spanSingleton (𝓞 K)⁰ q *
             FractionalIdeal.spanSingleton (𝓞 K)⁰ ((idealClassRep I J : I.1) : K) =
             FractionalIdeal.spanSingleton (𝓞 K)⁰ ((idealClassRep I J : I.1) : K) := by
-          rw [← map_mul, div_mul_cancel₀ _ (idealClassRep I J).2, hsp_eq]
+          rw [FractionalIdeal.spanSingleton_mul_spanSingleton, div_mul_cancel₀ _ (idealClassRep I J).2, hsp_eq]
         have hne :=
           FractionalIdeal.spanSingleton_ne_zero_iff (S := (𝓞 K)⁰).mpr (idealClassRep I J).2
         let hu := Units.mk0 _ hne
@@ -699,8 +701,8 @@ def unitIdealEquiv {K : Type*} [Field K] [NumberField K] (I : (FractionalIdeal (
       have hqinv_mem : q⁻¹ ∈ (1 : FractionalIdeal (𝓞 K)⁰ K) := by
         have h1 : FractionalIdeal.spanSingleton (𝓞 K)⁰ q⁻¹ = 1 := by
           have := congr_arg (· * FractionalIdeal.spanSingleton (𝓞 K)⁰ q⁻¹) hq_span
-          rw [← map_mul, mul_inv_cancel₀ (div_ne_zero hx0 (idealClassRep I J).2),
-            map_one, one_mul] at this
+          rw [FractionalIdeal.spanSingleton_mul_spanSingleton, mul_inv_cancel₀ (div_ne_zero hx0 (idealClassRep I J).2),
+            FractionalIdeal.spanSingleton_one, one_mul] at this
           exact this.symm
         rw [← h1]; exact FractionalIdeal.mem_spanSingleton_self _ q⁻¹
       obtain ⟨aO, haO⟩ := (FractionalIdeal.mem_one_iff (𝓞 K)⁰).mp hq_mem
