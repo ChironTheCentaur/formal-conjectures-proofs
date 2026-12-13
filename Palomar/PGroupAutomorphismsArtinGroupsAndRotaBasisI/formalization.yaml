@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite p-Group Outer Automorphisms, Right-Angled Artin–Tits Groups, and Rota's Basis (Rank ≤ 3)"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 5 classical theorems
+    in group theory and matroid theory from `google-deepmind/formal-conjectures` @ `81d5b5b`, with
+    zero unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all 5 compared theorems:
+    (1) `NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism` (Gaschütz 1966): Every
+    non-abelian finite `p`-group `G` admits an automorphism `φ : MulAut G` outside `Inn(G)`
+    (`(MulAut.conj (G := G)).range`) whose order in `MulAut G` is a prime power `p ^ k`. Proved via
+    Schmid's strengthened induction fixing `Z(G)` pointwise, splitting into `C_G(M) ≰ M`,
+    `C_G(M) ≤ M` with `M` non-abelian via `H¹(G/M, Z(M))` / Herbrand quotient / Sylow lifting on
+    `Out(M)`, and minimal non-abelian `p`-groups via explicit central/hyperbolic automorphisms.
+    (2) `NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime` (Gaschütz Corollary 1966):
+    Defining `HasNonInnerAut G` as `∃ φ : MulAut G, φ ∉ (MulAut.conj (G := G)).range`, every finite
+    `p`-group of cardinality `> p` satisfies `HasNonInnerAut G`. Combines Gaschütz's non-abelian
+    theorem with inversion on abelian `p`-groups of exponent `> 2` and an explicit transvection on
+    elementary abelian `2`-groups of order `> 2`.
+    (3) `NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p` (Abdollahi 2007): Every
+    non-abelian finite `p`-group `G` of nilpotency class `2` (`commutator G ≤ Subgroup.center G`)
+    admits a non-inner automorphism of exact order `p`. Proved by counting central homomorphisms
+    `Hom((G/Z)/(G/Z)^p, Ω₁(Z))` when `|Ω₁(Z)| > p`, and explicit hyperbolic / index-2 extensions
+    when `Z(G)` is cyclic.
+    (4) `ArtinTitsGroup.right_angled_torsion_free` (Charney 2007): Defining `Monoid.IsTorsionFree G`
+    as `∀ g : G, g ≠ 1 → ¬IsOfFinOrder g` and `ArtinTitsGroup.ofMatrix M` as the `PresentedGroup`
+    of `FreeGroup B` modulo homogeneous alternating braid relators `alternatingBraidWord i j (M i j)
+    * (alternatingBraidWord j i (M i j))⁻¹` for `2 ≤ M i j`, proves that whenever `B` is finite and
+    `M` is right-angled (`i ≠ j → M i j = 2 ∨ M i j = 0`), `ofMatrix M` is torsion-free. Proved by
+    induction on `|B|` via van der Waerden's HNN normal forms over the link subgroup of a vertex
+    and strong induction on normal-form length to rule out cyclic pinching.
+    (5) `RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three` (Chan 1995): For any
+    matroid `M` of rank `n ≤ 3` and `n` pairwise disjoint bases `B : Fin n → Set α`, there exist
+    `n` pairwise disjoint transversal bases `C : Fin n → Set α` with `(C i ∩ B j).ncard = 1` for
+    all `i, j`. Proved directly for `n ≤ 2` and for `n = 3` via 3×3 Hall matchings avoiding
+    parallels, two-from-each-basis lines, and triple-line concurrences.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.CO"
+  msc2020:
+    - "20D15"
+    - "20D45"
+    - "20F36"
+    - "05B35"
+
+sources:
+  - title: "Nichtabelsche p-Gruppen besitzen äussere p-Automorphismen"
+    authors:
+      - "Wolfgang Gaschütz"
+    type: "paper"
+    location: "J. Algebra 4 (1966), 1–2"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves every non-abelian finite p-group has a p-power outer automorphism and every finite p-group of order > p has an outer automorphism."
+  - title: "Finite p-groups of class 2 have noninner automorphisms of order p"
+    authors:
+      - "Alireza Abdollahi"
+    type: "paper"
+    location: "J. Algebra 312 (2007), 876–879"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Resolves Berkovich's Kourovka Problem 4.13 for nilpotency class 2."
+  - title: "An introduction to right-angled Artin groups"
+    authors:
+      - "Ruth Charney"
+    type: "paper"
+    location: "Geom. Dedicata 125 (2007), 141–158"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Torsion-freeness of right-angled Artin–Tits groups."
+  - title: "An exchange property of matroid"
+    authors:
+      - "Wendy Chan"
+    type: "paper"
+    location: "Discrete Math. 146 (1995), 299–302"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves Rota's basis conjecture for matroids of rank ≤ 3."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/NonInnerAutomorphism.lean"
+    relationship: "builds-on"
+    note: "Reproduces all three `NonInnerAutomorphism` theorems verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/ArtinTitsGroup.lean"
+    relationship: "builds-on"
+    note: "Reproduces `ArtinTitsGroup.right_angled_torsion_free` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjecturesForMathlib/GroupTheory/Torsion.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Monoid.IsTorsionFree` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/RotaBasisConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all 5 compared theorems across 3
+    self-contained modules (`NonInnerAutomorphismFC.lean`, `ArtinTitsRAAGFC.lean`,
+    `RotaBasisRank3FC.lean`, 6,210 lines total), using only Mathlib and standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Three self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, zero
+        `native_decide`, audited with `#print axioms`, statement-diff verification, and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, 0 unexpected
+    warnings, exact kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "NonInnerAutomorphism"
+  statements:
+    - source: "Gaschütz (1966): Every non-abelian finite p-group admits a p-power outer automorphism."
+      lean: "NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism"
+      module: "FormalConjecturesProofs.NonInnerAutomorphismFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/NonInnerAutomorphism.lean @ 81d5b5b."
+    - source: "Gaschütz (1966): Every finite p-group of cardinality > p admits a non-inner automorphism."
+      lean: "NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime"
+      module: "FormalConjecturesProofs.NonInnerAutomorphismFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/NonInnerAutomorphism.lean @ 81d5b5b."
+    - source: "Abdollahi (2007): Every non-abelian finite p-group of class 2 admits a non-inner automorphism of order p."
+      lean: "NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p"
+      module: "FormalConjecturesProofs.NonInnerAutomorphismFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/NonInnerAutomorphism.lean @ 81d5b5b."
+    - source: "Charney (2007): Every finite-rank right-angled Artin–Tits group is torsion-free."
+      lean: "ArtinTitsGroup.right_angled_torsion_free"
+      module: "FormalConjecturesProofs.ArtinTitsRAAGFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/ArtinTitsGroup.lean @ 81d5b5b."
+    - source: "Chan (1995): Rota's basis conjecture holds for all matroids of rank ≤ 3."
+      lean: "RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three"
+      module: "FormalConjecturesProofs.RotaBasisRank3FC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/RotaBasisConjecture.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

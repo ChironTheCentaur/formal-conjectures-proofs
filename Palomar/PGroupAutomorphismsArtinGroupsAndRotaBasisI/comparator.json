@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.PGroupAutomorphismsArtinGroupsAndRotaBasisI.Challenge",
+  "solution_module": "Palomar.PGroupAutomorphismsArtinGroupsAndRotaBasisI.Solution",
+  "theorem_names": [
+    "NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism",
+    "NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime",
+    "NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p",
+    "ArtinTitsGroup.right_angled_torsion_free",
+    "RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
