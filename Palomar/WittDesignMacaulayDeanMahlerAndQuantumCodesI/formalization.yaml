@@ -111,26 +111,94 @@ sources:
     author_endorsement: "not-contacted"
     note: "Hausdorff dimension < 1 (here 0 via countability) of Mahler's Z-numbers."
 
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/SteinerSystem.lean"
+    relationship: "builds-on"
+    note: "Reproduces `SteinerSystem` and `steiner_system_5_8_24` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/EisenbudGreenHarris.lean"
+    relationship: "builds-on"
+    note: "Reproduces `hilbertFunction`, `IsMonomialIdeal`, `IsLexIdeal`, and `eisenbud_green_harris.variants.macaulay` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/SeymourSecondNeighborhoodConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Digraph.IsTournament`, `outNeighbors`, `secondOutNeighbors`, and `seymour_second_neighborhood_conjecture.variants.tournament` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/OpenQuantumProblems/14.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Hilb`, `Op`, `CorrectsErrors`, and `tough_error_models.variants.upper_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsZNumber`, `problem_10_9.variants.measure_zero`, and `problem_10_9.variants.dimH_lt_one` verbatim."
+
 formalization:
-  prover: "lean4"
-  prover_version: "4.35.0"
-  repository: "https://github.com/ChironTheCentaur/formal-conjectures-proofs"
-  branch: "palomar/batch-v5-witt-macaulay-dean-mahler-v1"
-  entry_points:
-    - "Palomar/WittDesignMacaulayDeanMahlerAndQuantumCodesI/Solution.lean"
-  axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all six theorem declarations covering
+    five numbered problems or conjectures across five self-contained modules
+    (`WittSteiner24FC.lean`, `MacaulayHilbertFC.lean`, `DeanTournamentFC.lean`,
+    `OpenQuantum14UpperFC.lean`, `MahlerZNumbersFC.lean`), using only Mathlib and standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
   sorry_count: 0
-  verification_command: "lake build Palomar.WittDesignMacaulayDeanMahlerAndQuantumCodesI.Challenge Palomar.WittDesignMacaulayDeanMahlerAndQuantumCodesI.Solution"
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Five self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
 
 alignment:
-  summary: >-
-    Every compared theorem statement and supporting definition (`SteinerSystem`,
-    `MvPolynomial.hilbertFunction`, `MvPolynomial.IsMonomialIdeal`, `MvPolynomial.IsLexIdeal`,
-    `Digraph.IsTournament`, `outNeighbors`, `secondOutNeighbors`, `Hilb`, `Op`, `CorrectsErrors`,
-    and `IsZNumber`) matches `google-deepmind/formal-conjectures` @ `81d5b5b` verbatim, verified
-    with exact `ConstantInfo` equality on all compared theorems and their transitive definition
-    closures.
-  known_gaps: []
+  namespace: "SteinerSystems"
+  statements:
+    - source: "Witt (1938): Existence of the large Witt Steiner system S(5, 8, 24)."
+      lean: "SteinerSystems.steiner_system_5_8_24"
+      module: "FormalConjecturesProofs.WittSteiner24FC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/SteinerSystem.lean @ 81d5b5b; zero native_decide."
+    - source: "Macaulay (1927): Every homogeneous ideal has the same Hilbert function as a lex ideal."
+      lean: "EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay"
+      module: "FormalConjecturesProofs.MacaulayHilbertFC"
+      status: "proved"
+      note: "Unconditional; exact match to Paper/EisenbudGreenHarris.lean @ 81d5b5b."
+    - source: "Dean's conjecture for tournaments (Fisher 1996; Havet–Thomassé 2000)."
+      lean: "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.tournament"
+      module: "FormalConjecturesProofs.DeanTournamentFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/SeymourSecondNeighborhoodConjecture.lean @ 81d5b5b."
+    - source: "Open Quantum Problem 14: Upper bound c(e, n) ≤ ⌈n / e⌉ for 1 ≤ e ≤ n^2."
+      lean: "OpenQuantumProblem14.tough_error_models.variants.upper_bound"
+      module: "FormalConjecturesProofs.OpenQuantum14UpperFC"
+      status: "proved"
+      note: "Unconditional; exact match to OpenQuantumProblems/14.lean @ 81d5b5b."
+    - source: "Mahler (1968): The set of Z-numbers has Lebesgue measure zero."
+      lean: "Bugeaud09.problem_10_9.variants.measure_zero"
+      module: "FormalConjecturesProofs.MahlerZNumbersFC"
+      status: "proved"
+      note: "Unconditional; exact match to Books/BugeaudDistributionModuloOne/Problem10_9.lean @ 81d5b5b."
+    - source: "Flatto–Lagarias–Pollington (1995): The set of Z-numbers has Hausdorff dimension < 1."
+      lean: "Bugeaud09.problem_10_9.variants.dimH_lt_one"
+      module: "FormalConjecturesProofs.MahlerZNumbersFC"
+      status: "proved"
+      note: "Unconditional; exact match to Books/BugeaudDistributionModuloOne/Problem10_9.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
