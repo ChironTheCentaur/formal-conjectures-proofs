@@ -1,0 +1,6 @@
+import Cramer1936OAI
+
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis
+#print axioms Cramer1936.cramerShortIntervalVariance_via_oai_rh
+#print axioms CramerConjecture.cramer_1936_via_oai_rh
+#print axioms Erdos233.erdos_233_upper_bound_via_oai_rh
