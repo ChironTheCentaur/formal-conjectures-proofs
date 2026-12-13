@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.PowerfulNumbersRamseyAndGraphDisproofsI.Challenge",
+  "solution_module": "Palomar.PowerfulNumbersRamseyAndGraphDisproofsI.Solution",
+  "theorem_names": [
+    "Erdos977.erdos_977.variants.schinzel",
+    "Erdos940.erdos_940.variants.two",
+    "Erdos983.erdos_983.parts.i",
+    "Erdos1015.erdos_1015.variants.upper",
+    "Erdos1015.erdos_1015.variants.linear",
+    "Erdos1015.erdos_1015.variants.root",
+    "Erdos1208.erdos_1208.upper_bound",
+    "WrittenOnTheWallII.GraphConjecture269.conjecture269",
+    "WrittenOnTheWallII.GraphConjecture422c.conjecture422c"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

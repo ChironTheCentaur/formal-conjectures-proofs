@@ -1,0 +1,244 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Powerful Numbers, Greatest Prime Factors, Ramsey Partitioning, and WOWII Graph Disproofs I"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 9 solved problems
+    from `google-deepmind/formal-conjectures` @ `81d5b5b`, spanning multiplicative number theory,
+    Ramsey graph partitioning, discrete Euclidean geometry, and refutations of Written on the Wall
+    II graph conjectures, with zero unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all 9 compared theorems:
+    (1) `Erdos977.erdos_977.variants.schinzel` (Schinzel 1962): Defining `Nat.maxPrimeFac n` as
+    `1` for `n = 1` and the largest element of `n.primeFactorsList` (`0` for `n = 0`) otherwise,
+    every `n > 12` satisfies `2 * n < Nat.maxPrimeFac (2 ^ n - 1)`. Proved via cyclotomic
+    non-primitive prime divisor uniqueness, Möbius lower bounds on `Φ_n(2)`, Gaussian-norm
+    Aurifeuillian factorizations for `n ≡ 2 (mod 4)`, quadratic reciprocity for `2`, and
+    structurally fueled binary modular exponentiation for finite small cases.
+    (2) `Erdos940.erdos_940.variants.two` (Baker–Brüdern 1994): Defining `k.Full n` (`∀ p ∈
+    n.primeFactors, p ^ k ∣ n`) and natural asymptotic density `S.HasDensity α` (`Tendsto
+    S.partialDensity atTop (𝓝 α)`), the set `{n : ℕ | ∃ S : Multiset ℕ, S.card ≤ 2 ∧ (∀ s ∈ S,
+    (2).Full s) ∧ n = S.sum}` of sums of at most two squarefull (`2`-powerful) numbers has natural
+    density `0`. Proved by decomposing positive `2`-powerful numbers as `a² b³`, bounding the large
+    cube tail by `O(√N / √Y)`, applying Jacobi quadratic reciprocity to show primes `p ≡ -1 (mod 8d)`
+    cannot divide `a₁² b₁³ + a₂² b₂³` to exact power `1`, and sieving by CRT using Dirichlet's
+    divergence `∑_{p ≡ -1 (mod q)} 1/p = ∞` from Mathlib's `LSeries_residueClass_lower_bound`.
+    (3) `Erdos983.erdos_983.parts.i` (Erdős–Straus 1970 disproof via Pomerance 1979): Defining
+    `Erdos983.numSmooth A S` as the count of `S`-smooth elements of `A` and `Erdos983.f k n` as the
+    least `r` such that every `k`-subset of `{1, …, n}` has `r` primes generating `> r` smooth
+    elements, `2 * π(√n) - f(π(n) + 1, n)` does not tend to `+∞`. Proved by combining Pomerance's
+    prime-convexity theorem (infinitely many `k` with `p_k² < p_{k-j} p_{k+j}` for all `1 ≤ j < k`)
+    with a bipartite prime-product graph construction showing `f(π(n) + 1, n) ≥ 2 π(√n) - 1` along
+    infinitely many `n`.
+    (4–6) `Erdos1015.erdos_1015.variants.{upper, linear, root}` (Burr–Erdős–Spencer 1975 / Moon
+    1966): Defining `Erdos1015.f t n` as the minimum number of vertices left uncovered by
+    vertex-disjoint monochromatic `K_t`'s in an arbitrary 2-colouring of `K_n`, proves
+    (a) `∃ C, ∀ t ≥ 1, ∀ᶠ n, f t n ≤ C * 4^t` (greedy Ramsey extraction via Erdős–Szekeres
+    `R(t, t) ≤ 4^t`),
+    (b) `¬ ∃ C, ∀ t ≥ 1, ∀ᶠ n, f t n ≤ C * t` (superlinear lower bound from Erdős's probabilistic
+    lower bound on `R(t, t)` applied to residual cliques), and
+    (c) `¬ ∀ ε > 0, ∀ᶠ t, ∀ᶠ n, (f t n)^(1/t) ≤ 1 + ε` (exponential lower bound `f(t, n) ≥ 2^(t/2)`
+    via the probabilistic Ramsey construction).
+    (7) `Erdos1208.erdos_1208.upper_bound` (Erdős / Thiele / Charalambides): Defining `F d n` as
+    the minimum over `n`-point sets `P ⊂ ℝ^d` of the largest pairwise-distinct-distance subset of
+    `P`, proves `(fun n => (F d n : ℝ)) =O[atTop] (fun n => n ^ (1 / d))` for every `d ≥ 2`, by
+    embedding `n` points in `{0, …, ⌈n^(1/d)⌉ - 1}^d` where squared distances take at most `d m²`
+    nonzero integer values.
+    (8) `WrittenOnTheWallII.GraphConjecture269.conjecture269` (Zhu–Wang 2026): Refutes the claim
+    that every connected `C_4`-free graph `G` on `≥ 2` vertices satisfies
+    `⌈1 + distAvgSet G G.center⌉ ≤ G.totalDominationNumber`, via an explicit 170-vertex
+    side-symmetric algebraic counterexample (`γ_t ≤ 4` while `distAvgSet G G.center = 3 + 2/13695`).
+    (9) `WrittenOnTheWallII.GraphConjecture422c.conjecture422c` (Zixuan He 2026): Refutes the claim
+    that every connected graph `G` on `n > 3` vertices satisfies `i(G) ≤ α(G[A]) + 2 ⌊Δ(G[Aᶜ])/3⌋`
+    (`A = {v | 2 deg(v) ≤ n}`), via an explicit 162-vertex counterexample (complete join of two
+    `K_9`'s with 8 leaves attached to each clique vertex: `A = ∅`, `Δ = 97`, `i(G) = 65 > 64`).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11A41"
+    - "11B05"
+    - "05C55"
+    - "05C69"
+    - "52C10"
+
+sources:
+  - title: "On primitive prime factors of a^n - b^n"
+    authors:
+      - "Andrzej Schinzel"
+    type: "paper"
+    location: "Proc. Cambridge Philos. Soc. 58 (1962), 555–562"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves P(2^n - 1) > 2n for all n > 12 (Erdős Problem 977)."
+  - title: "On sums of two squarefull numbers"
+    authors:
+      - "R. C. Baker"
+      - "Jörg Brüdern"
+    type: "paper"
+    location: "Math. Proc. Cambridge Philos. Soc. 116 (1994), 1–5"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves sums of at most two 2-powerful numbers have natural density 0 (Erdős Problem 940)."
+  - title: "The prime number graph"
+    authors:
+      - "Carl Pomerance"
+    type: "paper"
+    location: "Math. Comp. 33 (1979), 399–408"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Prime convexity lemma used to refute Erdős Problem 983 part (i)."
+  - title: "Ramsey theorems for multiple copies of graphs"
+    authors:
+      - "Stefan A. Burr"
+      - "Paul Erdős"
+      - "Joel H. Spencer"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 209 (1975), 87–99"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Upper and lower bounds for monochromatic clique packing f(t, n) (Erdős Problem 1015)."
+  - title: "A note on distinct distance subsets"
+    authors:
+      - "Marios Charalambides"
+    type: "paper"
+    location: "J. Geom. 104 (2013), 439–442"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Integer-grid upper bound F_d(n) = O(n^(1/d)) (Erdős Problem 1208)."
+  - title: "Counterexample to Written on the Wall II Conjecture 269"
+    authors:
+      - "Qirui Zhu"
+      - "Jiayuan Wang"
+    type: "preprint"
+    location: "Zenodo doi:10.5281/zenodo.24724578 (2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "170-vertex C_4-free counterexample to WOWII Conjecture 269."
+  - title: "Counterexample to Written on the Wall II Conjecture 422c"
+    authors:
+      - "Zixuan He"
+    type: "preprint"
+    location: "Zenodo doi:10.5281/zenodo.24670208 (2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "162-vertex counterexample to WOWII Conjecture 422c."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/977.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos977.erdos_977.variants.schinzel` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/940.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos940.erdos_940.variants.two` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/983.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos983.erdos_983.parts.i` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/1015.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1015.erdos_1015.variants.{upper, linear, root}` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/1208.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1208.erdos_1208.upper_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/WrittenOnTheWallII/GraphConjecture269.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture269.conjecture269` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/WrittenOnTheWallII/GraphConjecture422c.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture422c.conjecture422c` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all 9 compared theorems across 7
+    self-contained modules in `FormalConjecturesProofs/`, using only Mathlib and standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Seven self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, zero
+        `native_decide`, audited with `#print axioms`, statement-diff verification, and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, 0 unexpected
+    warnings, exact kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "Erdos977"
+  statements:
+    - source: "Schinzel (1962): For every integer n > 12, P(2^n - 1) > 2n."
+      lean: "Erdos977.erdos_977.variants.schinzel"
+      module: "FormalConjecturesProofs.Erdos977SchinzelFC"
+      status: "proved"
+      note: "Unconditional; exact match to FormalConjectures/ErdosProblems/977.lean @ 81d5b5b."
+    - source: "Baker–Brüdern (1994): Sums of at most two 2-powerful numbers have natural density 0."
+      lean: "Erdos940.erdos_940.variants.two"
+      module: "FormalConjecturesProofs.Erdos940TwoFC"
+      status: "proved"
+      note: "Unconditional; exact match to FormalConjectures/ErdosProblems/940.lean @ 81d5b5b."
+    - source: "Erdős Problem 983(i) disproof: 2 π(√n) - f(π(n) + 1, n) does not tend to +∞."
+      lean: "Erdos983.erdos_983.parts.i"
+      module: "FormalConjecturesProofs.Erdos983PartsIFC"
+      status: "proved"
+      note: "Unconditional; exact match to FormalConjectures/ErdosProblems/983.lean @ 81d5b5b."
+    - source: "Erdős Problem 1015 upper bound: ∃ C, ∀ t ≥ 1, ∀ᶠ n, f(t, n) ≤ C · 4^t."
+      lean: "Erdos1015.erdos_1015.variants.upper"
+      module: "FormalConjecturesProofs.Erdos1015BoundsFC"
+      status: "proved"
+      note: "Unconditional; exact match to FormalConjectures/ErdosProblems/1015.lean @ 81d5b5b."
+    - source: "Erdős Problem 1015 superlinear lower bound: f(t, n) is not O(t) uniformly."
+      lean: "Erdos1015.erdos_1015.variants.linear"
+      module: "FormalConjecturesProofs.Erdos1015BoundsFC"
+      status: "proved"
+      note: "Unconditional; exact match to FormalConjectures/ErdosProblems/1015.lean @ 81d5b5b."
+    - source: "Erdős Problem 1015 exponential root lower bound: f(t, n)^(1/t) does not tend to 1."
+      lean: "Erdos1015.erdos_1015.variants.root"
+      module: "FormalConjecturesProofs.Erdos1015BoundsFC"
+      status: "proved"
+      note: "Unconditional; exact match to FormalConjectures/ErdosProblems/1015.lean @ 81d5b5b."
+    - source: "Erdős Problem 1208 upper bound: F_d(n) = O(n^(1/d)) for all d ≥ 2."
+      lean: "Erdos1208.erdos_1208.upper_bound"
+      module: "FormalConjecturesProofs.Erdos1208UpperFC"
+      status: "proved"
+      note: "Unconditional; exact match to FormalConjectures/ErdosProblems/1208.lean @ 81d5b5b."
+    - source: "Refutation of WOWII Conjecture 269 via 170-vertex C_4-free graph (Zhu–Wang 2026)."
+      lean: "WrittenOnTheWallII.GraphConjecture269.conjecture269"
+      module: "FormalConjecturesProofs.WOWII269FC"
+      status: "proved"
+      note: "Unconditional; exact match to WrittenOnTheWallII/GraphConjecture269.lean @ 81d5b5b."
+    - source: "Refutation of WOWII Conjecture 422c via 162-vertex graph (Zixuan He 2026)."
+      lean: "WrittenOnTheWallII.GraphConjecture422c.conjecture422c"
+      module: "FormalConjecturesProofs.WOWII422cFC"
+      status: "proved"
+      note: "Unconditional; exact match to WrittenOnTheWallII/GraphConjecture422c.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
