@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.HamiltonianCubeComplexityHallAndDifferenceSetsIII.Challenge",
+  "solution_module": "Palomar.HamiltonianCubeComplexityHallAndDifferenceSetsIII.Solution",
+  "theorem_names": [
+    "ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2",
+    "Mathoverflow75792.complexity_three_pow",
+    "Hall.danilov",
+    "WrittenOnTheWallII.GraphConjecture91.conjecture91",
+    "Erdos1194.erdos_1194.variants.limsup_eq_top"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

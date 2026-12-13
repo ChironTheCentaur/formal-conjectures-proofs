@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hamiltonian Cube Decomposition (m = 2), Integer Complexity, Hall's Conjecture, WOWII 91, and Erdős 1194 III"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 5 solved problems
+    from `google-deepmind/formal-conjectures` @ `81d5b5b` (all previously unbacked by any Palomar
+    Registry entry), with zero unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all 5 compared theorems:
+    (1) `ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2` (Aubert–Schneider 1982 /
+    Knuth 2026): In the directed `2 × 2 × 2` torus `(ZMod 2)³` with directed arcs `v ↦ v + e_b`
+    (`b ∈ Fin 3`), there is no partition of the 24 directed arcs into 3 directed Hamiltonian cycles
+    (`¬ HasHamiltonianArcDecomposition 2`). Proved by a pure parity / 2-cycle structural analysis
+    of `Equiv.Perm (Fin 3 → ZMod 2)`.
+    (2) `Mathoverflow75792.complexity_three_pow` (Selfridge): Defining `Reachable m n` inductively
+    for expressions using `n` copies of `1` with `+` and `*`, and `complexity n` as the least `k`
+    with `Reachable n k` (`0` for `n = 0`), proves `complexity (3 ^ n) = 3 * n` for every `n > 0`,
+    combining the trivial upper bound `3^n` in `3n` ones with the inductive inequality
+    `m ≤ 3^(k/3)` for all `Reachable m k`.
+    (3) `Hall.danilov` (Danilov 1982): Defining `HallConjectureExp e` as `∃ C > 0, ∀ x y : ℤ,
+    y² ≠ x³ → |y² - x³| > C |x|^e`, proves `¬ HallConjectureExp (2⁻¹ + δ)` for every `δ > 0`, via
+    Danilov's parametric polynomial identity evaluated along infinitely many negative Pell
+    solutions `z² - 5 w² = -1`.
+    (4) `WrittenOnTheWallII.GraphConjecture91.conjecture91` (Max Talwar 2026): Refutes the claim
+    that every connected graph `G` satisfies `b(G) ≤ 1 + f(G) · ⌈l(G)⌉ / 2` (where `b(G)` is the
+    largest induced bipartite subgraph size, `f(G)` is the largest induced forest size, and `l(G)`
+    is the average neighborhood independence number), via the 11-vertex graph `JBza_CB?wF_`
+    (`K_{3,3}` minus an edge joined by two edges to one vertex of a `K_5`), giving `b = 8 > 1 + 6·2/2 = 7`.
+    (5) `Erdos1194.erdos_1194.variants.limsup_eq_top` (Erdős / Halberstam–Roth / Lev): Defining a
+    perfect difference set `A ⊆ ℕ` over `ℤ` (`0 ∉ A` and `(a, b) ↦ a - b` is a bijection from
+    `A.offDiag` onto `ℤ \ {0}`), proves that for every `C : ℝ` there are infinitely many `n` whose
+    unique representation `n = a_n - b_n` satisfies `C * n ≤ a_n`, by combining the Sidon property
+    of `A` with a dyadic block-counting and Abel-summation argument.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "05C45"
+    - "11A67"
+    - "11D25"
+    - "05C35"
+    - "11B83"
+
+sources:
+  - title: "Graphes orientés indécomposables en circuits hamiltoniens"
+    authors:
+      - "J. Aubert"
+      - "B. Schneider"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 32 (1982), 347–349"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves impossibility of Hamiltonian arc decomposition of the directed 2×2×2 torus."
+  - title: "Integer complexity: representing numbers of bounded defect"
+    authors:
+      - "Harry Altman"
+      - "Joshua Zelinsky"
+    type: "paper"
+    location: "J. Integer Seq. 15 (2012), Article 12.3.3 (arXiv:1207.4841)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Classic Selfridge theorem ‖3^n‖ = 3n for n > 0 (Mathoverflow 75792)."
+  - title: "The Diophantine equation x^3 - y^2 = k and Hall's conjecture"
+    authors:
+      - "L. V. Danilov"
+    type: "paper"
+    location: "Math. Notes Acad. Sci. USSR 32 (1982), 617–618"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Disproves Hall's conjecture for every exponent 1/2 + δ (δ > 0)."
+  - title: "Counterexample certificate for WOWII Conjecture 91"
+    authors:
+      - "Max Talwar"
+    type: "other"
+    location: "https://github.com/maxtalwar/wowii91-counterexample/releases/tag/v1.0.0 (2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "11-vertex counterexample JBza_CB?wF_ to WOWII Conjecture 91."
+  - title: "A survey of problems in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Ann. Discrete Math. 6 (1980), 89–115"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Erdős Problem 1194: limsup a_n / n = ∞ for perfect difference sets over ℤ."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/ClaudesCycles.lean"
+    relationship: "builds-on"
+    note: "Reproduces `ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Mathoverflow/75792.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Mathoverflow75792.complexity_three_pow` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/Hall.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Hall.danilov` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/WrittenOnTheWallII/GraphConjecture91.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture91.conjecture91` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/1194.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1194.erdos_1194.variants.limsup_eq_top` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all 5 compared theorems across 5
+    self-contained modules in `FormalConjecturesProofs/`, using only Mathlib and standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Five self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, zero
+        `native_decide`, audited with `#print axioms`, statement-diff verification, and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, 0 errors, 0 unexpected
+    warnings, exact kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "ClaudesCycles"
+  statements:
+    - source: "Aubert–Schneider (1982): No Hamiltonian arc decomposition of the directed 2×2×2 torus."
+      lean: "ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2"
+      module: "FormalConjecturesProofs.ClaudesCyclesM2V4FC"
+      status: "proved"
+      note: "Unconditional; exact match to Paper/ClaudesCycles.lean @ 81d5b5b."
+    - source: "Selfridge: For every integer n > 0, integer complexity ‖3^n‖ = 3n."
+      lean: "Mathoverflow75792.complexity_three_pow"
+      module: "FormalConjecturesProofs.Mathoverflow75792FC"
+      status: "proved"
+      note: "Unconditional; exact match to Mathoverflow/75792.lean @ 81d5b5b."
+    - source: "Danilov (1982): Hall's conjecture fails for every exponent 1/2 + δ (δ > 0)."
+      lean: "Hall.danilov"
+      module: "FormalConjecturesProofs.HallDanilovFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/Hall.lean @ 81d5b5b."
+    - source: "Refutation of WOWII Conjecture 91 via 11-vertex graph JBza_CB?wF_ (Max Talwar 2026)."
+      lean: "WrittenOnTheWallII.GraphConjecture91.conjecture91"
+      module: "FormalConjecturesProofs.WOWII91FC"
+      status: "proved"
+      note: "Unconditional; exact match to WrittenOnTheWallII/GraphConjecture91.lean @ 81d5b5b."
+    - source: "Erdős Problem 1194: limsup a_n / n = ∞ for every perfect difference set over ℤ."
+      lean: "Erdos1194.erdos_1194.variants.limsup_eq_top"
+      module: "FormalConjecturesProofs.Erdos1194LimsupFC"
+      status: "proved"
+      note: "Unconditional; exact match to ErdosProblems/1194.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
