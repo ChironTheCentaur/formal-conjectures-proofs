@@ -1399,6 +1399,7 @@ private lemma sum_coeff_mul_linear_geom {p : ℕ} (P : ℤ[X]) (hP_deg : 1 ≤ P
       push_cast; ring
     rw [hpow, hlin, pow_succ' r i]; ring
 
+set_option maxHeartbeats 600000 in
 /-- **Unified Case 1 Fourier Decay Lemma**:
 For any prime `p` with `L = Nat.log 2 p + 6`, `M = 8 * L^2`, block bound
 `B = ⌊(3/2) (4 L + 2)^2 log p⌋`, `K = m / (B + 1)` satisfying `432 * L^4 + 4 * L + 2 ≤ K`,
