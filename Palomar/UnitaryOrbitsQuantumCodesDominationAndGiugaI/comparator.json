@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.UnitaryOrbitsQuantumCodesDominationAndGiugaI.Challenge",
+  "solution_module": "Palomar.UnitaryOrbitsQuantumCodesDominationAndGiugaI.Solution",
+  "theorem_names": [
+    "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.order_two",
+    "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.strict_decrease",
+    "OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem",
+    "Arxiv.\u00ab2107.00295\u00bb.independentDominationEven",
+    "Arxiv.\u00ab2107.00295\u00bb.independentDominationOdd",
+    "AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unitary Orbit Amplification (Marcoux–Zhang), Quantum Error Correction (KLV), Independent Domination (CKKO), and Giuga's 9-Prime Bound"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 6 classical and
+    recent theorems in operator algebras, quantum information, graph theory, and number theory
+    from `google-deepmind/formal-conjectures` @ `81d5b5b`, with zero unproved hypotheses and zero
+    `native_decide`.
+
+    Plain-language summary of definitions and all 6 compared theorems:
+    (1) `UnitaryOrbitAmplification.unitary_orbit_amplification.variants.order_two` (Marcoux–Zhang
+    Theorem 5.3): Defining `orbitDist A B = ⨅ U : U(ι), ‖A - U* B U‖` and `amplify k A` as the
+    `k`-fold block-diagonal repetition of `A`, proves `orbitDist (amplify k A) (amplify k B) =
+    orbitDist A B` for all `k > 0` and all normal `2 × 2` complex matrices `A, B`.
+    (2) `UnitaryOrbitAmplification.unitary_orbit_amplification.variants.strict_decrease`
+    (Marcoux–Zhang Theorem 5.1): Constructs an explicit dimension-drop pair `A, B` of size
+    `12 * 10^6` and `k = 2` with `orbitDist (amplify 2 A) (amplify 2 B) < 10^-5 ≤ orbitDist A B`,
+    proved via explicit permutation pairing (upper bound) and `*-polynomial` Sylvester localization
+    + odd/even spectral projection trace parity contradiction (lower bound).
+    (3) `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem`
+    (Knill–Laflamme–Viola 2000, Theorem 4): Any `e`-dimensional error model `E` on `ℂ^n` containing
+    the identity operator is corrected by a Knill–Laflamme quantum code `C` of dimension at least
+    `n / (e^2 (e^2 + 1))`. Proved self-contained via Bárány's Colorful Carathéodory theorem,
+    Sarkaria's tensor-product proof of Tverberg's theorem, and greedy orthogonal frames.
+    (4)–(5) `Arxiv.«2107.00295».independentDominationEven` and `independentDominationOdd`
+    (Cho–Kim–Kim–Oum 2023 JCTB, Corollary 1.3): Every finite isolate-free graph `G` with maximum
+    degree `D` satisfies `(D + 2)^2 * i(G) ≤ (D^2 + 4) * n` (even `D`) and
+    `(D + 1)(D + 3) * i(G) ≤ (D^2 + 3) * n` (odd `D`), proved via vertex-trimming reduction to
+    leaf-rich subgraphs and deterministic weighted Caro–Wei.
+    (6) `AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga` (Giuga 1950): Every
+    strong Giuga number `a` (`a.Composite` and `a ∣ 1 + ∑_{0 < i < a} i^(a-1)`) has at least 9
+    distinct prime factors, proved via squarefreeness, Korselt–Giuga congruences mod `p`, oddness,
+    `∑_{p | a} 1/p > 1`, and comparison with the first 8 odd primes `3..23`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.OA"
+    - "quant-ph"
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "47B15"
+    - "81P70"
+    - "05C69"
+    - "11A07"
+
+sources:
+  - title: "Unitary orbits and finite amplification"
+    authors:
+      - "Laurent W. Marcoux"
+      - "Yuanhang Zhang"
+    type: "paper"
+    location: "Theorems 5.1 and 5.3"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Order-two invariance for normal matrices and strict decrease counterexample for non-normal matrices."
+  - title: "Theory of Quantum Error Correction for General Noise"
+    authors:
+      - "Emanuel Knill"
+      - "Raymond Laflamme"
+      - "Lorenza Viola"
+    type: "paper"
+    location: "Phys. Rev. Lett. 84 (2000), 2525–2528, Theorem 4"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Lower bound n / (e^2(e^2 + 1)) on quantum code dimension for identity-containing error models."
+  - title: "Tight bound for independent domination of cubic graphs without 4-cycles / isolate-free graphs"
+    authors:
+      - "Eun-Kyung Cho"
+      - "Ilkyoo Choi"
+      - "Hyemin Kwon"
+      - "Boram Park"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 158 (2023), 341–352 (Cho–Kim–Kim–Oum, arXiv:2202.09594, Corollary 1.3)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Sharp upper bound on independent domination number of isolate-free graphs by max degree parity."
+  - title: "Su una presumibile proprietà caratteristica dei numeri primi"
+    authors:
+      - "Giuseppe Giuga"
+    type: "paper"
+    location: "Ist. Lombardo Sci. Lett. Rend. Cl. Sci. Mat. Nat. (3) 14 (1950), 511–528"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Every strong Giuga number has at least 9 distinct prime factors."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/UnitaryOrbitAmplification.lean"
+    relationship: "builds-on"
+    note: "Reproduces `orbitDist`, `amplify`, `order_two`, and `strict_decrease` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/OpenQuantumProblems/14.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Hilb`, `Op`, `CorrectsErrors`, and `lower_bound_of_one_mem` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean"
+    relationship: "builds-on"
+    note: "Reproduces `independentDominationEven` and `independentDominationOdd` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/AgohGiuga.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsStrongGiuga` and `le_primeFactors_card_of_isStrongGiuga` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all 6 compared theorems across 5
+    self-contained modules (`UnitaryOrbitOrderTwoFC.lean`, `UnitaryOrbitStrictDecreaseFC.lean`,
+    `OpenQuantum14LowerFC.lean`, `IndependentDominationFC.lean`, `AgohGiuga9PrimesFC.lean`, 6,750
+    lines total), using only Mathlib and standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Five self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and strict
+        bit-for-bit kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b` (`amplify`'s
+    `commutes'` proof uses an equivalent pure kernel proof term for exact comparator matching).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "UnitaryOrbitAmplification"
+  statements:
+    - source: "Marcoux–Zhang Theorem 5.3: Unitary orbit distance preserved under finite amplification for 2×2 normal matrices."
+      lean: "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.order_two"
+      module: "FormalConjecturesProofs.UnitaryOrbitOrderTwoFC"
+      status: "proved"
+      note: "Unconditional; exact match to Paper/UnitaryOrbitAmplification.lean @ 81d5b5b."
+    - source: "Marcoux–Zhang Theorem 5.1: Strict decrease of unitary orbit distance under finite amplification."
+      lean: "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.strict_decrease"
+      module: "FormalConjecturesProofs.UnitaryOrbitStrictDecreaseFC"
+      status: "proved"
+      note: "Unconditional; explicit dimension-drop construction; exact match to 81d5b5b."
+    - source: "Knill–Laflamme–Viola (2000, Theorem 4): Quantum code dimension lower bound n / (e^2(e^2 + 1))."
+      lean: "OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem"
+      module: "FormalConjecturesProofs.OpenQuantum14LowerFC"
+      status: "proved"
+      note: "Unconditional; Bárány + Sarkaria Tverberg + KLV frame; exact match to 81d5b5b."
+    - source: "Cho–Kim–Kim–Oum (2023 JCTB, Corollary 1.3): Independent domination bound (even max degree)."
+      lean: "Arxiv.«2107.00295».independentDominationEven"
+      module: "FormalConjecturesProofs.IndependentDominationFC"
+      status: "proved"
+      note: "Unconditional; exact match to Arxiv/2107.00295/IndependentDomination.lean @ 81d5b5b."
+    - source: "Cho–Kim–Kim–Oum (2023 JCTB, Corollary 1.3): Independent domination bound (odd max degree)."
+      lean: "Arxiv.«2107.00295».independentDominationOdd"
+      module: "FormalConjecturesProofs.IndependentDominationFC"
+      status: "proved"
+      note: "Unconditional; exact match to Arxiv/2107.00295/IndependentDomination.lean @ 81d5b5b."
+    - source: "Giuga (1950): Every strong Giuga number has at least 9 distinct prime factors."
+      lean: "AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga"
+      module: "FormalConjecturesProofs.AgohGiuga9PrimesFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/AgohGiuga.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

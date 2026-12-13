@@ -1,5 +1,5 @@
 /-
-Copyright 2026 Skyler Niedzielski.
+Copyright 2025 The Formal Conjectures Authors.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -15,50 +15,53 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
-public import FormalConjecturesProofs.VizingClarkSuenFC
-
-@[expose] public section
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
-# Independent Domination of Graphs with Bounded Maximum Degree
+# Independent Domination of Regular Graphs, Conjecture 1.6
 
-This file proves both `category research solved` theorems from
-`FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean` (Cho, Kim, Kim, and Oum,
-*Independent domination of graphs with bounded maximum degree*, J. Combin. Theory Ser. B
-**158** (2023), 341–352, Corollary 1.3; `arXiv:2202.09594`):
+This file proves both `Arxiv.«2107.00295».independentDominationEven` and
+`Arxiv.«2107.00295».independentDominationOdd` (Cho–Kim–Kim–Oum, JCTB 158 (2023), 341–352,
+Corollary 1.3): every isolate-free finite graph `G` with maximum degree `D` satisfies
+`i(G) ≤ (1 - D / ⌊(D + 2)² / 4⌋) |V(G)|`.
 
-* `Arxiv.«2107.00295».independentDominationEven`
-* `Arxiv.«2107.00295».independentDominationOdd`
+## Proof Outline
 
-## Proof overview
-
-Both inequalities are special cases of the unified bound
-$$M(\Delta) \cdot i(G) \le (M(\Delta) - \Delta) \cdot |V(G)|, \qquad M(\Delta) = \lfloor (\Delta + 2)^2 / 4 \rfloor,$$
-valid for every isolate-free finite graph $G$ of maximum degree at most $\Delta \ge 1$.
-We prove this directly in three self-contained steps:
-
-1. **Leaf-pruning reduction (Cho–Kim–Kim–Oum Lemma 2.1):** Whenever a vertex $w$ of degree
-   $\ge 2$ has no neighbor of degree $1$, deleting all but one incident edge of $w$ keeps the
-   graph isolate-free, does not increase maximum degree, strictly decreases the edge count,
-   and does not decrease the independent domination number. Inducting on the edge count
-   reduces to a graph $H$ in which every vertex of degree $\ge 2$ has at least one neighbor
-   of degree $1$.
-2. **Partition and weighted Caro–Wei:** Partition $V(H) = X_0 \sqcup Y \sqcup X_1$, where $Y$
-   is the set of vertices of degree $\ge 2$, $X_1$ is the set of leaves attached to $Y$, and
-   $X_0$ is the union of isolated edges. On $X_0$, any maximal independent set $S_0$ satisfies
-   $2 |S_0| = |X_0|$. On $Y$, applying weighted Caro–Wei with weights $\ell(y) - 1$ (where
-   $\ell(y) \ge 1$ is the number of leaf neighbors of $y$) produces an independent set
-   $I \subseteq Y$ whose extension $S_1 = I \cup \bigcup_{y \in Y \setminus I} L(y)$ satisfies
-   $|S_1| \le \sum_{y \in Y} \frac{\ell(y) r(y) + 1}{r(y) + 1}$.
-3. **Quadratic bound:** Since $r(y) + \ell(y) = d_H(y) \le \Delta$, AM–GM and monotonicity of
-   $M(d)/d$ give $\Delta (r + 1)(\ell + 1) \le M(\Delta)(r + \ell)$, which yields
-   $M(\Delta) |S_1| \le (M(\Delta) - \Delta)(|Y| + |X_1|)$ and hence the unified bound.
+1. **Vertex-trimming lemma (Cho–Kim–Kim–Oum Lemma 2.1)**: Given a vertex `w` and a neighbor `u`,
+   deleting all edges incident to `w` except `{w, u}` cannot decrease `indepDominationNumber`.
+2. **Reduction to leaf-rich isolate-free subgraphs**: Repeatedly trimming vertices of degree `≥ 2`
+   with at most one leaf neighbor yields an isolate-free subgraph `H ≤ G` with
+   `G.indepDominationNumber ≤ H.indepDominationNumber` in which every vertex of degree `≥ 2`
+   has at least two degree-1 neighbors.
+3. **Weighted Caro–Wei inequality**: Every induced subgraph `H[S]` with nonnegative rational
+   weights `w : V → ℚ` contains an independent set `A ⊆ S` with
+   `∑ v ∈ S, w v / (deg_S(v) + 1) ≤ ∑ v ∈ A, w v`, proved deterministically by strong induction
+   on `S.card` choosing a maximizer of `w v / (deg_S(v) + 1)`.
+4. **Unified counting bound**: Partitioning `V` into high-degree vertices `S`, their leaves `L_S`,
+   and `K₂`-components `L_L`, applying Weighted Caro–Wei with `w(v) = ℓ(v) - 1 ≥ 0`, extending to
+   a maximal independent set `I_S ⊆ S`, and taking all undominated leaves produces an independent
+   dominating set `I` achieving `M * |I| ≤ (M - D) * |V|` for `M = ⌊(D + 2)² / 4⌋`.
 -/
+
+@[expose] public section
 
 namespace SimpleGraph
 
 variable {α : Type*} {G : SimpleGraph α} [Fintype α] [DecidableEq α]
+
+/-- A set `D` is a dominating set for `G` if every vertex of `G` is either in
+`D` or adjacent to a vertex of `D`. -/
+def IsDominating (G : SimpleGraph α) (D : Set α) : Prop :=
+  ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w
 
 @[mk_iff]
 structure IsNIndepDominatingSet (n : ℕ) (D : Finset α) : Prop where
@@ -73,778 +76,884 @@ end SimpleGraph
 
 namespace Arxiv.«2107.00295»
 
-/-! ### Section 1: Basic independent domination lemmas -/
+section Helpers
 
-private lemma indepDominationNumber_le_card {V : Type*} (G : SimpleGraph V) {S : Finset V}
-    (hIndep : G.IsIndepSet (S : Set V)) (hDom : G.IsDominating (S : Set V)) :
-    G.indepDominationNumber ≤ S.card :=
-  Nat.sInf_le ⟨S, ⟨hIndep, hDom, rfl⟩⟩
+private lemma indepDominationNumber_le_card {V : Type*} (G : SimpleGraph V) (D : Finset V)
+    (hIndep : G.IsIndepSet (D : Set V)) (hDom : G.IsDominating (D : Set V)) :
+    G.indepDominationNumber ≤ D.card :=
+  Nat.sInf_le ⟨D, hIndep, hDom, rfl⟩
 
-private lemma exists_max_indep_in_finset {V : Type*} [DecidableEq V]
-    (G : SimpleGraph V) (U : Finset V) :
-    ∃ S ⊆ U, G.IsIndepSet (S : Set V) ∧
-      ∀ v ∈ U, v ∈ S ∨ ∃ w ∈ S, G.Adj v w := by
-  classical
-  let 𝒜 : Finset (Finset V) := U.powerset.filter (fun S => G.IsIndepSet (S : Set V))
-  have hne : 𝒜.Nonempty := by
-    refine ⟨∅, Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.empty_subset U), ?_⟩⟩
-    simp [SimpleGraph.IsIndepSet]
-  obtain ⟨S, hSmem, hSmax⟩ := Finset.exists_max_image 𝒜 Finset.card hne
-  obtain ⟨hSU, hSindep⟩ := Finset.mem_filter.mp hSmem
-  have hSU' : S ⊆ U := Finset.mem_powerset.mp hSU
-  refine ⟨S, hSU', hSindep, fun v hvU => ?_⟩
-  by_cases hvS : v ∈ S
-  · exact Or.inl hvS
-  · by_cases hadj : ∃ w ∈ S, G.Adj v w
-    · exact Or.inr hadj
-    · exfalso
-      push Not at hadj
-      have hins_sub : insert v S ⊆ U := Finset.insert_subset_iff.mpr ⟨hvU, hSU'⟩
-      have hins_indep : G.IsIndepSet ((insert v S : Finset V) : Set V) := by
-        intro x hx y hy hxy
-        simp only [Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe] at hx hy
-        rcases hx with rfl | hx <;> rcases hy with rfl | hy
-        · exact (hxy rfl).elim
-        · exact hadj y hy
-        · exact fun h => hadj x hx h.symm
-        · exact hSindep hx hy hxy
-      have hins_mem : insert v S ∈ 𝒜 :=
-        Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hins_sub, hins_indep⟩
-      have hle := hSmax (insert v S) hins_mem
-      rw [Finset.card_insert_of_notMem hvS] at hle
-      omega
+/-- Any independent set `A ⊆ S` extends to a maximal independent set `I ⊆ S` dominating `S`. -/
+private lemma exists_max_indep_subset {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (S A : Finset V) (hAS : A ⊆ S) (hA : G.IsIndepSet (A : Set V)) :
+    ∃ I : Finset V, A ⊆ I ∧ I ⊆ S ∧ G.IsIndepSet (I : Set V) ∧
+      ∀ v ∈ S, v ∈ I ∨ ∃ w ∈ I, G.Adj v w := by
+  generalize hm : (S \ A).card = m
+  induction m using Nat.strong_induction_on generalizing A with
+  | _ m ih =>
+    by_cases hdom : ∀ v ∈ S, v ∈ A ∨ ∃ w ∈ A, G.Adj v w
+    · exact ⟨A, Finset.Subset.refl A, hAS, hA, hdom⟩
+    · push Not at hdom
+      obtain ⟨v, hvS, hvA, hvAdj⟩ := hdom
+      let A' : Finset V := insert v A
+      have hA'S : A' ⊆ S := Finset.insert_subset_iff.mpr ⟨hvS, hAS⟩
+      have hA'ind : G.IsIndepSet (A' : Set V) := by
+        intro x hx y hy hxy hadj
+        simp only [A', Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe] at hx hy
+        rcases hx with rfl | hx
+        · rcases hy with rfl | hy
+          · exact hxy rfl
+          · exact hvAdj y hy hadj
+        · rcases hy with rfl | hy
+          · exact hvAdj x hx hadj.symm
+          · exact hA hx hy hxy hadj
+      have hvSA : v ∈ S \ A := Finset.mem_sdiff.mpr ⟨hvS, hvA⟩
+      have hlt : (S \ A').card < m := by
+        rw [← hm]
+        have heq : S \ A' = (S \ A).erase v := by
+          ext x
+          simp only [A', Finset.mem_sdiff, Finset.mem_insert, Finset.mem_erase, not_or]
+          tauto
+        rw [heq]
+        exact Finset.card_erase_lt_of_mem hvSA
+      obtain ⟨I, hA'I, hIS, hIind, hIdom⟩ := ih (S \ A').card hlt A' hA'S hA'ind rfl
+      exact ⟨I, Finset.Subset.trans (Finset.subset_insert v A) hA'I, hIS, hIind, hIdom⟩
 
-private lemma exists_min_indepDominating {V : Type*} [Fintype V] (G : SimpleGraph V) :
-    ∃ S : Finset V, G.IsIndepSet (S : Set V) ∧ G.IsDominating (S : Set V) ∧
-      S.card = G.indepDominationNumber := by
-  classical
-  obtain ⟨S₀, _, hIndep₀, hDom₀⟩ := exists_max_indep_in_finset G Finset.univ
+private lemma exists_indepDomination_attained {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] :
+    ∃ I : Finset V, G.IsNIndepDominatingSet G.indepDominationNumber I := by
+  obtain ⟨I₀, _, _, hInd, hDom⟩ := exists_max_indep_subset G Finset.univ ∅
+    (Finset.empty_subset _) (by simp [SimpleGraph.IsIndepSet])
   have hne : {n | ∃ D : Finset V, G.IsNIndepDominatingSet n D}.Nonempty :=
-    ⟨S₀.card, S₀, ⟨hIndep₀, fun v => hDom₀ v (Finset.mem_univ v), rfl⟩⟩
-  obtain ⟨S, hS⟩ := Nat.sInf_mem hne
-  exact ⟨S, hS.isIndep, hS.isDominating, hS.card_eq⟩
+    ⟨I₀.card, I₀, hInd, fun v => hDom v (Finset.mem_univ v), rfl⟩
+  exact Nat.sInf_mem hne
 
-/-! ### Section 2: Arithmetic bounds for `M(D) = (D + 2)^2 / 4` -/
+/-- The graph obtained from `G` by deleting all edges incident to `w` except `{w, u}`. -/
+private def trimVertex {V : Type*} (G : SimpleGraph V) (w u : V) : SimpleGraph V where
+  Adj x y := G.Adj x y ∧ (x = w → y = u) ∧ (y = w → x = u)
+  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.2, h.2.1⟩⟩
+  loopless := ⟨fun x h => G.loopless.irrefl x h.1⟩
 
-private def M (D : ℕ) : ℕ := (D + 2) ^ 2 / 4
+private instance trimVertex_decidableRel {V : Type*} [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (w u : V) :
+    DecidableRel (trimVertex G w u).Adj :=
+  fun x y => inferInstanceAs (Decidable (G.Adj x y ∧ (x = w → y = u) ∧ (y = w → x = u)))
 
-private lemma M_even (k : ℕ) : M (2 * k) = (k + 1) ^ 2 := by
-  have h : (2 * k + 2) ^ 2 = 4 * (k + 1) ^ 2 := by ring
-  rw [M, h, Nat.mul_div_right _ (by omega)]
+private lemma trimVertex_le {V : Type*} (G : SimpleGraph V) (w u : V) :
+    trimVertex G w u ≤ G :=
+  fun _ _ h => h.1
 
-private lemma M_odd (k : ℕ) : M (2 * k + 1) = (k + 1) * (k + 2) := by
-  have h : (2 * k + 1 + 2) ^ 2 = 4 * ((k + 1) * (k + 2)) + 1 := by ring
-  rw [M, h]
-  omega
-
-private lemma two_mul_le_M (D : ℕ) : 2 * D ≤ M D := by
-  rw [M]
-  refine (Nat.le_div_iff_mul_le (by omega)).mpr ?_
-  have hz : (2 * (D : ℤ)) * 4 ≤ ((D : ℤ) + 2) ^ 2 := by
-    nlinarith [sq_nonneg ((D : ℤ) - 2)]
-  exact_mod_cast hz
-
-private lemma mul_succ_le_M (r l : ℕ) : (r + 1) * (l + 1) ≤ M (r + l) := by
-  rw [M]
-  refine (Nat.le_div_iff_mul_le (by omega)).mpr ?_
-  have hz : (4 : ℤ) * (((r : ℤ) + 1) * ((l : ℤ) + 1)) ≤ ((r : ℤ) + l + 2) ^ 2 := by
-    nlinarith [sq_nonneg ((r : ℤ) - l)]
-  have hnat : 4 * ((r + 1) * (l + 1)) ≤ (r + l + 2) ^ 2 := by exact_mod_cast hz
-  linarith
-
-private lemma M_ratio_step (k : ℕ) (hk : 1 ≤ k) : (k + 1) * M k ≤ k * M (k + 1) := by
-  rcases Nat.even_or_odd k with ⟨m, rfl⟩ | ⟨m, rfl⟩
-  · have hm : 1 ≤ m := by omega
-    have h1 : M (m + m) = (m + 1) ^ 2 := by
-      rw [show m + m = 2 * m by omega, M_even]
-    have h2 : M (m + m + 1) = (m + 1) * (m + 2) := by
-      rw [show m + m + 1 = 2 * m + 1 by omega, M_odd]
-    rw [h1, h2]
-    nlinarith
-  · have h1 : M (2 * m + 1) = (m + 1) * (m + 2) := M_odd m
-    have h2 : M (2 * m + 1 + 1) = (m + 2) ^ 2 := by
-      rw [show 2 * m + 1 + 1 = 2 * (m + 1) by omega, M_even]
-    rw [h1, h2]
-    nlinarith
-
-private lemma M_ratio_mono {d D : ℕ} (hd : 1 ≤ d) (hdD : d ≤ D) : D * M d ≤ M D * d := by
-  induction D, hdD using Nat.le_induction with
-  | base => exact Nat.le_of_eq (Nat.mul_comm d (M d))
-  | succ k hdk ih =>
-    have hk : 1 ≤ k := le_trans hd hdk
-    have hstep := M_ratio_step k hk
-    have hmul : k * ((k + 1) * M d) ≤ k * (M (k + 1) * d) := by nlinarith
-    exact Nat.le_of_mul_le_mul_left hmul (by omega)
-
-private lemma key_arith_Q {D r l : ℕ} (hl : 1 ≤ l) (hd : r + l ≤ D) :
-    (M D : ℚ) * (((l : ℚ) * (r : ℚ) + 1) / ((r : ℚ) + 1)) ≤
-      ((M D - D : ℕ) : ℚ) * (1 + (l : ℚ)) := by
-  have hMD : D ≤ M D := by
-    have := two_mul_le_M D
-    omega
-  have h1 : D * ((r + 1) * (l + 1)) ≤ M D * (r + l) :=
-    calc D * ((r + 1) * (l + 1))
-        ≤ D * M (r + l) := Nat.mul_le_mul_left D (mul_succ_le_M r l)
-      _ ≤ M D * (r + l) := M_ratio_mono (by omega) hd
-  have h1q : (D : ℚ) * (((r : ℚ) + 1) * ((l : ℚ) + 1)) ≤ (M D : ℚ) * ((r : ℚ) + (l : ℚ)) := by
-    exact_mod_cast h1
-  have hrpos : (0 : ℚ) < (r : ℚ) + 1 := by positivity
-  rw [mul_div_assoc', div_le_iff₀ hrpos, Nat.cast_sub hMD]
-  nlinarith
-
-/-! ### Section 3: Leaf-pruning reduction (Cho–Kim–Kim–Oum Lemma 2.1) -/
-
-private def pruneVertex {V : Type*} (H : SimpleGraph V) (w u : V) : SimpleGraph V where
-  Adj x y := H.Adj x y ∧ ¬((x = w ∧ y ≠ u) ∨ (y = w ∧ x ≠ u))
-  symm := ⟨fun _ _ ⟨h, hne⟩ => ⟨h.symm, by tauto⟩⟩
-  loopless := ⟨fun x ⟨h, _⟩ => H.loopless.irrefl x h⟩
-
-private lemma pruneVertex_le {V : Type*} (H : SimpleGraph V) (w u : V) :
-    pruneVertex H w u ≤ H := fun _ _ h => h.1
-
-private lemma pruneVertex_adj_self_iff {V : Type*} (H : SimpleGraph V) {w u y : V}
-    (hwu : H.Adj w u) :
-    (pruneVertex H w u).Adj w y ↔ y = u := by
+private lemma trimVertex_neighborFinset_w {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] {w u : V} (hwu : G.Adj w u) :
+    (trimVertex G w u).neighborFinset w = {u} := by
+  ext y
+  rw [SimpleGraph.mem_neighborFinset, Finset.mem_singleton]
+  dsimp only [trimVertex]
   constructor
-  · rintro ⟨_, hne⟩
-    by_contra hy
-    exact hne (Or.inl ⟨rfl, hy⟩)
+  · intro h
+    exact h.2.1 rfl
   · rintro rfl
-    refine ⟨hwu, ?_⟩
-    rintro (⟨_, h⟩ | ⟨h, _⟩)
-    · exact h rfl
-    · exact H.ne_of_adj hwu h.symm
+    exact ⟨hwu, fun _ => rfl, fun h => (hwu.ne h.symm).elim⟩
 
-private lemma pruneVertex_adj_of_ne {V : Type*} (H : SimpleGraph V) {w u x y : V}
-    (hx : x ≠ w) (hy : y ≠ w) :
-    (pruneVertex H w u).Adj x y ↔ H.Adj x y := by
-  simp [pruneVertex, hx, hy]
+private lemma trimVertex_neighborFinset_u {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] {w u : V} (hwu : G.Adj w u) :
+    (trimVertex G w u).neighborFinset u = G.neighborFinset u := by
+  ext y
+  rw [SimpleGraph.mem_neighborFinset, SimpleGraph.mem_neighborFinset]
+  dsimp only [trimVertex]
+  constructor
+  · exact fun h => h.1
+  · intro h
+    exact ⟨h, fun huw => (hwu.ne huw.symm).elim, fun _ => rfl⟩
 
-private lemma pruneVertex_indepDominationNumber_ge {V : Type*} [Fintype V]
-    (H : SimpleGraph V) {w u : V} (hwu : H.Adj w u) :
-    H.indepDominationNumber ≤ (pruneVertex H w u).indepDominationNumber := by
-  classical
-  let H' := pruneVertex H w u
-  obtain ⟨S, hSindep, hSdom, hScard⟩ := exists_min_indepDominating H'
-  rw [← hScard]
-  by_cases hwS : w ∈ S
-  · by_cases hbad : ∃ x₀ ∈ S, H.Adj w x₀
-    · obtain ⟨x₀, hx₀S, hx₀adj⟩ := hbad
-      have hx₀w : x₀ ≠ w := (H.ne_of_adj hx₀adj).symm
-      have huw : u ≠ w := (H.ne_of_adj hwu).symm
-      have huS : u ∉ S := fun hu =>
-        hSindep hwS hu huw.symm ((pruneVertex_adj_self_iff H hwu).mpr rfl)
-      let S' := S.erase w
-      have hS'sub : S' ⊆ S := Finset.erase_subset w S
-      have hwS' : w ∉ S' := Finset.notMem_erase w S
-      have hS'indep : H.IsIndepSet (S' : Set V) := by
-        intro x hx y hy hxy
-        have hx' : x ∈ S' := hx
-        have hy' : y ∈ S' := hy
-        have hxw : x ≠ w := fun h => hwS' (h ▸ hx')
-        have hyw : y ≠ w := fun h => hwS' (h ▸ hy')
-        rw [← pruneVertex_adj_of_ne H hxw hyw]
-        exact hSindep (hS'sub hx') (hS'sub hy') hxy
-      have hS'dom_ne : ∀ v : V, v ≠ u → v ∈ S' ∨ ∃ y ∈ S', H.Adj v y := by
-        intro v hvu
-        by_cases hvw : v = w
-        · subst hvw
-          exact Or.inr ⟨x₀, Finset.mem_erase.mpr ⟨hx₀w, hx₀S⟩, hx₀adj⟩
-        · rcases hSdom v with hvS | ⟨y, hyS, hvy⟩
-          · exact Or.inl (Finset.mem_erase.mpr ⟨hvw, hvS⟩)
-          · have hyw : y ≠ w := by
-              rintro rfl
-              have := (pruneVertex_adj_self_iff H hwu).mp hvy.symm
-              exact hvu this
-            exact Or.inr ⟨y, Finset.mem_erase.mpr ⟨hyw, hyS⟩, hvy.1⟩
-      by_cases hudom : ∃ y ∈ S', H.Adj u y
-      · have hdom : H.IsDominating (S' : Set V) := fun v => by
-          by_cases hvu : v = u
-          · exact hvu ▸ Or.inr hudom
-          · exact hS'dom_ne v hvu
-        exact le_trans (indepDominationNumber_le_card H hS'indep hdom) (Finset.card_erase_le)
-      · push Not at hudom
-        let T := insert u S'
-        have hTindep : H.IsIndepSet (T : Set V) := by
-          intro x hx y hy hxy
-          simp only [T, Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe] at hx hy
-          rcases hx with rfl | hx <;> rcases hy with rfl | hy
-          · exact (hxy rfl).elim
-          · exact hudom y hy
-          · exact fun h => hudom x hx h.symm
-          · exact hS'indep hx hy hxy
-        have hTdom : H.IsDominating (T : Set V) := fun v => by
-          by_cases hvu : v = u
-          · exact Or.inl (by simp [T, hvu])
-          · rcases hS'dom_ne v hvu with hv | ⟨y, hy, hvy⟩
-            · exact Or.inl (Finset.mem_coe.mpr (Finset.mem_insert_of_mem hv))
-            · exact Or.inr ⟨y, Finset.mem_coe.mpr (Finset.mem_insert_of_mem hy), hvy⟩
-        have hTcard : T.card ≤ S.card := by
-          have h1 : T.card ≤ S'.card + 1 := Finset.card_insert_le u S'
-          have h2 : S'.card + 1 = S.card := Finset.card_erase_add_one hwS
-          omega
-        exact le_trans (indepDominationNumber_le_card H hTindep hTdom) hTcard
-    · push Not at hbad
-      have hIndep : H.IsIndepSet (S : Set V) := by
-        intro x hx y hy hxy
+private lemma trimVertex_neighborFinset_other {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] {w u x : V} (hxw : x ≠ w) (hxu : x ≠ u) :
+    (trimVertex G w u).neighborFinset x = (G.neighborFinset x).erase w := by
+  ext y
+  rw [SimpleGraph.mem_neighborFinset, Finset.mem_erase, SimpleGraph.mem_neighborFinset]
+  dsimp only [trimVertex]
+  constructor
+  · rintro ⟨hadj, _, h2⟩
+    exact ⟨fun hyw => hxu (h2 hyw), hadj⟩
+  · rintro ⟨hyw, hadj⟩
+    exact ⟨hadj, fun h => (hxw h).elim, fun h => (hyw h).elim⟩
+
+private lemma trimVertex_degree_le {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (w u v : V) :
+    (trimVertex G w u).degree v ≤ G.degree v := by
+  simp only [SimpleGraph.degree]
+  apply Finset.card_le_card
+  intro y hy
+  rw [SimpleGraph.mem_neighborFinset] at hy ⊢
+  exact (trimVertex_le G w u) hy
+
+/-- Lemma 2.1 of Cho–Kim–Kim–Oum (2023): deleting all edges incident to `w` except `{w, u}`
+cannot decrease the independent domination number. -/
+private lemma trimVertex_indepDominationNumber_le {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] {w u : V} (hwu : G.Adj w u) :
+    G.indepDominationNumber ≤ (trimVertex G w u).indepDominationNumber := by
+  let G' := trimVertex G w u
+  obtain ⟨I', hI'ind, hI'dom, hI'card⟩ := exists_indepDomination_attained G'
+  rw [← hI'card]
+  have hG'_le : ∀ x y, G'.Adj x y → G.Adj x y := fun _ _ h => h.1
+  have hG'_other : ∀ x y, x ≠ w → y ≠ w → G.Adj x y → G'.Adj x y :=
+    fun x y hxw hyw hadj => ⟨hadj, fun h => (hxw h).elim, fun h => (hyw h).elim⟩
+  have hG'wu : G'.Adj w u := ⟨hwu, fun _ => rfl, fun h => (hwu.ne h.symm).elim⟩
+  by_cases hwI' : w ∈ I'
+  · by_cases hNoAdj : ∀ x ∈ I', ¬G.Adj w x
+    · refine indepDominationNumber_le_card G I' ?_ ?_
+      · intro x hx y hy hxy hadj
         by_cases hxw : x = w
-        · subst hxw; exact hbad y hy
+        · subst hxw; exact hNoAdj y hy hadj
         · by_cases hyw : y = w
-          · subst hyw; exact fun h => hbad x hx h.symm
-          · rw [← pruneVertex_adj_of_ne H hxw hyw]
-            exact hSindep hx hy hxy
-      have hDom : H.IsDominating (S : Set V) := fun v => by
-        rcases hSdom v with hv | ⟨y, hy, hvy⟩
-        · exact Or.inl hv
-        · exact Or.inr ⟨y, hy, hvy.1⟩
-      exact indepDominationNumber_le_card H hIndep hDom
-  · have hIndep : H.IsIndepSet (S : Set V) := by
-      intro x hx y hy hxy
-      have hxw : x ≠ w := fun h => hwS (h ▸ hx)
-      have hyw : y ≠ w := fun h => hwS (h ▸ hy)
-      rw [← pruneVertex_adj_of_ne H hxw hyw]
-      exact hSindep hx hy hxy
-    have hDom : H.IsDominating (S : Set V) := fun v => by
-      rcases hSdom v with hv | ⟨y, hy, hvy⟩
-      · exact Or.inl hv
-      · exact Or.inr ⟨y, hy, hvy.1⟩
-    exact indepDominationNumber_le_card H hIndep hDom
+          · subst hyw; exact hNoAdj x hx hadj.symm
+          · exact hI'ind hx hy hxy (hG'_other x y hxw hyw hadj)
+      · intro x
+        rcases hI'dom x with hx | ⟨y, hy, hadj⟩
+        · exact Or.inl hx
+        · exact Or.inr ⟨y, hy, hG'_le x y hadj⟩
+    · push Not at hNoAdj
+      obtain ⟨v, hvI', hwv⟩ := hNoAdj
+      let J : Finset V := I'.erase w
+      have hvJ : v ∈ J := Finset.mem_erase.mpr ⟨hwv.ne.symm, hvI'⟩
+      have hJind : G.IsIndepSet (J : Set V) := by
+        intro x hx y hy hxy hadj
+        rw [Finset.mem_coe, Finset.mem_erase] at hx hy
+        exact hI'ind hx.2 hy.2 hxy (hG'_other x y hx.1 hy.1 hadj)
+      have hJdom_ne_u : ∀ x, x ≠ u → x ∈ (J : Set V) ∨ ∃ y ∈ (J : Set V), G.Adj x y := by
+        intro x hxu
+        by_cases hxw : x = w
+        · subst hxw
+          exact Or.inr ⟨v, Finset.mem_coe.mpr hvJ, hwv⟩
+        · rcases hI'dom x with hx | ⟨y, hy, hadj⟩
+          · exact Or.inl (Finset.mem_coe.mpr (Finset.mem_erase.mpr ⟨hxw, Finset.mem_coe.mp hx⟩))
+          · have hyw : y ≠ w := by
+              intro h
+              subst h
+              exact hxu (hadj.2.2 rfl)
+            exact Or.inr ⟨y, Finset.mem_coe.mpr (Finset.mem_erase.mpr ⟨hyw, Finset.mem_coe.mp hy⟩),
+              hG'_le x y hadj⟩
+      by_cases huDom : ∃ y ∈ J, G.Adj u y
+      · obtain ⟨y, hyJ, huy⟩ := huDom
+        have hJdom : G.IsDominating (J : Set V) := by
+          intro x
+          by_cases hxu : x = u
+          · subst hxu; exact Or.inr ⟨y, Finset.mem_coe.mpr hyJ, huy⟩
+          · exact hJdom_ne_u x hxu
+        exact le_trans (indepDominationNumber_le_card G J hJind hJdom) (Finset.card_erase_le)
+      · push Not at huDom
+        let J' : Finset V := insert u J
+        have huI' : u ∉ I' := by
+          intro hu
+          exact hI'ind (Finset.mem_coe.mpr hwI') (Finset.mem_coe.mpr hu) hwu.ne hG'wu
+        have huJ : u ∉ J := fun h => huI' (Finset.mem_erase.mp h).2
+        have hJ'card : J'.card = I'.card := by
+          rw [Finset.card_insert_of_notMem huJ, Finset.card_erase_of_mem hwI']
+          exact Nat.sub_add_cancel (Finset.card_pos.mpr ⟨w, hwI'⟩)
+        have hJ'ind : G.IsIndepSet (J' : Set V) := by
+          intro x hx y hy hxy hadj
+          simp only [J', Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe] at hx hy
+          rcases hx with rfl | hx
+          · rcases hy with rfl | hy
+            · exact hxy rfl
+            · exact huDom y hy hadj
+          · rcases hy with rfl | hy
+            · exact huDom x hx hadj.symm
+            · exact hJind (Finset.mem_coe.mpr hx) (Finset.mem_coe.mpr hy) hxy hadj
+        have hJ'dom : G.IsDominating (J' : Set V) := by
+          intro x
+          by_cases hxu : x = u
+          · rw [hxu]
+            exact Or.inl (Finset.mem_coe.mpr (Finset.mem_insert_self u J))
+          · rcases hJdom_ne_u x hxu with hx | ⟨y, hy, hadj⟩
+            · exact Or.inl (Finset.mem_coe.mpr (Finset.mem_insert_of_mem (Finset.mem_coe.mp hx)))
+            · exact Or.inr ⟨y, Finset.mem_coe.mpr (Finset.mem_insert_of_mem (Finset.mem_coe.mp hy)),
+                hadj⟩
+        rw [← hJ'card]
+        exact indepDominationNumber_le_card G J' hJ'ind hJ'dom
+  · refine indepDominationNumber_le_card G I' ?_ ?_
+    · intro x hx y hy hxy hadj
+      have hxw : x ≠ w := fun h => hwI' (h ▸ Finset.mem_coe.mp hx)
+      have hyw : y ≠ w := fun h => hwI' (h ▸ Finset.mem_coe.mp hy)
+      exact hI'ind hx hy hxy (hG'_other x y hxw hyw hadj)
+    · intro x
+      rcases hI'dom x with hx | ⟨y, hy, hadj⟩
+      · exact Or.inl hx
+      · exact Or.inr ⟨y, hy, hG'_le x y hadj⟩
 
-private lemma ncard_neighborSet_eq_degree {V : Type*} [Fintype V]
-    (K : SimpleGraph V) [DecidableRel K.Adj] (v : V) :
-    (K.neighborSet v).ncard = K.degree v := by
-  calc (K.neighborSet v).ncard
-      = ((K.neighborFinset v : Finset V) : Set V).ncard := by rw [SimpleGraph.coe_neighborFinset]
-    _ = (K.neighborFinset v).card := Set.ncard_coe_finset _
-    _ = K.degree v := SimpleGraph.card_neighborFinset_eq_degree K v
-
-private lemma exists_leaf_reduced {V : Type*} [Fintype V] (G : SimpleGraph V) (D : ℕ)
-    (hmin : ∀ v, 1 ≤ (G.neighborSet v).ncard)
-    (hmax : ∀ v, (G.neighborSet v).ncard ≤ D) :
-    ∃ H : SimpleGraph V,
-      (∀ v, 1 ≤ (H.neighborSet v).ncard) ∧
-      (∀ v, (H.neighborSet v).ncard ≤ D) ∧
+/-- Every isolate-free graph contains an isolate-free subgraph `H ≤ G` with at least as large
+independent domination number in which every vertex of degree `≥ 2` has at least two degree-1
+neighbors. -/
+private lemma exists_leafRich_subgraph {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hIso : ∀ v, 1 ≤ G.degree v) :
+    ∃ (H : SimpleGraph V) (_ : DecidableRel H.Adj),
+      H ≤ G ∧
+      (∀ v, 1 ≤ H.degree v) ∧
       G.indepDominationNumber ≤ H.indepDominationNumber ∧
-      (∀ w, 2 ≤ (H.neighborSet w).ncard →
-        ∃ x, H.Adj w x ∧ (H.neighborSet x).ncard = 1) := by
-  classical
-  suffices h : ∀ m : ℕ, ∀ (H₀ : SimpleGraph V) [DecidableRel H₀.Adj],
-      H₀.edgeFinset.card = m →
-      (∀ v, 1 ≤ (H₀.neighborSet v).ncard) →
-      (∀ v, (H₀.neighborSet v).ncard ≤ D) →
-      ∃ H : SimpleGraph V,
-        (∀ v, 1 ≤ (H.neighborSet v).ncard) ∧
-        (∀ v, (H.neighborSet v).ncard ≤ D) ∧
-        H₀.indepDominationNumber ≤ H.indepDominationNumber ∧
-        (∀ w, 2 ≤ (H.neighborSet w).ncard →
-          ∃ x, H.Adj w x ∧ (H.neighborSet x).ncard = 1) by
-    exact h G.edgeFinset.card G rfl hmin hmax
-  intro m
-  induction m using Nat.strong_induction_on with
-  | h m ih =>
-    intro H₀ _ hm hmin₀ hmax₀
-    by_cases hred : ∀ w, 2 ≤ (H₀.neighborSet w).ncard →
-        ∃ x, H₀.Adj w x ∧ (H₀.neighborSet x).ncard = 1
-    · exact ⟨H₀, hmin₀, hmax₀, le_rfl, hred⟩
-    · push Not at hred
-      obtain ⟨w, hwdeg, hwne⟩ := hred
-      have hwdeg' : 2 ≤ H₀.degree w := by rwa [← ncard_neighborSet_eq_degree H₀ w]
-      have hne_w : (H₀.neighborFinset w).Nonempty := by
-        rw [← Finset.card_pos, SimpleGraph.card_neighborFinset_eq_degree]; omega
-      obtain ⟨u, hu⟩ := hne_w
-      have hwu : H₀.Adj w u := (SimpleGraph.mem_neighborFinset H₀ w u).mp hu
-      let H₁ := pruneVertex H₀ w u
-      have hle : H₁ ≤ H₀ := pruneVertex_le H₀ w u
-      have hedge_lt : H₁.edgeFinset.card < H₀.edgeFinset.card := by
-        have hsub : H₁.edgeFinset ⊆ H₀.edgeFinset := SimpleGraph.edgeFinset_mono hle
-        have hssub : H₁.edgeFinset ⊂ H₀.edgeFinset := by
-          rw [Finset.ssubset_iff_of_subset hsub]
-          have hcard2 : 1 < (H₀.neighborFinset w).card := by
-            rw [SimpleGraph.card_neighborFinset_eq_degree]; omega
-          obtain ⟨u', hu', hu'u⟩ := Finset.exists_mem_ne hcard2 u
-          have hwu' : H₀.Adj w u' := (SimpleGraph.mem_neighborFinset H₀ w u').mp hu'
-          refine ⟨s(w, u'), (SimpleGraph.mem_edgeFinset).mpr hwu', ?_⟩
-          rw [SimpleGraph.mem_edgeFinset]
-          change ¬ H₁.Adj w u'
-          rw [pruneVertex_adj_self_iff H₀ hwu]
-          exact hu'u
-        exact Finset.card_lt_card hssub
-      have hmin₁ : ∀ v, 1 ≤ (H₁.neighborSet v).ncard := by
+      (∀ w, 2 ≤ H.degree w →
+        2 ≤ ((H.neighborFinset w).filter (fun u => H.degree u = 1)).card) := by
+  generalize hm : ∑ v : V, G.degree v = m
+  induction m using Nat.strong_induction_on generalizing G with
+  | _ m ih =>
+    by_cases hrich : ∀ w, 2 ≤ G.degree w →
+        2 ≤ ((G.neighborFinset w).filter (fun u => G.degree u = 1)).card
+    · exact ⟨G, inferInstance, le_refl G, hIso, le_refl _, hrich⟩
+    · push Not at hrich
+      obtain ⟨w, hw2, hflt_lt⟩ := hrich
+      let L := (G.neighborFinset w).filter (fun u => G.degree u = 1)
+      have hLcard : L.card ≤ 1 := Nat.lt_succ_iff.mp hflt_lt
+      have hchoose : ∃ u ∈ G.neighborFinset w, ∀ x ∈ G.neighborFinset w, x ≠ u → 2 ≤ G.degree x := by
+        by_cases hLne : L.Nonempty
+        · obtain ⟨u, huL⟩ := hLne
+          refine ⟨u, (Finset.mem_filter.mp huL).1, ?_⟩
+          intro x hx hxu
+          have hx1 : G.degree x ≠ 1 := by
+            intro h1
+            have hxL : x ∈ L := Finset.mem_filter.mpr ⟨hx, h1⟩
+            have h2 : 2 ≤ L.card := by
+              have hsub : ({x, u} : Finset V) ⊆ L := by
+                intro z hz
+                simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+                rcases hz with rfl | rfl <;> assumption
+              calc 2 = ({x, u} : Finset V).card := (Finset.card_pair hxu).symm
+                _ ≤ L.card := Finset.card_le_card hsub
+            omega
+          have hge1 := hIso x
+          omega
+        · rw [Finset.not_nonempty_iff_eq_empty] at hLne
+          have hne : (G.neighborFinset w).Nonempty := Finset.card_pos.mp (by
+            rw [SimpleGraph.card_neighborFinset_eq_degree]; omega)
+          obtain ⟨u, hu⟩ := hne
+          refine ⟨u, hu, ?_⟩
+          intro x hx _
+          have hx1 : G.degree x ≠ 1 := by
+            intro h1
+            have hxL : x ∈ L := Finset.mem_filter.mpr ⟨hx, h1⟩
+            rw [hLne] at hxL
+            exact Finset.notMem_empty x hxL
+          have hge1 := hIso x
+          omega
+      obtain ⟨u, huN, hother⟩ := hchoose
+      have hwu : G.Adj w u := (SimpleGraph.mem_neighborFinset G w u).mp huN
+      let G' := trimVertex G w u
+      have hIso' : ∀ v, 1 ≤ G'.degree v := by
         intro v
-        rw [ncard_neighborSet_eq_degree H₁ v, ← SimpleGraph.card_neighborFinset_eq_degree]
         by_cases hvw : v = w
         · rw [hvw]
-          exact Finset.card_pos.mpr ⟨u, (SimpleGraph.mem_neighborFinset H₁ w u).mpr
-            ((pruneVertex_adj_self_iff H₀ hwu).mpr rfl)⟩
+          simp only [G', SimpleGraph.degree, trimVertex_neighborFinset_w G hwu, Finset.card_singleton]
+          exact le_refl 1
         · by_cases hvu : v = u
           · rw [hvu]
-            exact Finset.card_pos.mpr ⟨w, (SimpleGraph.mem_neighborFinset H₁ u w).mpr
-              ((pruneVertex_adj_self_iff H₀ hwu).mpr rfl).symm⟩
-          · by_cases hadj : H₀.Adj w v
-            · have hv2 : 2 ≤ H₀.degree v := by
-                have h1 := hmin₀ v
-                have hne1 := hwne v hadj
-                rw [ncard_neighborSet_eq_degree H₀ v] at h1 hne1
-                omega
-              have hsub : (H₀.neighborFinset v).erase w ⊆ H₁.neighborFinset v := by
-                intro z hz
-                obtain ⟨hzw, hzN⟩ := Finset.mem_erase.mp hz
-                have hvz : H₀.Adj v z := (SimpleGraph.mem_neighborFinset H₀ v z).mp hzN
-                exact (SimpleGraph.mem_neighborFinset H₁ v z).mpr
-                  ((pruneVertex_adj_of_ne H₀ hvw hzw).mpr hvz)
-              have hcard_er : 1 ≤ ((H₀.neighborFinset v).erase w).card := by
-                have hwm : w ∈ H₀.neighborFinset v :=
-                  (SimpleGraph.mem_neighborFinset H₀ v w).mpr hadj.symm
-                rw [Finset.card_erase_of_mem hwm, SimpleGraph.card_neighborFinset_eq_degree]
-                omega
-              exact le_trans hcard_er (Finset.card_le_card hsub)
-            · have heq : H₁.neighborFinset v = H₀.neighborFinset v := by
-                ext z
-                simp only [SimpleGraph.mem_neighborFinset]
-                by_cases hzw : z = w
-                · subst hzw
-                  constructor
-                  · intro h; exact h.1
-                  · intro h; exact (hadj h.symm).elim
-                · exact pruneVertex_adj_of_ne H₀ hvw hzw
-              rw [heq, SimpleGraph.card_neighborFinset_eq_degree]
-              have h1 := hmin₀ v
-              rwa [ncard_neighborSet_eq_degree H₀ v] at h1
-      have hmax₁ : ∀ v, (H₁.neighborSet v).ncard ≤ D := by
-        intro v
-        rw [ncard_neighborSet_eq_degree H₁ v, ← SimpleGraph.card_neighborFinset_eq_degree]
-        have hsub : H₁.neighborFinset v ⊆ H₀.neighborFinset v := by
-          intro z hz
-          rw [SimpleGraph.mem_neighborFinset] at hz ⊢
-          exact hle hz
-        calc (H₁.neighborFinset v).card
-            ≤ (H₀.neighborFinset v).card := Finset.card_le_card hsub
-          _ = (H₀.neighborSet v).ncard := by
-                rw [SimpleGraph.card_neighborFinset_eq_degree, ncard_neighborSet_eq_degree H₀ v]
-          _ ≤ D := hmax₀ v
-      obtain ⟨H, hHmin, hHmax, hHindep, hHleaf⟩ :=
-        ih H₁.edgeFinset.card (hm ▸ hedge_lt) H₁ rfl hmin₁ hmax₁
-      exact ⟨H, hHmin, hHmax,
-        le_trans (pruneVertex_indepDominationNumber_ge H₀ hwu) hHindep, hHleaf⟩
+            simp only [G', SimpleGraph.degree, trimVertex_neighborFinset_u G hwu]
+            exact hIso u
+          · simp only [G', SimpleGraph.degree, trimVertex_neighborFinset_other G hvw hvu]
+            by_cases hvw_adj : w ∈ G.neighborFinset v
+            · rw [Finset.card_erase_of_mem hvw_adj, SimpleGraph.card_neighborFinset_eq_degree]
+              have hvN : v ∈ G.neighborFinset w :=
+                (SimpleGraph.mem_neighborFinset G w v).mpr
+                  ((SimpleGraph.mem_neighborFinset G v w).mp hvw_adj).symm
+              have h2 := hother v hvN hvu
+              omega
+            · rw [Finset.erase_eq_of_notMem hvw_adj]
+              exact hIso v
+      have hlt : ∑ v : V, G'.degree v < m := by
+        rw [← hm]
+        apply Finset.sum_lt_sum (fun v _ => trimVertex_degree_le G w u v)
+        refine ⟨w, Finset.mem_univ w, ?_⟩
+        simp only [SimpleGraph.degree, trimVertex_neighborFinset_w G hwu, Finset.card_singleton]
+        rw [SimpleGraph.card_neighborFinset_eq_degree]
+        omega
+      obtain ⟨H, hDecH, hHle, hHis, hHind, hHrich⟩ :=
+        ih (∑ v : V, G'.degree v) hlt G' hIso' rfl
+      exact ⟨H, hDecH, le_trans hHle (trimVertex_le G w u), hHis,
+        le_trans (trimVertex_indepDominationNumber_le G hwu) hHind, hHrich⟩
 
-/-! ### Section 4: Weighted Caro–Wei inequality -/
-
-private lemma weighted_caro_wei {V : Type*} [DecidableEq V]
-    (F : SimpleGraph V) [DecidableRel F.Adj] (a : V → ℕ) (U : Finset V) :
-    ∃ I ⊆ U, F.IsIndepSet (I : Set V) ∧
-      ∑ u ∈ U, ((a u : ℚ) / (((U.filter (F.Adj u)).card : ℚ) + 1)) ≤
-        ∑ u ∈ I, (a u : ℚ) := by
-  induction hn : U.card using Nat.strong_induction_on generalizing U with
-  | h n ih =>
-    by_cases hU : U.Nonempty
-    · let f : V → ℚ := fun u => (a u : ℚ) / (((U.filter (F.Adj u)).card : ℚ) + 1)
-      obtain ⟨v, hvU, hvmax⟩ := Finset.exists_max_image U f hU
-      let N : Finset V := insert v (U.filter (F.Adj v))
-      have hv_not : v ∉ U.filter (F.Adj v) := by
-        simp
-      have hNcard : N.card = (U.filter (F.Adj v)).card + 1 :=
-        Finset.card_insert_of_notMem hv_not
-      have hNU : N ⊆ U :=
-        Finset.insert_subset_iff.mpr ⟨hvU, Finset.filter_subset _ U⟩
-      let U' : Finset V := U \ N
-      have hU'lt : U'.card < n := by
-        rw [← hn]
-        refine Finset.card_lt_card ?_
-        rw [Finset.ssubset_iff_of_subset Finset.sdiff_subset]
-        exact ⟨v, hvU, by simp [N]⟩
-      obtain ⟨I', hI'sub, hI'indep, hI'sum⟩ := ih U'.card hU'lt U' rfl
-      have hU'sub : U' ⊆ U := Finset.sdiff_subset
-      have hI'U : I' ⊆ U := Finset.Subset.trans hI'sub hU'sub
-      have hdeg_mono : ∀ u ∈ U',
-          f u ≤ (a u : ℚ) / (((U'.filter (F.Adj u)).card : ℚ) + 1) := by
-        intro u _
-        have hcle : (U'.filter (F.Adj u)).card ≤ (U.filter (F.Adj u)).card :=
-          Finset.card_le_card (Finset.filter_subset_filter _ hU'sub)
-        have hpos : (0 : ℚ) < ((U'.filter (F.Adj u)).card : ℚ) + 1 := by positivity
-        have hle_q : ((U'.filter (F.Adj u)).card : ℚ) + 1 ≤
-            ((U.filter (F.Adj u)).card : ℚ) + 1 := by exact_mod_cast Nat.add_le_add_right hcle 1
-        exact div_le_div_of_nonneg_left (Nat.cast_nonneg (a u)) hpos hle_q
-      have hsumU' : ∑ u ∈ U', f u ≤ ∑ u ∈ I', (a u : ℚ) :=
-        le_trans (Finset.sum_le_sum hdeg_mono) hI'sum
-      have hsumN : ∑ u ∈ N, f u ≤ (a v : ℚ) := by
-        calc ∑ u ∈ N, f u
-            ≤ ∑ _u ∈ N, f v := Finset.sum_le_sum fun u hu => hvmax u (hNU hu)
-          _ = (N.card : ℚ) * f v := by simp
-          _ = (a v : ℚ) := by
-                have hpos : (((U.filter (F.Adj v)).card : ℚ) + 1) ≠ 0 := by positivity
-                simp only [f, hNcard, Nat.cast_add, Nat.cast_one]
-                exact mul_div_cancel₀ (a v : ℚ) hpos
-      let I : Finset V := insert v I'
-      have hvI' : v ∉ I' := fun hv => by
-        have hv' := hI'sub hv
-        simp [U', N] at hv'
-      have hIsub : I ⊆ U := Finset.insert_subset_iff.mpr ⟨hvU, hI'U⟩
-      have hIindep : F.IsIndepSet (I : Set V) := by
-        intro x hx y hy hxy
-        simp only [I, Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe] at hx hy
-        rcases hx with rfl | hx <;> rcases hy with rfl | hy
-        · exact (hxy rfl).elim
-        · intro hadj
-          have hy' := hI'sub hy
-          have hyN : y ∈ N := Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨hI'U hy, hadj⟩)
-          exact (Finset.mem_sdiff.mp hy').2 hyN
-        · intro hadj
-          have hx' := hI'sub hx
-          have hxN : x ∈ N :=
-            Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨hI'U hx, hadj.symm⟩)
-          exact (Finset.mem_sdiff.mp hx').2 hxN
-        · exact hI'indep hx hy hxy
-      refine ⟨I, hIsub, hIindep, ?_⟩
-      have hsplit : ∑ u ∈ U, f u = ∑ u ∈ U', f u + ∑ u ∈ N, f u :=
-        (Finset.sum_sdiff hNU).symm
-      rw [hsplit, Finset.sum_insert hvI']
+/-- Deterministic weighted Caro–Wei inequality: for any vertex subset `S` and nonnegative rational
+weights `w`, there exists an independent set `A ⊆ S` with
+`∑ v ∈ S, w v / (deg_S(v) + 1) ≤ ∑ v ∈ A, w v`. -/
+private lemma weighted_caro_wei {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj]
+    (S : Finset V) (w : V → ℚ) (hw : ∀ v ∈ S, 0 ≤ w v) :
+    ∃ A : Finset V, A ⊆ S ∧ H.IsIndepSet (A : Set V) ∧
+      ∑ v ∈ S, w v / (((H.neighborFinset v ∩ S).card : ℚ) + 1) ≤ ∑ v ∈ A, w v := by
+  generalize hm : S.card = m
+  induction m using Nat.strong_induction_on generalizing S with
+  | _ m ih =>
+    by_cases hS : S.Nonempty
+    · let f : V → ℚ := fun v => w v / (((H.neighborFinset v ∩ S).card : ℚ) + 1)
+      obtain ⟨v, hvS, hvMax⟩ := Finset.exists_max_image S f hS
+      let N : Finset V := insert v (H.neighborFinset v ∩ S)
+      have hNS : N ⊆ S := by
+        intro x hx
+        simp only [N, Finset.mem_insert, Finset.mem_inter] at hx
+        rcases hx with rfl | ⟨_, hxS⟩
+        · exact hvS
+        · exact hxS
+      have hv_notMem_N : v ∉ H.neighborFinset v ∩ S := by
+        intro h
+        exact H.loopless.irrefl v ((SimpleGraph.mem_neighborFinset H v v).mp (Finset.mem_inter.mp h).1)
+      have hNcard : N.card = (H.neighborFinset v ∩ S).card + 1 :=
+        Finset.card_insert_of_notMem hv_notMem_N
+      let S' : Finset V := S \ N
+      have hS'sub : S' ⊆ S := Finset.sdiff_subset
+      have hvN : v ∈ N := Finset.mem_insert_self v _
+      have hS'lt : S'.card < m := by
+        rw [← hm]
+        apply Finset.card_lt_card
+        rw [Finset.ssubset_iff_subset_ne]
+        refine ⟨hS'sub, fun heq => ?_⟩
+        have : v ∈ S' := heq.symm ▸ hvS
+        exact (Finset.mem_sdiff.mp this).2 hvN
+      obtain ⟨A', hA'S', hA'ind, hA'sum⟩ :=
+        ih S'.card hS'lt S' (fun u hu => hw u (hS'sub hu)) rfl
+      let A : Finset V := insert v A'
+      have hvA' : v ∉ A' := fun h => (Finset.mem_sdiff.mp (hA'S' h)).2 hvN
+      have hAS : A ⊆ S := Finset.insert_subset_iff.mpr ⟨hvS, Finset.Subset.trans hA'S' hS'sub⟩
+      have hAind : H.IsIndepSet (A : Set V) := by
+        intro x hx y hy hxy hadj
+        simp only [A, Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe] at hx hy
+        rcases hx with rfl | hx
+        · rcases hy with rfl | hy
+          · exact hxy rfl
+          · have hyS' := hA'S' hy
+            have hyN : y ∈ N := Finset.mem_insert_of_mem
+              (Finset.mem_inter.mpr ⟨(SimpleGraph.mem_neighborFinset H x y).mpr hadj, hS'sub hyS'⟩)
+            exact (Finset.mem_sdiff.mp hyS').2 hyN
+        · rcases hy with rfl | hy
+          · have hxS' := hA'S' hx
+            have hxN : x ∈ N := Finset.mem_insert_of_mem
+              (Finset.mem_inter.mpr
+                ⟨(SimpleGraph.mem_neighborFinset H y x).mpr hadj.symm, hS'sub hxS'⟩)
+            exact (Finset.mem_sdiff.mp hxS').2 hxN
+          · exact hA'ind hx hy hxy hadj
+      have hsumN : ∑ u ∈ N, f u ≤ w v := by
+        have h1 : ∑ u ∈ N, f u ≤ ∑ _u ∈ N, f v :=
+          Finset.sum_le_sum (fun u hu => hvMax u (hNS hu))
+        have hpos : (0 : ℚ) < ((H.neighborFinset v ∩ S).card : ℚ) + 1 := by positivity
+        calc ∑ u ∈ N, f u ≤ ∑ _u ∈ N, f v := h1
+          _ = (N.card : ℚ) * f v := by rw [Finset.sum_const, nsmul_eq_mul]
+          _ = (((H.neighborFinset v ∩ S).card : ℚ) + 1) *
+                (w v / (((H.neighborFinset v ∩ S).card : ℚ) + 1)) := by
+              rw [hNcard]; push_cast; rfl
+          _ = w v := mul_div_cancel₀ _ (ne_of_gt hpos)
+      have hsumS' : ∑ u ∈ S', f u ≤ ∑ u ∈ S',
+          w u / (((H.neighborFinset u ∩ S').card : ℚ) + 1) := by
+        apply Finset.sum_le_sum
+        intro u hu
+        have hdeg_le : (H.neighborFinset u ∩ S').card ≤ (H.neighborFinset u ∩ S).card :=
+          Finset.card_le_card (Finset.inter_subset_inter_left hS'sub)
+        have hpos1 : (0 : ℚ) < ((H.neighborFinset u ∩ S').card : ℚ) + 1 := by positivity
+        have hle_den : ((H.neighborFinset u ∩ S').card : ℚ) + 1 ≤
+            ((H.neighborFinset u ∩ S).card : ℚ) + 1 := by
+          exact_mod_cast Nat.add_le_add_right hdeg_le 1
+        exact div_le_div_of_nonneg_left (hw u (hS'sub hu)) hpos1 hle_den
+      have hsplit : ∑ u ∈ S, f u = ∑ u ∈ N, f u + ∑ u ∈ S', f u := by
+        have hunion : N ∪ S' = S := Finset.union_sdiff_of_subset hNS
+        have hdisj : Disjoint N S' := Finset.disjoint_sdiff
+        rw [← hunion, Finset.sum_union hdisj]
+      refine ⟨A, hAS, hAind, ?_⟩
+      change ∑ u ∈ S, f u ≤ ∑ u ∈ A, w u
+      rw [hsplit, Finset.sum_insert hvA']
       linarith
-    · rw [Finset.not_nonempty_iff_eq_empty] at hU
-      subst hU
-      exact ⟨∅, Finset.Subset.refl _, by simp [SimpleGraph.IsIndepSet], by simp⟩
+    · rw [Finset.not_nonempty_iff_eq_empty] at hS
+      subst hS
+      exact ⟨∅, Finset.Subset.refl ∅, by simp [SimpleGraph.IsIndepSet], by simp⟩
 
-/-! ### Section 5: Bound on leaf-reduced graphs -/
-
-private lemma leaf_reduced_bound {V : Type*} [Fintype V] [DecidableEq V]
-    (H : SimpleGraph V) [DecidableRel H.Adj] (D : ℕ)
-    (hmin : ∀ v, 1 ≤ H.degree v)
-    (hmax : ∀ v, H.degree v ≤ D)
-    (hleaf : ∀ w, 2 ≤ H.degree w → ∃ x, H.Adj w x ∧ H.degree x = 1) :
-    M D * H.indepDominationNumber ≤ (M D - D) * Fintype.card V := by
-  classical
-  let Y : Finset V := Finset.univ.filter (fun v => 2 ≤ H.degree v)
-  let X₁ : Finset V := Finset.univ.filter (fun v => H.degree v = 1 ∧ ∃ y ∈ Y, H.Adj v y)
-  let X₀ : Finset V := Finset.univ.filter (fun v => H.degree v = 1 ∧ ∀ y ∈ Y, ¬H.Adj v y)
-  let L : V → Finset V := fun y => (H.neighborFinset y).filter (fun x => H.degree x = 1)
-  have hdeg1_uniq : ∀ x y₁ y₂ : V, H.degree x = 1 → H.Adj x y₁ → H.Adj x y₂ → y₁ = y₂ := by
-    intro x y₁ y₂ hdx h1 h2
-    have hcard : (H.neighborFinset x).card ≤ 1 := by
-      rw [SimpleGraph.card_neighborFinset_eq_degree]; omega
-    exact Finset.card_le_one.mp hcard y₁
-      ((SimpleGraph.mem_neighborFinset H x y₁).mpr h1) y₂
-      ((SimpleGraph.mem_neighborFinset H x y₂).mpr h2)
-  -- X₀ is closed under adjacency
-  have hX0_closed : ∀ x ∈ X₀, ∀ z : V, H.Adj x z → z ∈ X₀ := by
-    intro x hx z hxz
-    obtain ⟨_, hdx, hnoY⟩ := Finset.mem_filter.mp hx
-    have hz_notY : z ∉ Y := fun hzY => hnoY z hzY hxz
-    have hdz : H.degree z = 1 := by
-      have h1 := hmin z
-      have h2 : ¬(2 ≤ H.degree z) := by simpa [Y] using hz_notY
+/-- Elementary arithmetic bound `2 * D ≤ (D + 2)² / 4` for all `D ≥ 1`. -/
+private lemma two_mul_le_M {D : ℕ} (hD : 1 ≤ D) : 2 * D ≤ (D + 2) ^ 2 / 4 := by
+  rcases Nat.even_or_odd D with ⟨k, rfl⟩ | ⟨k, rfl⟩
+  · have hM : (k + k + 2) ^ 2 / 4 = (k + 1) ^ 2 := by
+      have : (k + k + 2) ^ 2 = 4 * (k + 1) ^ 2 := by ring
+      rw [this, Nat.mul_div_cancel_left _ (by norm_num)]
+    rw [hM]
+    have hz : 2 * ((k : ℤ) + k) ≤ ((k : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg ((k : ℤ) - 1)]
+    exact_mod_cast hz
+  · have hM : (2 * k + 1 + 2) ^ 2 / 4 = (k + 1) * (k + 2) := by
+      have : (2 * k + 1 + 2) ^ 2 = 4 * ((k + 1) * (k + 2)) + 1 := by ring
+      rw [this]
       omega
-    refine Finset.mem_filter.mpr ⟨Finset.mem_univ z, hdz, fun y hyY hzy => ?_⟩
-    have hxy : x = y := hdeg1_uniq z x y hdz hxz.symm hzy
-    subst hxy
-    have : 2 ≤ H.degree x := (Finset.mem_filter.mp hyY).2
-    omega
-  -- Maximal independent set S₀ in X₀ satisfies 2 * S₀.card = X₀.card
-  obtain ⟨S₀, hS₀sub, hS₀indep, hS₀dom⟩ := exists_max_indep_in_finset H X₀
-  have hS₀card : 2 * S₀.card = X₀.card := by
-    have hex_nbr : ∀ x : V, ∃ z : V, H.Adj x z := fun x => by
-      have hpos : 0 < (H.neighborFinset x).card := by
-        rw [SimpleGraph.card_neighborFinset_eq_degree]; exact hmin x
-      obtain ⟨z, hz⟩ := Finset.card_pos.mp hpos
-      exact ⟨z, (SimpleGraph.mem_neighborFinset H x z).mp hz⟩
-    choose f hf using hex_nbr
-    have hff : ∀ x ∈ X₀, f (f x) = x := by
-      intro x hx
-      have hfx : f x ∈ X₀ := hX0_closed x hx (f x) (hf x)
-      have hdfx : H.degree (f x) = 1 := (Finset.mem_filter.mp hfx).2.1
-      exact hdeg1_uniq (f x) (f (f x)) x hdfx (hf (f x)) (hf x).symm
-    have hbij : S₀.card = (X₀ \ S₀).card := by
-      refine Finset.card_bij (fun x _ => f x) ?_ ?_ ?_
-      · intro x hx
-        have hx0 : x ∈ X₀ := hS₀sub hx
-        have hfx0 : f x ∈ X₀ := hX0_closed x hx0 (f x) (hf x)
-        refine Finset.mem_sdiff.mpr ⟨hfx0, fun hfxS => ?_⟩
-        exact hS₀indep hx hfxS (H.ne_of_adj (hf x)) (hf x)
-      · intro x₁ hx₁ x₂ hx₂ hfeq
-        have h1 := hff x₁ (hS₀sub hx₁)
-        have h2 := hff x₂ (hS₀sub hx₂)
-        rw [hfeq] at h1
-        exact h1.symm.trans h2
-      · intro y hy
-        obtain ⟨hy0, hyNotS⟩ := Finset.mem_sdiff.mp hy
-        have hfy0 : f y ∈ X₀ := hX0_closed y hy0 (f y) (hf y)
-        have hdy : H.degree y = 1 := (Finset.mem_filter.mp hy0).2.1
-        have hfyS : f y ∈ S₀ := by
-          rcases hS₀dom y hy0 with hyS | ⟨w, hwS, hyw⟩
-          · exact (hyNotS hyS).elim
-          · have hweq : w = f y := hdeg1_uniq y w (f y) hdy hyw (hf y)
-            exact hweq ▸ hwS
-        exact ⟨f y, hfyS, hff y hy0⟩
-    have hsum := Finset.card_sdiff_add_card_eq_card hS₀sub
-    omega
-  -- Properties of L y for y ∈ Y
-  have hL_pos : ∀ y ∈ Y, 1 ≤ (L y).card := by
-    intro y hy
-    have hdy : 2 ≤ H.degree y := (Finset.mem_filter.mp hy).2
-    obtain ⟨x, hyx, hdx⟩ := hleaf y hdy
-    exact Finset.card_pos.mpr ⟨x, Finset.mem_filter.mpr
-      ⟨(SimpleGraph.mem_neighborFinset H y x).mpr hyx, hdx⟩⟩
-  have hL_disj : (Y : Set V).PairwiseDisjoint L := by
-    intro y₁ _ y₂ _ hne
-    change Disjoint (L y₁) (L y₂)
+    rw [hM]
+    have hz : 2 * (2 * (k : ℤ) + 1) ≤ ((k : ℤ) + 1) * ((k : ℤ) + 2) := by
+      nlinarith [sq_nonneg ((k : ℤ) - 1)]
+    exact_mod_cast hz
+
+/-- Key integer inequality: for `2 ≤ a + b ≤ D`,
+`D * (a + 1) * (b + 1) ≤ (a + b) * ⌊(D + 2)² / 4⌋`. -/
+private lemma key_nat_ineq {a b D : ℕ} (h2 : 2 ≤ a + b) (hD : a + b ≤ D) :
+    D * (a + 1) * (b + 1) ≤ (a + b) * ((D + 2) ^ 2 / 4) := by
+  set s := a + b
+  have hab : (a + 1) * (b + 1) ≤ (s + 2) ^ 2 / 4 := by
+    have h4 : 4 * ((a + 1) * (b + 1)) ≤ (s + 2) ^ 2 := by
+      have h4z : (4 : ℤ) * ((a + 1 : ℤ) * (b + 1 : ℤ)) ≤ ((a + b : ℤ) + 2) ^ 2 := by
+        nlinarith [sq_nonneg ((a : ℤ) - (b : ℤ))]
+      exact_mod_cast h4z
+    exact Nat.le_div_iff_mul_le (by norm_num) |>.mpr (by linarith)
+  suffices hmono : D * ((s + 2) ^ 2 / 4) ≤ s * ((D + 2) ^ 2 / 4) by
+    calc D * (a + 1) * (b + 1) = D * ((a + 1) * (b + 1)) := by ring
+      _ ≤ D * ((s + 2) ^ 2 / 4) := Nat.mul_le_mul_left D hab
+      _ ≤ s * ((D + 2) ^ 2 / 4) := hmono
+  rcases Nat.even_or_odd s with ⟨j, hs⟩ | ⟨j, hs⟩ <;>
+  rcases Nat.even_or_odd D with ⟨k, hk⟩ | ⟨k, hk⟩
+  · have hMs : (s + 2) ^ 2 / 4 = (j + 1) ^ 2 := by
+      have : (s + 2) ^ 2 = 4 * (j + 1) ^ 2 := by rw [hs]; ring
+      rw [this, Nat.mul_div_cancel_left _ (by norm_num)]
+    have hMD : (D + 2) ^ 2 / 4 = (k + 1) ^ 2 := by
+      have : (D + 2) ^ 2 = 4 * (k + 1) ^ 2 := by rw [hk]; ring
+      rw [this, Nat.mul_div_cancel_left _ (by norm_num)]
+    rw [hMs, hMD, hs, hk]
+    have hj1 : (1 : ℤ) ≤ j := by exact_mod_cast (by omega : 1 ≤ j)
+    have hjk : (j : ℤ) ≤ k := by exact_mod_cast (by omega : j ≤ k)
+    have hz : ((k : ℤ) + k) * ((j : ℤ) + 1) ^ 2 ≤ ((j : ℤ) + j) * ((k : ℤ) + 1) ^ 2 := by
+      have hdiff : ((j : ℤ) + j) * ((k : ℤ) + 1) ^ 2 - ((k : ℤ) + k) * ((j : ℤ) + 1) ^ 2 =
+          2 * ((k : ℤ) - j) * ((j : ℤ) * k - 1) := by ring
+      have hnonneg : (0 : ℤ) ≤ ((k : ℤ) - j) * ((j : ℤ) * k - 1) :=
+        mul_nonneg (by linarith) (by nlinarith)
+      linarith
+    exact_mod_cast hz
+  · have hMs : (s + 2) ^ 2 / 4 = (j + 1) ^ 2 := by
+      have : (s + 2) ^ 2 = 4 * (j + 1) ^ 2 := by rw [hs]; ring
+      rw [this, Nat.mul_div_cancel_left _ (by norm_num)]
+    have hMD : (D + 2) ^ 2 / 4 = (k + 1) * (k + 2) := by
+      have : (D + 2) ^ 2 = 4 * ((k + 1) * (k + 2)) + 1 := by rw [hk]; ring
+      rw [this]; omega
+    rw [hMs, hMD, hs, hk]
+    have hj1 : (1 : ℤ) ≤ j := by exact_mod_cast (by omega : 1 ≤ j)
+    have hjk : (j : ℤ) ≤ k := by exact_mod_cast (by omega : j ≤ k)
+    have hz : (2 * (k : ℤ) + 1) * ((j : ℤ) + 1) ^ 2 ≤ ((j : ℤ) + j) * (((k : ℤ) + 1) * ((k : ℤ) + 2)) := by
+      set t : ℤ := k - j
+      have ht : 0 ≤ t := by linarith
+      have hk_eq : (k : ℤ) = j + t := by linarith
+      rw [hk_eq]
+      have hdiff : ((j : ℤ) + j) * (((j : ℤ) + t + 1) * ((j : ℤ) + t + 2)) -
+          (2 * ((j : ℤ) + t) + 1) * ((j : ℤ) + 1) ^ 2 =
+          2 * (j : ℤ) * t ^ 2 + t * (2 * (j : ℤ) ^ 2 + 2 * (j : ℤ) - 2) + ((j : ℤ) + 1) * ((j : ℤ) - 1) := by ring
+      nlinarith
+    exact_mod_cast hz
+  · have hMs : (s + 2) ^ 2 / 4 = (j + 1) * (j + 2) := by
+      have : (s + 2) ^ 2 = 4 * ((j + 1) * (j + 2)) + 1 := by rw [hs]; ring
+      rw [this]; omega
+    have hMD : (D + 2) ^ 2 / 4 = (k + 1) ^ 2 := by
+      have : (D + 2) ^ 2 = 4 * (k + 1) ^ 2 := by rw [hk]; ring
+      rw [this, Nat.mul_div_cancel_left _ (by norm_num)]
+    rw [hMs, hMD, hs, hk]
+    have hj1 : (1 : ℤ) ≤ j := by exact_mod_cast (by omega : 1 ≤ j)
+    have hjk : (j : ℤ) + 1 ≤ k := by exact_mod_cast (by omega : j + 1 ≤ k)
+    have hz : ((k : ℤ) + k) * (((j : ℤ) + 1) * ((j : ℤ) + 2)) ≤ (2 * (j : ℤ) + 1) * ((k : ℤ) + 1) ^ 2 := by
+      set t : ℤ := k - j - 1
+      have ht : 0 ≤ t := by linarith
+      have hk_eq : (k : ℤ) = j + 1 + t := by linarith
+      rw [hk_eq]
+      have hdiff : (2 * (j : ℤ) + 1) * ((j : ℤ) + 1 + t + 1) ^ 2 -
+          (((j : ℤ) + 1 + t) + ((j : ℤ) + 1 + t)) * (((j : ℤ) + 1) * ((j : ℤ) + 2)) =
+          (2 * (j : ℤ) + 1) * t ^ 2 + t * (2 * (j : ℤ) ^ 2 + 4 * (j : ℤ)) + (j : ℤ) * ((j : ℤ) + 2) := by ring
+      nlinarith
+    exact_mod_cast hz
+  · have hMs : (s + 2) ^ 2 / 4 = (j + 1) * (j + 2) := by
+      have : (s + 2) ^ 2 = 4 * ((j + 1) * (j + 2)) + 1 := by rw [hs]; ring
+      rw [this]; omega
+    have hMD : (D + 2) ^ 2 / 4 = (k + 1) * (k + 2) := by
+      have : (D + 2) ^ 2 = 4 * ((k + 1) * (k + 2)) + 1 := by rw [hk]; ring
+      rw [this]; omega
+    rw [hMs, hMD, hs, hk]
+    have hj1 : (1 : ℤ) ≤ j := by exact_mod_cast (by omega : 1 ≤ j)
+    have hjk : (j : ℤ) ≤ k := by exact_mod_cast (by omega : j ≤ k)
+    have hz : (2 * (k : ℤ) + 1) * (((j : ℤ) + 1) * ((j : ℤ) + 2)) ≤
+        (2 * (j : ℤ) + 1) * (((k : ℤ) + 1) * ((k : ℤ) + 2)) := by
+      set t : ℤ := k - j
+      have ht : 0 ≤ t := by linarith
+      have hk_eq : (k : ℤ) = j + t := by linarith
+      rw [hk_eq]
+      have hdiff : (2 * (j : ℤ) + 1) * (((j : ℤ) + t + 1) * ((j : ℤ) + t + 2)) -
+          (2 * ((j : ℤ) + t) + 1) * (((j : ℤ) + 1) * ((j : ℤ) + 2)) =
+          (2 * (j : ℤ) + 1) * t ^ 2 + t * (2 * (j : ℤ) ^ 2 + 2 * (j : ℤ) - 1) := by ring
+      nlinarith
+    exact_mod_cast hz
+
+/-- Unified independent domination bound for leaf-rich isolate-free graphs with max degree `≤ D`. -/
+private lemma leafRich_bound {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (D : ℕ) (hD1 : 1 ≤ D)
+    (hDegLe : ∀ v, H.degree v ≤ D)
+    (hDegGe : ∀ v, 1 ≤ H.degree v)
+    (hRich : ∀ w, 2 ≤ H.degree w →
+      2 ≤ ((H.neighborFinset w).filter (fun u => H.degree u = 1)).card) :
+    let M := (D + 2) ^ 2 / 4
+    M * H.indepDominationNumber ≤ (M - D) * Fintype.card V := by
+  intro M
+  have h2DM : 2 * D ≤ M := two_mul_le_M hD1
+  have hMpos : 0 < M := by omega
+  -- Partition V into high-degree vertices S, their leaf neighbors L_S, and K_2 leaves L_L
+  let S : Finset V := Finset.univ.filter (fun v => 2 ≤ H.degree v)
+  let L_S : Finset V := Finset.univ.filter (fun u => H.degree u = 1 ∧ ∃ v ∈ S, H.Adj u v)
+  let L_L : Finset V := Finset.univ.filter (fun u => H.degree u = 1 ∧ ∀ v ∈ S, ¬H.Adj u v)
+  have hDisj_S_LS : Disjoint S L_S := by
     rw [Finset.disjoint_left]
-    intro x hx₁ hx₂
-    obtain ⟨hx₁N, hdx⟩ := Finset.mem_filter.mp hx₁
-    obtain ⟨hx₂N, _⟩ := Finset.mem_filter.mp hx₂
-    have h1 : H.Adj x y₁ := ((SimpleGraph.mem_neighborFinset H y₁ x).mp hx₁N).symm
-    have h2 : H.Adj x y₂ := ((SimpleGraph.mem_neighborFinset H y₂ x).mp hx₂N).symm
-    exact hne (hdeg1_uniq x y₁ y₂ hdx h1 h2)
-  have hX1_eq : X₁ = Y.biUnion L := by
+    intro x hxS hxLS
+    have h1 := (Finset.mem_filter.mp hxS).2
+    have h2 := (Finset.mem_filter.mp hxLS).2.1
+    omega
+  have hDisj_S_LL : Disjoint S L_L := by
+    rw [Finset.disjoint_left]
+    intro x hxS hxLL
+    have h1 := (Finset.mem_filter.mp hxS).2
+    have h2 := (Finset.mem_filter.mp hxLL).2.1
+    omega
+  have hDisj_LS_LL : Disjoint L_S L_L := by
+    rw [Finset.disjoint_left]
+    intro x hxLS hxLL
+    obtain ⟨v, hvS, hadj⟩ := (Finset.mem_filter.mp hxLS).2.2
+    exact (Finset.mem_filter.mp hxLL).2.2 v hvS hadj
+  have hPart : S ∪ L_S ∪ L_L = Finset.univ := by
     ext x
-    simp only [X₁, L, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_biUnion,
-      SimpleGraph.mem_neighborFinset]
-    constructor
-    · rintro ⟨hdx, y, hyY, hxy⟩
-      exact ⟨y, hyY, hxy.symm, hdx⟩
-    · rintro ⟨y, hyY, hyx, hdx⟩
-      exact ⟨hdx, y, hyY, hyx.symm⟩
-  have hX1_card : X₁.card = ∑ y ∈ Y, (L y).card := by
-    rw [hX1_eq, Finset.card_biUnion hL_disj]
-  have hdeg_split : ∀ y ∈ Y, (Y.filter (H.Adj y)).card + (L y).card = H.degree y := by
-    intro y _
-    have hunion : Y.filter (H.Adj y) ∪ L y = H.neighborFinset y := by
-      ext z
-      simp only [Y, L, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
-        SimpleGraph.mem_neighborFinset]
-      constructor
-      · rintro (⟨_, hyz⟩ | ⟨hyz, _⟩) <;> exact hyz
-      · intro hyz
-        have h1 := hmin z
-        by_cases h2 : 2 ≤ H.degree z
-        · exact Or.inl ⟨h2, hyz⟩
-        · exact Or.inr ⟨hyz, by omega⟩
-    have hdisj : Disjoint (Y.filter (H.Adj y)) (L y) := by
-      rw [Finset.disjoint_left]
-      intro z hz1 hz2
-      have h1 : 2 ≤ H.degree z := (Finset.mem_filter.mp (Finset.mem_filter.mp hz1).1).2
-      have h2 : H.degree z = 1 := (Finset.mem_filter.mp hz2).2
-      omega
-    rw [← Finset.card_union_of_disjoint hdisj, hunion, SimpleGraph.card_neighborFinset_eq_degree]
-  -- Partition of Finset.univ into X₀, Y, X₁
-  have hdisj_X0_Y : Disjoint X₀ Y := by
-    rw [Finset.disjoint_left]
-    intro v hv0 hvY
-    have h1 := (Finset.mem_filter.mp hv0).2.1
-    have h2 := (Finset.mem_filter.mp hvY).2
-    omega
-  have hdisj_X0_X1 : Disjoint X₀ X₁ := by
-    rw [Finset.disjoint_left]
-    intro v hv0 hv1
-    have hno := (Finset.mem_filter.mp hv0).2.2
-    obtain ⟨y, hyY, hvy⟩ := (Finset.mem_filter.mp hv1).2.2
-    exact hno y hyY hvy
-  have hdisj_Y_X1 : Disjoint Y X₁ := by
-    rw [Finset.disjoint_left]
-    intro v hvY hv1
-    have h1 := (Finset.mem_filter.mp hvY).2
-    have h2 := (Finset.mem_filter.mp hv1).2.1
-    omega
-  have huniv_eq : Finset.univ = X₀ ∪ (Y ∪ X₁) := by
-    ext v
-    simp only [Finset.mem_univ, Finset.mem_union, true_iff]
-    have h1 := hmin v
-    by_cases h2 : 2 ≤ H.degree v
-    · exact Or.inr (Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ v, h2⟩))
-    · have hd1 : H.degree v = 1 := by omega
-      by_cases hex : ∃ y ∈ Y, H.Adj v y
-      · exact Or.inr (Or.inr (Finset.mem_filter.mpr ⟨Finset.mem_univ v, hd1, hex⟩))
+    simp only [Finset.mem_union, Finset.mem_univ, iff_true, S, L_S, L_L, Finset.mem_filter,
+      true_and]
+    by_cases h2 : 2 ≤ H.degree x
+    · exact Or.inl (Or.inl h2)
+    · have h1 : H.degree x = 1 := by have := hDegGe x; omega
+      by_cases hex : ∃ v, 2 ≤ H.degree v ∧ H.Adj x v
+      · obtain ⟨v, hv2, hadj⟩ := hex
+        exact Or.inl (Or.inr ⟨h1, v, hv2, hadj⟩)
       · push Not at hex
-        exact Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ v, hd1, hex⟩)
-  have hcard_univ : Fintype.card V = X₀.card + (Y.card + X₁.card) := by
-    rw [← Finset.card_univ, huniv_eq,
-      Finset.card_union_of_disjoint (Finset.disjoint_union_right.mpr ⟨hdisj_X0_Y, hdisj_X0_X1⟩),
-      Finset.card_union_of_disjoint hdisj_Y_X1]
-  -- Weighted Caro-Wei on Y with weights a(y) = (L y).card - 1
-  obtain ⟨I, hIY, hIindep, hIsum⟩ := weighted_caro_wei H (fun y => (L y).card - 1) Y
-  let S₁ : Finset V := I ∪ (Y \ I).biUnion L
-  let S : Finset V := S₀ ∪ S₁
-  have hS1_sub : S₁ ⊆ Y ∪ X₁ := by
-    intro v hv
-    rcases Finset.mem_union.mp hv with hvI | hvL
-    · exact Finset.mem_union_left X₁ (hIY hvI)
-    · rw [hX1_eq]
-      obtain ⟨y, hy, hvy⟩ := Finset.mem_biUnion.mp hvL
-      exact Finset.mem_union_right Y (Finset.mem_biUnion.mpr ⟨y, (Finset.mem_sdiff.mp hy).1, hvy⟩)
-  have hdisj_I_L : Disjoint I ((Y \ I).biUnion L) := by
-    refine Disjoint.mono hIY ?_ hdisj_Y_X1
-    rw [hX1_eq]
-    exact Finset.biUnion_subset_biUnion_of_subset_left L Finset.sdiff_subset
-  have hS1_card_eq : S₁.card = I.card + ∑ y ∈ Y \ I, (L y).card := by
-    have hdisj_sdiff : ((Y \ I : Finset V) : Set V).PairwiseDisjoint L :=
-      hL_disj.subset (by exact_mod_cast (Finset.sdiff_subset : Y \ I ⊆ Y))
-    rw [Finset.card_union_of_disjoint hdisj_I_L, Finset.card_biUnion hdisj_sdiff]
-  have hS1_balance : S₁.card + ∑ y ∈ I, ((L y).card - 1) = ∑ y ∈ Y, (L y).card := by
-    rw [hS1_card_eq]
-    have hIbal : I.card + ∑ y ∈ I, ((L y).card - 1) = ∑ y ∈ I, (L y).card := by
-      rw [show I.card = ∑ _y ∈ I, (1 : ℕ) by simp, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun y hy => ?_
-      have := hL_pos y (hIY hy)
+        exact Or.inr ⟨h1, fun v hv => hex v hv⟩
+  -- Unique neighbor helper for degree-1 vertices
+  have hdeg1_uniq : ∀ u, H.degree u = 1 → ∀ v₁ v₂, H.Adj u v₁ → H.Adj u v₂ → v₁ = v₂ := by
+    intro u hu1 v₁ v₂ h1 h2
+    have hm1 : v₁ ∈ H.neighborFinset u := (SimpleGraph.mem_neighborFinset H u v₁).mpr h1
+    have hm2 : v₂ ∈ H.neighborFinset u := (SimpleGraph.mem_neighborFinset H u v₂).mpr h2
+    obtain ⟨x, hx⟩ := Finset.card_eq_one.mp hu1
+    rw [hx, Finset.mem_singleton] at hm1 hm2
+    exact hm1.trans hm2.symm
+  -- No edges between L_L and S ∪ L_S
+  have hNoEdge_LL : ∀ u ∈ L_L, ∀ x, H.Adj u x → x ∈ L_L := by
+    intro u huLL x hux
+    have hu1 : H.degree u = 1 := (Finset.mem_filter.mp huLL).2.1
+    have huNoS : ∀ v ∈ S, ¬H.Adj u v := (Finset.mem_filter.mp huLL).2.2
+    have hxNotS : x ∉ S := fun hxS => huNoS x hxS hux
+    have hx1 : H.degree x = 1 := by
+      have hge := hDegGe x
+      have hnot2 : ¬ 2 ≤ H.degree x := fun h2 => hxNotS (Finset.mem_filter.mpr ⟨Finset.mem_univ x, h2⟩)
       omega
-    have hsplit : ∑ y ∈ Y \ I, (L y).card + ∑ y ∈ I, (L y).card = ∑ y ∈ Y, (L y).card :=
-      Finset.sum_sdiff hIY
-    omega
-  -- Numerical bound for S₁
-  have hS1_bound : M D * S₁.card ≤ (M D - D) * (Y.card + X₁.card) := by
-    have hS1_q : (S₁.card : ℚ) =
-        ∑ y ∈ Y, ((L y).card : ℚ) - ∑ y ∈ I, (((L y).card - 1 : ℕ) : ℚ) := by
-      have hbal_q : (S₁.card : ℚ) + ∑ y ∈ I, (((L y).card - 1 : ℕ) : ℚ) =
-          ∑ y ∈ Y, ((L y).card : ℚ) := by exact_mod_cast hS1_balance
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ x, hx1, ?_⟩
+    intro v hvS hxv
+    have hvu : v = u := hdeg1_uniq x hx1 v u hxv hux.symm
+    subst hvu
+    exact Finset.disjoint_left.mp hDisj_S_LL hvS huLL
+  -- Leaf neighborhood of each v ∈ S
+  let leafSet : V → Finset V := fun v => H.neighborFinset v ∩ L_S
+  have hleafSet_eq : ∀ v ∈ S, leafSet v = (H.neighborFinset v).filter (fun u => H.degree u = 1) := by
+    intro v hvS
+    ext u
+    simp only [leafSet, Finset.mem_inter, Finset.mem_filter, L_S, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨hadj, h1, _⟩
+      exact ⟨hadj, h1⟩
+    · rintro ⟨hadj, h1⟩
+      exact ⟨hadj, h1, v, hvS, ((SimpleGraph.mem_neighborFinset H v u).mp hadj).symm⟩
+  have hleaf_ge2 : ∀ v ∈ S, 2 ≤ (leafSet v).card := by
+    intro v hvS
+    rw [hleafSet_eq v hvS]
+    exact hRich v (Finset.mem_filter.mp hvS).2
+  have hleaf_disj : Set.PairwiseDisjoint (S : Set V) leafSet := by
+    intro v₁ hv₁ v₂ hv₂ hne
+    change Disjoint (leafSet v₁) (leafSet v₂)
+    rw [Finset.disjoint_left]
+    intro u hu₁ hu₂
+    have h1 : H.Adj u v₁ := ((SimpleGraph.mem_neighborFinset H v₁ u).mp (Finset.mem_inter.mp hu₁).1).symm
+    have h2 : H.Adj u v₂ := ((SimpleGraph.mem_neighborFinset H v₂ u).mp (Finset.mem_inter.mp hu₂).1).symm
+    have hu1 : H.degree u = 1 := (Finset.mem_filter.mp (Finset.mem_inter.mp hu₁).2).2.1
+    exact hne (hdeg1_uniq u hu1 v₁ v₂ h1 h2)
+  have hLS_eq_biUnion : L_S = S.biUnion leafSet := by
+    ext u
+    simp only [Finset.mem_biUnion, leafSet, Finset.mem_inter]
+    constructor
+    · intro hu
+      obtain ⟨v, hvS, hadj⟩ := (Finset.mem_filter.mp hu).2.2
+      exact ⟨v, hvS, (SimpleGraph.mem_neighborFinset H v u).mpr hadj.symm, hu⟩
+    · rintro ⟨_, _, _, hu⟩
+      exact hu
+  have hLS_card : L_S.card = ∑ v ∈ S, (leafSet v).card := by
+    rw [hLS_eq_biUnion, Finset.card_biUnion hleaf_disj]
+  have hDeg_split : ∀ v ∈ S, (H.neighborFinset v ∩ S).card + (leafSet v).card = H.degree v := by
+    intro v hvS
+    have hdisj : Disjoint (H.neighborFinset v ∩ S) (leafSet v) :=
+      Disjoint.mono Finset.inter_subset_right Finset.inter_subset_right hDisj_S_LS
+    rw [← Finset.card_union_of_disjoint hdisj]
+    congr 1
+    ext u
+    simp only [leafSet, Finset.mem_union, Finset.mem_inter, SimpleGraph.mem_neighborFinset]
+    constructor
+    · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
+    · intro hadj
+      by_cases h2 : 2 ≤ H.degree u
+      · exact Or.inl ⟨hadj, Finset.mem_filter.mpr ⟨Finset.mem_univ u, h2⟩⟩
+      · have hu1 : H.degree u = 1 := by have := hDegGe u; omega
+        exact Or.inr ⟨hadj, Finset.mem_filter.mpr ⟨Finset.mem_univ u, hu1, v, hvS, hadj.symm⟩⟩
+  -- Step 1: Weighted Caro-Wei on S with weight w(v) = (leafSet v).card - 1 ≥ 1
+  let w : V → ℚ := fun v => ((leafSet v).card : ℚ) - 1
+  have hw_nonneg : ∀ v ∈ S, 0 ≤ w v := by
+    intro v hvS
+    have h2 := hleaf_ge2 v hvS
+    have : (1 : ℚ) ≤ ((leafSet v).card : ℚ) := by exact_mod_cast (by omega : 1 ≤ (leafSet v).card)
+    dsimp [w]
+    linarith
+  obtain ⟨A, hAS, hAind, hAsum⟩ := weighted_caro_wei H S w hw_nonneg
+  -- Step 2: Extend A to a maximal independent set I_S ⊆ S of H[S]
+  obtain ⟨I_S, hAI_S, hIS_S, hIS_ind, hIS_dom⟩ := exists_max_indep_subset H S A hAS hAind
+  -- Step 3: Take a maximal independent set I_L ⊆ L_L of H[L_L]
+  obtain ⟨I_L, _, hIL_LL, hIL_ind, hIL_dom⟩ :=
+    exists_max_indep_subset H L_L ∅ (Finset.empty_subset _) (by simp [SimpleGraph.IsIndepSet])
+  -- Prove 2 * I_L.card = L_L.card via the unique-neighbor bijection I_L ≃ L_L \ I_L
+  have hIL_half : I_L.card = (L_L \ I_L).card := by
+    have hex_nb : ∀ u ∈ L_L, ∃ x, H.Adj u x := by
+      intro u hu
+      have h1 : H.degree u = 1 := (Finset.mem_filter.mp hu).2.1
+      have hpos : 0 < (H.neighborFinset u).card := by
+        rw [H.card_neighborFinset_eq_degree, h1]
+        exact Nat.zero_lt_one
+      obtain ⟨x, hx⟩ := Finset.card_pos.mp hpos
+      exact ⟨x, (SimpleGraph.mem_neighborFinset H u x).mp hx⟩
+    let nb : V → V := fun u =>
+      if h : ∃ x, H.Adj u x then Classical.choose h else u
+    have hnb_adj : ∀ u ∈ L_L, H.Adj u (nb u) := by
+      intro u hu
+      have h := hex_nb u hu
+      dsimp [nb]
+      rw [dite_eq_left_of_eq_true (eq_true h)]
+      exact Classical.choose_spec h
+    refine Finset.card_bij (fun u _ => nb u) ?_ ?_ ?_
+    · intro u hu
+      have huLL := hIL_LL hu
+      have hadj := hnb_adj u huLL
+      refine Finset.mem_sdiff.mpr ⟨hNoEdge_LL u huLL (nb u) hadj, ?_⟩
+      intro hmem
+      exact hIL_ind (Finset.mem_coe.mpr hu) (Finset.mem_coe.mpr hmem) hadj.ne hadj
+    · intro u₁ hu₁ u₂ hu₂ heq
+      have h1 := hnb_adj u₁ (hIL_LL hu₁)
+      have h2 := hnb_adj u₂ (hIL_LL hu₂)
+      rw [heq] at h1
+      have hv1 : H.degree (nb u₂) = 1 :=
+        (Finset.mem_filter.mp (hNoEdge_LL u₂ (hIL_LL hu₂) (nb u₂) h2)).2.1
+      exact hdeg1_uniq (nb u₂) hv1 u₁ u₂ h1.symm h2.symm
+    · intro v hv
+      obtain ⟨hvLL, hvNotIL⟩ := Finset.mem_sdiff.mp hv
+      rcases hIL_dom v hvLL with hvIL | ⟨u, huIL, hvu⟩
+      · exact (hvNotIL hvIL).elim
+      · refine ⟨u, huIL, ?_⟩
+        have hu1 : H.degree u = 1 := (Finset.mem_filter.mp (hIL_LL huIL)).2.1
+        exact hdeg1_uniq u hu1 (nb u) v (hnb_adj u (hIL_LL huIL)) hvu.symm
+  have hLL_card_eq : (L_L.card : ℚ) = 2 * ((L_L \ I_L).card : ℚ) := by
+    have h1 : (L_L \ I_L).card + I_L.card = L_L.card := Finset.card_sdiff_add_card_eq_card hIL_LL
+    rw [hIL_half] at h1
+    have h2 : L_L.card = 2 * (L_L \ I_L).card := by omega
+    exact_mod_cast h2
+  -- Step 4: Define the independent dominating set I = I_S ∪ I_L ∪ U
+  let U : Finset V := L_S.filter (fun u => ∀ v ∈ I_S, ¬H.Adj u v)
+  let I : Finset V := I_S ∪ I_L ∪ U
+  have hI_ind : H.IsIndepSet (I : Set V) := by
+    intro x hx y hy hxy hadj
+    simp only [I, Finset.coe_union, Set.mem_union, Finset.mem_coe] at hx hy
+    have hNotLL_LS : ∀ a ∈ L_L, ∀ b ∈ L_S, ¬H.Adj a b := fun a ha b hb h =>
+      Finset.disjoint_left.mp hDisj_LS_LL hb (hNoEdge_LL a ha b h)
+    have hNotLL_S : ∀ a ∈ L_L, ∀ b ∈ S, ¬H.Adj a b := fun a ha b hb h =>
+      Finset.disjoint_left.mp hDisj_S_LL hb (hNoEdge_LL a ha b h)
+    have hNotLS_LS : ∀ a ∈ L_S, ∀ b ∈ L_S, ¬H.Adj a b := by
+      intro a ha b hb hab
+      have ha1 := (Finset.mem_filter.mp ha).2.1
+      obtain ⟨v, hvS, hav⟩ := (Finset.mem_filter.mp ha).2.2
+      have hbv : b = v := hdeg1_uniq a ha1 b v hab hav
+      subst hbv
+      exact Finset.disjoint_left.mp hDisj_S_LS hvS hb
+    rcases hx with (hx | hx) | hx <;> rcases hy with (hy | hy) | hy
+    · exact hIS_ind (Finset.mem_coe.mpr hx) (Finset.mem_coe.mpr hy) hxy hadj
+    · exact hNotLL_S y (hIL_LL hy) x (hIS_S hx) hadj.symm
+    · exact (Finset.mem_filter.mp hy).2 x hx hadj.symm
+    · exact hNotLL_S x (hIL_LL hx) y (hIS_S hy) hadj
+    · exact hIL_ind (Finset.mem_coe.mpr hx) (Finset.mem_coe.mpr hy) hxy hadj
+    · exact hNotLL_LS x (hIL_LL hx) y (Finset.mem_filter.mp hy).1 hadj
+    · exact (Finset.mem_filter.mp hx).2 y hy hadj
+    · exact hNotLL_LS y (hIL_LL hy) x (Finset.mem_filter.mp hx).1 hadj.symm
+    · exact hNotLS_LS x (Finset.mem_filter.mp hx).1 y (Finset.mem_filter.mp hy).1 hadj
+  have hI_dom : H.IsDominating (I : Set V) := by
+    intro x
+    have hxU : x ∈ S ∪ L_S ∪ L_L := hPart.symm ▸ Finset.mem_univ x
+    simp only [Finset.mem_union] at hxU
+    rcases hxU with (hxS | hxLS) | hxLL
+    · rcases hIS_dom x hxS with hxIS | ⟨y, hyIS, hadj⟩
+      · exact Or.inl (Finset.mem_coe.mpr (Finset.mem_union_left _ (Finset.mem_union_left _ hxIS)))
+      · exact Or.inr ⟨y, Finset.mem_coe.mpr (Finset.mem_union_left _ (Finset.mem_union_left _ hyIS)),
+          hadj⟩
+    · by_cases hdom : ∀ v ∈ I_S, ¬H.Adj x v
+      · exact Or.inl (Finset.mem_coe.mpr (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hxLS, hdom⟩)))
+      · push Not at hdom
+        obtain ⟨v, hvIS, hadj⟩ := hdom
+        exact Or.inr ⟨v, Finset.mem_coe.mpr (Finset.mem_union_left _ (Finset.mem_union_left _ hvIS)),
+          hadj⟩
+    · rcases hIL_dom x hxLL with hxIL | ⟨y, hyIL, hadj⟩
+      · exact Or.inl (Finset.mem_coe.mpr (Finset.mem_union_left _ (Finset.mem_union_right _ hxIL)))
+      · exact Or.inr ⟨y, Finset.mem_coe.mpr (Finset.mem_union_left _ (Finset.mem_union_right _ hyIL)),
+          hadj⟩
+  -- Step 5: Compute |V \ I| = |L_L \ I_L| + |S \ I_S| + |L_S \ U|
+  have hU_sub : U ⊆ L_S := Finset.filter_subset _ _
+  have hLS_sdiff_U : L_S \ U = I_S.biUnion leafSet := by
+    ext u
+    simp only [Finset.mem_sdiff, U, Finset.mem_filter, Finset.mem_biUnion, leafSet,
+      Finset.mem_inter, not_and, not_forall, Classical.not_not]
+    constructor
+    · rintro ⟨huLS, hex⟩
+      obtain ⟨v, hvIS, hadj⟩ := hex huLS
+      exact ⟨v, hvIS, (SimpleGraph.mem_neighborFinset H v u).mpr hadj.symm, huLS⟩
+    · rintro ⟨v, hvIS, hadj, huLS⟩
+      exact ⟨huLS, fun _ => ⟨v, hvIS, ((SimpleGraph.mem_neighborFinset H v u).mp hadj).symm⟩⟩
+  have hLS_sdiff_card : (L_S \ U).card = ∑ v ∈ I_S, (leafSet v).card := by
+    rw [hLS_sdiff_U, Finset.card_biUnion (hleaf_disj.subset (by exact_mod_cast hIS_S))]
+  have hCompl_eq : Finset.univ \ I = (S \ I_S) ∪ (L_S \ U) ∪ (L_L \ I_L) := by
+    ext x
+    simp only [Finset.mem_sdiff, Finset.mem_univ, true_and, I, Finset.mem_union, not_or]
+    have hxP : x ∈ S ∨ x ∈ L_S ∨ x ∈ L_L := by
+      have : x ∈ S ∪ L_S ∪ L_L := hPart.symm ▸ Finset.mem_univ x
+      simp only [Finset.mem_union] at this
+      tauto
+    constructor
+    · rintro ⟨⟨hx1, hx2⟩, hx3⟩
+      rcases hxP with hxS | hxLS | hxLL
+      · exact Or.inl (Or.inl ⟨hxS, hx1⟩)
+      · exact Or.inl (Or.inr ⟨hxLS, hx3⟩)
+      · exact Or.inr ⟨hxLL, hx2⟩
+    · rintro ((⟨hxS, hx1⟩ | ⟨hxLS, hx3⟩) | ⟨hxLL, hx2⟩)
+      · exact ⟨⟨hx1, fun h => Finset.disjoint_left.mp hDisj_S_LL hxS (hIL_LL h)⟩,
+          fun h => Finset.disjoint_left.mp hDisj_S_LS hxS (hU_sub h)⟩
+      · exact ⟨⟨fun h => Finset.disjoint_left.mp hDisj_S_LS (hIS_S h) hxLS,
+          fun h => Finset.disjoint_left.mp hDisj_LS_LL hxLS (hIL_LL h)⟩, hx3⟩
+      · exact ⟨⟨fun h => Finset.disjoint_left.mp hDisj_S_LL (hIS_S h) hxLL, hx2⟩,
+          fun h => Finset.disjoint_left.mp hDisj_LS_LL (hU_sub h) hxLL⟩
+  have hCompl_card : (Finset.univ \ I).card =
+      (S \ I_S).card + (L_S \ U).card + (L_L \ I_L).card := by
+    rw [hCompl_eq]
+    have hd1 : Disjoint (S \ I_S) (L_S \ U) :=
+      Disjoint.mono Finset.sdiff_subset Finset.sdiff_subset hDisj_S_LS
+    have hd2 : Disjoint ((S \ I_S) ∪ (L_S \ U)) (L_L \ I_L) := by
+      rw [Finset.disjoint_union_left]
+      exact ⟨Disjoint.mono Finset.sdiff_subset Finset.sdiff_subset hDisj_S_LL,
+        Disjoint.mono Finset.sdiff_subset Finset.sdiff_subset hDisj_LS_LL⟩
+    rw [Finset.card_union_of_disjoint hd2, Finset.card_union_of_disjoint hd1]
+  have hV_card : Fintype.card V = S.card + L_S.card + L_L.card := by
+    have h1 : (Finset.univ : Finset V).card = (S ∪ L_S ∪ L_L).card := by rw [hPart]
+    rw [Finset.card_univ] at h1
+    have hd2 : Disjoint (S ∪ L_S) L_L :=
+      Finset.disjoint_union_left.mpr ⟨hDisj_S_LL, hDisj_LS_LL⟩
+    rw [h1, Finset.card_union_of_disjoint hd2, Finset.card_union_of_disjoint hDisj_S_LS]
+  -- Step 6: Rational lower bound on |V \ I|
+  have hCompl_q : ((Finset.univ \ I).card : ℚ) =
+      (S.card : ℚ) + (∑ v ∈ I_S, w v) + (L_L.card : ℚ) / 2 := by
+    rw [hCompl_card, hLS_sdiff_card]
+    push_cast
+    have hS_split : ((S \ I_S).card : ℚ) = (S.card : ℚ) - (I_S.card : ℚ) := by
+      have h1 : (S \ I_S).card + I_S.card = S.card := Finset.card_sdiff_add_card_eq_card hIS_S
+      have h1q : ((S \ I_S).card : ℚ) + (I_S.card : ℚ) = (S.card : ℚ) := by exact_mod_cast h1
       linarith
-    have hS1_le_q : (S₁.card : ℚ) ≤
-        ∑ y ∈ Y, ((((L y).card : ℚ) * ((Y.filter (H.Adj y)).card : ℚ) + 1) /
-          (((Y.filter (H.Adj y)).card : ℚ) + 1)) := by
-      calc (S₁.card : ℚ)
-          = ∑ y ∈ Y, ((L y).card : ℚ) - ∑ y ∈ I, (((L y).card - 1 : ℕ) : ℚ) := hS1_q
-        _ ≤ ∑ y ∈ Y, ((L y).card : ℚ) -
-              ∑ y ∈ Y, ((((L y).card - 1 : ℕ) : ℚ) /
-                (((Y.filter (H.Adj y)).card : ℚ) + 1)) := by linarith
-        _ = ∑ y ∈ Y, (((L y).card : ℚ) -
-              (((L y).card - 1 : ℕ) : ℚ) / (((Y.filter (H.Adj y)).card : ℚ) + 1)) := by
-              rw [Finset.sum_sub_distrib]
-        _ = ∑ y ∈ Y, ((((L y).card : ℚ) * ((Y.filter (H.Adj y)).card : ℚ) + 1) /
-              (((Y.filter (H.Adj y)).card : ℚ) + 1)) := by
-              refine Finset.sum_congr rfl fun y hy => ?_
-              have hlpos := hL_pos y hy
-              rw [Nat.cast_sub hlpos, Nat.cast_one]
-              have hrpos : (((Y.filter (H.Adj y)).card : ℚ) + 1) ≠ 0 :=
-                Nat.cast_add_one_ne_zero _
-              field_simp [hrpos]
-              ring
-    have hmain_q : (M D : ℚ) * (S₁.card : ℚ) ≤
-        ((M D - D : ℕ) : ℚ) * ((Y.card : ℚ) + (X₁.card : ℚ)) := by
-      calc (M D : ℚ) * (S₁.card : ℚ)
-          ≤ (M D : ℚ) * ∑ y ∈ Y, ((((L y).card : ℚ) * ((Y.filter (H.Adj y)).card : ℚ) + 1) /
-              (((Y.filter (H.Adj y)).card : ℚ) + 1)) :=
-              mul_le_mul_of_nonneg_left hS1_le_q (Nat.cast_nonneg _)
-        _ = ∑ y ∈ Y, (M D : ℚ) * ((((L y).card : ℚ) * ((Y.filter (H.Adj y)).card : ℚ) + 1) /
-              (((Y.filter (H.Adj y)).card : ℚ) + 1)) := by rw [Finset.mul_sum]
-        _ ≤ ∑ y ∈ Y, ((M D - D : ℕ) : ℚ) * (1 + ((L y).card : ℚ)) := by
-              refine Finset.sum_le_sum fun y hy => ?_
-              have hrl : (Y.filter (H.Adj y)).card + (L y).card ≤ D := by
-                rw [hdeg_split y hy]; exact hmax y
-              exact key_arith_Q (hL_pos y hy) hrl
-        _ = ((M D - D : ℕ) : ℚ) * ∑ y ∈ Y, (1 + ((L y).card : ℚ)) := by rw [← Finset.mul_sum]
-        _ = ((M D - D : ℕ) : ℚ) * ((Y.card : ℚ) + (X₁.card : ℚ)) := by
-              rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, mul_one, hX1_card,
-                Nat.cast_sum]
-    exact_mod_cast hmain_q
-  -- Numerical bound for S₀
-  have hS0_bound : M D * S₀.card ≤ (M D - D) * X₀.card := by
-    have h2D : 2 * D ≤ M D := two_mul_le_M D
-    have hMD : M D ≤ 2 * (M D - D) := by omega
-    calc M D * S₀.card
-        ≤ 2 * (M D - D) * S₀.card := Nat.mul_le_mul_right S₀.card hMD
-      _ = (M D - D) * (2 * S₀.card) := by ring
-      _ = (M D - D) * X₀.card := by rw [hS₀card]
-  -- S is independent and dominating in H
-  have hdisj_S0_S1 : Disjoint S₀ S₁ :=
-    Disjoint.mono hS₀sub hS1_sub (Finset.disjoint_union_right.mpr ⟨hdisj_X0_Y, hdisj_X0_X1⟩)
-  have hS_card : S.card = S₀.card + S₁.card := Finset.card_union_of_disjoint hdisj_S0_S1
-  have hS_indep : H.IsIndepSet (S : Set V) := by
-    intro u hu v hv huv hadj
-    have hu' : u ∈ S₀ ∨ u ∈ I ∨ u ∈ (Y \ I).biUnion L := by
-      simpa [S, S₁, or_assoc] using hu
-    have hv' : v ∈ S₀ ∨ v ∈ I ∨ v ∈ (Y \ I).biUnion L := by
-      simpa [S, S₁, or_assoc] using hv
-    rcases hu' with hu0 | huI | huL
-    · have hv0 : v ∈ X₀ := hX0_closed u (hS₀sub hu0) v hadj
-      rcases hv' with hv0' | hvI | hvL
-      · exact hS₀indep hu0 hv0' huv hadj
-      · exact Finset.disjoint_left.mp hdisj_X0_Y hv0 (hIY hvI)
-      · exact Finset.disjoint_left.mp hdisj_X0_X1 hv0 (by
-          rw [hX1_eq]
-          obtain ⟨y, hy, hvy⟩ := Finset.mem_biUnion.mp hvL
-          exact Finset.mem_biUnion.mpr ⟨y, (Finset.mem_sdiff.mp hy).1, hvy⟩)
-    · rcases hv' with hv0 | hvI | hvL
-      · have hu0 : u ∈ X₀ := hX0_closed v (hS₀sub hv0) u hadj.symm
-        exact Finset.disjoint_left.mp hdisj_X0_Y hu0 (hIY huI)
-      · exact hIindep huI hvI huv hadj
-      · obtain ⟨y, hy, hvy⟩ := Finset.mem_biUnion.mp hvL
-        obtain ⟨hvyN, hdv⟩ := Finset.mem_filter.mp hvy
-        have hvy_adj : H.Adj v y := ((SimpleGraph.mem_neighborFinset H y v).mp hvyN).symm
-        have huy : u = y := hdeg1_uniq v u y hdv hadj.symm hvy_adj
-        exact (Finset.mem_sdiff.mp hy).2 (huy ▸ huI)
-    · obtain ⟨y, hy, huy⟩ := Finset.mem_biUnion.mp huL
-      obtain ⟨huyN, hdu⟩ := Finset.mem_filter.mp huy
-      have huy_adj : H.Adj u y := ((SimpleGraph.mem_neighborFinset H y u).mp huyN).symm
-      have hvy : v = y := hdeg1_uniq u v y hdu hadj huy_adj
-      have hyY : y ∈ Y := (Finset.mem_sdiff.mp hy).1
-      rcases hv' with hv0 | hvI | hvL
-      · exact Finset.disjoint_left.mp hdisj_X0_Y (hS₀sub hv0) (hvy ▸ hyY)
-      · exact (Finset.mem_sdiff.mp hy).2 (hvy ▸ hvI)
-      · have hvX1 : v ∈ X₁ := by
-          rw [hX1_eq]
-          obtain ⟨y', hy', hvy'⟩ := Finset.mem_biUnion.mp hvL
-          exact Finset.mem_biUnion.mpr ⟨y', (Finset.mem_sdiff.mp hy').1, hvy'⟩
-        exact Finset.disjoint_left.mp hdisj_Y_X1 (hvy ▸ hyY) hvX1
-  have hS_dom : H.IsDominating (S : Set V) := by
-    intro v
-    have hv_univ : v ∈ X₀ ∪ (Y ∪ X₁) := huniv_eq ▸ Finset.mem_univ v
-    rcases Finset.mem_union.mp hv_univ with hv0 | hvYX1
-    · rcases hS₀dom v hv0 with hvS0 | ⟨w, hwS0, hvw⟩
-      · exact Or.inl (Finset.mem_coe.mpr (Finset.mem_union_left S₁ hvS0))
-      · exact Or.inr ⟨w, Finset.mem_coe.mpr (Finset.mem_union_left S₁ hwS0), hvw⟩
-    · rcases Finset.mem_union.mp hvYX1 with hvY | hvX1
-      · by_cases hvI : v ∈ I
-        · exact Or.inl (Finset.mem_coe.mpr (Finset.mem_union_right S₀ (Finset.mem_union_left _ hvI)))
-        · obtain ⟨x, hxL⟩ := Finset.card_pos.mp (hL_pos v hvY)
-          have hvx : H.Adj v x :=
-            (SimpleGraph.mem_neighborFinset H v x).mp (Finset.mem_filter.mp hxL).1
-          have hxS : x ∈ S := Finset.mem_union_right S₀
-            (Finset.mem_union_right I
-              (Finset.mem_biUnion.mpr ⟨v, Finset.mem_sdiff.mpr ⟨hvY, hvI⟩, hxL⟩))
-          exact Or.inr ⟨x, hxS, hvx⟩
-      · rw [hX1_eq] at hvX1
-        obtain ⟨y, hyY, hvy⟩ := Finset.mem_biUnion.mp hvX1
-        by_cases hyI : y ∈ I
-        · have hvy_adj : H.Adj v y :=
-            ((SimpleGraph.mem_neighborFinset H y v).mp (Finset.mem_filter.mp hvy).1).symm
-          have hyS : y ∈ S := Finset.mem_union_right S₀ (Finset.mem_union_left _ hyI)
-          exact Or.inr ⟨y, hyS, hvy_adj⟩
-        · have hvS : v ∈ S := Finset.mem_union_right S₀
-            (Finset.mem_union_right I
-              (Finset.mem_biUnion.mpr ⟨y, Finset.mem_sdiff.mpr ⟨hyY, hyI⟩, hvy⟩))
-          exact Or.inl hvS
-  calc M D * H.indepDominationNumber
-      ≤ M D * S.card := Nat.mul_le_mul_left (M D) (indepDominationNumber_le_card H hS_indep hS_dom)
-    _ = M D * S₀.card + M D * S₁.card := by rw [hS_card, Nat.mul_add]
-    _ ≤ (M D - D) * X₀.card + (M D - D) * (Y.card + X₁.card) :=
-          Nat.add_le_add hS0_bound hS1_bound
-    _ = (M D - D) * Fintype.card V := by rw [← Nat.mul_add, ← hcard_univ]
+    have hsum_w : ∑ v ∈ I_S, w v = (∑ v ∈ I_S, ((leafSet v).card : ℚ)) - (I_S.card : ℚ) := by
+      simp only [w, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, mul_one]
+    linarith
+  have hSum_I_S_ge : ∑ v ∈ A, w v ≤ ∑ v ∈ I_S, w v :=
+    Finset.sum_le_sum_of_subset_of_nonneg hAI_S (fun v hv _ => hw_nonneg v (hIS_S hv))
+  have hTerm_ge : ∀ v ∈ S,
+      ((D : ℚ) / (M : ℚ)) * (((leafSet v).card : ℚ) + 1) ≤
+        1 + w v / (((H.neighborFinset v ∩ S).card : ℚ) + 1) := by
+    intro v hvS
+    set a := (H.neighborFinset v ∩ S).card
+    set b := (leafSet v).card
+    have hab_eq : a + b = H.degree v := hDeg_split v hvS
+    have hab_ge2 : 2 ≤ a + b := hab_eq ▸ (Finset.mem_filter.mp hvS).2
+    have hab_leD : a + b ≤ D := hab_eq ▸ hDegLe v
+    have hkey : D * (a + 1) * (b + 1) ≤ (a + b) * M := key_nat_ineq hab_ge2 hab_leD
+    have hkey_q : (D : ℚ) * ((a : ℚ) + 1) * ((b : ℚ) + 1) ≤ ((a : ℚ) + (b : ℚ)) * (M : ℚ) := by
+      exact_mod_cast hkey
+    have hM_q : (0 : ℚ) < (M : ℚ) := by exact_mod_cast hMpos
+    have ha_q : (0 : ℚ) < (a : ℚ) + 1 := by positivity
+    have hrew : 1 + ((b : ℚ) - 1) / ((a : ℚ) + 1) = ((a : ℚ) + (b : ℚ)) / ((a : ℚ) + 1) := by
+      field_simp
+      ring
+    dsimp only [w]
+    rw [hrew, div_mul_eq_mul_div, div_le_div_iff₀ hM_q ha_q]
+    nlinarith
+  have hSL_q : ((D : ℚ) / (M : ℚ)) * ((S.card : ℚ) + (L_S.card : ℚ)) ≤
+      (S.card : ℚ) + ∑ v ∈ I_S, w v := by
+    have hSL_sum : (S.card : ℚ) + (L_S.card : ℚ) = ∑ v ∈ S, (((leafSet v).card : ℚ) + 1) := by
+      rw [hLS_card, Nat.cast_sum, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, mul_one]
+      ring
+    have h1 : ((D : ℚ) / (M : ℚ)) * ((S.card : ℚ) + (L_S.card : ℚ)) ≤
+        ∑ v ∈ S, (1 + w v / (((H.neighborFinset v ∩ S).card : ℚ) + 1)) := by
+      rw [hSL_sum, Finset.mul_sum]
+      exact Finset.sum_le_sum hTerm_ge
+    have h2 : ∑ v ∈ S, (1 + w v / (((H.neighborFinset v ∩ S).card : ℚ) + 1)) =
+        (S.card : ℚ) + ∑ v ∈ S, w v / (((H.neighborFinset v ∩ S).card : ℚ) + 1) := by
+      rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, mul_one]
+    linarith
+  have hLL_q : ((D : ℚ) / (M : ℚ)) * (L_L.card : ℚ) ≤ (L_L.card : ℚ) / 2 := by
+    have h2DM_q : 2 * (D : ℚ) ≤ (M : ℚ) := by exact_mod_cast h2DM
+    have hM_q : (0 : ℚ) < (M : ℚ) := by exact_mod_cast hMpos
+    have hDM_half : (D : ℚ) / (M : ℚ) ≤ 1 / 2 := by
+      rw [div_le_div_iff₀ hM_q (by norm_num)]
+      linarith
+    have hLL_nn : (0 : ℚ) ≤ (L_L.card : ℚ) := by positivity
+    calc ((D : ℚ) / (M : ℚ)) * (L_L.card : ℚ) ≤ (1 / 2) * (L_L.card : ℚ) :=
+          mul_le_mul_of_nonneg_right hDM_half hLL_nn
+      _ = (L_L.card : ℚ) / 2 := by ring
+  have hMain_q : ((D : ℚ) / (M : ℚ)) * (Fintype.card V : ℚ) ≤ ((Finset.univ \ I).card : ℚ) := by
+    have hVq : (Fintype.card V : ℚ) = (S.card : ℚ) + (L_S.card : ℚ) + (L_L.card : ℚ) := by
+      exact_mod_cast hV_card
+    rw [hVq, hCompl_q]
+    linarith
+  have hI_compl : (Finset.univ \ I).card + I.card = Fintype.card V := by
+    rw [Finset.card_sdiff_add_card_eq_card (Finset.subset_univ I), Finset.card_univ]
+  have hMI_le : M * I.card ≤ (M - D) * Fintype.card V := by
+    have hM_q : (0 : ℚ) < (M : ℚ) := by exact_mod_cast hMpos
+    have h1 : (D : ℚ) * (Fintype.card V : ℚ) ≤ (M : ℚ) * ((Finset.univ \ I).card : ℚ) := by
+      rw [div_mul_eq_mul_div] at hMain_q
+      have := (div_le_iff₀ hM_q).mp hMain_q
+      linarith
+    have h1n : D * (Fintype.card V) ≤ M * (Finset.univ \ I).card := by exact_mod_cast h1
+    have hDM : D ≤ M := by omega
+    have h2 : M * (Finset.univ \ I).card + M * I.card = M * Fintype.card V := by
+      rw [← Nat.mul_add, hI_compl]
+    have h3 : (M - D) * Fintype.card V + D * Fintype.card V = M * Fintype.card V := by
+      rw [← Nat.add_mul, Nat.sub_add_cancel hDM]
+    omega
+  exact le_trans (Nat.mul_le_mul_left M (indepDominationNumber_le_card H I hI_ind hI_dom)) hMI_le
 
-/-! ### Section 6: Unified theorem and target corollaries -/
-
-private lemma independentDomination_unified
-    {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hIso : 0 < G.minDegree) :
-    M G.maxDegree * G.indepDominationNumber ≤
-      (M G.maxDegree - G.maxDegree) * Fintype.card V := by
-  classical
-  have hmin : ∀ v : V, 1 ≤ (G.neighborSet v).ncard := by
+/-- Unified independent domination bound for any isolate-free graph. -/
+private lemma unified_bound {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hIso : 0 < G.minDegree) :
+    let D := G.maxDegree
+    let M := (D + 2) ^ 2 / 4
+    M * G.indepDominationNumber ≤ (M - D) * Fintype.card V := by
+  intro D M
+  have hne : Nonempty V := by
+    by_contra h
+    rw [not_nonempty_iff] at h
+    have h0 : G.minDegree = 0 := by
+      simp [SimpleGraph.minDegree]
+    omega
+  have hDegGe : ∀ v : V, 1 ≤ G.degree v := fun v =>
+    le_trans hIso (G.minDegree_le_degree v)
+  have hD1 : 1 ≤ D := by
+    obtain ⟨v⟩ := hne
+    exact le_trans (hDegGe v) (G.degree_le_maxDegree v)
+  obtain ⟨H, hDecH, hHle, hHis, hHind, hHrich⟩ := exists_leafRich_subgraph G hDegGe
+  have hHdegLe : ∀ v : V, H.degree v ≤ D := by
     intro v
-    rw [← SimpleGraph.coe_neighborFinset, Set.ncard_coe_finset,
-      SimpleGraph.card_neighborFinset_eq_degree]
-    exact lt_of_lt_of_le hIso (G.minDegree_le_degree v)
-  have hmax : ∀ v : V, (G.neighborSet v).ncard ≤ G.maxDegree := by
-    intro v
-    rw [← SimpleGraph.coe_neighborFinset, Set.ncard_coe_finset,
-      SimpleGraph.card_neighborFinset_eq_degree]
-    exact G.degree_le_maxDegree v
-  obtain ⟨H, hHmin, hHmax, hGleH, hHleaf⟩ := exists_leaf_reduced G G.maxDegree hmin hmax
-  have hdeg_eq : ∀ v : V, (H.neighborSet v).ncard = H.degree v :=
-    fun v => ncard_neighborSet_eq_degree H v
-  have hHmin' : ∀ v, 1 ≤ H.degree v := fun v => hdeg_eq v ▸ hHmin v
-  have hHmax' : ∀ v, H.degree v ≤ G.maxDegree := fun v => hdeg_eq v ▸ hHmax v
-  have hHleaf' : ∀ w, 2 ≤ H.degree w → ∃ x, H.Adj w x ∧ H.degree x = 1 := fun w hw => by
-    obtain ⟨x, hwx, hx1⟩ := hHleaf w (hdeg_eq w ▸ hw)
-    exact ⟨x, hwx, hdeg_eq x ▸ hx1⟩
-  exact le_trans (Nat.mul_le_mul_left (M G.maxDegree) hGleH)
-    (leaf_reduced_bound H G.maxDegree hHmin' hHmax' hHleaf')
+    have h1 : H.degree v ≤ G.degree v := by
+      simp only [SimpleGraph.degree]
+      apply Finset.card_le_card
+      intro y hy
+      rw [SimpleGraph.mem_neighborFinset] at hy ⊢
+      exact hHle hy
+    exact le_trans h1 (G.degree_le_maxDegree v)
+  exact le_trans (Nat.mul_le_mul_left M hHind)
+    (leafRich_bound H D hD1 hHdegLe hHis hHrich)
 
-section
+end Helpers
+
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 /--
@@ -860,20 +969,25 @@ theorem independentDominationEven (hIso : 0 < G.minDegree) (hEven : Even G.maxDe
     let i := G.indepDominationNumber
     let n := Fintype.card V
     (D + 2)^2 * i ≤ (D^2 + 4) * n := by
-  dsimp only
-  obtain ⟨k, hk⟩ := hEven
-  have hD : G.maxDegree = 2 * k := by omega
-  have hM : M G.maxDegree = (k + 1) ^ 2 := by rw [hD, M_even]
-  have h1 : (G.maxDegree + 2) ^ 2 = 4 * M G.maxDegree := by rw [hM, hD]; ring
-  have h2 : G.maxDegree ^ 2 + 4 = 4 * (M G.maxDegree - G.maxDegree) := by
-    have hMD : G.maxDegree ≤ M G.maxDegree := by
-      have := two_mul_le_M G.maxDegree; omega
-    zify [hMD]
-    rw [hM, hD]
-    push_cast
-    ring
-  rw [h1, h2, mul_assoc, mul_assoc]
-  exact Nat.mul_le_mul_left 4 (independentDomination_unified G hIso)
+  intro D i n
+  have h := unified_bound G hIso
+  rcases hEven with ⟨k, hk⟩
+  have hM : (D + 2) ^ 2 / 4 = (k + 1) ^ 2 := by
+    have : (D + 2) ^ 2 = 4 * (k + 1) ^ 2 := by dsimp [D]; rw [hk]; ring
+    rw [this, Nat.mul_div_cancel_left _ (by norm_num)]
+  have hM4 : 4 * ((D + 2) ^ 2 / 4) = (D + 2) ^ 2 := by
+    rw [hM]; dsimp [D]; rw [hk]; ring
+  have hDM : D ≤ (D + 2) ^ 2 / 4 := by
+    rw [hM]; dsimp [D]; rw [hk]; nlinarith
+  have hMD4 : 4 * ((D + 2) ^ 2 / 4 - D) = D ^ 2 + 4 := by
+    have h1 : 4 * ((D + 2) ^ 2 / 4 - D) + 4 * D = 4 * ((D + 2) ^ 2 / 4) := by
+      rw [← Nat.mul_add, Nat.sub_add_cancel hDM]
+    have h2 : (D + 2) ^ 2 = (D ^ 2 + 4) + 4 * D := by ring
+    omega
+  have hmul : 4 * (((D + 2) ^ 2 / 4) * i) ≤ 4 * (((D + 2) ^ 2 / 4 - D) * n) :=
+    Nat.mul_le_mul_left 4 h
+  rw [← Nat.mul_assoc, hM4, ← Nat.mul_assoc, hMD4] at hmul
+  exact hmul
 
 /--
 **Conjecture 1.6 (Odd case).**
@@ -888,20 +1002,24 @@ theorem independentDominationOdd (hIso : 0 < G.minDegree) (hOdd : Odd G.maxDegre
     let i := G.indepDominationNumber
     let n := Fintype.card V
     (D + 1) * (D + 3) * i ≤ (D^2 + 3) * n := by
-  dsimp only
-  obtain ⟨k, hk⟩ := hOdd
-  have hM : M G.maxDegree = (k + 1) * (k + 2) := by rw [hk, M_odd]
-  have h1 : (G.maxDegree + 1) * (G.maxDegree + 3) = 4 * M G.maxDegree := by rw [hM, hk]; ring
-  have h2 : G.maxDegree ^ 2 + 3 = 4 * (M G.maxDegree - G.maxDegree) := by
-    have hMD : G.maxDegree ≤ M G.maxDegree := by
-      have := two_mul_le_M G.maxDegree; omega
-    zify [hMD]
-    rw [hM, hk]
-    push_cast
-    ring
-  rw [h1, h2, mul_assoc, mul_assoc]
-  exact Nat.mul_le_mul_left 4 (independentDomination_unified G hIso)
-
-end
+  intro D i n
+  have h := unified_bound G hIso
+  rcases hOdd with ⟨k, hk⟩
+  have hM : (D + 2) ^ 2 / 4 = (k + 1) * (k + 2) := by
+    have : (D + 2) ^ 2 = 4 * ((k + 1) * (k + 2)) + 1 := by dsimp [D]; rw [hk]; ring
+    rw [this]; omega
+  have hM4 : 4 * ((D + 2) ^ 2 / 4) = (D + 1) * (D + 3) := by
+    rw [hM]; dsimp [D]; rw [hk]; ring
+  have hDM : D ≤ (D + 2) ^ 2 / 4 := by
+    rw [hM]; dsimp [D]; rw [hk]; nlinarith
+  have hMD4 : 4 * ((D + 2) ^ 2 / 4 - D) = D ^ 2 + 3 := by
+    have h1 : 4 * ((D + 2) ^ 2 / 4 - D) + 4 * D = 4 * ((D + 2) ^ 2 / 4) := by
+      rw [← Nat.mul_add, Nat.sub_add_cancel hDM]
+    have h2 : (D + 1) * (D + 3) = (D ^ 2 + 3) + 4 * D := by ring
+    omega
+  have hmul : 4 * (((D + 2) ^ 2 / 4) * i) ≤ 4 * (((D + 2) ^ 2 / 4 - D) * n) :=
+    Nat.mul_le_mul_left 4 h
+  rw [← Nat.mul_assoc, hM4, ← Nat.mul_assoc, hMD4] at hmul
+  exact hmul
 
 end Arxiv.«2107.00295»
