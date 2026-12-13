@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.WittDesignMacaulayDeanMahlerAndQuantumCodesI.Challenge",
+  "solution_module": "Palomar.WittDesignMacaulayDeanMahlerAndQuantumCodesI.Solution",
+  "theorem_names": [
+    "SteinerSystems.steiner_system_5_8_24",
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay",
+    "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.tournament",
+    "OpenQuantumProblem14.tough_error_models.variants.upper_bound",
+    "Bugeaud09.problem_10_9.variants.measure_zero",
+    "Bugeaud09.problem_10_9.variants.dimH_lt_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
