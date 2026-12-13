@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Meyniel's Cop Number (Scott–Sudakov), Erdős 639 Exact Threshold (Keevash–Sudakov), WOWII 23, and Connected Bijections"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 4 classical graph
+    theory and point-set topology theorems from `google-deepmind/formal-conjectures` @ `81d5b5b`,
+    with zero unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all 4 compared theorems:
+    (1) `MeynielConjecture.meyniel_conjecture.variants.scott_sudakov` (Scott–Sudakov 2011):
+    Defining `Step`, `CopsCatchWithin`, `CopsWin`, and `copNumber G = sInf {k | CopsWin G k}`,
+    proves there exists `f : ℕ → ℝ` tending to `0` such that every connected `n`-vertex graph `G`
+    satisfies `copNumber G ≤ n / 2 ^ ((1 - f n) * √(log₂ n))`.
+    (2) `Erdos639.erdos_639.variants.exact` (Keevash–Sudakov 2004, Theorem 1.1): Defining
+    `uncoveredEdges C` as edges of a 2-colored `K_n` lying in no monochromatic triangle, proves the
+    exact maximum `(uncoveredEdges C).ncard` is `n.choose 2` for `n ≤ 5`, `10` for `n = 6`, and
+    `n ^ 2 / 4` for all `n ≥ 7` (both upper bound and attainment via `IsGreatest`).
+    (3) `WrittenOnTheWallII.GraphConjecture23.conjecture23`: Refutes WOWII Conjecture 23
+    (`⌊α(G) + dist_avg(M) / 2⌋ ≤ b(G)`) via an explicit 19-vertex connected graph with
+    `α(G) ≥ 11`, `dist_avg(M) = 10`, and `b(G) ≤ 15`.
+    (4) `Mathoverflow235893.mathoverflow_260589` (Gro-Tsen): Defining `IsConnectedMap f` as
+    preserving `IsConnected`, constructs via transfinite back-and-forth recursion over `#ℝ` a
+    connected bijection `f : ℝ ≃ ℝ^2` whose inverse `f.symm` is not connected (in fact no
+    bijection `ℝ ≃ ℝ^2` has a connected inverse since `ℝ^2 \ {0}` is connected while `ℝ \ {x}` is
+    disconnected).
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.GN"
+  msc2020:
+    - "05C57"
+    - "05C55"
+    - "05C35"
+    - "54C08"
+
+sources:
+  - title: "A bound for the cops and robbers problem"
+    authors:
+      - "Alex Scott"
+      - "Benny Sudakov"
+    type: "paper"
+    location: "SIAM J. Discrete Math. 25 (2011), 1438–1442"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Sublinear upper bound n / 2^((1 - o(1)) √(log₂ n)) on the cop number of connected graphs."
+  - title: "On the number of edges not covered by monochromatic copies of a fixed graph"
+    authors:
+      - "Peter Keevash"
+      - "Benny Sudakov"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 90 (2004), 41–53 (Theorem 1.1)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Exact maximum number of edges avoiding monochromatic triangles in a 2-colored K_n for all n."
+  - title: "Written on the Wall II, Conjecture 23"
+    authors:
+      - "Ermelinda DeLaViña"
+    type: "other"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Refutation of WOWII Conjecture 23 via a 19-vertex counterexample."
+  - title: "Answer to: If f : ℝ^n → ℝ^n is a connected bijection, is f⁻¹ connected?"
+    authors:
+      - "Gro-Tsen (David Madore)"
+    type: "other"
+    location: "https://mathoverflow.net/questions/260589"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Transfinite back-and-forth construction of a connected bijection ℝ ≃ ℝ^2 with disconnected inverse."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/MeynielConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Step`, `CopsCatchWithin`, `CopsWin`, `copNumber`, and `meyniel_conjecture.variants.scott_sudakov` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/639.lean"
+    relationship: "builds-on"
+    note: "Reproduces `uncoveredEdges` and `erdos_639.variants.exact` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/WrittenOnTheWallII/GraphConjecture23.lean"
+    relationship: "builds-on"
+    note: "Reproduces `WrittenOnTheWallII.GraphConjecture23.conjecture23` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Mathoverflow/235893.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsConnectedMap` and `mathoverflow_260589` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all 4 compared theorems across 4
+    self-contained modules (`MeynielScottSudakovFC.lean`, `Erdos639ExactFC.lean`,
+    `WOWII23FC.lean`, `Mathoverflow260589FC.lean`, 4,331 lines total), using only Mathlib and
+    standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Four self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "MeynielConjecture"
+  statements:
+    - source: "Scott–Sudakov (2011): Cop number upper bound n / 2^((1 - o(1)) √(log₂ n))."
+      lean: "MeynielConjecture.meyniel_conjecture.variants.scott_sudakov"
+      module: "FormalConjecturesProofs.MeynielScottSudakovFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/MeynielConjecture.lean @ 81d5b5b."
+    - source: "Keevash–Sudakov (2004, Theorem 1.1): Exact maximum uncovered edges in 2-colored K_n."
+      lean: "Erdos639.erdos_639.variants.exact"
+      module: "FormalConjecturesProofs.Erdos639ExactFC"
+      status: "proved"
+      note: "Unconditional; exact match to ErdosProblems/639.lean @ 81d5b5b."
+    - source: "Refutation of WOWII Conjecture 23 via 19-vertex counterexample."
+      lean: "WrittenOnTheWallII.GraphConjecture23.conjecture23"
+      module: "FormalConjecturesProofs.WOWII23FC"
+      status: "proved"
+      note: "Unconditional; exact match to WrittenOnTheWallII/GraphConjecture23.lean @ 81d5b5b."
+    - source: "MathOverflow 260589 (Gro-Tsen): Connected bijection ℝ ≃ ℝ^2 with disconnected inverse."
+      lean: "Mathoverflow235893.mathoverflow_260589"
+      module: "FormalConjecturesProofs.Mathoverflow260589FC"
+      status: "proved"
+      note: "Unconditional; exact match to Mathoverflow/235893.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.MeynielGraphsRamseyConnectedBijectionsAndWOWIII.Challenge",
+  "solution_module": "Palomar.MeynielGraphsRamseyConnectedBijectionsAndWOWIII.Solution",
+  "theorem_names": [
+    "MeynielConjecture.meyniel_conjecture.variants.scott_sudakov",
+    "Erdos639.erdos_639.variants.exact",
+    "WrittenOnTheWallII.GraphConjecture23.conjecture23",
+    "Mathoverflow235893.mathoverflow_260589"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
