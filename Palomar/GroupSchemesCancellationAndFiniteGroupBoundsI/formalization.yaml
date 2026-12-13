@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Deligne's Group Scheme Theorem, Zariski Cancellation (Dim 1), and Kourovka Finite Group Theorems"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 4 classical algebra
+    and finite group theory theorems from `google-deepmind/formal-conjectures` @ `81d5b5b`, with
+    zero unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all 4 compared theorems:
+    (1) `FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.commutative` (Deligne /
+    Tate–Oort 1970): Defining `IsKilledBy R A m` as `toConv (AlgHom.id R A) ^ m = 1`, proves that
+    every finite locally free commutative group scheme of rank `n` (cocommutative Hopf algebra `A`
+    over an arbitrary commutative ring `R`, finite projective with `rankAtStalk = n`, universe-
+    polymorphic and characteristic-free) is killed by `n`. Proved via localization to stalks,
+    norm-endomorphism on the `n`-th tensor power over a free base, and faithfulness of stalk
+    localization.
+    (2) `Arxiv.«2208.14736».zariski_cancellation_problem.variants.dim_one` (Abhyankar–Eakin–Heinzer
+    1972): Defining `IsCancellative k A` as `Nonempty (A[X] ≃ₐ[k] B[X]) → Nonempty (A ≃ₐ[k] B)` for
+    finitely generated `k`-algebras `B`, proves that `k[X]` is cancellative over any field `k` in
+    arbitrary characteristic.
+    (3) `Kourovka.«19.25».kourovka_19_25` (Curtin–Pourgholi / van Doorn–Judin–Monticone–Morrison
+    2026): Refutes the conjecture that matching order and `∑ g, φ (orderOf g)` preserves simplicity,
+    explicitly constructing `PSU(3,3) ≅ SU(3,3)` (order 6048, 14 conjugacy classes, proved simple
+    via explicit centralizer bounds and class-sum divisibility) and `H = C_6 × S_4 × (C_7 ⋊ C_6)`
+    (non-simple, order 6048, matching totient sum 23984).
+    (4) `Kourovka.«20.49».kourovka_20_49.variants.solvable` (Lucchini / Kourovka 20.49 solvable
+    case): Every finite solvable group `G` contains elements `a, b : G` with
+    `Monoid.exponent (Subgroup.closure {a, b}) = Monoid.exponent G`. Proved via induction on
+    `|G|`, minimal normal elementary abelian `p`-subgroups, Schur's lemma, and Gaschütz's
+    vanishing of `H^1` for coprime module actions.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.AG"
+    - "math.AC"
+    - "math.GR"
+  msc2020:
+    - "14L15"
+    - "13B25"
+    - "20D06"
+    - "20D10"
+
+sources:
+  - title: "Group schemes of prime order"
+    authors:
+      - "John Tate"
+      - "Frans Oort"
+    type: "paper"
+    location: "Ann. Sci. Éc. Norm. Supér. (4) 3 (1970), 1–21 (Deligne's theorem, p. 4)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Deligne's theorem that every finite locally free commutative group scheme of rank n is killed by n."
+  - title: "On the uniqueness of the coefficient ring in a polynomial ring"
+    authors:
+      - "Shreeram S. Abhyankar"
+      - "Paul Eakin"
+      - "William Heinzer"
+    type: "paper"
+    location: "J. Algebra 23 (1972), 310–342"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Zariski cancellation for the one-variable polynomial ring k[X] over any field."
+  - title: "On Some Problems from the Kourovka Notebook"
+    authors:
+      - "Wouter van Doorn"
+      - "E. Judin"
+      - "Pietro Monticone"
+      - "David Morrison"
+    type: "paper"
+    location: "arXiv:2607.17477v1, Theorem 4.1 (2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Refutation of Kourovka Problem 19.25 via PSU(3,3) and C_6 × S_4 × (C_7 ⋊ C_6)."
+  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory"
+    authors:
+      - "Andrea Lucchini"
+    type: "paper"
+    location: "arXiv:1401.0300v50, Problem 20.49"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Solvable case of Kourovka Problem 20.49: 2-generated subgroup of full exponent."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsKilledBy` and `killed_by_rank.variants.commutative` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Arxiv/2208.14736/ZariskiCancellation.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsCancellative` and `zariski_cancellation_problem.variants.dim_one` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Kourovka/19_25.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Kourovka.«19.25».kourovka_19_25` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Kourovka/20_49.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Kourovka.«20.49».kourovka_20_49.variants.solvable` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all 4 compared theorems across 4
+    self-contained modules (`DeligneGroupSchemeFC.lean`, `ZariskiDim1FC.lean`,
+    `Kourovka19_25FC.lean`, `Kourovka20_49SolvableFC.lean`, 7,067 lines total), using only Mathlib
+    and standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Four self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "FiniteLocallyFreeGroupSchemeExponent"
+  statements:
+    - source: "Deligne / Tate–Oort (1970): Finite locally free commutative group scheme of rank n is killed by n."
+      lean: "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.commutative"
+      module: "FormalConjecturesProofs.DeligneGroupSchemeFC"
+      status: "proved"
+      note: "Unconditional; characteristic-free and universe-polymorphic; exact match to 81d5b5b."
+    - source: "Abhyankar–Eakin–Heinzer (1972): k[X] is cancellative over any field k."
+      lean: "Arxiv.«2208.14736».zariski_cancellation_problem.variants.dim_one"
+      module: "FormalConjecturesProofs.ZariskiDim1FC"
+      status: "proved"
+      note: "Unconditional; arbitrary characteristic; exact match to 81d5b5b."
+    - source: "Kourovka 19.25 refutation via PSU(3,3) and C_6 × S_4 × (C_7 ⋊ C_6)."
+      lean: "Kourovka.«19.25».kourovka_19_25"
+      module: "FormalConjecturesProofs.Kourovka19_25FC"
+      status: "proved"
+      note: "Unconditional; full simplicity proof of PSU(3,3) of order 6048; exact match to 81d5b5b."
+    - source: "Kourovka 20.49 (solvable): Every finite solvable group has a 2-generated subgroup of equal exponent."
+      lean: "Kourovka.«20.49».kourovka_20_49.variants.solvable"
+      module: "FormalConjecturesProofs.Kourovka20_49SolvableFC"
+      status: "proved"
+      note: "Unconditional; exact match to Kourovka/20_49.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.GroupSchemesCancellationAndFiniteGroupBoundsI.Challenge",
+  "solution_module": "Palomar.GroupSchemesCancellationAndFiniteGroupBoundsI.Solution",
+  "theorem_names": [
+    "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.commutative",
+    "Arxiv.\u00ab2208.14736\u00bb.zariski_cancellation_problem.variants.dim_one",
+    "Kourovka.\u00ab19.25\u00bb.kourovka_19_25",
+    "Kourovka.\u00ab20.49\u00bb.kourovka_20_49.variants.solvable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
