@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.SmoothDivisorsPrimesAndCombinatorialAvoidanceI.Challenge",
+  "solution_module": "Palomar.SmoothDivisorsPrimesAndCombinatorialAvoidanceI.Solution",
+  "theorem_names": [
+    "Erdos1099.erdos_1099.variants.factorial",
+    "Erdos1099.erdos_1099.variants.lcm",
+    "Erdos1099.erdos_1099.variants.ratio_sum",
+    "Erdos974.erdos_974.variants.two_tuples",
+    "RowlandSequence.rowland_diff_eq_one_or_prime",
+    "SuffixPrefixAvoidance.suffix_prefix_avoidance_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

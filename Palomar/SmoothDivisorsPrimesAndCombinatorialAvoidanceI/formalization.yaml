@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Smooth Divisor Gaps (Tenenbaum), Turán Power Sums (Tijdeman), Rowland Primes, and Suffix-Prefix Avoidance"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 6 classical and
+    recent theorems in number theory and combinatorics from `google-deepmind/formal-conjectures` @
+    `81d5b5b`, with zero unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all 6 compared theorems:
+    (1)–(3) `Erdos1099.erdos_1099.variants.{factorial, lcm, ratio_sum}` (Tenenbaum 1987, Théorème 1):
+    Defining `h α n = ∑ i, (d_{i+1} / d_i - 1) ^ α` over consecutive divisors of `n`, proves that
+    for every `α > 1`, both `h α (n!)` and `h α (lcm(1..n))` are uniformly bounded in `n`, and
+    deduces `∃ C, ∃ᶠ n, ∑ d_{i+1}/d_i - τ(n) - log n ≤ C`. Proved via a unified elementary
+    smooth-number divisor density theorem combining Chebyshev prime-counting bounds, iterated
+    pigeonhole for disjoint prime cubes, iterated mean-value theorem on `log`, a multiplicative
+    log-covering ladder, and Bertrand's postulate.
+    (4) `Erdos974.erdos_974.variants.two_tuples` (Tijdeman 1966): Defining `IsTuranConfiguration z`
+    as `n`-th roots of unity (for odd `n`) or two regular `(n/2)`-gons on the unit circle (for even
+    `n`), proves that if `z 0 = 1` and the power sums `∑ i, z i ^ k` vanish on two distinct
+    `(n - 1)`-tuples of consecutive exponents, then `z` is a Turán configuration.
+    (5) `RowlandSequence.rowland_diff_eq_one_or_prime` (Rowland 2008): Defining `rowlandSeq` by
+    `a(1) = 7`, `a(n) = a(n - 1) + gcd(n, a(n - 1))` and `rowlandDiff n = a(n) - a(n - 1)`, proves
+    that every increment `rowlandDiff n` for `n ≥ 2` is either `1` or prime.
+    (6) `SuffixPrefixAvoidance.suffix_prefix_avoidance_bound` (Zakharov 2026, arXiv:2602.20143):
+    For suffix-prefix avoiding word sets `A, B ⊆ [q]^n` (`q, n > 0`), proves
+    `|A| * |B| ≤ q^(2n) / (e * n)` via renewal convolution, intermediate value root finding, and a
+    conserved renewal invariant.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11N25"
+    - "11B37"
+    - "11L03"
+    - "05D05"
+
+sources:
+  - title: "Sur un problème extrémal en arithmétique"
+    authors:
+      - "Gérald Tenenbaum"
+    type: "paper"
+    location: "Ann. Inst. Fourier (Grenoble) 37 (1987), no. 2, 1–18"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Théorème 1: boundedness of h_α(n!) and h_α(lcm(1..n)) for every α > 1."
+  - title: "On a conjecture of Turán and Erdős"
+    authors:
+      - "Robert Tijdeman"
+    type: "paper"
+    location: "Indag. Math. 28 (1966), 374–383"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Two-tuple sharpening of Turán's power-sum conjecture (Erdős Problem 974)."
+  - title: "A natural prime-generating recurrence"
+    authors:
+      - "Eric S. Rowland"
+    type: "paper"
+    location: "J. Integer Seq. 11 (2008), Article 08.2.8"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Every nontrivial step of Rowland's GCD recurrence is prime."
+  - title: "An isoperimetric inequality for word overlap"
+    authors:
+      - "Dmitrii Zakharov"
+    type: "paper"
+    location: "arXiv:2602.20143 (2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Sharp q^(2n)/(en) bound for suffix-prefix avoiding word sets."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/1099.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Erdos1099.h` and all three `erdos_1099.variants.{factorial, lcm, ratio_sum}` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/974.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsTuranConfiguration` and `erdos_974.variants.two_tuples` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/RowlandSequence.lean"
+    relationship: "builds-on"
+    note: "Reproduces `rowlandSeq`, `rowlandDiff`, and `rowland_diff_eq_one_or_prime` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Other/SuffixPrefixAvoidance.lean"
+    relationship: "builds-on"
+    note: "Reproduces `wordSuffix`, `wordPrefix`, `IsSuffixPrefixAvoiding`, and `suffix_prefix_avoidance_bound`."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all 6 compared theorems across 4
+    self-contained modules (`Erdos1099TenenbaumFC.lean`, `Erdos974TwoTuplesFC.lean`,
+    `RowlandSequenceFC.lean`, `SuffixPrefixAvoidanceFC.lean`, 5,316 lines total), using only
+    Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero
+    `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Four self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b` (`wordSuffix`
+    and `wordPrefix` replace tactic `by omega` index proofs with definitionally equal kernel proof
+    terms for exact comparator reproducibility).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "Erdos1099"
+  statements:
+    - source: "Tenenbaum (1987, Théorème 1): h_α(n!) is bounded for all α > 1."
+      lean: "Erdos1099.erdos_1099.variants.factorial"
+      module: "FormalConjecturesProofs.Erdos1099TenenbaumFC"
+      status: "proved"
+      note: "Unconditional; exact match to ErdosProblems/1099.lean @ 81d5b5b."
+    - source: "Tenenbaum (1987, Théorème 1): h_α(lcm(1..n)) is bounded for all α > 1."
+      lean: "Erdos1099.erdos_1099.variants.lcm"
+      module: "FormalConjecturesProofs.Erdos1099TenenbaumFC"
+      status: "proved"
+      note: "Unconditional; exact match to ErdosProblems/1099.lean @ 81d5b5b."
+    - source: "Erdős Problem 1099 ratio-sum variant."
+      lean: "Erdos1099.erdos_1099.variants.ratio_sum"
+      module: "FormalConjecturesProofs.Erdos1099TenenbaumFC"
+      status: "proved"
+      note: "Unconditional; exact match to ErdosProblems/1099.lean @ 81d5b5b."
+    - source: "Tijdeman (1966): Two-tuple power-sum characterization (Erdős Problem 974)."
+      lean: "Erdos974.erdos_974.variants.two_tuples"
+      module: "FormalConjecturesProofs.Erdos974TwoTuplesFC"
+      status: "proved"
+      note: "Unconditional; exact match to ErdosProblems/974.lean @ 81d5b5b."
+    - source: "Rowland (2008): Every step d(n) (n ≥ 2) of Rowland's recurrence is 1 or prime."
+      lean: "RowlandSequence.rowland_diff_eq_one_or_prime"
+      module: "FormalConjecturesProofs.RowlandSequenceFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/RowlandSequence.lean @ 81d5b5b."
+    - source: "Zakharov (2026): Suffix-prefix avoidance bound |A|*|B| ≤ q^(2n)/(en)."
+      lean: "SuffixPrefixAvoidance.suffix_prefix_avoidance_bound"
+      module: "FormalConjecturesProofs.SuffixPrefixAvoidanceFC"
+      status: "proved"
+      note: "Unconditional; exact match to Other/SuffixPrefixAvoidance.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
