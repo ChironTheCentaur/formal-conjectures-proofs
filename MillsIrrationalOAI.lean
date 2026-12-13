@@ -25,7 +25,7 @@ namespace Mills
 theorem shortIntervalPrimes_five_eighths_of_RH (hRH : RiemannHypothesis) :
     ShortIntervalPrimes (5 / 8 : ℝ) := by
   have hO := Cramer1936.cramer_conditional_rh hRH
-  obtain ⟨C, hC_pos, hbound⟩ := hO.bound_pos
+  obtain ⟨C, hC_pos, hbound⟩ := Asymptotics.isBigO_iff'.mp hO
   rw [Filter.eventually_atTop] at hbound
   obtain ⟨N₀, hN₀⟩ := hbound
   -- For large x, C * √x * log x < x^(5/8), since (C * log x) / x^(1/8) → 0.
@@ -56,9 +56,9 @@ theorem shortIntervalPrimes_five_eighths_of_RH (hRH : RiemannHypothesis) :
   have hm_gt : x < (Nat.nth Nat.Prime m : ℝ) := Nat.find_spec hex_gt
   have hm_pos : N₀ < m := by
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have hmono : Nat.nth Nat.Prime m ≤ Nat.nth Nat.Prime N₀ :=
-      (Nat.nth_strictMono Nat.infinite_setOf_prime).monotone hle
+      (Nat.nth_strictMono Nat.infinite_setOfPred_prime).monotone hle
     have hmonoR : (Nat.nth Nat.Prime m : ℝ) ≤ (Nat.nth Nat.Prime N₀ : ℝ) := by exact_mod_cast hmono
     linarith
   have hm_ne : m ≠ 0 := by omega
@@ -67,10 +67,10 @@ theorem shortIntervalPrimes_five_eighths_of_RH (hRH : RiemannHypothesis) :
   have hn_ge : N₀ ≤ n := by omega
   have hn_le : (Nat.nth Nat.Prime n : ℝ) ≤ x := by
     by_contra hgt
-    push_neg at hgt
+    push Not at hgt
     have := Nat.find_min hex_gt (show n < m by omega)
     exact this hgt
-  have hp_prime : (Nat.nth Nat.Prime n).Prime := Nat.nth_mem_of_infinite Nat.infinite_setOf_prime n
+  have hp_prime : (Nat.nth Nat.Prime n).Prime := Nat.nth_mem_of_infinite Nat.infinite_setOfPred_prime n
   have hp_ge2 : (2 : ℝ) ≤ (Nat.nth Nat.Prime n : ℝ) := by exact_mod_cast hp_prime.two_le
   have hp_pos : (0 : ℝ) < (Nat.nth Nat.Prime n : ℝ) := by linarith
   have hlog_p_nonneg : 0 ≤ Real.log (Nat.nth Nat.Prime n : ℝ) := Real.log_nonneg (by linarith)
@@ -80,7 +80,7 @@ theorem shortIntervalPrimes_five_eighths_of_RH (hRH : RiemannHypothesis) :
   have hgap_eq : ((primeGap n : ℕ) : ℝ) =
       (Nat.nth Nat.Prime m : ℝ) - (Nat.nth Nat.Prime n : ℝ) := by
     rw [primeGap, hn_succ, Nat.cast_sub]
-    exact ((Nat.nth_strictMono Nat.infinite_setOf_prime) (by omega : n < m)).le
+    exact ((Nat.nth_strictMono Nat.infinite_setOfPred_prime) (by omega : n < m)).le
   have hsqrt_le : Real.sqrt (Nat.nth Nat.Prime n : ℝ) ≤ Real.sqrt x := Real.sqrt_le_sqrt hn_le
   have hlog_le : Real.log (Nat.nth Nat.Prime n : ℝ) ≤ Real.log x := Real.log_le_log hp_pos hn_le
   have hmul_le : C * (Real.sqrt (Nat.nth Nat.Prime n : ℝ) * Real.log (Nat.nth Nat.Prime n : ℝ)) ≤
