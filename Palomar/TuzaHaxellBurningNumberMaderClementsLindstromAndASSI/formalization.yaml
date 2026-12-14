@@ -1,0 +1,245 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Haxell's Tuza Bound, Norin–Turcotte Burning Number Asymptotics, Mader's Edge-Disjoint Paths (Erdős #915), Clements–Lindström, Alon–Saks–Seymour Disproof, and Tournament Anti-Sidorenko Trees"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of seven theorem
+    declarations covering six major problems in extremal graph theory, graph burning, directed
+    graphs, and commutative algebra from `google-deepmind/formal-conjectures` @ `81d5b5b`, with
+    zero unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all seven compared theorems:
+    (1) `EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom`
+    (Clements–Lindström 1969): Every homogeneous ideal `I` of `k[x_1, ..., x_n]` containing the
+    pure powers `(x_1^{d_1}, ..., x_c^{d_c})` with `d_1 ≤ ... ≤ d_c` shares its Hilbert function
+    with `L + (x_1^{d_1}, ..., x_c^{d_c})` for a lex ideal `L`.
+    (2)–(3) `AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.huang_sudakov` and
+    `AlonSaksSeymourConjecture.alon_saks_seymour_conjecture` (Huang–Sudakov 2012, disproving the
+    Alon–Saks–Seymour conjecture reported in Kahn 1991/1994): Explicit graphs on `[n]^6` with
+    `bp(G_n) ≤ 112 n^4` and `χ(G_n) ≥ n^5 / 7`, giving `χ(G) ≥ c · bp(G)^{6/5}` and refuting
+    `χ(G) ≤ bp(G) + 1`.
+    (4) `SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree`
+    (Fox–Himwich–Mani–Zhou 2024, Proposition 1.13): Every finite tree `T` with exactly one vertex
+    of even degree admits a tournament anti-Sidorenko orientation `D` (`t_D(G) ≤ 2^{-|E(T)|}` for
+    every finite nonempty tournament `G`).
+    (5) `TuzaConjecture.tuza_conjecture.variants.haxell` (Haxell 1999): Every finite simple graph
+    `G` satisfies `τ(G) ≤ (66 / 23) ν(G)` (proved via the tighter `265 τ(G) ≤ 759 ν(G)` using
+    maximal two-layer exchange packings and finite Max-Cut triangle covers).
+    (6) `Erdos915.erdos_915.variants.edge_disjoint` (Mader 1973, solving the edge-disjoint reading
+    of Bollobás–Erdős 1962 / Erdős Problem 915): Every finite simple graph on `1 + n(m - 1)`
+    vertices with `1 + n * C(m, 2)` edges (`m ≥ 2`, `n ≥ 1`) has two distinct vertices joined by
+    `m` pairwise edge-disjoint simple paths, proved via self-contained edge Menger's theorem and
+    Mader's cut-submodular excess bound.
+    (7) `BurningNumberConjecture.burning_number_conjecture.variants.norin_turcotte`
+    (Norin–Turcotte 2024): For every `ε > 0`, every sufficiently large connected `n`-vertex graph
+    `G` has burning number `b(G) ≤ (1 + ε) √n`, proved via spanning-tree reduction, heavy-path
+    decomposition, fractional ball-cover clustering, and deterministic Chebyshev-potential rounding.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.AC"
+  msc2020:
+    - "13D40"
+    - "05C15"
+    - "05C20"
+    - "05C70"
+    - "05C40"
+    - "05C57"
+
+sources:
+  - title: "A generalization of a combinatorial theorem of Macaulay"
+    authors:
+      - "George F. Clements"
+      - "Bernt Lindström"
+    type: "paper"
+    location: "J. Combin. Theory 7 (1969), 230–238"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Clements–Lindström theorem on bounded-box shadows and lex-plus-powers ideals."
+  - title: "A counterexample to the Alon–Saks–Seymour conjecture and related problems"
+    authors:
+      - "Hao Huang"
+      - "Benny Sudakov"
+    type: "paper"
+    location: "Combinatorica 32 (2012), 205–219; arXiv:1002.4687"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Polynomial separation χ(G) ≥ c · bp(G)^{6/5} disproving the Alon–Saks–Seymour conjecture."
+  - title: "Recent results on some not-so-recent hypergraph matching and covering problems"
+    authors:
+      - "Jeff Kahn"
+    type: "paper"
+    location: "Extremal Problems for Finite Sets (Visegrád, 1991), Bolyai Soc. Math. Stud. 3 (1994), 305–353"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original published statement of the Alon–Saks–Seymour conjecture."
+  - title: "Variations on Sidorenko's conjecture in tournaments"
+    authors:
+      - "Jacob Fox"
+      - "Zoe Himwich"
+      - "Nitya Mani"
+      - "Yunkun Zhou"
+    type: "paper"
+    location: "arXiv:2402.08418 (2024), Proposition 1.13"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Tournament anti-Sidorenko orientations for trees with a unique even-degree vertex."
+  - title: "Packing and covering triangles in graphs"
+    authors:
+      - "Penny E. Haxell"
+    type: "paper"
+    location: "Discrete Math. 195 (1999), 251–254"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves τ(G) ≤ (66/23) ν(G) towards Tuza's conjecture."
+  - title: "A conjecture on triangles of graphs"
+    authors:
+      - "Zsolt Tuza"
+    type: "paper"
+    location: "Graphs Combin. 6 (1990), 373–380"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original formulation of Tuza's conjecture τ(G) ≤ 2 ν(G)."
+  - title: "Ein Extremalproblem des Zusammenhangs von Graphen"
+    authors:
+      - "Wolfgang Mader"
+    type: "paper"
+    location: "Math. Z. 131 (1973), 223–231"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Edge-disjoint paths theorem solving the edge-disjoint reading of Bollobás–Erdős (1962) / Erdős Problem 915."
+  - title: "Extremal problems in graph theory"
+    authors:
+      - "Béla Bollobás"
+      - "Paul Erdős"
+    type: "paper"
+    location: "Mat. Lapok 13 (1962), 143–152"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original formulation of Erdős Problem 915."
+  - title: "The burning number conjecture holds asymptotically"
+    authors:
+      - "Sergey Norin"
+      - "Jérémie Turcotte"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 168 (2024), 208–235; arXiv:2207.04035"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Asymptotic burning number bound b(G) ≤ (1 + ε) √n for sufficiently large connected graphs."
+  - title: "How to burn a graph"
+    authors:
+      - "Anthony Bonato"
+      - "Jeannette Janssen"
+      - "Elham Roshanbin"
+    type: "paper"
+    location: "Internet Math. 12 (2016), 85–100; arXiv:1507.06524"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original formulation of the burning number conjecture."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/EisenbudGreenHarris.lean"
+    relationship: "builds-on"
+    note: "Reproduces `hilbertFunction`, `IsMonomialIdeal`, `IsLexIdeal`, `purePowersIdeal`, and `eisenbud_green_harris.variants.clements_lindstrom` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `InBiclique`, `IsBicliquePartition`, `bicliquePartitionNumber`, `alon_saks_seymour_conjecture.variants.huang_sudakov`, and `alon_saks_seymour_conjecture` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/SidorenkoConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Digraph.IsTournament`, `Digraph.IsOrientation`, `Digraph.Hom`, `Digraph.homCount`, `Digraph.homDensity`, and `tournament_anti_sidorenko_single_even_degree_tree` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/TuzaConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsTriangleCover`, `IsTrianglePacking`, `triangleCoverNumber`, `trianglePackingNumber`, and `tuza_conjecture.variants.haxell` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/915.lean"
+    relationship: "builds-on"
+    note: "Reproduces `erdos_915.variants.edge_disjoint` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/BurningNumberConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsBurningSequence`, `burningNumber`, and `burning_number_conjecture.variants.norin_turcotte` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all seven theorem declarations
+    covering six problems across six self-contained modules (`ClementsLindstromFC.lean`,
+    `AlonSaksSeymourHS12FC.lean`, `TournamentAntiSidorenkoFC.lean`, `TuzaHaxellFC.lean`,
+    `Erdos915EdgeDisjointFC.lean`, `BurningNumberNorinTurcotteFC.lean`), using only Mathlib and
+    standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Six self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "TuzaConjecture"
+  statements:
+    - source: "Clements–Lindström (1969): EGH holds for homogeneous ideals containing pure powers."
+      lean: "EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom"
+      module: "FormalConjecturesProofs.ClementsLindstromFC"
+      status: "proved"
+      note: "Unconditional; exact match to Paper/EisenbudGreenHarris.lean @ 81d5b5b."
+    - source: "Huang–Sudakov (2012): Graphs with bp(G) ≤ k and χ(G) ≥ c k^{6/5}."
+      lean: "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.huang_sudakov"
+      module: "FormalConjecturesProofs.AlonSaksSeymourHS12FC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/AlonSaksSeymourConjecture.lean @ 81d5b5b."
+    - source: "Huang–Sudakov (2012): Disproof of the Alon–Saks–Seymour conjecture χ(G) ≤ bp(G) + 1."
+      lean: "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture"
+      module: "FormalConjecturesProofs.AlonSaksSeymourHS12FC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/AlonSaksSeymourConjecture.lean @ 81d5b5b."
+    - source: "Fox–Himwich–Mani–Zhou (2024, Prop. 1.13): Single-even-degree trees admit a TAS orientation."
+      lean: "SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree"
+      module: "FormalConjecturesProofs.TournamentAntiSidorenkoFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/SidorenkoConjecture.lean @ 81d5b5b."
+    - source: "Haxell (1999): τ(G) ≤ (66/23) ν(G) for every finite simple graph G."
+      lean: "TuzaConjecture.tuza_conjecture.variants.haxell"
+      module: "FormalConjecturesProofs.TuzaHaxellFC"
+      status: "proved"
+      note: "Unconditional (proves 265 τ ≤ 759 ν); exact match to Wikipedia/TuzaConjecture.lean @ 81d5b5b."
+    - source: "Mader (1973) / Erdős Problem 915: m edge-disjoint paths in graphs with 1 + n(m-1) vertices and 1 + n C(m,2) edges."
+      lean: "Erdos915.erdos_915.variants.edge_disjoint"
+      module: "FormalConjecturesProofs.Erdos915EdgeDisjointFC"
+      status: "proved"
+      note: "Unconditional; exact match to ErdosProblems/915.lean @ 81d5b5b."
+    - source: "Norin–Turcotte (2024): Asymptotic burning number bound b(G) ≤ (1 + ε) √n."
+      lean: "BurningNumberConjecture.burning_number_conjecture.variants.norin_turcotte"
+      module: "FormalConjecturesProofs.BurningNumberNorinTurcotteFC"
+      status: "proved"
+      note: "Unconditional; exact match to Paper/BurningNumberConjecture.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

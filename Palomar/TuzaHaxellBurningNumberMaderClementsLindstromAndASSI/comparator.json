@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.TuzaHaxellBurningNumberMaderClementsLindstromAndASSI.Challenge",
+  "solution_module": "Palomar.TuzaHaxellBurningNumberMaderClementsLindstromAndASSI.Solution",
+  "theorem_names": [
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.clements_lindstrom",
+    "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.huang_sudakov",
+    "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture",
+    "SidorenkoConjecture.tournament_anti_sidorenko_single_even_degree_tree",
+    "TuzaConjecture.tuza_conjecture.variants.haxell",
+    "Erdos915.erdos_915.variants.edge_disjoint",
+    "BurningNumberConjecture.burning_number_conjecture.variants.norin_turcotte"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
