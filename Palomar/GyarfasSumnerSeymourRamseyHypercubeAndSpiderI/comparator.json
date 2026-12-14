@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Palomar.GyarfasSumnerSeymourRamseyHypercubeAndSpiderI.Challenge",
+  "solution_module": "Palomar.GyarfasSumnerSeymourRamseyHypercubeAndSpiderI.Solution",
+  "theorem_names": [
+    "GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.radius_two",
+    "WrittenOnTheWallII.GraphConjecture16.conjecture16",
+    "Mathoverflow508539.mathoverflow_508539",
+    "SidorenkoConjecture.tournament_anti_sidorenko_spider234",
+    "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.chen_shen_yuster",
+    "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.min_outdegree_le_six",
+    "RamseyNumbers.ramsey_number_three_three",
+    "RamseyNumbers.ramsey_number_three_four",
+    "RamseyNumbers.ramsey_number_three_five",
+    "RamseyNumbers.ramsey_number_four_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
