@@ -2,37 +2,52 @@
 version: "v0.4"
 
 project:
-  name: "Hamiltonian Cube Decomposition (m = 2), Integer Complexity, Hall's Conjecture, WOWII 91, and Erdős 1194 III"
+  name: "Hamiltonian Cube Decomposition (m = 2), Integer Complexity, Hall's Conjecture, WOWII 91, and Erdős 1194 IV"
   description: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 5 solved problems
-    from `google-deepmind/formal-conjectures` @ `81d5b5b` (all previously unbacked by any Palomar
-    Registry entry), with zero unproved hypotheses and zero `native_decide`.
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of five theorem
+    declarations covering five distinct problems from `google-deepmind/formal-conjectures` @
+    `81d5b5b`, with zero unproved hypotheses and zero `native_decide`.
 
-    Plain-language summary of definitions and all 5 compared theorems:
+    Plain-language summary of definitions and all five compared theorems:
     (1) `ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2` (Aubert–Schneider 1982 /
     Knuth 2026): In the directed `2 × 2 × 2` torus `(ZMod 2)³` with directed arcs `v ↦ v + e_b`
     (`b ∈ Fin 3`), there is no partition of the 24 directed arcs into 3 directed Hamiltonian cycles
-    (`¬ HasHamiltonianArcDecomposition 2`). Proved by a pure parity / 2-cycle structural analysis
-    of `Equiv.Perm (Fin 3 → ZMod 2)`.
-    (2) `Mathoverflow75792.complexity_three_pow` (Selfridge): Defining `Reachable m n` inductively
-    for expressions using `n` copies of `1` with `+` and `*`, and `complexity n` as the least `k`
-    with `Reachable n k` (`0` for `n = 0`), proves `complexity (3 ^ n) = 3 * n` for every `n > 0`,
-    combining the trivial upper bound `3^n` in `3n` ones with the inductive inequality
-    `m ≤ 3^(k/3)` for all `Reachable m k`.
+    (`¬ HasHamiltonianArcDecomposition 2`). Implemented in
+    `FormalConjecturesProofs/ClaudesCyclesM2V4FC.lean` (517 lines), which is an independent,
+    targeted-import reimplementation replacing the earlier repository module
+    `FormalConjecturesProofs/ClaudesCyclesM2FC.lean` (526 lines on `main`, listed in the repository
+    root README, which used umbrella `public import Mathlib` and `decide`-based helpers on
+    `ZMod 2`). `ClaudesCyclesM2V4FC.lean` uses only five narrow Mathlib imports and proves the
+    impossibility via an omitted-edge parity and direction-counting argument (`omitted`, `dirCount`,
+    `dirCount_even_and_lt_four`, `omitted_same_z_coord`), sharing with `ClaudesCyclesM2FC.lean`
+    only the verbatim problem definitions and one standard fixed-point-free involution parity helper
+    (`even_card_of_fpf_involution`).
+    (2) `Mathoverflow75792.complexity_three_pow` (Selfridge; recorded in Guy 1986 and Altman–Zelinsky
+    2012, Section 1 and Theorem 1.1): Defining `Reachable m n` inductively for expressions using
+    `n` copies of `1` with `+` and `*`, and `complexity n` as the least `k` with `Reachable n k`
+    (`0` for `n = 0`), proves `complexity (3 ^ n) = 3 * n` for every `n > 0`, combining the upper
+    bound `3^n` in `3n` ones with Selfridge's inductive lower bound `m ≤ 3^(k/3)` for all
+    `Reachable m k`.
     (3) `Hall.danilov` (Danilov 1982): Defining `HallConjectureExp e` as `∃ C > 0, ∀ x y : ℤ,
     y² ≠ x³ → |y² - x³| > C |x|^e`, proves `¬ HallConjectureExp (2⁻¹ + δ)` for every `δ > 0`, via
     Danilov's parametric polynomial identity evaluated along infinitely many negative Pell
     solutions `z² - 5 w² = -1`.
-    (4) `WrittenOnTheWallII.GraphConjecture91.conjecture91` (Max Talwar 2026): Refutes the claim
-    that every connected graph `G` satisfies `b(G) ≤ 1 + f(G) · ⌈l(G)⌉ / 2` (where `b(G)` is the
-    largest induced bipartite subgraph size, `f(G)` is the largest induced forest size, and `l(G)`
-    is the average neighborhood independence number), via the 11-vertex graph `JBza_CB?wF_`
-    (`K_{3,3}` minus an edge joined by two edges to one vertex of a `K_5`), giving `b = 8 > 1 + 6·2/2 = 7`.
-    (5) `Erdos1194.erdos_1194.variants.limsup_eq_top` (Erdős / Halberstam–Roth / Lev): Defining a
-    perfect difference set `A ⊆ ℕ` over `ℤ` (`0 ∉ A` and `(a, b) ↦ a - b` is a bijection from
-    `A.offDiag` onto `ℤ \ {0}`), proves that for every `C : ℝ` there are infinitely many `n` whose
-    unique representation `n = a_n - b_n` satisfies `C * n ≤ a_n`, by combining the Sidon property
-    of `A` with a dyadic block-counting and Abel-summation argument.
+    (4) `WrittenOnTheWallII.GraphConjecture91.conjecture91` (conjecture posed in DeLaViña's Written
+    on the Wall II catalog; refuted by Max Talwar 2026): Refutes the claim that every connected
+    graph `G` satisfies `b(G) ≤ 1 + f(G) · ⌈l(G)⌉ / 2` (where `b(G)` is the largest induced
+    bipartite subgraph size, `f(G)` is the largest induced forest size, and `l(G)` is the average
+    neighborhood independence number), via the 11-vertex graph `JBza_CB?wF_` (`K_{3,3}` minus an
+    edge joined by two edges to one vertex of a `K_5`), giving `b = 8 > 1 + 6·2/2 = 7`.
+    (5) `Erdos1194.erdos_1194.variants.limsup_eq_top` (Erdős 1980, p. 100; Sidon density bound in
+    Halberstam–Roth 1966, Chapter II; modern formulation in Lev 2004): Defining a perfect
+    difference set `A ⊆ ℕ` over `ℤ` (`0 ∉ A` and `(a, b) ↦ a - b` is a bijection from `A.offDiag`
+    onto `ℤ \ {0}`), proves that for every `C : ℝ` there are infinitely many `n` whose unique
+    representation `n = a_n - b_n` satisfies `C * n ≤ a_n`. Directly formalized in
+    `Erdos1194LimsupFC.lean` by showing `A` is a Sidon set, proving Erdős's dyadic block-counting
+    and Abel-summation Sidon density estimate (no Sidon set satisfies
+    `|A ∩ [0, 4^j)| / 2^j > 10 / r` across `r^2 < j ≤ 2 r^2`), and deriving a contradiction from
+    assuming `a_n ≤ C n` for all large `n` (which would force all differences in `[1, x / C]` to
+    arise from `A ∩ [1, x]`).
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -60,15 +75,23 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Proves impossibility of Hamiltonian arc decomposition of the directed 2×2×2 torus."
-  - title: "Integer complexity: representing numbers of bounded defect"
+  - title: "Numbers with integer complexity close to the lower bound"
     authors:
       - "Harry Altman"
       - "Joshua Zelinsky"
     type: "paper"
-    location: "J. Integer Seq. 15 (2012), Article 12.3.3 (arXiv:1207.4841)"
+    location: "Integers 12 (2012), #A61, 1093–1125 (arXiv:1207.4841), Section 1 (Introduction and Theorem 1.1)"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Classic Selfridge theorem ‖3^n‖ = 3n for n > 0 (Mathoverflow 75792)."
+    note: "States Selfridge's lower bound ‖n‖ ≥ 3 log_3 n in Section 1 and states in Theorem 1.1 that ‖2^a 3^k‖ = 2a + 3k for a ∈ {0, 1, 2} and a + k ≥ 1, giving ‖3^n‖ = 3n for n ≥ 1 (MathOverflow 75792)."
+  - title: "Some suspiciously simple sequences"
+    authors:
+      - "Richard K. Guy"
+    type: "paper"
+    location: "Amer. Math. Monthly 93 (1986), no. 3, 186–190"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Published exposition recording John Selfridge's integer complexity lower bound ‖n‖ ≥ 3 log_3 n and the exact complexity ‖3^n‖ = 3n for powers of 3."
   - title: "The Diophantine equation x^3 - y^2 = k and Hall's conjecture"
     authors:
       - "L. V. Danilov"
@@ -77,6 +100,14 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Disproves Hall's conjecture for every exponent 1/2 + δ (δ > 0)."
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc, Conjecture 91"
+    authors:
+      - "Ermelinda DeLaViña"
+    type: "other"
+    location: "http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj91"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original source posing Written on the Wall II Conjecture 91 (b(G) ≤ 1 + f(G) ⌈l(G)⌉ / 2 for simple connected graphs)."
   - title: "Counterexample certificate for WOWII Conjecture 91"
     authors:
       - "Max Talwar"
@@ -84,20 +115,37 @@ sources:
     location: "https://github.com/maxtalwar/wowii91-counterexample/releases/tag/v1.0.0 (2026)"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "11-vertex counterexample JBza_CB?wF_ to WOWII Conjecture 91."
+    note: "11-vertex counterexample JBza_CB?wF_ refuting WOWII Conjecture 91."
   - title: "A survey of problems in combinatorial number theory"
     authors:
       - "Paul Erdős"
     type: "paper"
-    location: "Ann. Discrete Math. 6 (1980), 89–115"
+    location: "Ann. Discrete Math. 6 (1980), 89–115 (p. 100)"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Erdős Problem 1194: limsup a_n / n = ∞ for perfect difference sets over ℤ."
+    note: "Poses Erdős Problem 1194 on perfect difference sets over ℤ and states (p. 100) that limsup a_n / n = ∞ follows from the Sidon property."
+  - title: "Sequences, Vol. I"
+    authors:
+      - "Heini Halberstam"
+      - "Klaus F. Roth"
+    type: "book"
+    location: "Oxford University Press (1966), Chapter II"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Supplies Erdős's Sidon-set counting estimate (liminf |A ∩ [1, x]| / √(x / log x) < ∞) underlying the derivation of limsup a_n / n = ∞ in Erdos1194LimsupFC.lean."
+  - title: "Reconstructing integer sets from their representation functions"
+    authors:
+      - "Vsevolod F. Lev"
+    type: "paper"
+    location: "Electron. J. Combin. 11 (2004), Research Paper 78, 6 pp."
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Modern formulation of perfect difference sets over ℤ referenced by Formal Conjectures for Erdős Problem 1194."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/ClaudesCycles.lean"
     relationship: "builds-on"
-    note: "Reproduces `ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2` verbatim."
+    note: "Reproduces `ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2` verbatim. Proved in `ClaudesCyclesM2V4FC.lean` as an independent targeted-import reimplementation replacing the earlier umbrella-`Mathlib` module `ClaudesCyclesM2FC.lean` on `main`."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Mathoverflow/75792.lean"
     relationship: "builds-on"
     note: "Reproduces `Mathoverflow75792.complexity_three_pow` verbatim."
@@ -113,9 +161,16 @@ related_formalizations:
 
 formalization:
   scope: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all 5 compared theorems across 5
-    self-contained modules in `FormalConjecturesProofs/`, using only Mathlib and standard axioms
-    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all five compared theorems across
+    five self-contained modules (`ClaudesCyclesM2V4FC.lean`, `Mathoverflow75792FC.lean`,
+    `HallDanilovFC.lean`, `WOWII91FC.lean`, `Erdos1194LimsupFC.lean`) in
+    `FormalConjecturesProofs/`, using only targeted Mathlib imports and standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`) with zero `native_decide`. `ClaudesCyclesM2V4FC.lean`
+    independently reimplements the `m = 2` cube impossibility proof with five narrow Mathlib
+    imports (replacing the earlier umbrella-import `ClaudesCyclesM2FC.lean` listed in the
+    repository README), sharing only the problem definitions and `even_card_of_fpf_involution`.
+    `Erdos1194LimsupFC.lean` derives `limsup a_n / n = ∞` directly via the Sidon property of `A`
+    and Erdős's dyadic block-counting / Abel-summation density bound.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -154,8 +209,8 @@ alignment:
       lean: "ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2"
       module: "FormalConjecturesProofs.ClaudesCyclesM2V4FC"
       status: "proved"
-      note: "Unconditional; exact match to Paper/ClaudesCycles.lean @ 81d5b5b."
-    - source: "Selfridge: For every integer n > 0, integer complexity ‖3^n‖ = 3n."
+      note: "Unconditional independent targeted-import reimplementation (replacing earlier umbrella-Mathlib ClaudesCyclesM2FC.lean); exact match to Paper/ClaudesCycles.lean @ 81d5b5b."
+    - source: "Selfridge (recorded in Guy 1986; Altman–Zelinsky 2012, Section 1 & Theorem 1.1): For every integer n > 0, integer complexity ‖3^n‖ = 3n."
       lean: "Mathoverflow75792.complexity_three_pow"
       module: "FormalConjecturesProofs.Mathoverflow75792FC"
       status: "proved"
@@ -165,16 +220,16 @@ alignment:
       module: "FormalConjecturesProofs.HallDanilovFC"
       status: "proved"
       note: "Unconditional; exact match to Wikipedia/Hall.lean @ 81d5b5b."
-    - source: "Refutation of WOWII Conjecture 91 via 11-vertex graph JBza_CB?wF_ (Max Talwar 2026)."
+    - source: "Refutation of WOWII Conjecture 91 (DeLaViña catalog) via 11-vertex graph JBza_CB?wF_ (Max Talwar 2026)."
       lean: "WrittenOnTheWallII.GraphConjecture91.conjecture91"
       module: "FormalConjecturesProofs.WOWII91FC"
       status: "proved"
       note: "Unconditional; exact match to WrittenOnTheWallII/GraphConjecture91.lean @ 81d5b5b."
-    - source: "Erdős Problem 1194: limsup a_n / n = ∞ for every perfect difference set over ℤ."
+    - source: "Erdős (1980, p. 100; Sidon density bound in Halberstam–Roth 1966, Ch. II; Lev 2004): limsup a_n / n = ∞ for every perfect difference set over ℤ."
       lean: "Erdos1194.erdos_1194.variants.limsup_eq_top"
       module: "FormalConjecturesProofs.Erdos1194LimsupFC"
       status: "proved"
-      note: "Unconditional; exact match to ErdosProblems/1194.lean @ 81d5b5b."
+      note: "Unconditional; proved via Sidon property and dyadic block-counting / Abel-summation density bound; exact match to ErdosProblems/1194.lean @ 81d5b5b."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
