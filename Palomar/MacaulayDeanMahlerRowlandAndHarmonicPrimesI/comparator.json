@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.MacaulayDeanMahlerRowlandAndHarmonicPrimesI.Challenge",
+  "solution_module": "Palomar.MacaulayDeanMahlerRowlandAndHarmonicPrimesI.Solution",
+  "theorem_names": [
+    "Erdos974.erdos_974.variants.two_tuples",
+    "RowlandSequence.rowland_diff_eq_one_or_prime",
+    "SuffixPrefixAvoidance.suffix_prefix_avoidance_bound",
+    "EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay",
+    "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.tournament",
+    "OpenQuantumProblem14.tough_error_models.variants.upper_bound",
+    "Bugeaud09.problem_10_9.variants.measure_zero",
+    "Bugeaud09.problem_10_9.variants.dimH_lt_one",
+    "EswarathasanLevineConjecture.eswarathasan_levine_three_elements_subset"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

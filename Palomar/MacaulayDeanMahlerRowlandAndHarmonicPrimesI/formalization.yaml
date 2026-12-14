@@ -1,0 +1,259 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Macaulay's Theorem, Dean's Tournament Conjecture, Mahler Z-Numbers, Rowland Primes, Tijdeman Power Sums, Zakharov Avoidance, OQP 14 Upper Bound, and Eswarathasan–Levine Harmonic Primes"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of nine theorem
+    declarations covering eight distinct problems in commutative algebra, directed graph theory,
+    Diophantine approximation, prime recurrences, combinatorics on words, quantum information, and
+    elementary number theory from `google-deepmind/formal-conjectures` @ `81d5b5b`, with zero
+    unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all nine compared theorems:
+    (1) `Erdos974.erdos_974.variants.two_tuples` (Tijdeman 1966): Two distinct `(n - 1)`-tuples of
+    consecutive vanishing power sums of `z : Fin n → ℂ` (`z 0 = 1`) force `z` to be a Turán
+    configuration (`n`-th roots of unity for odd `n`, or two regular `(n/2)`-gons on the unit
+    circle for even `n`).
+    (2) `RowlandSequence.rowland_diff_eq_one_or_prime` (Rowland 2008): Every step increment
+    `d(n) = a(n) - a(n - 1)` (`n ≥ 2`) of Rowland's recurrence `a(1) = 7`,
+    `a(n) = a(n - 1) + gcd(n, a(n - 1))` is either `1` or prime.
+    (3) `SuffixPrefixAvoidance.suffix_prefix_avoidance_bound` (Zakharov 2026, arXiv:2602.20143):
+    For suffix-prefix avoiding word sets `A, B ⊆ [q]^n` (`q, n > 0`), proves
+    `|A| * |B| ≤ q^(2n) / (e * n)` via renewal convolution and intermediate value analysis.
+    (4) `EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay` (Macaulay 1927): Every
+    homogeneous ideal `I` of `k[x_1, ..., x_n]` shares its Hilbert function `d ↦ dim_k I_d` with a
+    lexicographic monomial ideal `L`.
+    (5) `SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.tournament`
+    (Dean's conjecture; Fisher 1996, Havet–Thomassé 2000): Every finite nonempty tournament `D` has
+    a vertex `v` with `|N^+(v)| ≤ |N^{++}(v)|`, proved via median orders.
+    (6) `OpenQuantumProblem14.tough_error_models.variants.upper_bound` (Krüger–Werner 2005 /
+    Open Quantum Problem 14): For all `1 ≤ e ≤ n^2`, constructs an `e`-dimensional operator error
+    model `E` on `ℂ^n` showing every Knill–Laflamme correcting code `C` has `dim_ℂ C ≤ ⌈n / e⌉`.
+    (7)–(8) `Bugeaud09.problem_10_9.variants.{measure_zero, dimH_lt_one}` (Mahler 1968;
+    Flatto–Lagarias–Pollington 1995): Proves countability of Mahler's Z-numbers (`ξ > 0` with
+    `{ξ (3/2)^n} < 1/2` for all `n ≥ 1`), yielding both Lebesgue measure `0` and Hausdorff
+    dimension `0 < 1`.
+    (9) `EswarathasanLevineConjecture.eswarathasan_levine_three_elements_subset`
+    (Eswarathasan–Levine 1991): For every prime `p ≥ 5`, proves
+    `{p - 1, p^2 - p, p^2 - 1} ⊆ J_p = {n ≥ 1 | p ∣ num(H_n)}` via Wolstenholme's theorem
+    (`p^2 ∣ num(H_{p-1})`) and modular block decomposition of `H_{p^2 - p}` and `H_{p^2 - 1}`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+    - "math.AC"
+    - "quant-ph"
+  msc2020:
+    - "11L03"
+    - "11B37"
+    - "05D05"
+    - "13D40"
+    - "05C20"
+    - "81P70"
+    - "11J71"
+    - "11A07"
+
+sources:
+  - title: "On a conjecture of Turán and Erdős"
+    authors:
+      - "Robert Tijdeman"
+    type: "paper"
+    location: "Indag. Math. 28 (1966), 374–383"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Two-tuple sharpening of Turán's power-sum conjecture (Erdős Problem 974)."
+  - title: "A natural prime-generating recurrence"
+    authors:
+      - "Eric S. Rowland"
+    type: "paper"
+    location: "J. Integer Seq. 11 (2008), Article 08.2.8"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Every nontrivial step of Rowland's GCD recurrence is prime."
+  - title: "An isoperimetric inequality for word overlap"
+    authors:
+      - "Dmitrii Zakharov"
+    type: "paper"
+    location: "arXiv:2602.20143 (2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Sharp q^(2n)/(en) bound for suffix-prefix avoiding word sets."
+  - title: "Some properties of enumeration in the theory of modular systems"
+    authors:
+      - "Francis Sowerby Macaulay"
+    type: "paper"
+    location: "Proc. London Math. Soc. (2) 26 (1927), 531–555"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Macaulay's theorem on Hilbert functions of homogeneous ideals and lex ideals."
+  - title: "Median orders of tournaments: a tool for the second neighborhood problem and Sumner's conjecture"
+    authors:
+      - "Frédéric Havet"
+      - "Stéphan Thomassé"
+    type: "paper"
+    location: "J. Graph Theory 35 (2000), 244–256 (proving Dean's conjecture, first proved by D. C. Fisher, J. Graph Theory 23 (1996), 43–48)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Median-order proof of Dean's conjecture (Seymour's second neighborhood conjecture for tournaments)."
+  - title: "Some Open Problems in Quantum Information Theory"
+    authors:
+      - "Oliver Krüger"
+      - "Reinhard F. Werner"
+    type: "paper"
+    location: "arXiv:quant-ph/0504166 (2005), Problem 14"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Upper bound c(e, n) ≤ ⌈n / e⌉ on guaranteed quantum code dimension for e-dimensional error models."
+  - title: "An unsolved problem on the powers of 3/2"
+    authors:
+      - "Kurt Mahler"
+    type: "paper"
+    location: "J. Austral. Math. Soc. 8 (1968), 313–321"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Countability and Lebesgue measure zero of Mahler's Z-numbers."
+  - title: "On the range of fractional parts {ξ (p/q)^n}"
+    authors:
+      - "Leopold Flatto"
+      - "Jeffrey C. Lagarias"
+      - "Andrew D. Pollington"
+    type: "paper"
+    location: "Acta Arith. 70 (1995), 125–147"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Hausdorff dimension < 1 (here 0 via countability) of Mahler's Z-numbers."
+  - title: "p-integral harmonic sums"
+    authors:
+      - "Arulappah Eswarathasan"
+      - "Eugene Levine"
+    type: "paper"
+    location: "Discrete Math. 91 (1991), no. 3, 249–257"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Inclusion {p - 1, p^2 - p, p^2 - 1} ⊆ J_p for every prime p ≥ 5."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/974.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsTuranConfiguration` and `erdos_974.variants.two_tuples` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/RowlandSequence.lean"
+    relationship: "builds-on"
+    note: "Reproduces `rowlandSeq`, `rowlandDiff`, and `rowland_diff_eq_one_or_prime` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Other/SuffixPrefixAvoidance.lean"
+    relationship: "builds-on"
+    note: "Reproduces `wordSuffix`, `wordPrefix`, `IsSuffixPrefixAvoiding`, and `suffix_prefix_avoidance_bound`."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/EisenbudGreenHarris.lean"
+    relationship: "builds-on"
+    note: "Reproduces `hilbertFunction`, `IsMonomialIdeal`, `IsLexIdeal`, and `eisenbud_green_harris.variants.macaulay` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/SeymourSecondNeighborhoodConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Digraph.IsTournament`, `outNeighbors`, `secondOutNeighbors`, and `seymour_second_neighborhood_conjecture.variants.tournament` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/OpenQuantumProblems/14.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Hilb`, `Op`, `CorrectsErrors`, and `tough_error_models.variants.upper_bound` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsZNumber`, `problem_10_9.variants.measure_zero`, and `problem_10_9.variants.dimH_lt_one` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/EswarathasanLevineConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `harmonicNumDivisibleSet` and `eswarathasan_levine_three_elements_subset` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all nine theorem declarations
+    covering eight problems across eight self-contained modules (`Erdos974TwoTuplesFC.lean`,
+    `RowlandSequenceFC.lean`, `SuffixPrefixAvoidanceFC.lean`, `MacaulayHilbertFC.lean`,
+    `DeanTournamentFC.lean`, `OpenQuantum14UpperFC.lean`, `MahlerZNumbersFC.lean`,
+    `EswarathasanLevineFC.lean`), using only Mathlib and standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Eight self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b` (`wordSuffix`
+    and `wordPrefix` replace tactic `by omega` index proofs with definitionally equal kernel proof
+    terms for exact comparator reproducibility).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "EisenbudGreenHarris"
+  statements:
+    - source: "Tijdeman (1966): Two-tuple power-sum characterization (Erdős Problem 974)."
+      lean: "Erdos974.erdos_974.variants.two_tuples"
+      module: "FormalConjecturesProofs.Erdos974TwoTuplesFC"
+      status: "proved"
+      note: "Unconditional; exact match to ErdosProblems/974.lean @ 81d5b5b."
+    - source: "Rowland (2008): Every step d(n) (n ≥ 2) of Rowland's recurrence is 1 or prime."
+      lean: "RowlandSequence.rowland_diff_eq_one_or_prime"
+      module: "FormalConjecturesProofs.RowlandSequenceFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/RowlandSequence.lean @ 81d5b5b."
+    - source: "Zakharov (2026): Suffix-prefix avoidance bound |A|*|B| ≤ q^(2n)/(en)."
+      lean: "SuffixPrefixAvoidance.suffix_prefix_avoidance_bound"
+      module: "FormalConjecturesProofs.SuffixPrefixAvoidanceFC"
+      status: "proved"
+      note: "Unconditional; exact match to Other/SuffixPrefixAvoidance.lean @ 81d5b5b."
+    - source: "Macaulay (1927): Every homogeneous ideal has the same Hilbert function as a lex ideal."
+      lean: "EisenbudGreenHarris.eisenbud_green_harris.variants.macaulay"
+      module: "FormalConjecturesProofs.MacaulayHilbertFC"
+      status: "proved"
+      note: "Unconditional; exact match to Paper/EisenbudGreenHarris.lean @ 81d5b5b."
+    - source: "Dean's conjecture for tournaments (Fisher 1996; Havet–Thomassé 2000)."
+      lean: "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.tournament"
+      module: "FormalConjecturesProofs.DeanTournamentFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/SeymourSecondNeighborhoodConjecture.lean @ 81d5b5b."
+    - source: "Open Quantum Problem 14: Upper bound c(e, n) ≤ ⌈n / e⌉ for 1 ≤ e ≤ n^2."
+      lean: "OpenQuantumProblem14.tough_error_models.variants.upper_bound"
+      module: "FormalConjecturesProofs.OpenQuantum14UpperFC"
+      status: "proved"
+      note: "Unconditional; exact match to OpenQuantumProblems/14.lean @ 81d5b5b."
+    - source: "Mahler (1968): The set of Z-numbers has Lebesgue measure zero."
+      lean: "Bugeaud09.problem_10_9.variants.measure_zero"
+      module: "FormalConjecturesProofs.MahlerZNumbersFC"
+      status: "proved"
+      note: "Unconditional; exact match to Books/BugeaudDistributionModuloOne/Problem10_9.lean @ 81d5b5b."
+    - source: "Flatto–Lagarias–Pollington (1995): The set of Z-numbers has Hausdorff dimension < 1."
+      lean: "Bugeaud09.problem_10_9.variants.dimH_lt_one"
+      module: "FormalConjecturesProofs.MahlerZNumbersFC"
+      status: "proved"
+      note: "Unconditional; exact match to Books/BugeaudDistributionModuloOne/Problem10_9.lean @ 81d5b5b."
+    - source: "Eswarathasan–Levine (1991): {p - 1, p^2 - p, p^2 - 1} ⊆ J_p for every prime p ≥ 5."
+      lean: "EswarathasanLevineConjecture.eswarathasan_levine_three_elements_subset"
+      module: "FormalConjecturesProofs.EswarathasanLevineFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/EswarathasanLevineConjecture.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
