@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Powerful Numbers, Greatest Prime Factors, Ramsey Partitioning, and WOWII Graph Disproofs III"
+  name: "Powerful Numbers, Greatest Prime Factors, Ramsey Partitioning, and WOWII Graph Disproofs IV"
   description: >-
     Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of ten theorem
     declarations covering seven numbered problems or conjectures from
@@ -43,18 +43,31 @@ project:
     uncovered, proves:
     (a) `∃ C, ∀ t ≥ 1, ∀ᶠ n, f t n ≤ C * 4^t` (greedy Ramsey extraction via Erdős–Szekeres
     `R(t, t) ≤ 4^t`),
-    (b) `¬ ∃ C, ∀ t ≥ 1, ∀ᶠ n, f t n ≤ C * t` (superlinear lower bound from Erdős's probabilistic
-    lower bound on `R(t, t)` applied to residual cliques), and
-    (c) `¬ ∀ ε > 0, ∀ᶠ t, ∀ᶠ n, (f t n)^(1/t) ≤ 1 + ε` (exponential lower bound `f(t, n) ≥ 2^(t/2)`
-    via the probabilistic Ramsey construction).
+    (b) `¬ ∃ C, ∀ t ≥ 1, ∀ᶠ n, f t n ≤ C * t` (superlinear lower bound via the explicit
+    probabilistic Ramsey lower bound `f_ge_two_pow`, which establishes
+    `2 ^ ((t - 3) / 2) ≤ f t n` for every `t ≥ 4` and every `n ≥ 2 ^ ((t - 3) / 2)`, evaluated at
+    `t = 2 * (k₀ + 6) + 3` for `k₀ > max C 1`), and
+    (c) `¬ ∀ ε > 0, ∀ᶠ t, ∀ᶠ n, (f t n)^(1/t) ≤ 1 + ε` — equivalently, there exists `ε > 0` such
+    that arbitrarily large `t` admit arbitrarily large `n` with `(f t n)^(1/t) > 1 + ε`. In the
+    Lean proof, taking `ε = 1 / 10` and applying `f_ge_two_pow` (`2 ^ ((t - 3) / 2) ≤ f t n` for
+    all `t ≥ 4` and `n ≥ 2 ^ ((t - 3) / 2)`) to every `t ≥ 12` (where `t ≤ 3 * ((t - 3) / 2)` and
+    `(11 / 10)^3 < 2`) yields `(f t n)^(1/t) > 11 / 10` for all `t ≥ 12` and all
+    `n ≥ 2 ^ ((t - 3) / 2)`.
     (7–8) `Erdos1208.erdos_1208.upper_bound` and `Erdos1208.erdos_1208.upper_bound_plane`
     (Erdős / Landau / Thiele / Charalambides): Defining `F d n` as the minimum over `n`-point sets
     `P ⊂ ℝ^d` of the largest pairwise-distinct-distance subset of `P`, pairs the general
     `d`-dimensional integer-grid benchmark `F_d(n) = O(n^(1/d))` (`d ≥ 2`) directly with the
     sharper planar Landau bound `F_2(n) = O(n^(1/2) / (log n)^(1/4))`, proved completely
-    elementarily via an explicit Landau upper bound `B(X) ≤ 260 X / √(log X)` on sums of two
-    squares using the multiplicative divisor-sum identity `r₄(n) = ∑_{d ∣ n} χ₄(d)` and
-    Chebyshev's bound `ψ(x) ≤ (log 4 + 4) x`.
+    elementarily via an explicit Landau upper bound `B(X) ≤ 260 X / √(log X)` for all `X ≥ 16`
+    on the two-squares counting function `B(X) = #{k ∈ [1, X] | ∃ a b : ℕ, k = a² + b²}`
+    (`card_two_squares_le`). Specifically, the Lean proof uses the multiplicative divisor sum
+    `∑_{d ∣ n} χ₄(d)` (internally named `r4` after the modulus `4` of `χ₄`; classically equal to
+    `(1 / 4) r₂(n)`, one quarter of the signed, ordered two-square representation count, and equal
+    to `n.divisors.card` on integers whose prime factors are all `≡ 1 (mod 4)`), proves
+    `∑_{n ≤ Z} (∑_{d ∣ n} χ₄(d)) / n ≤ 1 + log Z` (`sum_r4_div_le`), combines this with Chebyshev's
+    bound `ψ(x) ≤ (log 4 + 4) x` to bound `M(Y) = #{m ∈ [1, Y] | NoMod4Three m} ≤ 60 Y / √(log Y)`
+    for `Y ≥ 3` (`card_noMod4Three_le`), and covers `B(X)` via the square-part decomposition
+    `k = s² m` (`sq_add_sq_decomp`).
     (9) `WrittenOnTheWallII.GraphConjecture269.conjecture269` (Zhu–Wang 2026): Refutes the claim
     that every connected `C_4`-free graph `G` on `≥ 2` vertices satisfies
     `⌈1 + distAvgSet G G.center⌉ ≤ G.totalDominationNumber`, via an explicit 170-vertex
