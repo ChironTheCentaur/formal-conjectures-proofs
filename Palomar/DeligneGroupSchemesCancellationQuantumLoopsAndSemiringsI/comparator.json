@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Palomar.DeligneGroupSchemesCancellationQuantumLoopsAndSemiringsI.Challenge",
+  "solution_module": "Palomar.DeligneGroupSchemesCancellationQuantumLoopsAndSemiringsI.Solution",
+  "theorem_names": [
+    "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.commutative",
+    "Arxiv2208_14736.zariski_cancellation_problem.variants.dim_one",
+    "Kourovka19_25.kourovka_19_25",
+    "Kourovka20_49.kourovka_20_49.variants.solvable",
+    "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.order_two",
+    "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.strict_decrease",
+    "OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem",
+    "AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga",
+    "SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp",
+    "Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal",
+    "NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
