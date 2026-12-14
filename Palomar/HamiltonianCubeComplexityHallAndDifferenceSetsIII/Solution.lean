@@ -24,5 +24,5 @@ public import FormalConjecturesProofs.Erdos1194LimsupFC
 /-!
 # Solution: Hamiltonian Cubes, Integer Complexity, Hall's Conjecture, WOWII 91, and Erdős 1194
 
-Re-exports complete, unconditional, sorry-free Lean 4.35.0 proofs of all 5 compared theorems.
+Re-exports complete, unconditional, sorry-free Lean 4.35.0 proofs of all 6 compared theorems.
 -/

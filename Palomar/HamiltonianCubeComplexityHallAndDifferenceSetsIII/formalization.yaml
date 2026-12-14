@@ -2,13 +2,13 @@
 version: "v0.4"
 
 project:
-  name: "Hamiltonian Cube Decomposition (m = 2), Integer Complexity, Hall's Conjecture, WOWII 91, and Erdős 1194 IV"
+  name: "Hamiltonian Cube Decomposition (m = 2), Integer Complexity (Selfridge Lower Bound), Hall's Conjecture, WOWII 91, and Erdős 1194 V"
   description: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of five theorem
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of six theorem
     declarations covering five distinct problems from `google-deepmind/formal-conjectures` @
     `81d5b5b`, with zero unproved hypotheses and zero `native_decide`.
 
-    Plain-language summary of definitions and all five compared theorems:
+    Plain-language summary of definitions and all six compared theorems:
     (1) `ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2` (Aubert–Schneider 1982 /
     Knuth 2026): In the directed `2 × 2 × 2` torus `(ZMod 2)³` with directed arcs `v ↦ v + e_b`
     (`b ∈ Fin 3`), there is no partition of the 24 directed arcs into 3 directed Hamiltonian cycles
@@ -22,12 +22,14 @@ project:
     `dirCount_even_and_lt_four`, `omitted_same_z_coord`), sharing with `ClaudesCyclesM2FC.lean`
     only the verbatim problem definitions and one standard fixed-point-free involution parity helper
     (`even_card_of_fpf_involution`).
-    (2) `Mathoverflow75792.complexity_three_pow` (Selfridge; recorded in Guy 1986 and Altman–Zelinsky
-    2012, Section 1 and Theorem 1.1): Defining `Reachable m n` inductively for expressions using
-    `n` copies of `1` with `+` and `*`, and `complexity n` as the least `k` with `Reachable n k`
-    (`0` for `n = 0`), proves `complexity (3 ^ n) = 3 * n` for every `n > 0`, combining the upper
-    bound `3^n` in `3n` ones with Selfridge's inductive lower bound `m ≤ 3^(k/3)` for all
-    `Reachable m k`.
+    (2a–2b) `Mathoverflow75792.selfridge_lower_bound` and `Mathoverflow75792.complexity_three_pow`
+    (Selfridge; recorded in Guy 1986 and Altman–Zelinsky 2012, Section 1 and Theorem 1.1):
+    Defining `Reachable m n` inductively for expressions using `n` copies of `1` with `+` and `*`,
+    and `complexity n` as the least `k` with `Reachable n k` (`0` for `n = 0`), first proves
+    Selfridge's general integer-complexity lower bound `m ^ 3 ≤ 3 ^ complexity m` for every
+    positive integer `m` (equivalently `3 log_3 m ≤ complexity m`, via structural induction on
+    `Reachable m k`), and deduces the exact equality case `complexity (3 ^ n) = 3 * n` for every
+    `n > 0` by pairing it with the upper bound `Reachable (3 ^ n) (3 * n)`.
     (3) `Hall.danilov` (Danilov 1982): Defining `HallConjectureExp e` as `∃ C > 0, ∀ x y : ℤ,
     y² ≠ x³ → |y² - x³| > C |x|^e`, proves `¬ HallConjectureExp (2⁻¹ + δ)` for every `δ > 0`, via
     Danilov's parametric polynomial identity evaluated along infinitely many negative Pell
@@ -75,6 +77,14 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Proves impossibility of Hamiltonian arc decomposition of the directed 2×2×2 torus."
+  - title: "Claude's Cycles"
+    authors:
+      - "Donald E. Knuth"
+    type: "paper"
+    location: "https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf (2026)"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Exposition of the directed m×m×m torus Hamiltonian arc decomposition problem referencing Aubert–Schneider (1982) for the impossible case m = 2."
   - title: "Numbers with integer complexity close to the lower bound"
     authors:
       - "Harry Altman"
@@ -148,7 +158,7 @@ related_formalizations:
     note: "Reproduces `ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2` verbatim. Proved in `ClaudesCyclesM2V4FC.lean` as an independent targeted-import reimplementation replacing the earlier umbrella-`Mathlib` module `ClaudesCyclesM2FC.lean` on `main`."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Mathoverflow/75792.lean"
     relationship: "builds-on"
-    note: "Reproduces `Mathoverflow75792.complexity_three_pow` verbatim."
+    note: "Reproduces `Reachable`, `complexity`, and `Mathoverflow75792.complexity_three_pow` verbatim, and adds `Mathoverflow75792.selfridge_lower_bound` (`m ^ 3 ≤ 3 ^ complexity m` for `m > 0`) as a compared theorem."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/Hall.lean"
     relationship: "builds-on"
     note: "Reproduces `Hall.danilov` verbatim."
@@ -161,7 +171,7 @@ related_formalizations:
 
 formalization:
   scope: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all five compared theorems across
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all six compared theorems across
     five self-contained modules (`ClaudesCyclesM2V4FC.lean`, `Mathoverflow75792FC.lean`,
     `HallDanilovFC.lean`, `WOWII91FC.lean`, `Erdos1194LimsupFC.lean`) in
     `FormalConjecturesProofs/`, using only targeted Mathlib imports and standard axioms (`propext`,
@@ -191,7 +201,7 @@ automation:
 
 fidelity:
   divergences: >-
-    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+    Five of the six compared theorems reproduce `google-deepmind/formal-conjectures` @ `81d5b5b` verbatim; the sixth, `Mathoverflow75792.selfridge_lower_bound` (`∀ m > 0, m ^ 3 ≤ 3 ^ complexity m`), is newly stated and selected alongside `Mathoverflow75792.complexity_three_pow` using the verbatim upstream `Reachable` and `complexity` definitions so Selfridge's general lower bound is directly under review.
 
 review:
   status: "self-assessed"
@@ -210,6 +220,11 @@ alignment:
       module: "FormalConjecturesProofs.ClaudesCyclesM2V4FC"
       status: "proved"
       note: "Unconditional independent targeted-import reimplementation (replacing earlier umbrella-Mathlib ClaudesCyclesM2FC.lean); exact match to Paper/ClaudesCycles.lean @ 81d5b5b."
+    - source: "Selfridge (recorded in Guy 1986; Altman–Zelinsky 2012, Section 1): General integer-complexity lower bound m^3 ≤ 3^{‖m‖} (‖m‖ ≥ 3 log_3 m) for every integer m > 0."
+      lean: "Mathoverflow75792.selfridge_lower_bound"
+      module: "FormalConjecturesProofs.Mathoverflow75792FC"
+      status: "proved"
+      note: "Unconditional general lower bound proved over verbatim Reachable/complexity definitions from Mathoverflow/75792.lean @ 81d5b5b."
     - source: "Selfridge (recorded in Guy 1986; Altman–Zelinsky 2012, Section 1 & Theorem 1.1): For every integer n > 0, integer complexity ‖3^n‖ = 3n."
       lean: "Mathoverflow75792.complexity_three_pow"
       module: "FormalConjecturesProofs.Mathoverflow75792FC"

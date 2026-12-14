@@ -32,7 +32,7 @@ public import Mathlib.Order.Lattice.Nat
 /-!
 # Challenge: Hamiltonian Cubes, Integer Complexity, Hall's Conjecture, WOWII 91, and Erdős 1194
 
-Statement-only module reproducing verbatim 5 theorems and their supporting definitions from
+Statement-only module reproducing 6 compared theorems covering 5 problems from
 `google-deepmind/formal-conjectures` @ `81d5b5b`:
 - `ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2` (Aubert–Schneider 1982)
 - `Mathoverflow75792.complexity_three_pow` (Selfridge `‖3^n‖ = 3n`)
@@ -226,6 +226,11 @@ instance Reachable.decide (m n : ℕ) : Decidable (Reachable m n) := Reachable.d
 /-- The Mahler–Popken integer complexity of `n`. -/
 def complexity (n : ℕ) : ℕ :=
   if h : n = 0 then 0 else Nat.find ⟨n, Reachable.self n <| n.pos_of_ne_zero h⟩
+
+/-- **Selfridge's general lower bound:** For every `m > 0`, `m ^ 3 ≤ 3 ^ complexity m`
+(equivalently `3 log_3 m ≤ complexity m`). -/
+theorem selfridge_lower_bound (m : ℕ) (hm : 0 < m) : m ^ 3 ≤ 3 ^ complexity m := by
+  sorry
 
 /-- **Selfridge:** For all `n > 0`, `complexity (3 ^ n) = 3 * n`. -/
 theorem complexity_three_pow : ∀ n : ℕ, 0 < n → complexity (3 ^ n) = 3 * n := by

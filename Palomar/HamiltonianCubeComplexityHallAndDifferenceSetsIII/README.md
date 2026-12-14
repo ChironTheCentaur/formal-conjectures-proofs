@@ -1,6 +1,6 @@
 # Palomar Bundle: `HamiltonianCubeComplexityHallAndDifferenceSetsIII` (Metadata Revision IV)
 
-Complete, unconditional, sorry-free Lean 4.35.0 formalization of five theorem declarations covering
+Complete, unconditional, sorry-free Lean 4.35.0 formalization of six theorem declarations covering
 five distinct problems from `google-deepmind/formal-conjectures` @ `81d5b5b`, using only standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decide`:
 
@@ -8,7 +8,7 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `native_decid
    implemented in `FormalConjecturesProofs/ClaudesCyclesM2V4FC.lean` as an independent
    targeted-import reimplementation replacing the earlier umbrella-`Mathlib` module
    `FormalConjecturesProofs/ClaudesCyclesM2FC.lean` on `main`.
-2. `Mathoverflow75792.complexity_three_pow` (Selfridge; Guy 1986; Altman–Zelinsky 2012, Section 1
+2. `Mathoverflow75792.selfridge_lower_bound` & `Mathoverflow75792.complexity_three_pow` (Selfridge; Guy 1986; Altman–Zelinsky 2012, Section 1
    and Theorem 1.1)
 3. `Hall.danilov` (Danilov 1982)
 4. `WrittenOnTheWallII.GraphConjecture91.conjecture91` (DeLaViña WOWII Conjecture 91; refuted by

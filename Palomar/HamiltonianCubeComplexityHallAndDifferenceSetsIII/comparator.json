@@ -3,6 +3,7 @@
   "solution_module": "Palomar.HamiltonianCubeComplexityHallAndDifferenceSetsIII.Solution",
   "theorem_names": [
     "ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2",
+    "Mathoverflow75792.selfridge_lower_bound",
     "Mathoverflow75792.complexity_three_pow",
     "Hall.danilov",
     "WrittenOnTheWallII.GraphConjecture91.conjecture91",

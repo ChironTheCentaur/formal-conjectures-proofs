@@ -263,6 +263,16 @@ private theorem reachable_cube_le_three_pow {m k : ℕ} (h : Reachable m k) : m 
     exact add_cube_le_three_pow (Nat.succ_pos _) (Nat.succ_pos _)
       (Nat.succ_pos _) (Nat.succ_pos _) ih₁ ih₂
 
+/-- **Selfridge's general integer-complexity lower bound:** For every positive integer `m`,
+`m ^ 3 ≤ 3 ^ complexity m` (equivalently `3 log_3 m ≤ complexity m`). -/
+theorem selfridge_lower_bound (m : ℕ) (hm : 0 < m) : m ^ 3 ≤ 3 ^ complexity m := by
+  have hne : m ≠ 0 := Nat.ne_of_gt hm
+  have hreach : Reachable m (complexity m) := by
+    unfold complexity
+    rw [dite_eq_right hne]
+    exact Nat.find_spec ⟨m, Reachable.self m hm⟩
+  exact reachable_cube_le_three_pow hreach
+
 /-- Is `3n` the complexity of `3^n` for `0 < n`? Answer: Yes, by John Selfridge.
 
 Reference: https://arxiv.org/abs/1207.4841
