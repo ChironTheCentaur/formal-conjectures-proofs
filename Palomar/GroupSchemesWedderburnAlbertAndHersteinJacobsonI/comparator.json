@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.GroupSchemesWedderburnAlbertAndHersteinJacobsonI.Challenge",
+  "solution_module": "Palomar.GroupSchemesWedderburnAlbertAndHersteinJacobsonI.Solution",
+  "theorem_names": [
+    "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.field",
+    "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.reduced_base",
+    "AlbertCyclicityProblem.degree_two_isCyclicDivisionAlgebra",
+    "AlbertCyclicityProblem.wedderburn_albert_degree_three_cyclic",
+    "Jacobson.jacobson_conjecture_of_right_noetherian"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

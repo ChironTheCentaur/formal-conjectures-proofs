@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite Group Scheme Exponents (SGA 3), Wedderburn–Albert Degree-3 Cyclicity, and Herstein's Counterexample to the Right-Noetherian Jacobson Conjecture"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of five theorem
+    declarations covering three classical problems in algebra and algebraic geometry from
+    `google-deepmind/formal-conjectures` @ `81d5b5b`, with zero unproved hypotheses and zero
+    `native_decide`.
+
+    Plain-language summary of definitions and all five compared theorems:
+    (1)–(2) `FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.field` (SGA 3, Exp. VIIA,
+    Prop. 8.5) and `FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.reduced_base`
+    (SGA 3, Exp. VIIA, Cor. 8.5.2): Every finite group scheme of rank `n` over an arbitrary field `k`
+    (without commutativity assumptions, in any characteristic) is killed by its rank `n`, meaning
+    the `n`-th convolution power of `AlgHom.id k A` in its coordinate Hopf algebra `A` equals the
+    counit-unit map; and the same holds for every finite locally free group scheme of rank `n` over
+    any reduced commutative ring `R` by reduction to the residue fields at minimal primes via
+    faithfully flat / localization descent.
+    (3)–(4) `AlbertCyclicityProblem.degree_two_isCyclicDivisionAlgebra` (Albert 1939) and
+    `AlbertCyclicityProblem.wedderburn_albert_degree_three_cyclic` (Wedderburn 1921 for `char K ≠ 3`;
+    Albert 1939, Chapter XI for `char K = 3`): Every central division `K`-algebra `D` of dimension
+    `4` (degree `2`) or `9` (degree `3`) over an arbitrary field `K` (all characteristics including
+    `char K = 2` and `char K = 3`) is cyclic, i.e., admits a `K`-algebra embedding from a cyclic
+    Galois extension `L / K` with `[L : K]^2 = [D : K]`. Proved completely self-contained without
+    Brauer groups or Galois cohomology via reduced trace (`trd`), Wedderburn's commutator cube
+    construction, Albert's characteristic-3 derivation step, and an explicit quadratic extension
+    descent (`QuadOmega`) working uniformly in characteristic `2`.
+    (5) `Jacobson.jacobson_conjecture_of_right_noetherian` (Herstein 1965, refuting Jacobson 1956,
+    p. 200 for right-Noetherian rings): Constructs Herstein's `2 × 2` upper-triangular matrix ring
+    `R = [[Z_(2), Q], [0, Q]]`, proves `R` is right-Noetherian (`IsNoetherian Rᵐᵒᵖ R`) via 2-adic
+    valuation minimization on the first entry and finite-dimensionality over `ℚ` on the kernel, and
+    shows `x = (2, 0, 0)` and `e_q = (0, q, 0)` lie in `Ring.jacobson R` with `x^n · e_{2^{-n}} =
+    (0, 1, 0) ∈ J^{n+1}` for all `n`, proving `⨅ n, jacobson R ^ n ≠ 0`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.AG"
+    - "math.RA"
+    - "math.AC"
+  msc2020:
+    - "14L15"
+    - "16K20"
+    - "16N20"
+    - "16P40"
+
+sources:
+  - title: "Schémas en groupes (SGA 3), Tome I: Propriétés générales des schémas en groupes"
+    authors:
+      - "Michel Demazure"
+      - "Alexander Grothendieck"
+    type: "book"
+    location: "SGA 3, Exp. VIIA, Prop. 8.5 and Cor. 8.5.2 (re-edition by P. Gille and P. Polo)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Finite group schemes of rank n over a field (Prop. 8.5) and finite locally free group schemes of rank n over a reduced base (Cor. 8.5.2) are killed by n."
+  - title: "On division algebras"
+    authors:
+      - "Joseph Henry Maclagan Wedderburn"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 22 (1921), 129–135"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Cyclicity of central division algebras of degree 3 in characteristic not 3."
+  - title: "Structure of Algebras"
+    authors:
+      - "Abraham Adrian Albert"
+    type: "book"
+    location: "AMS Colloquium Publications 24, Amer. Math. Soc. (1939), Chapter XI"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Cyclicity of central division algebras of degree 2 and of degree 3 in characteristic 3."
+  - title: "A counterexample in Noetherian rings"
+    authors:
+      - "Israel Nathan Herstein"
+    type: "paper"
+    location: "Proc. Nat. Acad. Sci. U.S.A. 54 (4) (1965), 1036–1037"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Right-Noetherian upper-triangular ring [[Z_(p), Q], [0, Q]] whose Jacobson radical satisfies ⋂ J^n ≠ 0."
+  - title: "Structure of Rings"
+    authors:
+      - "Nathan Jacobson"
+    type: "book"
+    location: "AMS Colloquium Publications 37, Amer. Math. Soc. (1956), p. 200"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original formulation of the Jacobson conjecture for right-Noetherian rings."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsKilledBy`, `killed_by_rank.variants.field`, and `killed_by_rank.variants.reduced_base` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/AlbertCyclicityProblem.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsCyclicDivisionAlgebra`, `degree_two_isCyclicDivisionAlgebra`, and `wedderburn_albert_degree_three_cyclic` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/Jacobson.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsRightNoetherianRing`, `JacobsonConjectureFor`, and `jacobson_conjecture_of_right_noetherian` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all five theorem declarations
+    covering three classical problems in algebra and algebraic geometry across three self-contained
+    modules (`GroupSchemeFieldAndReducedFC.lean`, `WedderburnAlbertDeg3FC.lean`,
+    `JacobsonHersteinFC.lean`), using only Mathlib and standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Three self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "FiniteLocallyFreeGroupSchemeExponent"
+  statements:
+    - source: "SGA 3, Exp. VIIA, Prop. 8.5: Every finite group scheme of rank n over a field is killed by n."
+      lean: "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.field"
+      module: "FormalConjecturesProofs.GroupSchemeFieldAndReducedFC"
+      status: "proved"
+      note: "Unconditional; exact match to Paper/FiniteLocallyFreeGroupSchemeExponent.lean @ 81d5b5b."
+    - source: "SGA 3, Exp. VIIA, Cor. 8.5.2: Every finite locally free group scheme of rank n over a reduced ring is killed by n."
+      lean: "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.reduced_base"
+      module: "FormalConjecturesProofs.GroupSchemeFieldAndReducedFC"
+      status: "proved"
+      note: "Unconditional; exact match to Paper/FiniteLocallyFreeGroupSchemeExponent.lean @ 81d5b5b."
+    - source: "Albert (1939): Every central division K-algebra of degree 2 (dim 4) is cyclic."
+      lean: "AlbertCyclicityProblem.degree_two_isCyclicDivisionAlgebra"
+      module: "FormalConjecturesProofs.WedderburnAlbertDeg3FC"
+      status: "proved"
+      note: "Unconditional (all characteristics including char 2); exact match to Wikipedia/AlbertCyclicityProblem.lean @ 81d5b5b."
+    - source: "Wedderburn (1921) / Albert (1939): Every central division K-algebra of degree 3 (dim 9) is cyclic."
+      lean: "AlbertCyclicityProblem.wedderburn_albert_degree_three_cyclic"
+      module: "FormalConjecturesProofs.WedderburnAlbertDeg3FC"
+      status: "proved"
+      note: "Unconditional (all characteristics including char 2 and char 3); exact match to Wikipedia/AlbertCyclicityProblem.lean @ 81d5b5b."
+    - source: "Herstein (1965): Disproof of the Jacobson conjecture for right-Noetherian rings."
+      lean: "Jacobson.jacobson_conjecture_of_right_noetherian"
+      module: "FormalConjecturesProofs.JacobsonHersteinFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/Jacobson.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
