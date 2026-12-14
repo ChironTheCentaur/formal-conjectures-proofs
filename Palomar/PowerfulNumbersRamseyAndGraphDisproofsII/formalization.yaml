@@ -2,14 +2,17 @@
 version: "v0.4"
 
 project:
-  name: "Powerful Numbers, Greatest Prime Factors, Ramsey Partitioning, and WOWII Graph Disproofs II"
+  name: "Powerful Numbers, Greatest Prime Factors, Ramsey Partitioning, and WOWII Graph Disproofs III"
   description: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 10 solved problems
-    from `google-deepmind/formal-conjectures` @ `81d5b5b`, spanning multiplicative number theory,
-    Ramsey graph partitioning, discrete Euclidean geometry, and refutations of Written on the Wall
-    II graph conjectures, with zero unproved hypotheses and zero `native_decide`.
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of ten theorem
+    declarations covering seven numbered problems or conjectures from
+    `google-deepmind/formal-conjectures` @ `81d5b5b` (with Erdős Problem 1015 contributing three
+    variants and Erdős Problem 1208 contributing two upper-bound declarations), spanning
+    multiplicative number theory, Ramsey graph partitioning, discrete Euclidean geometry, and
+    refutations of Written on the Wall II graph conjectures, with zero unproved hypotheses and zero
+    `native_decide`.
 
-    Plain-language summary of definitions and all 10 compared theorems:
+    Plain-language summary of definitions and all ten compared theorem declarations:
     (1) `Erdos977.erdos_977.variants.schinzel` (Schinzel 1962): Defining `Nat.maxPrimeFac n` as
     `1` for `n = 1` and the largest element of `n.primeFactorsList` (`0` for `n = 0`) otherwise,
     every `n > 12` satisfies `2 * n < Nat.maxPrimeFac (2 ^ n - 1)`. Proved via cyclotomic
@@ -24,16 +27,20 @@ project:
     cube tail by `O(√N / √Y)`, applying Jacobi quadratic reciprocity to show primes `p ≡ -1 (mod 8d)`
     cannot divide `a₁² b₁³ + a₂² b₂³` to exact power `1`, and sieving by CRT using Dirichlet's
     divergence `∑_{p ≡ -1 (mod q)} 1/p = ∞` from Mathlib's `LSeries_residueClass_lower_bound`.
-    (3) `Erdos983.erdos_983.parts.i` (Erdős–Straus 1970 disproof via Pomerance 1979): Defining
-    `Erdos983.numSmooth A S` as the count of `S`-smooth elements of `A` and `Erdos983.f k n` as the
-    least `r` such that every `k`-subset of `{1, …, n}` has `r` primes generating `> r` smooth
-    elements, `2 * π(√n) - f(π(n) + 1, n)` does not tend to `+∞`. Proved by combining Pomerance's
-    prime-convexity theorem (infinitely many `k` with `p_k² < p_{k-j} p_{k+j}` for all `1 ≤ j < k`)
-    with a bipartite prime-product graph construction showing `f(π(n) + 1, n) ≥ 2 π(√n) - 1` along
-    infinitely many `n`.
+    (3) `Erdos983.erdos_983.parts.i` (disproof of the Erdős–Straus 1970 conjecture [Er70b, pp. 138,
+    140], due to Liam Price and GPT-5.5 Pro, erdosproblems.com/forum/thread/983#post-6104, with
+    exposition by Nat Sothanaphan at #post-6525, using Pomerance's 1979 prime-convexity theorem
+    [Po79, Corollary after Theorem 2.2]): Defining `Erdos983.numSmooth A S` as the count of
+    `S`-smooth elements of `A` and `Erdos983.f k n` as the least `r` such that every `k`-subset of
+    `{1, …, n}` has `r` primes generating `> r` smooth elements, `2 * π(√n) - f(π(n) + 1, n)` does
+    not tend to `+∞`. Pomerance's Corollary after Theorem 2.2 yields infinitely many peaks `N` with
+    `p_{N-i} p_{N+i} < p_N^2` for `1 ≤ i < N`; at `n = p_N^2 - 1` (so `π(√n) = N - 1`), the
+    alternating prime-product path construction of Price gives `f(π(n) + 1, n) ≥ 2N - 1 =
+    2 π(√n) + 1`, hence `2 π(√n) - f(π(n) + 1, n) ≤ -1` for infinitely many `n`.
     (4–6) `Erdos1015.erdos_1015.variants.{upper, linear, root}` (Burr–Erdős–Spencer 1975 / Moon
-    1966): Defining `Erdos1015.f t n` as the minimum number of vertices left uncovered by
-    vertex-disjoint monochromatic `K_t`'s in an arbitrary 2-colouring of `K_n`, proves
+    1966): Defining `Erdos1015.f t n` as the smallest `b` such that every two-edge-colouring of
+    `K_n` admits a packing of vertex-disjoint monochromatic `K_t`'s leaving at most `b` vertices
+    uncovered, proves:
     (a) `∃ C, ∀ t ≥ 1, ∀ᶠ n, f t n ≤ C * 4^t` (greedy Ramsey extraction via Erdős–Szekeres
     `R(t, t) ≤ 4^t`),
     (b) `¬ ∃ C, ∀ t ≥ 1, ∀ᶠ n, f t n ≤ C * t` (superlinear lower bound from Erdős's probabilistic
@@ -52,10 +59,15 @@ project:
     that every connected `C_4`-free graph `G` on `≥ 2` vertices satisfies
     `⌈1 + distAvgSet G G.center⌉ ≤ G.totalDominationNumber`, via an explicit 170-vertex
     side-symmetric algebraic counterexample (`γ_t ≤ 4` while `distAvgSet G G.center = 3 + 2/13695`).
-    (10) `WrittenOnTheWallII.GraphConjecture422c.conjecture422c` (Zixuan He 2026): Refutes the claim
-    that every connected graph `G` on `n > 3` vertices satisfies `i(G) ≤ α(G[A]) + 2 ⌊Δ(G[Aᶜ])/3⌋`
-    (`A = {v | 2 deg(v) ≤ n}`), via an explicit 162-vertex counterexample (complete join of two
-    `K_9`'s with 8 leaves attached to each clique vertex: `A = ∅`, `Δ = 97`, `i(G) = 65 > 64`).
+    (10) `WrittenOnTheWallII.GraphConjecture422c.conjecture422c` (Zixuan He 2026): Refutes the
+    claim that every connected graph `G` on `n > 3` vertices satisfies
+    `i(G) ≤ α(G[A]) + 2 ⌊Δ(G[Aᶜ])/3⌋` (`A = {v | 2 deg(v) ≤ n}`), via an explicit 162-vertex
+    counterexample constructed as the complete join of two identical 81-vertex halves, where each
+    half consists of a `K_9` with 8 pendant leaves attached to each of its 9 clique vertices.
+    Because every vertex in one half is adjacent to all 81 vertices of the other half, every leaf
+    has degree `1 + 81 = 82` and every clique vertex has degree `8 + 8 + 81 = 97`, so
+    `2 deg(v) ≥ 164 > 162` for every vertex `v`. Consequently `A = ∅`, `α(G[A]) = 0`,
+    `Δ(G[Aᶜ]) = 97`, and `i(G) ≥ 65 > 0 + 2 ⌊97/3⌋ = 64`.
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -91,14 +103,31 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Proves sums of at most two 2-powerful numbers have natural density 0 (Erdős Problem 940)."
+  - title: "Disproof of Erdős Problem 983 part (i)"
+    authors:
+      - "Liam Price"
+      - "Nat Sothanaphan"
+    type: "other"
+    location: "https://www.erdosproblems.com/forum/thread/983#post-6104 (with exposition at #post-6525, 2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Alternating prime-product path construction (Price with GPT-5.5 Pro, #post-6104; exposition by Sothanaphan, #post-6525) refuting the Erdős–Straus conjecture in Erdős Problem 983(i) via Pomerance's prime-convexity theorem."
   - title: "The prime number graph"
     authors:
       - "Carl Pomerance"
     type: "paper"
-    location: "Math. Comp. 33 (1979), 399–408"
-    relationship: "formalizes"
+    location: "Math. Comp. 33 (1979), 399–408 (Corollary after Theorem 2.2)"
+    relationship: "cites"
     author_endorsement: "not-contacted"
-    note: "Prime convexity lemma used to refute Erdős Problem 983 part (i)."
+    note: "Supplies the prime-convexity lemma (infinitely many N with p_{N-i} p_{N+i} < p_N^2 for 1 ≤ i < N) used by the Erdős Problem 983(i) disproof."
+  - title: "Some applications of graph theory to number theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Proc. Second Chapel Hill Conf. on Combinatorial Mathematics and its Applications (1970), 136–145 (pp. 138 and 140)"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original formulation of the Erdős–Straus conjecture (Erdős Problem 983(i)) that 2 π(√n) - f(π(n) + 1, n) → ∞."
   - title: "Ramsey theorems for multiple copies of graphs"
     authors:
       - "Stefan A. Burr"
@@ -117,6 +146,14 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Integer-grid upper bound F_d(n) = O(n^(1/d)) paired with the sharper planar Landau sum-of-two-squares bound F_2(n) = O(n^(1/2)/(log n)^(1/4)) (Erdős Problem 1208)."
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc (Conjectures 269 and 422c)"
+    authors:
+      - "Ermelinda DeLaViña"
+    type: "other"
+    location: "http://cms.uhd.edu/faculty/delavinae/research/wowII/"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original catalog posing Written on the Wall II Conjectures 269 and 422c."
   - title: "Counterexample to Written on the Wall II Conjecture 269"
     authors:
       - "Qirui Zhu"
@@ -133,7 +170,7 @@ sources:
     location: "Zenodo doi:10.5281/zenodo.24670208 (2026)"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "162-vertex counterexample to WOWII Conjecture 422c."
+    note: "162-vertex counterexample (complete join of two 81-vertex halves) to WOWII Conjecture 422c."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/977.lean"
@@ -160,9 +197,10 @@ related_formalizations:
 
 formalization:
   scope: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all 10 compared theorems across 7
-    self-contained modules in `FormalConjecturesProofs/`, using only Mathlib and standard axioms
-    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all ten theorem declarations
+    covering seven numbered problems or conjectures across seven self-contained modules in
+    `FormalConjecturesProofs/`, using only Mathlib and standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`) with zero `native_decide`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -207,7 +245,7 @@ alignment:
       module: "FormalConjecturesProofs.Erdos940TwoFC"
       status: "proved"
       note: "Unconditional; exact match to FormalConjectures/ErdosProblems/940.lean @ 81d5b5b."
-    - source: "Erdős Problem 983(i) disproof: 2 π(√n) - f(π(n) + 1, n) does not tend to +∞."
+    - source: "Erdős Problem 983(i) disproof (Price & GPT-5.5 Pro, post-6104 / Sothanaphan, post-6525, via Pomerance 1979): 2 π(√n) - f(π(n) + 1, n) does not tend to +∞."
       lean: "Erdos983.erdos_983.parts.i"
       module: "FormalConjecturesProofs.Erdos983PartsIFC"
       status: "proved"
@@ -242,7 +280,7 @@ alignment:
       module: "FormalConjecturesProofs.WOWII269FC"
       status: "proved"
       note: "Unconditional; exact match to WrittenOnTheWallII/GraphConjecture269.lean @ 81d5b5b."
-    - source: "Refutation of WOWII Conjecture 422c via 162-vertex graph (Zixuan He 2026)."
+    - source: "Refutation of WOWII Conjecture 422c via 162-vertex complete join of two 81-vertex halves (Zixuan He 2026)."
       lean: "WrittenOnTheWallII.GraphConjecture422c.conjecture422c"
       module: "FormalConjecturesProofs.WOWII422cFC"
       status: "proved"
