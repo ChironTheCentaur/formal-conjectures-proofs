@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.TuzaHaxellMaderSumnerAndHallDanilovI.Challenge",
+  "solution_module": "Palomar.TuzaHaxellMaderSumnerAndHallDanilovI.Solution",
+  "theorem_names": [
+    "TuzaConjecture.tuza_conjecture.variants.haxell",
+    "Erdos915.erdos_915.variants.edge_disjoint",
+    "SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp",
+    "Hall.danilov"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

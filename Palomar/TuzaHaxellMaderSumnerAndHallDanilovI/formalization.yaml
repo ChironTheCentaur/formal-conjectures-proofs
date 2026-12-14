@@ -1,0 +1,188 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Haxell's Bound for Tuza's Conjecture, Mader's Edge-Disjoint Paths Theorem (Erdős #915), Sumner Sharpness, and Danilov's Theorem on Hall's Conjecture"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of four theorem
+    declarations covering four classical problems in extremal graph theory, directed graphs, and
+    Diophantine approximation from `google-deepmind/formal-conjectures` @ `81d5b5b`, with zero
+    unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and all four compared theorems:
+    (1) `TuzaConjecture.tuza_conjecture.variants.haxell` (Haxell 1999): For every finite simple
+    graph `G`, the triangle covering number `τ(G)` and triangle packing number `ν(G)` satisfy
+    `τ(G) ≤ (66 / 23) ν(G)`. In fact establishes the tighter integer inequality `265 τ(G) ≤ 759 ν(G)`
+    (`759 / 265 < 66 / 23`) via a self-contained maximal two-layer exchange packing, four finite
+    Max-Cut triangle covers, and an exact nonnegative integer linear combination of seven linear
+    inequalities (`351`, `88`, `12`, `4`, `5`, `27`, `81`).
+    (2) `Erdos915.erdos_915.variants.edge_disjoint` (Mader 1973, resolving the edge-disjoint
+    reading of Bollobás–Erdős 1962 / Erdős Problem 915): Every finite simple graph on
+    `1 + n(m - 1)` vertices with `1 + n * C(m, 2)` edges (`m ≥ 2`, `n ≥ 1`) contains two distinct
+    vertices joined by `m` pairwise edge-disjoint simple paths. Proved self-contained via the edge
+    version of Menger's theorem (Ford–Fulkerson residual augmentation and flow decomposition into
+    simple paths) combined with Mader's strong-induction degree-excess bound via cut submodularity
+    and edge-splitting/contraction.
+    (3) `SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp` (Sumner 1971
+    sharpness): For every `n ≥ 2`, exhibits the `n`-vertex out-star `D` and the `(2n - 3)`-vertex
+    regular circulant tournament `G` on `Fin (2n - 3)` (where every vertex has out-degree `n - 2`),
+    showing `D` does not embed into `G`.
+    (4) `Hall.danilov` (Danilov 1982): For every `δ > 0`, there is no constant `C > 0` such that
+    `|y^2 - x^3| > C |x|^{1/2 + δ}` for all integers `x, y` with `y^2 ≠ x^3`. Proved via the
+    Pell sequence `z_n^2 + 1 = 5 w_n^2` (`(z_0, w_0) = (2, 1)`, `(z_{n+1}, w_{n+1}) = (9 z_n + 20 w_n,
+    4 z_n + 9 w_n)`) and the exact algebraic identity `y_n^2 - x_n^3 = 3375(2 z_n + 11)` for
+    `x_n = 5(z_n^2 + 6 z_n + 4)`, `y_n = 25 w_n(z_n^2 + 9 z_n + 19)`, yielding
+    `0 < |y_n^2 - x_n^3| ≤ 43875 x_n^{1/2}` with `x_n ≥ 9^n → ∞`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05C70"
+    - "05C40"
+    - "05C20"
+    - "11D25"
+
+sources:
+  - title: "Packing and covering triangles in graphs"
+    authors:
+      - "Penny E. Haxell"
+    type: "paper"
+    location: "Discrete Math. 195 (1999), 251–254"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves τ(G) ≤ (66/23) ν(G) towards Tuza's conjecture."
+  - title: "A conjecture on triangles of graphs"
+    authors:
+      - "Zsolt Tuza"
+    type: "paper"
+    location: "Graphs Combin. 6 (1990), 373–380"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original formulation of Tuza's conjecture τ(G) ≤ 2 ν(G)."
+  - title: "Ein Extremalproblem des Zusammenhangs von Graphen"
+    authors:
+      - "Wolfgang Mader"
+    type: "paper"
+    location: "Math. Z. 131 (1973), 223–231"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Edge-disjoint paths theorem solving the edge-disjoint version of Bollobás–Erdős (1962) / Erdős Problem 915."
+  - title: "Extremal problems in graph theory"
+    authors:
+      - "Béla Bollobás"
+      - "Paul Erdős"
+    type: "paper"
+    location: "Mat. Lapok 13 (1962), 143–152"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original formulation of Erdős Problem 915."
+  - title: "Trees in tournaments"
+    authors:
+      - "Roland Häggkvist"
+      - "Andrew Thomason"
+    type: "paper"
+    location: "Combinatorica 11 (1991), 123–130"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Records Sumner's 1971 universal tournament conjecture and its sharpness via the out-star and regular tournaments on 2n - 3 vertices."
+  - title: "The Diophantine equation x^3 - y^2 = k and Hall's conjecture"
+    authors:
+      - "L. V. Danilov"
+    type: "paper"
+    location: "Math. Notes Acad. Sci. USSR 32 (1982), 617–618"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Pell-equation construction proving that the exponent 1/2 in Hall's conjecture cannot be increased."
+  - title: "The Diophantine equation x^3 - y^2 = k"
+    authors:
+      - "Marshall Hall Jr."
+    type: "paper"
+    location: "Computers in Number Theory (Oxford, 1969), Academic Press (1971), 173–198"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Original formulation of Hall's conjecture."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/TuzaConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsTriangleCover`, `IsTrianglePacking`, `triangleCoverNumber`, `trianglePackingNumber`, and `tuza_conjecture.variants.haxell` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/915.lean"
+    relationship: "builds-on"
+    note: "Reproduces `erdos_915.variants.edge_disjoint` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Digraph.IsTournament`, `Digraph.IsOrientation`, `Digraph.Hom`, `IsOrientedTree`, `Embeds`, and `sumner_conjecture.variants.sharp` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/Hall.lean"
+    relationship: "builds-on"
+    note: "Reproduces `HallIneq`, `HallConjectureExp`, and `danilov` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all four theorem declarations covering
+    four classical problems across four self-contained modules (`TuzaHaxellFC.lean`,
+    `Erdos915EdgeDisjointFC.lean`, `SumnerSharpFC.lean`, `HallDanilovFC.lean`), using only Mathlib
+    and standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Four self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    None known relative to `google-deepmind/formal-conjectures` at commit `81d5b5b`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "TuzaConjecture"
+  statements:
+    - source: "Haxell (1999): τ(G) ≤ (66/23) ν(G) for every finite simple graph G."
+      lean: "TuzaConjecture.tuza_conjecture.variants.haxell"
+      module: "FormalConjecturesProofs.TuzaHaxellFC"
+      status: "proved"
+      note: "Unconditional (proves 265 τ ≤ 759 ν); exact match to Wikipedia/TuzaConjecture.lean @ 81d5b5b."
+    - source: "Mader (1973) / Erdős Problem 915: m edge-disjoint paths in graphs with 1 + n(m-1) vertices and 1 + n C(m,2) edges."
+      lean: "Erdos915.erdos_915.variants.edge_disjoint"
+      module: "FormalConjecturesProofs.Erdos915EdgeDisjointFC"
+      status: "proved"
+      note: "Unconditional; exact match to ErdosProblems/915.lean @ 81d5b5b."
+    - source: "Sumner (1971) sharpness: for n ≥ 2, the n-vertex out-star does not embed in a regular tournament on 2n - 3 vertices."
+      lean: "SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp"
+      module: "FormalConjecturesProofs.SumnerSharpFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/SumnerUniversalTournamentConjecture.lean @ 81d5b5b."
+    - source: "Danilov (1982): the exponent 1/2 in Hall's conjecture cannot be increased to 1/2 + δ for any δ > 0."
+      lean: "Hall.danilov"
+      module: "FormalConjecturesProofs.HallDanilovFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/Hall.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.
