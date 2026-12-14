@@ -1,0 +1,264 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Gupta Positive-Characteristic Zariski Cancellation Counterexample, Apéry Irrationality of ζ(3), Thomassen Second Hamiltonian Cycle, Smale Mean Value Bound, Smyth Mahler Measure, Koksma Metric Equidistribution, and Furstenberg ×2 ×3 Density"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of seven landmark
+    theorems across affine algebraic geometry, transcendence and analytic number theory, graph
+    theory, complex analysis, and uniform distribution modulo one from
+    `google-deepmind/formal-conjectures` @ `81d5b5b`, using only standard Lean axioms and zero
+    `native_decide`.
+
+    Plain-language summary of definitions and all seven compared theorems:
+    (1) `Arxiv2208_14736.zariski_cancellation_problem.variants.false_pos_card` (Neena Gupta 2014,
+    *Invent. Math.* 195, 279–288): For every prime `p` and every 3-element index type `ι`, the
+    3-variable polynomial ring `MvPolynomial ι (ZMod p)` is NOT cancellative (`IsCancellative`),
+    i.e., there exists a finitely generated `ZMod p`-algebra `B` with `B[X] ≃ₐ[ZMod p] A[X]` and
+    `B ≄ₐ[ZMod p] A`. Proved uniformly for all primes `p` (including `p = 2`) using Asanuma's
+    3-fold `B = k[X, Y, Z, T]/(X^2 Y - (Z^{p^2} + T^{p(p+1)} + T))`, explicit stable polynomial
+    isomorphism `B[W] ≃ₐ[k] k[X, Z, T, W]`, locally finite iterative higher derivations
+    (exponential maps), Miyanishi localization `D_S ≃ₐ[K_D] K_D[X]`, two-stage homogenization
+    (`deg₁` and weighted `deg₂`) to `C = k[X, Y, Z, T]/(X^2 Y - (Z^p + T^{p+1})^p)`, and Gupta's
+    Lemma 3.5 (characteristic-`p` derivation obstruction + `f`-adic initial exponential map +
+    `Dual3`-quotient PID contradiction).
+    (2) `RiemannZetaValues.irrational_three` (Roger Apéry 1979, proved via Frits Beukers 1979):
+    `∃ x : ℝ, Irrational x ∧ riemannZeta 3 = x`. Proved via Beukers's shifted Legendre integral
+    `I_n = ∫₀¹ ∫₀¹ (-log(xy))/(1 - xy) P_n(x) P_n(y) dx dy`, showing `d_n^3 I_n = A_n ζ(3) + B_n`
+    with `A_n, B_n ∈ ℤ` and `d_n = lcm(1, ..., n)`, repeated integration by parts plus Möbius
+    involution giving `0 < I_n ≤ 2 ζ(3) (√2 - 1)^{4n} < 2 ζ(3) / 33^n`, and Chebyshev's
+    30-identity yielding `d_N^3 ≤ 32.5^N` for large `N`.
+    (3) `LovaszPlummerConjecture.sheehan_conjecture.variants.thomassen` (Carsten Thomassen 1998,
+    *J. Combin. Theory Ser. B* 72, 104–109): Every finite `r`-regular Hamiltonian graph with
+    `r ≥ 300` has a second Hamiltonian cycle with a distinct edge set. Proved via a self-contained
+    finite symmetric Lovász Local Lemma on `V → Bool` (pure `ℚ`), existence of a cycle-independent
+    chord-dominating set `A`, bipartite Thomason (1978) lollipop parity on odd-degree balanced
+    bipartite graphs, and `W`-`W` cycle-edge subdivision.
+    (4) `MeanValueProblem.mean_value_problem_leq_4` (Steve Smale 1981, *Bull. Amer. Math. Soc.*
+    4, 1–36): For every complex polynomial `p` of degree `d ≥ 2` and every `z : ℂ`, there exists a
+    critical point `c` (`p'(c) = 0`) satisfying `‖p(z) - p(c)‖ / ‖z - c‖ ≤ 4 ‖p'(z)‖`. Proved via
+    affine normalization (`q(0) = 0`, `q'(0) = 1`), holomorphic inverse branch on the critical-value
+    disk, Grönwall's Area Theorem, Bieberbach's `|a₂| ≤ 2`, and the Koebe 1/4 theorem.
+    (5) `MultivariableMahlerMeasure.smyth_three_variable_linear_mahler_measure` (Christopher J.
+    Smyth 1981, *Bull. Austral. Math. Soc.* 23, 49–63): The logarithmic Mahler measure of
+    `1 + X_0 + X_1 + X_2` over the 3-torus equals `(7 / (2 π^2)) * (riemannZeta 3).re`. Proved via
+    nonnegative Tonelli reduction, Jensen's linear formula, symmetry reduction to
+    `8 ∫₀^{1/2} (1/2 - u) log(2 cos(π u)) du`, complex Taylor expansion for `r ∈ (0, 1)`, and
+    dominated convergence as `r → 1⁻`.
+    (6) `Bugeaud61.problem_10_61.variants.almost_every` (Jurjen F. Koksma 1935, *Compositio Math.*
+    2, 250–258): For every real `α > 1`, the sequence `(ξ α^{n+1})_{n ≥ 0}` is equidistributed
+    modulo 1 (`IsEquidistributedModuloOne`) for Lebesgue-almost every `ξ : ℝ`. Proved via Weyl's
+    criterion (trigonometric polynomial density on `AddCircle 1`), `L²` exponential-sum
+    orthogonality on `[-K, K]`, Tonelli along the `r²` subsequence, and sandwiching `r² ≤ N < (r+1)²`.
+    (7) `Bugeaud06.furstenberg_two_three` (Harry Furstenberg 1967, *Math. Systems Theory* 1, 1–49;
+    elementary proof following Michael D. Boshernitzan 1994, *Adv. Math.* 108, 104–117): For every
+    irrational `ξ : ℝ`, `{↑(ξ * 2^m * 3^n) : m, n ≥ 1}` is dense in `AddCircle 1`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.AG"
+    - "math.NT"
+    - "math.CO"
+    - "math.CV"
+    - "math.DS"
+  msc2020:
+    - "14R10"
+    - "11J72"
+    - "11K06"
+    - "11R06"
+    - "05C45"
+    - "30C15"
+
+sources:
+  - title: "On the cancellation problem for the affine space A^3 in characteristic p"
+    authors:
+      - "Neena Gupta"
+    type: "paper"
+    location: "Invent. Math. 195 (2014), 279–288"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Disproves the Zariski Cancellation Problem in dimension 3 in every positive characteristic p."
+  - title: "The Zariski Cancellation Problem and related problems in Affine Algebraic Geometry"
+    authors:
+      - "Neena Gupta"
+    type: "paper"
+    location: "arXiv:2208.14736 (2022)"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Survey referenced by FormalConjectures/Arxiv/2208.14736/ZariskiCancellation.lean."
+  - title: "Irrationalité de ζ(2) et ζ(3)"
+    authors:
+      - "Roger Apéry"
+    type: "paper"
+    location: "Astérisque 61 (1979), 11–13"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Original theorem proving that ζ(3) is irrational."
+  - title: "A note on the irrationality of ζ(2) and ζ(3)"
+    authors:
+      - "Frits Beukers"
+    type: "paper"
+    location: "Bull. London Math. Soc. 11 (1979), 268–272"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Double/triple Legendre integral proof followed in AperyZetaThreeFC.lean."
+  - title: "Independent dominating sets and a second Hamiltonian cycle in regular graphs"
+    authors:
+      - "Carsten Thomassen"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 72 (1998), 104–109"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves every r-regular Hamiltonian graph with r ≥ 300 has a second Hamiltonian cycle."
+  - title: "The fundamental theorem of algebra and complexity theory"
+    authors:
+      - "Steve Smale"
+    type: "paper"
+    location: "Bull. Amer. Math. Soc. (N.S.) 4 (1981), no. 1, 1–36"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves the constant-4 bound in Smale's mean value problem for all complex polynomials of degree ≥ 2."
+  - title: "On measures of polynomials in several variables"
+    authors:
+      - "Christopher J. Smyth"
+    type: "paper"
+    location: "Bull. Austral. Math. Soc. 23 (1981), no. 1, 49–63"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Evaluates m(1 + X_0 + X_1 + X_2) = (7 / (2 π^2)) ζ(3)."
+  - title: "Ein mengentheoretischer Satz über die Gleichverteilung modulo Eins"
+    authors:
+      - "Jurjen F. Koksma"
+    type: "paper"
+    location: "Compositio Math. 2 (1935), 250–258"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Metric theorem: (ξ α^n) is equidistributed modulo 1 for almost every ξ whenever α > 1."
+  - title: "Disjointness in ergodic theory, minimal sets, and a problem in diophantine approximation"
+    authors:
+      - "Harry Furstenberg"
+    type: "paper"
+    location: "Math. Systems Theory 1 (1967), 1–49"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Proves density modulo 1 of {2^m 3^n ξ} for every irrational ξ."
+  - title: "Density modulo 1 of dilations of sublacunary sequences"
+    authors:
+      - "Michael D. Boshernitzan"
+    type: "paper"
+    location: "Adv. Math. 108 (1994), no. 1, 104–117"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Elementary proof of Furstenberg's ×2, ×3 density theorem followed in FurstenbergAndBugeaud10_6FC.lean."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Arxiv/2208.14736/ZariskiCancellation.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsCancellative` and `zariski_cancellation_problem.variants.false_pos_card` verbatim under canonical ASCII namespace `Arxiv2208_14736`."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/RiemannZetaValues.lean"
+    relationship: "builds-on"
+    note: "Reproduces `RiemannZetaValues.irrational_three` verbatim (note: independent formalizations of Apéry's theorem exist outside this benchmark, e.g., in Isabelle/AFP and Coq)."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/LovaszPlummerConjecture.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsHamiltonianCycle` and `sheehan_conjecture.variants.thomassen` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/MeanValueProblem.lean"
+    relationship: "builds-on"
+    note: "Reproduces `MeanValueProblem.mean_value_problem_leq_4` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/MultivariableMahlerMeasure.lean"
+    relationship: "builds-on"
+    note: "Reproduces `MvPolynomial.torusPoint`, `MvPolynomial.logMahlerMeasure`, and `smyth_three_variable_linear_mahler_measure` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_61.lean"
+    relationship: "builds-on"
+    note: "Reproduces `IsEquidistributed`, `IsEquidistributedModuloOne`, and `Bugeaud61.problem_10_61.variants.almost_every` verbatim."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_6.lean"
+    relationship: "builds-on"
+    note: "Reproduces `Bugeaud06.furstenberg_two_three` verbatim."
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of seven theorem declarations covering
+    seven classical problems across seven self-contained modules
+    (`ZariskiCancellationFalsePosCharFC.lean`, `AperyZetaThreeFC.lean`, `ThomassenSheehanFC.lean`,
+    `SmaleMeanValue4FC.lean`, `SmythMahlerMeasureFC.lean`, `KoksmaEquidistributionFC.lean`,
+    `FurstenbergAndBugeaud10_6FC.lean`, 18,677 lines total), using only Mathlib and standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Seven self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
+        kernel `ConstantInfo` alignment.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski.
+
+fidelity:
+  divergences: >-
+    One namespace ASCII canonicalization relative to `google-deepmind/formal-conjectures` @
+    `81d5b5b`: `Arxiv.«2208.14736»` is written `Arxiv2208_14736` so `comparator.json` uses canonical
+    unquoted Lean identifiers without guillemets. All seven theorem types and supporting definitions
+    otherwise match verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled cleanly under Lean 4.35.0 with `autoImplicit = false`, default `200000` heartbeats,
+    0 errors, 0 unexpected warnings, strict kernel ConstantInfo match, and `#print axioms` strictly
+    `[propext, Classical.choice, Quot.sound]`.
+
+alignment:
+  namespace: "Arxiv2208_14736"
+  statements:
+    - source: "Gupta (2014): Zariski Cancellation fails in dimension 3 in characteristic p."
+      lean: "Arxiv2208_14736.zariski_cancellation_problem.variants.false_pos_card"
+      module: "FormalConjecturesProofs.ZariskiCancellationFalsePosCharFC"
+      status: "proved"
+      note: "Unconditional for all primes p; matches Arxiv/2208.14736/ZariskiCancellation.lean @ 81d5b5b (ASCII namespace)."
+    - source: "Apéry (1979) / Beukers (1979): ζ(3) is irrational."
+      lean: "RiemannZetaValues.irrational_three"
+      module: "FormalConjecturesProofs.AperyZetaThreeFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/RiemannZetaValues.lean @ 81d5b5b."
+    - source: "Thomassen (1998): Every r-regular Hamiltonian graph (r ≥ 300) has a second Hamiltonian cycle."
+      lean: "LovaszPlummerConjecture.sheehan_conjecture.variants.thomassen"
+      module: "FormalConjecturesProofs.ThomassenSheehanFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/LovaszPlummerConjecture.lean @ 81d5b5b."
+    - source: "Smale (1981): Constant-4 bound for Smale's mean value problem (deg p ≥ 2)."
+      lean: "MeanValueProblem.mean_value_problem_leq_4"
+      module: "FormalConjecturesProofs.SmaleMeanValue4FC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/MeanValueProblem.lean @ 81d5b5b."
+    - source: "Smyth (1981): m(1 + X_0 + X_1 + X_2) = (7 / (2 π^2)) ζ(3)."
+      lean: "MultivariableMahlerMeasure.smyth_three_variable_linear_mahler_measure"
+      module: "FormalConjecturesProofs.SmythMahlerMeasureFC"
+      status: "proved"
+      note: "Unconditional; exact match to Wikipedia/MultivariableMahlerMeasure.lean @ 81d5b5b."
+    - source: "Koksma (1935): Metric equidistribution modulo 1 of (ξ α^{n+1}) for α > 1."
+      lean: "Bugeaud61.problem_10_61.variants.almost_every"
+      module: "FormalConjecturesProofs.KoksmaEquidistributionFC"
+      status: "proved"
+      note: "Unconditional; exact match to Books/BugeaudDistributionModuloOne/Problem10_61.lean @ 81d5b5b."
+    - source: "Furstenberg (1967) / Boshernitzan (1994): Density modulo 1 of {2^m 3^n ξ} for irrational ξ."
+      lean: "Bugeaud06.furstenberg_two_three"
+      module: "FormalConjecturesProofs.FurstenbergAndBugeaud10_6FC"
+      status: "proved"
+      note: "Unconditional; exact match to Books/BugeaudDistributionModuloOne/Problem10_6.lean @ 81d5b5b."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

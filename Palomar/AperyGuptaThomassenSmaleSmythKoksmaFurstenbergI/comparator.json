@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.AperyGuptaThomassenSmaleSmythKoksmaFurstenbergI.Challenge",
+  "solution_module": "Palomar.AperyGuptaThomassenSmaleSmythKoksmaFurstenbergI.Solution",
+  "theorem_names": [
+    "Arxiv2208_14736.zariski_cancellation_problem.variants.false_pos_card",
+    "RiemannZetaValues.irrational_three",
+    "LovaszPlummerConjecture.sheehan_conjecture.variants.thomassen",
+    "MeanValueProblem.mean_value_problem_leq_4",
+    "MultivariableMahlerMeasure.smyth_three_variable_linear_mahler_measure",
+    "Bugeaud61.problem_10_61.variants.almost_every",
+    "Bugeaud06.furstenberg_two_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
