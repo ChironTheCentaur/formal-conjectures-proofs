@@ -23,12 +23,11 @@ public import FormalConjecturesProofs.UnitaryOrbitOrderTwoFC
 public import FormalConjecturesProofs.UnitaryOrbitStrictDecreaseFC
 public import FormalConjecturesProofs.OpenQuantum14LowerFC
 public import FormalConjecturesProofs.AgohGiuga9PrimesFC
-public import FormalConjecturesProofs.SumnerSharpFC
 public import FormalConjecturesProofs.Mathoverflow486451FC
 public import FormalConjecturesProofs.CsorgoLoopClass3FC
 
 /-!
 # Solution: Deligne Group Schemes, Cancellation, Kourovka, Quantum Orbits, Loops, and Semirings
 
-Re-exports complete, unconditional, sorry-free Lean 4.35.0 proofs of all 11 compared theorems.
+Re-exports complete, unconditional, sorry-free Lean 4.35.0 proofs of all 10 compared theorems.
 -/

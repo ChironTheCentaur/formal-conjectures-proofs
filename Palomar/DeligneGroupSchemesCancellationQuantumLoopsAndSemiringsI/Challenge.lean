@@ -23,8 +23,6 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-public import Mathlib.Combinatorics.Digraph.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Nat.Totient
@@ -46,18 +44,17 @@ public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 /-!
 # Challenge: Deligne Group Schemes, Cancellation, Kourovka, Quantum Orbits, Loops, and Semirings
 
-Statement-only module reproducing 11 theorems and their supporting definitions from
+Statement-only module reproducing 10 theorems and their supporting definitions from
 `google-deepmind/formal-conjectures` @ `81d5b5b` (with canonical ASCII namespaces
 `Arxiv2208_14736`, `Kourovka19_25`, `Kourovka20_49` for guillemet-free Palomar compatibility):
 - `FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.commutative` (Deligne / TO70)
 - `Arxiv2208_14736.zariski_cancellation_problem.variants.dim_one` (Abhyankar–Eakin–Heinzer 1972)
 - `Kourovka19_25.kourovka_19_25` (vDJMM26 refutation via `PSU(3,3)`)
-- `Kourovka20_49.kourovka_20_49.variants.solvable` (Detomi–Lucchini–Roney-Dougal)
+- `Kourovka20_49.kourovka_20_49.variants.solvable` (Detomi–Lucchini 2013)
 - `UnitaryOrbitAmplification.unitary_orbit_amplification.variants.order_two` (Marcoux–Zhang 5.3)
 - `UnitaryOrbitAmplification.unitary_orbit_amplification.variants.strict_decrease` (MZ 5.1)
 - `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem` (KLV 2000 Thm 4)
 - `AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga` (Giuga 1950)
-- `SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp` (Sumner 1971)
 - `Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal` (MO 486451)
 - `NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three` (Csörgő 2007)
 -/
@@ -208,53 +205,6 @@ theorem agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga
   sorry
 
 end AgohGiuga
-
-namespace Digraph
-
-variable {V W : Type*}
-
-/-- A tournament is a digraph in which every pair of distinct vertices has a unique arc. -/
-def IsTournament (G : Digraph V) : Prop :=
-  (∀ v, ¬ G.Adj v v) ∧ (∀ u v, u ≠ v → (G.Adj u v ↔ ¬ G.Adj v u))
-
-/-- An orientation of an undirected simple graph `H`. -/
-def IsOrientation (D : Digraph V) (H : SimpleGraph V) : Prop :=
-  (∀ u v, D.Adj u v → H.Adj u v) ∧ (∀ u v, H.Adj u v → (D.Adj u v ↔ ¬ D.Adj v u))
-
-variable [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
-
-/-- The type of digraph homomorphisms `D →g D'`. -/
-structure Hom (D : Digraph V) (D' : Digraph W) where
-  toFun : V → W
-  map_adj' : ∀ {u v : V}, D.Adj u v → D'.Adj (toFun u) (toFun v)
-
-infixl:50 " →g " => Digraph.Hom
-
-instance (D : Digraph V) (D' : Digraph W) : CoeFun (D →g D') (fun _ => V → W) :=
-  ⟨Digraph.Hom.toFun⟩
-
-end Digraph
-
-namespace SumnerUniversalTournamentConjecture
-
-/-- An **oriented tree**: a digraph that is an orientation of a tree. -/
-def IsOrientedTree {W : Type*} (D : Digraph W) : Prop :=
-  ∃ T : SimpleGraph W, T.IsTree ∧ D.IsOrientation T
-
-/-- The digraph `D` **embeds** in `D'`: there is an injective digraph homomorphism `D →g D'`. -/
-def Embeds {W V : Type*} [Fintype W] [DecidableEq W] [Fintype V] [DecidableEq V]
-    (D : Digraph W) (D' : Digraph V) : Prop :=
-  ∃ f : D →g D', Function.Injective f
-
-/-- Sharpness of Sumner's universal tournament conjecture: `2n - 3` vertices do not suffice. -/
-theorem sumner_conjecture.variants.sharp (n : ℕ) (hn : 2 ≤ n) :
-    ∃ (W : Type) (_ : Fintype W) (_ : DecidableEq W) (D : Digraph W) (_ : DecidableRel D.Adj),
-      Fintype.card W = n ∧ IsOrientedTree D ∧
-      ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : Digraph V) (_ : DecidableRel G.Adj),
-        Fintype.card V = 2 * n - 3 ∧ G.IsTournament ∧ ¬ Embeds D G := by
-  sorry
-
-end SumnerUniversalTournamentConjecture
 
 namespace Mathoverflow486451
 

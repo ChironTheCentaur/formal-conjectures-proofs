@@ -2,15 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "Deligne's Group Scheme Theorem, Zariski Cancellation, Kourovka Finite Groups, Quantum Orbits and Codes, Giuga, Sumner Sharpness, Asymmetric Semirings, and Csörgő's Class-3 Loop"
+  name: "Deligne's Group Scheme Theorem, Zariski Cancellation, Kourovka Finite Groups, Quantum Orbits and Codes, Giuga, Asymmetric Semirings, and Csörgő's Class-3 Loop"
   description: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of eleven theorem
-    declarations covering ten distinct problems in algebraic geometry, finite group theory,
-    operator algebras, quantum error correction, number theory, directed graphs, noncommutative
-    semirings, and loop theory from `google-deepmind/formal-conjectures` @ `81d5b5b`, with zero
-    unproved hypotheses and zero `native_decide`.
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of ten theorem
+    declarations covering nine distinct problems in algebraic geometry, finite group theory,
+    operator algebras, quantum error correction, number theory, noncommutative semirings, and
+    loop theory from `google-deepmind/formal-conjectures` @ `81d5b5b`, with zero unproved
+    hypotheses and zero `native_decide`.
 
-    Plain-language summary of definitions and all eleven compared theorems:
+    Plain-language summary of definitions and all ten compared theorems:
     (1) `FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.commutative` (Deligne /
     Tate–Oort 1970): Defining `IsKilledBy R A m` as `toConv (AlgHom.id R A) ^ m = 1`, proves that
     every finite locally free commutative group scheme of rank `n` over an arbitrary commutative
@@ -19,19 +19,19 @@ project:
     1972): Defining `IsCancellative k A` as `Nonempty (A[X] ≃ₐ[k] B[X]) → Nonempty (A ≃ₐ[k] B)`,
     proves that the univariate polynomial ring `k[X]` is cancellative over any field `k` in
     arbitrary characteristic.
-    (3) `Kourovka19_25.kourovka_19_25` (Curtin–Pourgholi; refuted by
-    van Doorn–Judin–Monticone–Morrison 2026): Refutes the conjecture that matching order and
-    `∑ g, φ (orderOf g)` preserves simplicity, explicitly constructing `G = PSU(3,3) ≅ SU(3,3)`
-    (proved simple of order `6048`) and non-simple `H = C_6 × S_4 × (C_7 ⋊ C_6)` (order `6048`,
-    equal totient sum `23984`).
-    (4) `Kourovka20_49.kourovka_20_49.variants.solvable` (Detomi–Lucchini–Roney-Dougal / Kourovka
-    20.49 solvable case): Every finite solvable group `G` contains elements `a, b : G` with
-    `Monoid.exponent (Subgroup.closure {a, b}) = Monoid.exponent G`.
+    (3) `Kourovka19_25.kourovka_19_25` (Kourovka Problem 19.25 posed by Curtin and Pourgholi;
+    refuted by van Doorn–Judin–Monticone–Morrison 2026): Refutes the conjecture that matching
+    order and `∑ g, φ (orderOf g)` preserves simplicity, explicitly constructing
+    `G = PSU(3,3) ≅ SU(3,3)` (proved simple of order `6048`) and non-simple
+    `H = C_6 × S_4 × (C_7 ⋊ C_6)` (order `6048`, equal totient sum `23984`).
+    (4) `Kourovka20_49.kourovka_20_49.variants.solvable` (Kourovka Problem 20.49 posed by
+    Lucchini; solvable case by Detomi–Lucchini 2013): Every finite solvable group `G` contains
+    elements `a, b : G` with `Monoid.exponent (Subgroup.closure {a, b}) = Monoid.exponent G`.
     (5)–(6) `UnitaryOrbitAmplification.unitary_orbit_amplification.variants.{order_two,
-    strict_decrease}` (Marcoux–Zhang Theorems 5.3 and 5.1): Finite block-diagonal amplification
-    `amplify k` preserves unitary orbit distance for normal `2 × 2` complex matrices, whereas
-    there exist non-normal complex matrices whose unitary orbit distance strictly decreases after
-    finite amplification.
+    strict_decrease}` (Marcoux–Zhang 2021, Theorems 5.3 and 5.1): Finite block-diagonal
+    amplification `amplify k` preserves unitary orbit distance for normal `2 × 2` complex
+    matrices, whereas there exist non-normal complex matrices whose unitary orbit distance
+    strictly decreases after finite amplification.
     (7) `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem`
     (Knill–Laflamme–Viola 2000, Theorem 4): Every `e`-dimensional operator error model `E` on
     `ℂ^n` containing `1` admits a Knill–Laflamme quantum error-correcting code `C` of dimension
@@ -39,14 +39,11 @@ project:
     (8) `AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga` (Giuga 1950): Every
     strong Giuga number (`a.Composite` with `a ∣ 1 + ∑_{0 < i < a} i^(a-1)`) has at least `9`
     distinct prime factors.
-    (9) `SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp` (Sumner 1971
-    sharpness): For every `n ≥ 2`, the `n`-vertex out-star `D` does not embed into the regular
-    circulant tournament on `2n - 3` vertices.
-    (10) `Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal`
+    (9) `Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal`
     (MathOverflow 486451): Constructs an explicit semiring `{0} ∪ ℕ³` whose addition combines
     pointwise minima of shifted monotone maps on `ℕ` and whose multiplication composes them,
     having a unique maximal left ideal yet at least two distinct maximal right ideals.
-    (11) `NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three` (Csörgő 2007; explicit
+    (10) `NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three` (Csörgő 2007; explicit
     presentation following Drápal–Vojtěchovský 2008): Constructs the order-128 loop
     `Q = 𝔽₂³ × 𝔽₂³ × 𝔽₂` with multiplication `(x, u, z) * (y, v, w) = (x + y, u + v + β(x, y),
     z + w + x · v)`, proves `Inn(Q)` is abelian, and establishes exact central nilpotency class
@@ -65,7 +62,6 @@ classification:
     - "math.OA"
     - "quant-ph"
     - "math.NT"
-    - "math.CO"
     - "math.RA"
   msc2020:
     - "14L15"
@@ -97,6 +93,15 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Zariski cancellation for the one-variable polynomial ring k[X] over any field."
+  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory (Problem 19.25)"
+    authors:
+      - "Brian Curtin"
+      - "G. R. Pourgholi"
+    type: "paper"
+    location: "arXiv:1401.0300v40, Problem 19.25"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Poses Kourovka Problem 19.25 on whether matching order and sum of φ(|g|) preserves simplicity."
   - title: "On Some Problems from the Kourovka Notebook"
     authors:
       - "Wouter van Doorn"
@@ -108,23 +113,32 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Refutation of Kourovka Problem 19.25 via PSU(3,3) and C_6 × S_4 × (C_7 ⋊ C_6)."
-  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory"
+  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory (Problem 20.49)"
     authors:
       - "Andrea Lucchini"
     type: "paper"
     location: "arXiv:1401.0300v50, Problem 20.49"
+    relationship: "cites"
+    author_endorsement: "not-contacted"
+    note: "Poses Kourovka Problem 20.49 on 2-generated subgroups of full exponent."
+  - title: "Probabilistic generation of finite groups with a unique minimal normal subgroup"
+    authors:
+      - "Eloisa Detomi"
+      - "Andrea Lucchini"
+    type: "paper"
+    location: "J. London Math. Soc. (2) 87 (2013), no. 3, 689–706"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Solvable case of Kourovka Problem 20.49: 2-generated subgroup of full exponent."
-  - title: "Unitary orbits and finite amplification"
+    note: "Proves the solvable case of Kourovka Problem 20.49: every finite solvable group has a 2-generated subgroup of equal exponent."
+  - title: "On Specht's Theorem in UHF C*-algebras"
     authors:
       - "Laurent W. Marcoux"
       - "Yuanhang Zhang"
     type: "paper"
-    location: "Theorems 5.1 and 5.3"
+    location: "J. Funct. Anal. 280 (2021), §5 (doi:10.1016/j.jfa.2020.108778), Theorems 5.1 and 5.3"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Order-two invariance for normal matrices and strict decrease counterexample for non-normal matrices."
+    note: "Order-two unitary-orbit distance invariance for normal matrices (Theorem 5.3) and strict decrease counterexample for non-normal matrices (Theorem 5.1)."
   - title: "Theory of Quantum Error Correction for General Noise"
     authors:
       - "Emanuel Knill"
@@ -143,15 +157,6 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Every strong Giuga number has at least 9 distinct prime factors."
-  - title: "Trees in tournaments"
-    authors:
-      - "Roland Häggkvist"
-      - "Andrew Thomason"
-    type: "paper"
-    location: "Combinatorica 11 (1991), 123–130"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Records Sumner's 1971 universal tournament conjecture and its sharpness via the out-star and regular tournaments on 2n - 3 vertices."
   - title: "MathOverflow 486451: Semirings with unique left maximal ideal"
     authors:
       - "Junyan Xu"
@@ -200,9 +205,6 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/AgohGiuga.lean"
     relationship: "builds-on"
     note: "Reproduces `IsStrongGiuga` and `le_primeFactors_card_of_isStrongGiuga` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean"
-    relationship: "builds-on"
-    note: "Reproduces `Digraph.IsTournament`, `Digraph.IsOrientation`, `Digraph.Hom`, `IsOrientedTree`, `Embeds`, and `sumner_conjecture.variants.sharp` verbatim."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Mathoverflow/486451.lean"
     relationship: "builds-on"
     note: "Reproduces `Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal` verbatim."
@@ -212,11 +214,11 @@ related_formalizations:
 
 formalization:
   scope: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all eleven theorem declarations
-    covering ten problems across eleven self-contained modules (`DeligneGroupSchemeFC.lean`,
-    `ZariskiDim1CanonFC.lean`, `Kourovka19_25CanonFC.lean`, `Kourovka20_49SolvableCanonFC.lean`,
-    `UnitaryOrbitOrderTwoFC.lean`, `UnitaryOrbitStrictDecreaseFC.lean`,
-    `OpenQuantum14LowerFC.lean`, `AgohGiuga9PrimesFC.lean`, `SumnerSharpFC.lean`,
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all ten compared theorem
+    declarations covering nine problems across ten self-contained modules
+    (`DeligneGroupSchemeFC.lean`, `ZariskiDim1CanonFC.lean`, `Kourovka19_25CanonFC.lean`,
+    `Kourovka20_49SolvableCanonFC.lean`, `UnitaryOrbitOrderTwoFC.lean`,
+    `UnitaryOrbitStrictDecreaseFC.lean`, `OpenQuantum14LowerFC.lean`, `AgohGiuga9PrimesFC.lean`,
     `Mathoverflow486451FC.lean`, `CsorgoLoopClass3FC.lean`), using only Mathlib and standard
     axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
   sorry_count: 0
@@ -230,7 +232,7 @@ automation:
         - "Gemini"
       framework: "Clean-room Lean 4 proving workflow"
       prompting_notes: >-
-        Eleven self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        Ten self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
         200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
         kernel `ConstantInfo` alignment.
   spend_usd: "subscription-based"
@@ -274,17 +276,17 @@ alignment:
       module: "FormalConjecturesProofs.Kourovka19_25CanonFC"
       status: "proved"
       note: "Unconditional; full simplicity proof of PSU(3,3); canonical ASCII namespace for Kourovka.«19.25» @ 81d5b5b."
-    - source: "Kourovka 20.49 (solvable): Every finite solvable group has a 2-generated subgroup of equal exponent."
+    - source: "Detomi–Lucchini (2013) / Kourovka 20.49 (solvable): Every finite solvable group has a 2-generated subgroup of equal exponent."
       lean: "Kourovka20_49.kourovka_20_49.variants.solvable"
       module: "FormalConjecturesProofs.Kourovka20_49SolvableCanonFC"
       status: "proved"
       note: "Unconditional; canonical ASCII namespace for Kourovka.«20.49» @ 81d5b5b."
-    - source: "Marcoux–Zhang Theorem 5.3: Unitary orbit distance preserved under finite amplification for 2×2 normal matrices."
+    - source: "Marcoux–Zhang (2021, Theorem 5.3): Unitary orbit distance preserved under finite amplification for 2×2 normal matrices."
       lean: "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.order_two"
       module: "FormalConjecturesProofs.UnitaryOrbitOrderTwoFC"
       status: "proved"
       note: "Unconditional; exact match to Paper/UnitaryOrbitAmplification.lean @ 81d5b5b."
-    - source: "Marcoux–Zhang Theorem 5.1: Strict decrease of unitary orbit distance under finite amplification."
+    - source: "Marcoux–Zhang (2021, Theorem 5.1): Strict decrease of unitary orbit distance under finite amplification."
       lean: "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.strict_decrease"
       module: "FormalConjecturesProofs.UnitaryOrbitStrictDecreaseFC"
       status: "proved"
@@ -293,17 +295,12 @@ alignment:
       lean: "OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem"
       module: "FormalConjecturesProofs.OpenQuantum14LowerFC"
       status: "proved"
-      note: "Unconditional; Bárány + Sarkaria Tverberg + KLV frame; exact match to 81d5b5b."
+      note: "Unconditional; greedy orthogonal frame and convex-hull partition (Tverberg's theorem); exact match to 81d5b5b."
     - source: "Giuga (1950): Every strong Giuga number has at least 9 distinct prime factors."
       lean: "AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga"
       module: "FormalConjecturesProofs.AgohGiuga9PrimesFC"
       status: "proved"
       note: "Unconditional; exact match to Wikipedia/AgohGiuga.lean @ 81d5b5b."
-    - source: "Sumner (1971) sharpness: for n ≥ 2, the n-vertex out-star does not embed in a regular tournament on 2n - 3 vertices."
-      lean: "SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp"
-      module: "FormalConjecturesProofs.SumnerSharpFC"
-      status: "proved"
-      note: "Unconditional; exact match to Wikipedia/SumnerUniversalTournamentConjecture.lean @ 81d5b5b."
     - source: "MathOverflow 486451: Semiring with unique left maximal ideal and at least two right maximal ideals."
       lean: "Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal"
       module: "FormalConjecturesProofs.Mathoverflow486451FC"
