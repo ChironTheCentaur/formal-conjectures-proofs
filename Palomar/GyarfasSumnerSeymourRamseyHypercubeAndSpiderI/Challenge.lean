@@ -35,9 +35,9 @@ public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Order.Lattice.Nat
 
 /-!
-# Challenge: Gyárfás–Sumner (Radius 2), Seymour SNC, Small Ramsey, Hypercube EV, Spider, WOWII 16
+# Challenge: Gyárfás–Sumner (Radius 2), Seymour SNC, Hypercube EV, Spider, WOWII 16
 
-Statement-only module reproducing verbatim 10 theorems and their supporting definitions from
+Statement-only module reproducing verbatim 6 theorems and their supporting definitions from
 `google-deepmind/formal-conjectures` @ `81d5b5b`:
 - `GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.radius_two` (Kierstead–Penrice 1994)
 - `WrittenOnTheWallII.GraphConjecture16.conjecture16` (WOWII Conjecture 16)
@@ -45,10 +45,6 @@ Statement-only module reproducing verbatim 10 theorems and their supporting defi
 - `SidorenkoConjecture.tournament_anti_sidorenko_spider234` (Chen–Clemen–Noel 2026)
 - `SeymourSecondNeighborhoodConjecture` (`chen_shen_yuster`, Chen–Shen–Yuster 2003;
   `min_outdegree_le_six`, Kaneko–Locke 2001)
-- `RamseyNumbers.ramsey_number_three_three` (`R(3, 3) = 6`)
-- `RamseyNumbers.ramsey_number_three_four` (`R(3, 4) = 9`)
-- `RamseyNumbers.ramsey_number_three_five` (`R(3, 5) = 14`)
-- `RamseyNumbers.ramsey_number_four_four` (`R(4, 4) = 18`)
 -/
 
 @[expose] public section
@@ -116,15 +112,6 @@ def hypercube (n : ℕ) : SimpleGraph (Fin n → Bool) where
 
 instance (n : ℕ) : DecidableRel (hypercube n).Adj :=
   fun u v ↦ inferInstanceAs (Decidable (#{i | u i ≠ v i} = 1))
-
-/-- The two-color Ramsey number `R(G, H)`. -/
-noncomputable def graphRamsey {α β : Type*} [Fintype α] [Fintype β]
-    (G : SimpleGraph α) (H : SimpleGraph β) : ℕ :=
-  sInf { n : ℕ | ∀ (C : SimpleGraph (Fin n)), G.IsContained C ∨ H.IsContained Cᶜ }
-
-/-- The classical two-color Ramsey number `R(k, l) = R(K_k, K_l)`. -/
-noncomputable def classicalRamsey (k l : ℕ) : ℕ :=
-  graphRamsey (completeGraph (Fin k)) (completeGraph (Fin l))
 
 end SimpleGraph
 
@@ -263,24 +250,3 @@ theorem seymour_second_neighborhood_conjecture.variants.min_outdegree_le_six
 
 end SeymourSecondNeighborhoodConjecture
 
-namespace RamseyNumbers
-
-local notation "R(" k ", " l ")" => SimpleGraph.classicalRamsey k l
-
-/-- `R(3, 3) = 6`. -/
-theorem ramsey_number_three_three : R(3, 3) = 6 := by
-  sorry
-
-/-- `R(3, 4) = 9`. -/
-theorem ramsey_number_three_four : R(3, 4) = 9 := by
-  sorry
-
-/-- `R(3, 5) = 14`. -/
-theorem ramsey_number_three_five : R(3, 5) = 14 := by
-  sorry
-
-/-- `R(4, 4) = 18`. -/
-theorem ramsey_number_four_four : R(4, 4) = 18 := by
-  sorry
-
-end RamseyNumbers

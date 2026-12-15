@@ -2,14 +2,14 @@
 version: "v0.4"
 
 project:
-  name: "Gyárfás–Sumner for Radius-Two Trees, Seymour Second Neighborhood Variants, Hypercube Edge-Vertex Isoperimetry, Spider Anti-Sidorenko, WOWII 16, and Small Classical Ramsey Numbers"
+  name: "Gyárfás–Sumner for Radius-Two Trees, Seymour Second Neighborhood Variants, Hypercube Edge-Vertex Isoperimetry, Spider Anti-Sidorenko, and WOWII 16"
   description: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of ten theorem
-    declarations covering six major problems in structural and extremal graph theory, directed
-    graphs, and discrete isoperimetry from `google-deepmind/formal-conjectures` @ `81d5b5b`, with
-    zero unproved hypotheses and zero `native_decide`.
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of six theorem
+    declarations covering five problems in structural and extremal graph theory, directed graphs,
+    and discrete isoperimetry from `google-deepmind/formal-conjectures` @ `81d5b5b`, with zero
+    unproved hypotheses and zero `native_decide`.
 
-    Plain-language summary of definitions and all ten compared theorems:
+    Plain-language summary of definitions and all six compared theorems:
     (1) `GyarfasSumnerConjecture.gyarfas_sumner_conjecture.variants.radius_two` (Kierstead–Penrice
     1994; proved via the Scott–Seymour 2024 template-sequence hierarchy): Every finite tree `T` of
     radius at most `2` specifies a `χ`-bounded class of graphs (`∃ f, ∀ G, ¬ IsIndContained T G →
@@ -28,10 +28,11 @@ project:
     elementarily by coordinate-fiber induction using a 3-piece polynomial Legendre-dual Bellman
     function `H(a, t)` satisfying `e_n(A) + t^2 v_n(A) ≥ H(μ_n(A), t)`.
     (4) `SidorenkoConjecture.tournament_anti_sidorenko_spider234` (Chen–Clemen–Noel 2026,
-    arXiv:2605.14138): Every `(2,3,4)`-spider tree `T` admits an orientation `D` satisfying the
-    tournament anti-Sidorenko inequality `t_D(G) ≤ 2^(-9)` for every finite nonempty tournament
-    `G`, proved via inward/outward arm orientation, skew-symmetric adjacency operator norm bound
-    `‖S f‖^2 ≤ (1/8) ‖f‖^2`, and an exact 4-term nonnegative polynomial identity.
+    arXiv:2605.14138): Every `(2,3,4)`-spider tree `T` (10 vertices, 9 edges) admits an orientation
+    `D` satisfying the tournament anti-Sidorenko inequality
+    `Digraph.homDensity D G ≤ (1 / 2) ^ T.edgeFinset.card` (`= 2^(-9)`) for every finite nonempty
+    tournament `G`, proved via inward/outward arm orientation, skew-symmetric adjacency operator
+    norm bound `‖S f‖^2 ≤ (1/8) ‖f‖^2`, and an exact 4-term nonnegative polynomial identity.
     (5)–(6) `SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.chen_shen_yuster`
     (Chen–Shen–Yuster 2003) and `min_outdegree_le_six` (Kaneko–Locke 2001): Every finite nonempty
     oriented graph `D` has a vertex `v` with `|N⁺⁺(v)| ≥ γ |N⁺(v)|` where `2γ³ + γ² - 1 = 0`,
@@ -39,12 +40,6 @@ project:
     `D` has minimum out-degree at most `6`, it satisfies Seymour's full bound
     `|N⁺(v)| ≤ |N⁺⁺(v)|`, proved via pure-`ℕ` exact non-edge/slack accounting eliminating
     `δ⁺ ≤ 4`, `δ⁺ = 5`, and `δ⁺ = 6`.
-    (7)–(10) `RamseyNumbers.{ramsey_number_three_three, ramsey_number_three_four,
-    ramsey_number_three_five, ramsey_number_four_four}` (Greenwood–Gleason 1955; Radziszowski
-    survey): Exact determination of the four small classical Ramsey numbers `R(3,3) = 6`,
-    `R(3,4) = 9`, `R(3,5) = 14`, and `R(4,4) = 18` without `native_decide`, combining Erdős–Szekeres
-    pigeonhole + even-even handshake parity upper bounds with explicit algebraic vertex-transitive
-    circulant witnesses (`C_5`, `Circ(8; {1,4,7})`, `Circ(13; {1,5,8,12})`, and Paley `P(17)`).
   authors:
     - "Skyler Niedzielski"
   license: "Apache-2.0"
@@ -58,8 +53,6 @@ classification:
     - "05C15"
     - "05C20"
     - "05C35"
-    - "05C55"
-    - "05D10"
 
 sources:
   - title: "Radius two trees specify χ-bounded classes"
@@ -84,7 +77,7 @@ sources:
     authors:
       - "Ermelinda DeLaViña"
     type: "other"
-    location: "http://cms.uhd.edu/faculty/delavinae/research/wowII/"
+    location: "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "States WOWII Conjecture 16: 2(rad(G) - 1) + max_v α(N(v)) ≤ b(G) for connected graphs."
@@ -128,23 +121,6 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Proves Seymour's second neighborhood conjecture for oriented graphs of minimum out-degree at most 6."
-  - title: "Combinatorial relations and chromatic graphs"
-    authors:
-      - "Robert E. Greenwood"
-      - "Andrew M. Gleason"
-    type: "paper"
-    location: "Canad. J. Math. 7 (1955), 1–7"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Classical exact determination of R(3,3) = 6, R(3,4) = 9, R(3,5) = 14, and R(4,4) = 18."
-  - title: "Small Ramsey Numbers"
-    authors:
-      - "Stanisław P. Radziszowski"
-    type: "paper"
-    location: "Electron. J. Combin., Dynamic Survey DS1"
-    relationship: "cites"
-    author_endorsement: "not-contacted"
-    note: "Reference survey compiling exact values of small classical Ramsey numbers."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/GyarfasSumnerConjecture.lean"
@@ -162,18 +138,14 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/SeymourSecondNeighborhoodConjecture.lean"
     relationship: "builds-on"
     note: "Reproduces `IsOriented`, `outNeighbors`, `secondOutNeighbors`, `chen_shen_yuster`, and `min_outdegree_le_six` verbatim."
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/RamseyNumbers.lean"
-    relationship: "builds-on"
-    note: "Reproduces `graphRamsey`, `classicalRamsey`, and `ramsey_number_{three_three, three_four, three_five, four_four}` verbatim."
 
 formalization:
   scope: >-
-    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all ten theorem declarations
-    covering six problems across six self-contained modules (`GyarfasSumnerRadiusTwoFC.lean`,
+    Complete, unconditional, sorry-free Lean 4.35.0 proofs of all six compared theorem declarations
+    covering five problems across five self-contained modules (`GyarfasSumnerRadiusTwoFC.lean`,
     `GraphConjecture16FC.lean`, `Mathoverflow508539FC.lean`,
-    `TournamentAntiSidorenkoSpider234FC.lean`, `SeymourSNCVariantsFC.lean`,
-    `RamseyNumbersSmallFC.lean`, 12,523 lines total), using only Mathlib and standard axioms
-    (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+    `TournamentAntiSidorenkoSpider234FC.lean`, `SeymourSNCVariantsFC.lean`), using only Mathlib
+    and standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -185,7 +157,7 @@ automation:
         - "Gemini"
       framework: "Clean-room Lean 4 proving workflow"
       prompting_notes: >-
-        Six self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
+        Five self-contained clean-room Lean 4.35.0 modules with targeted Mathlib imports, strict
         200k heartbeat verification, zero `native_decide`, audited with `#print axioms` and exact
         kernel `ConstantInfo` alignment.
   spend_usd: "subscription-based"
@@ -240,26 +212,6 @@ alignment:
       module: "FormalConjecturesProofs.SeymourSNCVariantsFC"
       status: "proved"
       note: "Unconditional; exact match to Wikipedia/SeymourSecondNeighborhoodConjecture.lean @ 81d5b5b."
-    - source: "Greenwood–Gleason (1955): R(3, 3) = 6."
-      lean: "RamseyNumbers.ramsey_number_three_three"
-      module: "FormalConjecturesProofs.RamseyNumbersSmallFC"
-      status: "proved"
-      note: "Unconditional; zero native_decide; exact match to Wikipedia/RamseyNumbers.lean @ 81d5b5b."
-    - source: "Greenwood–Gleason (1955): R(3, 4) = 9."
-      lean: "RamseyNumbers.ramsey_number_three_four"
-      module: "FormalConjecturesProofs.RamseyNumbersSmallFC"
-      status: "proved"
-      note: "Unconditional; zero native_decide; exact match to Wikipedia/RamseyNumbers.lean @ 81d5b5b."
-    - source: "Greenwood–Gleason (1955): R(3, 5) = 14."
-      lean: "RamseyNumbers.ramsey_number_three_five"
-      module: "FormalConjecturesProofs.RamseyNumbersSmallFC"
-      status: "proved"
-      note: "Unconditional; zero native_decide; exact match to Wikipedia/RamseyNumbers.lean @ 81d5b5b."
-    - source: "Greenwood–Gleason (1955): R(4, 4) = 18."
-      lean: "RamseyNumbers.ramsey_number_four_four"
-      module: "FormalConjecturesProofs.RamseyNumbersSmallFC"
-      status: "proved"
-      note: "Unconditional; zero native_decide; exact match to Wikipedia/RamseyNumbers.lean @ 81d5b5b."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

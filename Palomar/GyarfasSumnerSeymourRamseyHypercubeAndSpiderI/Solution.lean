@@ -20,10 +20,9 @@ public import FormalConjecturesProofs.GraphConjecture16FC
 public import FormalConjecturesProofs.Mathoverflow508539FC
 public import FormalConjecturesProofs.TournamentAntiSidorenkoSpider234FC
 public import FormalConjecturesProofs.SeymourSNCVariantsFC
-public import FormalConjecturesProofs.RamseyNumbersSmallFC
 
 /-!
-# Solution: Gyárfás–Sumner (Radius 2), Seymour SNC, Small Ramsey, Hypercube EV, Spider, WOWII 16
+# Solution: Gyárfás–Sumner (Radius 2), Seymour SNC, Hypercube EV, Spider, WOWII 16
 
-Re-exports complete, unconditional, sorry-free Lean 4.35.0 proofs of all 10 compared theorems.
+Re-exports complete, unconditional, sorry-free Lean 4.35.0 proofs of all 6 compared theorems.
 -/

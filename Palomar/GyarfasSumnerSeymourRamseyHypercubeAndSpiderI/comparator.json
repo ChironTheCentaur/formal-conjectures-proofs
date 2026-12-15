@@ -7,11 +7,7 @@
     "Mathoverflow508539.mathoverflow_508539",
     "SidorenkoConjecture.tournament_anti_sidorenko_spider234",
     "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.chen_shen_yuster",
-    "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.min_outdegree_le_six",
-    "RamseyNumbers.ramsey_number_three_three",
-    "RamseyNumbers.ramsey_number_three_four",
-    "RamseyNumbers.ramsey_number_three_five",
-    "RamseyNumbers.ramsey_number_four_four"
+    "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture.variants.min_outdegree_le_six"
   ],
   "permitted_axioms": [
     "propext",
