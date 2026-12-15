@@ -12,10 +12,12 @@ project:
 
     Plain-language summary of definitions and all eight compared theorems:
     (1) `Arxiv2208_14736.zariski_cancellation_problem.variants.false_pos_card` (Neena Gupta 2014,
-    *Invent. Math.* 195, 279–288): For every prime `p` and every 3-element index type `ι`, the
-    3-variable polynomial ring `MvPolynomial ι (ZMod p)` is NOT cancellative (`IsCancellative`),
-    i.e., there exists a finitely generated `ZMod p`-algebra `B` with `B[X] ≃ₐ[ZMod p] A[X]` and
-    `B ≄ₐ[ZMod p] A`. Proved uniformly for all primes `p` (including `p = 2`) using Asanuma's
+    *Invent. Math.* 195, 279–288): Gupta's theorem disproves Zariski cancellation in dimension 3
+    over arbitrary fields of positive characteristic; the compared declaration covers the
+    prime-field case `ZMod p` for every prime `p` and every 3-element index type `ι`, showing that
+    the 3-variable polynomial ring `MvPolynomial ι (ZMod p)` is NOT cancellative
+    (`IsCancellative`), i.e., there exists a finitely generated `ZMod p`-algebra `B` with
+    `B[X] ≃ₐ[ZMod p] A[X]` and `B ≄ₐ[ZMod p] A`. Proved uniformly for all primes `p` (including `p = 2`) using Asanuma's
     3-fold `B = k[X, Y, Z, T]/(X^2 Y - (Z^{p^2} + T^{p(p+1)} + T))`, explicit stable polynomial
     isomorphism `B[W] ≃ₐ[k] k[X, Z, T, W]`, locally finite iterative higher derivations
     (exponential maps), Miyanishi localization `D_S ≃ₐ[K_D] K_D[X]`, two-stage homogenization
@@ -49,10 +51,15 @@ project:
     chord-dominating set `A`, bipartite Thomason (1978) lollipop parity on odd-degree balanced
     bipartite graphs, and `W`-`W` cycle-edge subdivision.
     (5) `MeanValueProblem.mean_value_problem_leq_4` (Steve Smale 1981, *Bull. Amer. Math. Soc.*
-    4, 1–36): For every complex polynomial `p` of degree `d ≥ 2` and every `z : ℂ`, there exists a
-    critical point `c` (`p'(c) = 0`) satisfying `‖p(z) - p(c)‖ / ‖z - c‖ ≤ 4 ‖p'(z)‖`. Proved via
-    affine normalization (`q(0) = 0`, `q'(0) = 1`), holomorphic inverse branch on the critical-value
-    disk, Grönwall's Area Theorem, Bieberbach's `|a₂| ≤ 2`, and the Koebe 1/4 theorem.
+    4, 1–36): For every complex polynomial `p` of degree `d ≥ 2` and every noncritical `z : ℂ`
+    (`p'(z) ≠ 0`), there exists a critical point `c` (`p'(c) = 0`, necessarily distinct from `z`)
+    satisfying the ordinary quotient bound `‖p(z) - p(c)‖ / ‖z - c‖ ≤ 4 ‖p'(z)‖`. The compared
+    Lean statement quantifies over all `z : ℂ` without requiring `c ≠ z`: when `z` is itself a
+    critical point (`p'(z) = 0`), choosing `c = z` satisfies the inequality via Lean's convention
+    `0 / 0 = 0`, so the declaration supplies no distinct critical point at critical `z`. Proved
+    for noncritical `z` via affine normalization (`q(0) = 0`, `q'(0) = 1`), holomorphic inverse
+    branch on the critical-value disk, Grönwall's Area Theorem, Bieberbach's `|a₂| ≤ 2`, and the
+    Koebe 1/4 theorem.
     (6) `MultivariableMahlerMeasure.smyth_three_variable_linear_mahler_measure` (Christopher J.
     Smyth 1981, *Bull. Austral. Math. Soc.* 23, 49–63): The logarithmic Mahler measure of
     `1 + X_0 + X_1 + X_2` over the 3-torus equals `(7 / (2 π^2)) * (riemannZeta 3).re`. Proved via
@@ -99,7 +106,7 @@ sources:
     location: "Invent. Math. 195 (2014), 279–288"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Disproves the Zariski Cancellation Problem in dimension 3 in every positive characteristic p."
+    note: "Disproves the Zariski Cancellation Problem in dimension 3 over arbitrary fields of positive characteristic; the compared declaration covers the prime-field case ZMod p for every prime p."
   - title: "The Zariski Cancellation Problem and related problems in Affine Algebraic Geometry"
     authors:
       - "Neena Gupta"
@@ -156,7 +163,7 @@ sources:
     location: "Bull. Amer. Math. Soc. (N.S.) 4 (1981), no. 1, 1–36"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Proves the constant-4 bound in Smale's mean value problem for all complex polynomials of degree ≥ 2."
+    note: "Proves the constant-4 ordinary quotient bound for noncritical z in Smale's mean value problem (deg p ≥ 2); at critical z the compared Lean statement allows c = z via 0 / 0 = 0."
   - title: "On measures of polynomials in several variables"
     authors:
       - "Christopher J. Smyth"
@@ -248,7 +255,13 @@ fidelity:
     One namespace ASCII canonicalization relative to `google-deepmind/formal-conjectures` @
     `81d5b5b`: `Arxiv.«2208.14736»` is written `Arxiv2208_14736` so `comparator.json` uses canonical
     unquoted Lean identifiers without guillemets. All eight theorem types and supporting definitions
-    otherwise match verbatim.
+    otherwise match `formal-conjectures` verbatim. Scope notes relative to the classical literature:
+    (i) `Arxiv2208_14736.zariski_cancellation_problem.variants.false_pos_card` formalizes Gupta's
+    theorem over prime fields `ZMod p` for every prime `p` (Gupta's paper covers arbitrary fields of
+    positive characteristic); (ii) `MeanValueProblem.mean_value_problem_leq_4` quantifies over all
+    `z : ℂ` without `c ≠ z`, so for noncritical `z` it gives the ordinary quotient bound with
+    `c ≠ z`, while at critical `z` it allows `c = z` via Lean's `0 / 0 = 0` convention and supplies
+    no distinct critical point in that case.
 
 review:
   status: "self-assessed"
@@ -262,11 +275,11 @@ review:
 alignment:
   namespace: "Arxiv2208_14736"
   statements:
-    - source: "Gupta (2014): Zariski Cancellation fails in dimension 3 in characteristic p."
+    - source: "Gupta (2014): Zariski Cancellation fails in dimension 3 over arbitrary fields of positive characteristic (compared declaration covers the prime-field case ZMod p for every prime p)."
       lean: "Arxiv2208_14736.zariski_cancellation_problem.variants.false_pos_card"
       module: "FormalConjecturesProofs.ZariskiCancellationFalsePosCharFC"
       status: "proved"
-      note: "Unconditional for all primes p; matches Arxiv/2208.14736/ZariskiCancellation.lean @ 81d5b5b (ASCII namespace)."
+      note: "Unconditional over the prime field ZMod p for every prime p (Gupta's theorem treats arbitrary fields of positive characteristic); matches Arxiv/2208.14736/ZariskiCancellation.lean @ 81d5b5b (ASCII namespace)."
     - source: "Noether (1917–1918) / Hajja–Kang (1995): Noether's problem has a positive solution for groups permuting four indeterminates over any field."
       lean: "NoetherProblem.noether_problem.variants.four"
       module: "FormalConjecturesProofs.NoetherProblemFourFC"
@@ -282,11 +295,11 @@ alignment:
       module: "FormalConjecturesProofs.ThomassenSheehanFC"
       status: "proved"
       note: "Unconditional; exact match to Wikipedia/LovaszPlummerConjecture.lean @ 81d5b5b."
-    - source: "Smale (1981): Constant-4 bound for Smale's mean value problem (deg p ≥ 2)."
+    - source: "Smale (1981): Constant-4 ordinary quotient bound ‖p(z) - p(c)‖ / ‖z - c‖ ≤ 4 ‖p'(z)‖ for deg p ≥ 2 and noncritical z (where c ≠ z); at critical z the compared Lean statement allows c = z because 0 / 0 = 0 in Lean."
       lean: "MeanValueProblem.mean_value_problem_leq_4"
       module: "FormalConjecturesProofs.SmaleMeanValue4FC"
       status: "proved"
-      note: "Unconditional; exact match to Wikipedia/MeanValueProblem.lean @ 81d5b5b."
+      note: "Unconditional for deg p ≥ 2: yields the ordinary quotient bound with c ≠ z for noncritical z, while at critical z the Lean statement can be satisfied by c = z via Lean's 0 / 0 = 0 convention (supplying no distinct critical point in that case). Exact match to Wikipedia/MeanValueProblem.lean @ 81d5b5b."
     - source: "Smyth (1981): m(1 + X_0 + X_1 + X_2) = (7 / (2 π^2)) ζ(3)."
       lean: "MultivariableMahlerMeasure.smyth_three_variable_linear_mahler_measure"
       module: "FormalConjecturesProofs.SmythMahlerMeasureFC"
