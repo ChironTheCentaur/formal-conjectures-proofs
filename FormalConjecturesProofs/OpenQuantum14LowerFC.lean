@@ -38,9 +38,12 @@ public import Mathlib.Topology.Order.Compact
 /-!
 # Open Quantum Problem 14: Knill–Laflamme–Viola Lower Bound (Theorem 4)
 
-Proves `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem`:
-any $e$-dimensional error model $E$ on $\mathbb{C}^n$ containing the identity operator is corrected
-by a quantum code $C \subseteq \mathbb{C}^n$ of dimension at least $n / (e^2 (e^2 + 1))$.
+Proves `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem`: for any positive
+ambient dimension $n > 0$, any $e$-dimensional error model $E$ on $\mathbb{C}^n$ containing the
+identity operator (so $e \ge 1$) is corrected by a quantum code $C \subseteq \mathbb{C}^n$ of
+dimension at least $n / (e^2 (e^2 + 1))$. In dimension $n = 0$ (where $1 = 0$ on $\mathbb{C}^0$, so
+$e = 0$ is also admitted), Lean evaluates $0 / 0$ to $0$ and the zero code $C = \bot$ satisfies
+the bound.
 
 The proof is completely self-contained and proceeds in three parts:
 1. Bárány's Colorful Carathéodory theorem (via minimum-norm optimization over the compact standard
@@ -639,10 +642,13 @@ private lemma starProjection_mul_eq_smul_of_orthonormal {n r : ℕ} (v : Fin r �
     simp
   rw [hinner, mul_smul]
 
-/-- Knill, Laflamme and Viola, Theorem 4, for an $e$-dimensional error model containing the
-identity: the products $A^* B$ span a $*$-closed space of dimension $D \le e^2$ containing the
+/-- Knill, Laflamme and Viola, Theorem 4, for an $e$-dimensional error model $E$ containing the
+identity on $\mathbb{C}^n$: for positive ambient dimension $n > 0$ (where $1 \in E$ forces
+$e \ge 1$), the products $A^* B$ span a $*$-closed space of dimension $D \le e^2$ containing the
 identity, so some code of dimension at least $\lceil \lceil n/D \rceil / (D + 1) \rceil \ge
-n / (e^2(e^2 + 1))$ corrects the error model. -/
+n / (e^2(e^2 + 1))$ corrects $E$. In dimension $n = 0$ (where $1 = 0$ on $\mathbb{C}^0$, so
+$e = 0$ is also admitted), Lean evaluates the real quotient $0 / 0$ to $0$ and the zero code
+$C = \bot$ satisfies the bound. -/
 theorem tough_error_models.variants.lower_bound_of_one_mem (e n : ℕ) (E : Submodule ℂ (Op n))
     (hE : Module.finrank ℂ E = e) (h1 : (1 : Op n) ∈ E) :
     ∃ C : Submodule ℂ (Hilb n), CorrectsErrors C E ∧

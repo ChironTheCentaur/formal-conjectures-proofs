@@ -33,14 +33,18 @@ project:
     matrices, whereas there exist non-normal complex matrices whose unitary orbit distance
     strictly decreases after finite amplification.
     (7) `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem`
-    (Knill–Laflamme–Viola 2000, Theorem 4): Every `e`-dimensional operator error model `E` on
-    `ℂ^n` containing `1` admits a Knill–Laflamme quantum error-correcting code `C` of dimension
-    at least `n / (e^2 (e^2 + 1))`.
+    (Knill–Laflamme–Viola 2000, Theorem 4): For every positive ambient dimension `n > 0`, every
+    `e`-dimensional operator error model `E` on `ℂ^n` containing `1` (which forces `e ≥ 1`)
+    admits a Knill–Laflamme quantum error-correcting code `C` of dimension at least
+    `n / (e^2 (e^2 + 1))`. In the zero-dimensional case `n = 0` (where `1 = 0` on `ℂ^0`, so
+    `e = 0` is also admitted), Lean evaluates the quotient `0 / 0` to `0` and the zero code
+    `C = ⊥` satisfies the inequality.
     (8) `AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga` (Giuga 1950): Every
     strong Giuga number (`a.Composite` with `a ∣ 1 + ∑_{0 < i < a} i^(a-1)`) has at least `9`
     distinct prime factors.
     (9) `Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal`
-    (MathOverflow 486451): Constructs an explicit semiring `{0} ∪ ℕ³` whose addition combines
+    (problem posed in MathOverflow 486451; explicit semiring construction developed independently
+    for this formalization): Constructs an explicit semiring `{0} ∪ ℕ³` whose addition combines
     pointwise minima of shifted monotone maps on `ℕ` and whose multiplication composes them,
     having a unique maximal left ideal yet at least two distinct maximal right ideals.
     (10) `NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three` (Csörgő 2007; explicit
@@ -93,15 +97,21 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Zariski cancellation for the one-variable polynomial ring k[X] over any field."
-  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory (Problem 19.25)"
+  - title: "Unsolved Problems in Group Theory. The Kourovka Notebook"
     authors:
-      - "Brian Curtin"
-      - "G. R. Pourgholi"
-    type: "paper"
-    location: "arXiv:1401.0300v40, Problem 19.25"
-    relationship: "cites"
+      - "E. I. Khukhro"
+      - "V. D. Mazurov"
+    contributors:
+      - name: "Brian Curtin"
+        role: "problem-proposer"
+      - name: "G. R. Pourgholi"
+        role: "problem-proposer"
+    type: "book"
+    id: "arXiv:1401.0300v40"
+    location: "Problem 19.25"
+    relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Poses Kourovka Problem 19.25 on whether matching order and sum of φ(|g|) preserves simplicity."
+    note: "Problem source: Kourovka Problem 19.25 (proposed by Brian Curtin and G. R. Pourgholi) on whether matching order and sum of φ(|g|) preserves simplicity."
   - title: "On Some Problems from the Kourovka Notebook"
     authors:
       - "Wouter van Doorn"
@@ -113,14 +123,19 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Refutation of Kourovka Problem 19.25 via PSU(3,3) and C_6 × S_4 × (C_7 ⋊ C_6)."
-  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory (Problem 20.49)"
+  - title: "Unsolved Problems in Group Theory. The Kourovka Notebook"
     authors:
-      - "Andrea Lucchini"
-    type: "paper"
-    location: "arXiv:1401.0300v50, Problem 20.49"
-    relationship: "cites"
+      - "E. I. Khukhro"
+      - "V. D. Mazurov"
+    contributors:
+      - name: "Andrea Lucchini"
+        role: "problem-proposer"
+    type: "book"
+    id: "arXiv:1401.0300v50"
+    location: "Problem 20.49"
+    relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Poses Kourovka Problem 20.49 on 2-generated subgroups of full exponent."
+    note: "Problem source: Kourovka Problem 20.49 (proposed by Andrea Lucchini) on 2-generated subgroups of full exponent."
   - title: "Probabilistic generation of finite groups with a unique minimal normal subgroup"
     authors:
       - "Eloisa Detomi"
@@ -148,7 +163,7 @@ sources:
     location: "Phys. Rev. Lett. 84 (2000), 2525–2528, Theorem 4"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Lower bound n / (e^2(e^2 + 1)) on quantum code dimension for identity-containing error models."
+    note: "Lower bound n / (e^2(e^2 + 1)) on quantum code dimension for positive ambient dimension n > 0 and identity-containing error models (in dimension n = 0, Lean evaluates 0 / 0 = 0 and the zero code satisfies the bound)."
   - title: "Su una presumibile proprietà caratteristica dei numeri primi"
     authors:
       - "Giuseppe Giuga"
@@ -157,14 +172,23 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: "Every strong Giuga number has at least 9 distinct prime factors."
-  - title: "MathOverflow 486451: Semirings with unique left maximal ideal"
+  - title: "Reference request: right local semirings (MathOverflow 486451)"
     authors:
       - "Junyan Xu"
-    type: "other"
-    location: "https://mathoverflow.net/questions/486451"
-    relationship: "formalizes"
+    type: "web post"
+    id: "https://mathoverflow.net/questions/486451"
+    location: "MathOverflow question 486451"
+    relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Poses the problem of a semiring with a unique left maximal ideal and more than one right maximal ideal."
+    note: "Problem source: question posing the existence of a semiring with a unique maximal left ideal and more than one maximal right ideal."
+  - title: "Explicit shifted-monotone-map semiring counterexample on {0} ∪ ℕ³"
+    authors:
+      - "Skyler Niedzielski"
+    type: "original-proof"
+    location: "FormalConjecturesProofs/Mathoverflow486451FC.lean"
+    relationship: "independently-proves"
+    author_endorsement: "participated"
+    note: "Explicit shifted-monotone-map semiring construction on {0} ∪ ℕ³ developed independently for this formalization to resolve the problem posed in MathOverflow 486451."
   - title: "Abelian inner mappings and nilpotency class greater than two"
     authors:
       - "Piroska Csörgő"
@@ -179,7 +203,7 @@ sources:
       - "Petr Vojtěchovský"
     type: "paper"
     location: "European J. Combin. 29 (2008), no. 7, 1662–1681"
-    relationship: "cites"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: "Explicit algebraic coordinate presentation of Csörgő-type class-3 loops of order 128 used in the formal construction."
 
@@ -247,7 +271,12 @@ fidelity:
     declaration-name compatibility, leaving all types and definitions verbatim identical. In
     `UnitaryOrbitAmplification.amplify`, the proof term of `commutes'` is replaced by a
     definitionally equivalent pure kernel term for exact comparator matching. All other statements
-    and definitions match `81d5b5b` verbatim.
+    and definitions match `81d5b5b` verbatim. Scope note on
+    `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem`: for positive
+    ambient dimension `n > 0` (which forces `e ≥ 1`), the theorem gives the ordinary fractional
+    lower bound `n / (e^2 (e^2 + 1))`; the Lean hypotheses also permit `n = 0` (including
+    `e = 0`, since `1 = 0` on `ℂ^0`), in which case Lean evaluates `0 / 0` to `0` and the zero
+    code `⊥` satisfies the inequality.
 
 review:
   status: "self-assessed"
@@ -291,21 +320,21 @@ alignment:
       module: "FormalConjecturesProofs.UnitaryOrbitStrictDecreaseFC"
       status: "proved"
       note: "Unconditional; explicit dimension-drop construction; exact match to 81d5b5b."
-    - source: "Knill–Laflamme–Viola (2000, Theorem 4): Quantum code dimension lower bound n / (e^2(e^2 + 1))."
+    - source: "Knill–Laflamme–Viola (2000, Theorem 4): Quantum code dimension lower bound n / (e^2(e^2 + 1)) for positive ambient dimension n > 0 (in dimension n = 0, Lean evaluates 0 / 0 = 0 and the zero code satisfies the bound)."
       lean: "OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem"
       module: "FormalConjecturesProofs.OpenQuantum14LowerFC"
       status: "proved"
-      note: "Unconditional; greedy orthogonal frame and convex-hull partition (Tverberg's theorem); exact match to 81d5b5b."
+      note: "Unconditional; for n > 0 (so e ≥ 1) proved via greedy orthogonal frame and Tverberg's theorem; for n = 0 (including e = 0, where 1 = 0 on ℂ^0), Lean evaluates 0 / 0 = 0 and C = ⊥ satisfies the bound. Exact match to OpenQuantumProblems/14.lean @ 81d5b5b."
     - source: "Giuga (1950): Every strong Giuga number has at least 9 distinct prime factors."
       lean: "AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga"
       module: "FormalConjecturesProofs.AgohGiuga9PrimesFC"
       status: "proved"
       note: "Unconditional; exact match to Wikipedia/AgohGiuga.lean @ 81d5b5b."
-    - source: "MathOverflow 486451: Semiring with unique left maximal ideal and at least two right maximal ideals."
+    - source: "Problem posed in MathOverflow 486451; resolved via an independently developed shifted-monotone-map semiring construction on {0} ∪ ℕ³."
       lean: "Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal"
       module: "FormalConjecturesProofs.Mathoverflow486451FC"
       status: "proved"
-      note: "Unconditional; exact match to Mathoverflow/486451.lean @ 81d5b5b."
+      note: "Unconditional; explicit {0} ∪ ℕ³ semiring construction developed independently for this formalization; exact match to Mathoverflow/486451.lean @ 81d5b5b."
     - source: "Csörgő (2007): Finite loop with abelian inner mapping group and exact central nilpotency class 3."
       lean: "NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three"
       module: "FormalConjecturesProofs.CsorgoLoopClass3FC"

@@ -181,8 +181,11 @@ noncomputable def CorrectsErrors {n : ℕ} (C : Submodule ℂ (Hilb n))
   ∀ A ∈ E, ∀ B ∈ E, ∃ s : ℂ,
     C.starProjection * (star A * B) * C.starProjection = s • C.starProjection
 
-/-- Knill–Laflamme–Viola (2000, Theorem 4): an $e$-dimensional error model containing the identity
-is corrected by a quantum code of dimension at least $n / (e^2(e^2 + 1))$. -/
+/-- Knill–Laflamme–Viola (2000, Theorem 4): for positive ambient dimension $n > 0$, an
+$e$-dimensional error model containing the identity (so $e \ge 1$) is corrected by a quantum code
+of dimension at least $n / (e^2(e^2 + 1))$. In dimension $n = 0$ (where $1 = 0$ on $\mathbb{C}^0$,
+so $e = 0$ is also admitted), Lean evaluates the quotient $0 / 0$ to $0$ and the zero code
+$C = \bot$ satisfies the bound. -/
 theorem tough_error_models.variants.lower_bound_of_one_mem (e n : ℕ) (E : Submodule ℂ (Op n))
     (hE : Module.finrank ℂ E = e) (h1 : (1 : Op n) ∈ E) :
     ∃ C : Submodule ℂ (Hilb n), CorrectsErrors C E ∧
