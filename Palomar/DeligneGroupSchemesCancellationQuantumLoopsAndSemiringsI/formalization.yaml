@@ -180,15 +180,7 @@ sources:
     location: "MathOverflow question 486451"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Problem source: question posing the existence of a semiring with a unique maximal left ideal and more than one maximal right ideal."
-  - title: "Explicit shifted-monotone-map semiring counterexample on {0} ∪ ℕ³"
-    authors:
-      - "Skyler Niedzielski"
-    type: "original-proof"
-    location: "FormalConjecturesProofs/Mathoverflow486451FC.lean"
-    relationship: "other"
-    author_endorsement: "participated"
-    note: "Explicit shifted-monotone-map semiring construction on {0} ∪ ℕ³ developed independently for this formalization to resolve the problem posed in MathOverflow 486451."
+    note: "Problem source: question posing the existence of a semiring with a unique maximal left ideal and more than one maximal right ideal. The explicit shifted-monotone-map semiring construction on {0} ∪ ℕ³ in FormalConjecturesProofs/Mathoverflow486451FC.lean was developed independently for this formalization."
   - title: "Abelian inner mappings and nilpotency class greater than two"
     authors:
       - "Piroska Csörgő"
