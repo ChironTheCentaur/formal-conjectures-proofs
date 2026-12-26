@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Asymptotic Existence of Weighing Matrices (Geramita–Seberry / Eades Theorem)"
+  description: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of the asymptotic
+    existence of weighing matrices `WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic`
+    from `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/WeighingMatrix.lean`),
+    proving that for every fixed weight `w : ℕ`, a weighing matrix `W(4m, w)` over `{-1, 0, 1}`
+    satisfying `W * Wᵀ = w • 1` exists for all sufficiently large multiples `4m`, with zero
+    unproved hypotheses and zero `native_decide`.
+
+    Plain-language summary of definitions and proof architecture:
+    Defining `WeighingMatrix.IsWeighingMatrix w W` verbatim as `(∀ i j, W i j = -1 ∨ W i j = 0 ∨
+    W i j = 1) ∧ W * W.transpose = (w : ℤ) • 1`, the proof constructs symmetric odd-order
+    prime-square weighing matrices `W(p² + p + 1, p²)` for every odd prime `p` by developing the
+    character-trace function `x ↦ η(Tr x) λ(x)` on `GF(p³)ˣ / GF(p)ˣ` (together with the circulant
+    `CW(7, 4)` for `p = 2`), extends prime-square weights to arbitrary square weights via Kronecker
+    products, combines four square weights `w = k₁² + k₂² + k₃² + k₄²` (Lagrange's four-square
+    theorem) via the `4 × 4` quaternion array to obtain `W(4N, w)` with `N` odd, and combines
+    direct sums of `W(4N, w)` and `W(2^(w-1), w)` via coprime Frobenius semigroup closure to cover
+    all sufficiently large multiples `4m`.
+  authors:
+    - "Skyler Niedzielski"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Skyler Niedzielski"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B20"
+    - "15B34"
+
+sources:
+  - title: "Some asymptotic existence results for orthogonal designs"
+    authors:
+      - "Peter Eades"
+    type: "paper"
+    location: "Ars Combinatoria 1 (1976), 109–118"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Asymptotic existence of weighing matrices of fixed weight w in orders 4m."
+  - title: "Orthogonal Designs: Quadratic Forms and Hadamard Matrices"
+    authors:
+      - "Anthony V. Geramita"
+      - "Jennifer Seberry"
+    type: "book"
+    location: "Lecture Notes in Pure and Applied Mathematics 45, Marcel Dekker (1979), Theorem 7.17"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Asymptotic existence theorem for weighing matrices W(4m, w)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/WeighingMatrix.lean"
+    relationship: "builds-on"
+    note: >-
+      Reproduces `WeighingMatrix.IsWeighingMatrix` and
+      `WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic` verbatim.
+
+formalization:
+  scope: >-
+    Complete, unconditional, sorry-free Lean 4.35.0 proof of
+    `WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic` using only Mathlib and standard
+    axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `native_decide`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude"
+      framework: "Clean-room Lean 4 proving workflow"
+      prompting_notes: >-
+        Clean-room Mathlib-only proof in `FormalConjecturesProofs/WeighingMatrixAsymptoticFC.lean`
+        using GF(p^3)ˣ / GF(p)ˣ character autocorrelation, quaternion 4×4 orthogonal array, and
+        Frobenius coprime order closure.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and maintained by Skyler Niedzielski; verified with Lean 4 + Comparator + Nanoda.
+
+fidelity:
+  divergences: "None; matches FormalConjectures/Wikipedia/WeighingMatrix.lean verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Skyler Niedzielski"
+  notes: >-
+    Compiled under Lean 4.35.0 with `autoImplicit = false`, 0 sorries, and standard axioms only.
+
+alignment:
+  namespace: "WeighingMatrix"
+  statements:
+    - source: >-
+        Eades (1976) / Geramita–Seberry (1979, Theorem 7.17): For every fixed weight w, a weighing
+        matrix W(4m, w) exists for all sufficiently large multiples 4m.
+      lean: "WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic"
+      module: "FormalConjecturesProofs.WeighingMatrixAsymptoticFC"
+      status: "proved"
+      note: "Unconditional; verbatim match to FormalConjectures/Wikipedia/WeighingMatrix.lean."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements curated in google-deepmind/formal-conjectures.

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.WeighingMatrixAsymptotic.Challenge",
+  "solution_module": "Palomar.WeighingMatrixAsymptotic.Solution",
+  "theorem_names": [
+    "WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
